@@ -1,0 +1,54 @@
+[
+  {
+    "experiment": "exp2-lora",
+    "setting": "LoRA r=8 epoch 0 (untrained)",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.5161290322580645,
+    "pass@1": 0.5161290322580645,
+    "pass@k": 0.5161290322580645,
+    "voted": 0.5161290322580645,
+    "seconds": 4.5,
+    "epoch": 0,
+    "train_loss": null
+  },
+  {
+    "experiment": "exp2-lora",
+    "setting": "LoRA r=8 epoch 1",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.4838709677419355,
+    "pass@1": 0.4838709677419355,
+    "pass@k": 0.4838709677419355,
+    "voted": 0.4838709677419355,
+    "seconds": 6.4,
+    "epoch": 1,
+    "train_loss": 0.6156
+  },
+  {
+    "experiment": "exp2-lora",
+    "setting": "LoRA r=8 epoch 2",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.45161290322580644,
+    "pass@1": 0.45161290322580644,
+    "pass@k": 0.45161290322580644,
+    "voted": 0.45161290322580644,
+    "seconds": 5.9,
+    "epoch": 2,
+    "train_loss": 0.5255
+  },
+  {
+    "experiment": "exp2-lora",
+    "setting": "LoRA r=8 epoch 3",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.4838709677419355,
+    "pass@1": 0.4838709677419355,
+    "pass@k": 0.4838709677419355,
+    "voted": 0.4838709677419355,
+    "seconds": 5.8,
+    "epoch": 3,
+    "train_loss": 0.4846
+  }
+]

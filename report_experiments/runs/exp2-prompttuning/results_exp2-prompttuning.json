@@ -1,0 +1,54 @@
+[
+  {
+    "experiment": "exp2-prompttuning",
+    "setting": "prompt tuning 20 tokens epoch 0 (untrained)",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.4838709677419355,
+    "pass@1": 0.4838709677419355,
+    "pass@k": 0.4838709677419355,
+    "voted": 0.4838709677419355,
+    "seconds": 4.0,
+    "epoch": 0,
+    "train_loss": null
+  },
+  {
+    "experiment": "exp2-prompttuning",
+    "setting": "prompt tuning 20 tokens epoch 1",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.5161290322580645,
+    "pass@1": 0.5161290322580645,
+    "pass@k": 0.5161290322580645,
+    "voted": 0.5161290322580645,
+    "seconds": 5.7,
+    "epoch": 1,
+    "train_loss": 0.5907
+  },
+  {
+    "experiment": "exp2-prompttuning",
+    "setting": "prompt tuning 20 tokens epoch 2",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.45161290322580644,
+    "pass@1": 0.45161290322580644,
+    "pass@k": 0.45161290322580644,
+    "voted": 0.45161290322580644,
+    "seconds": 5.0,
+    "epoch": 2,
+    "train_loss": 0.5263
+  },
+  {
+    "experiment": "exp2-prompttuning",
+    "setting": "prompt tuning 20 tokens epoch 3",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.3870967741935484,
+    "pass@1": 0.3870967741935484,
+    "pass@k": 0.3870967741935484,
+    "voted": 0.3870967741935484,
+    "seconds": 3.9,
+    "epoch": 3,
+    "train_loss": 0.4928
+  }
+]

@@ -1,0 +1,16 @@
+2026-12-01 11:37:41 START exp3-differenttemp on GPU 0
+2026-12-01 11:37:41 START exp3-beamsearch on GPU 1
+2026-12-01 11:47:08 DONE  exp3-beamsearch
+2026-12-01 11:47:08 START exp2-fewshot on GPU 1
+2026-12-01 11:49:36 DONE  exp2-fewshot
+2026-12-01 11:49:36 START exp2-lora on GPU 1
+2026-12-01 11:52:00 DONE  exp2-lora
+2026-12-01 11:52:00 START exp2-prefixtuning on GPU 1
+2026-12-01 11:54:31 DONE  exp2-prefixtuning
+2026-12-01 11:54:31 QUEUE ON GPU 1 FINISHED
+2026-12-01 11:59:47 DONE  exp3-differenttemp
+2026-12-01 11:59:47 START exp2-zeroshot on GPU 0
+2026-12-01 12:01:27 DONE  exp2-zeroshot
+2026-12-01 12:01:27 START exp2-prompttuning on GPU 0
+2026-12-01 12:03:35 DONE  exp2-prompttuning
+2026-12-01 12:03:35 QUEUE ON GPU 0 FINISHED

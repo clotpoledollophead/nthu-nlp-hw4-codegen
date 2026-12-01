@@ -1,0 +1,31 @@
+{"task_id": "MBPP/555", "ok": [false], "winner": 0, "codes": ["def difference(n):\n    return n * (n + 1) * (2 * n + 1) // 6 - n * (n + 1) // 2\n"]}
+{"task_id": "MBPP/556", "ok": [true], "winner": 0, "codes": ["def find_Odd_Pair(A, N):\n    odd_count = 0\n    for i in range(N):\n        for j in range(i+1, N):\n            if (A[i] ^ A[j]) % 2 != 0:\n                odd_count += 1\n    return odd_count\n"]}
+{"task_id": "MBPP/558", "ok": [true], "winner": 0, "codes": ["def digit_distance_nums(n1, n2):\n    return sum(abs(int(digit) - int(digit2)) for digit, digit2 in zip(str(n1), str(n2)))\n"]}
+{"task_id": "MBPP/559", "ok": [true], "winner": 0, "codes": ["def max_sub_array_sum(a, size):\n    max_so_far = a[0]\n    max_ending_here = a[0]\n\n    for i in range(1, size):\n        max_ending_here = max(a[i], max_ending_here + a[i])\n        max_so_far = max(max_so_far, max_ending_here)\n\n    return max_so_far\n"]}
+{"task_id": "MBPP/560", "ok": [false], "winner": 0, "codes": ["def union_elements(test_tup1, test_tup2):\n    return sorted(set(test_tup1 + test_tup2))\n"]}
+{"task_id": "MBPP/562", "ok": [true], "winner": 0, "codes": ["def Find_Max_Length(lst):\n    return max(len(sublist) for sublist in lst)\n"]}
+{"task_id": "MBPP/564", "ok": [true], "winner": 0, "codes": ["def count_Pairs(arr, n):\n    count = 0\n    for i in range(n):\n        for j in range(i+1, n):\n            if arr[i] != arr[j]:\n                count += 1\n    return count\n"]}
+{"task_id": "MBPP/565", "ok": [true], "winner": 0, "codes": ["def split(word):\n    return list(word)\n"]}
+{"task_id": "MBPP/568", "ok": [true], "winner": 0, "codes": ["def empty_list(length):\n    return [{} for _ in range(length)]\n"]}
+{"task_id": "MBPP/569", "ok": [true], "winner": 0, "codes": ["def sort_sublists(list1):\n    return [sorted(sublist) for sublist in list1]\n"]}
+{"task_id": "MBPP/572", "ok": [false], "winner": 0, "codes": ["def two_unique_nums(nums):\n    return list(set(nums))\n"]}
+{"task_id": "MBPP/573", "ok": [true], "winner": 0, "codes": ["from functools import reduce\n\ndef unique_product(list_data):\n    return reduce(lambda x, y: x * y, set(list_data))\n"]}
+{"task_id": "MBPP/574", "ok": [false], "winner": 0, "codes": ["import math\n\ndef surfacearea_cylinder(r, h):\n    return 2 * math.pi * r * (r + h)\n"]}
+{"task_id": "MBPP/576", "ok": [false], "winner": 0, "codes": ["def is_Sub_Array(A, B):\n    return B in A\n"]}
+{"task_id": "MBPP/577", "ok": [true], "winner": 0, "codes": ["def last_Digit_Factorial(n):\n    if n == 0:\n        return 1\n    last_digit = 1\n    for i in range(2, n + 1):\n        last_digit = (last_digit * i) % 10\n    return last_digit\n"]}
+{"task_id": "MBPP/578", "ok": [true], "winner": 0, "codes": ["def interleave_lists(list1, list2, list3):\n    return [item for sublist in zip(list1, list2, list3) for item in sublist]\n"]}
+{"task_id": "MBPP/580", "ok": [false], "winner": 0, "codes": ["def extract_even(test_tuple):\n    return tuple(item for sublist in test_tuple for item in sublist if item % 2 == 0)\n"]}
+{"task_id": "MBPP/581", "ok": [false], "winner": 0, "codes": ["import math\n\ndef surface_Area(b, s):\n    return 2 * b * s + 2 * math.sqrt(b**2 + s**2)\n"]}
+{"task_id": "MBPP/582", "ok": [true], "winner": 0, "codes": ["def my_dict(dict1):\n    return len(dict1) == 0\n"]}
+{"task_id": "MBPP/584", "ok": [false], "winner": 0, "codes": ["import re\n\ndef find_adverbs(text):\n    adverbs = re.findall(r'\\b\\w+ly\\b', text)\n    positions = [text.index(adverb) for adverb in adverbs]\n    return adverbs, positions\n"]}
+{"task_id": "MBPP/585", "ok": [true], "winner": 0, "codes": ["def expensive_items(items, n):\n    return sorted(items, key=lambda x: x['price'], reverse=True)[:n]\n"]}
+{"task_id": "MBPP/587", "ok": [true], "winner": 0, "codes": ["def list_tuple(listx):\n    return tuple(listx)\n"]}
+{"task_id": "MBPP/588", "ok": [true], "winner": 0, "codes": ["def big_diff(nums):\n    return max(nums) - min(nums)\n"]}
+{"task_id": "MBPP/589", "ok": [true], "winner": 0, "codes": ["import math\n\ndef perfect_squares(a, b):\n    start = math.ceil(math.sqrt(a))\n    end = math.floor(math.sqrt(b))\n    return [i**2 for i in range(start, end + 1)]\n"]}
+{"task_id": "MBPP/590", "ok": [false], "winner": 0, "codes": ["import math\n\ndef polar_rect(x, y):\n    return x * math.cos(math.radians(y)), x * math.sin(math.radians(y))\n"]}
+{"task_id": "MBPP/592", "ok": [true], "winner": 0, "codes": ["from math import comb\n\ndef sum_Of_product(n):\n    return sum(comb(n, i) * comb(n, i + 1) for i in range(n))\n"]}
+{"task_id": "MBPP/593", "ok": [false], "winner": 0, "codes": ["def removezero_ip(ip):\n    return ip.lstrip('0')\n"]}
+{"task_id": "MBPP/595", "ok": [false], "winner": 0, "codes": ["def min_Swaps(str1, str2):\n    count = 0\n    for i in range(len(str1)):\n        if str1[i] != str2[i]:\n            count += 1\n    return count\n"]}
+{"task_id": "MBPP/596", "ok": [false], "winner": 0, "codes": ["def tuple_size(tuple_list):\n    return sys.getsizeof(tuple_list)\n"]}
+{"task_id": "MBPP/597", "ok": [true], "winner": 0, "codes": ["def find_kth(arr1, arr2, k):\n    i, j = 0, 0\n    while i < len(arr1) and j < len(arr2):\n        if arr1[i] < arr2[j]:\n            k -= 1\n            if k == 0:\n                return arr1[i]\n            i += 1\n        else:\n            k -= 1\n            if k == 0:\n                return arr2[j]\n            j += 1\n    while i < len(arr1):\n        k -= 1\n        if k == 0:\n            return arr1[i]\n        i += 1\n    while j < len(arr2):\n        k -= 1\n        if k == 0:\n            return arr2[j]\n        j += 1\n"]}
+{"task_id": "MBPP/598", "ok": [true], "winner": 0, "codes": ["def armstrong_number(number):\n    sum = 0\n    temp = number\n    while temp > 0:\n        digit = temp % 10\n        sum += digit ** 3\n        temp //= 10\n    return number == sum\n"]}

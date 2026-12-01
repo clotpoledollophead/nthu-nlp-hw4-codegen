@@ -1,0 +1,13 @@
+[
+  {
+    "experiment": "exp2-zeroshot",
+    "setting": "zero-shot greedy",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.5161290322580645,
+    "pass@1": 0.5161290322580645,
+    "pass@k": 0.5161290322580645,
+    "voted": 0.5161290322580645,
+    "seconds": 4.0
+  }
+]

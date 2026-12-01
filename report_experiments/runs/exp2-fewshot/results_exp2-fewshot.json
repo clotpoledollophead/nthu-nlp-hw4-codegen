@@ -1,0 +1,62 @@
+[
+  {
+    "experiment": "exp2-fewshot",
+    "setting": "0-shot",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.5161290322580645,
+    "pass@1": 0.5161290322580645,
+    "pass@k": 0.5161290322580645,
+    "voted": 0.5161290322580645,
+    "seconds": 3.8,
+    "avg_prompt_tokens": 82
+  },
+  {
+    "experiment": "exp2-fewshot",
+    "setting": "random k=3",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.6129032258064516,
+    "pass@1": 0.6129032258064516,
+    "pass@k": 0.6129032258064516,
+    "voted": 0.6129032258064516,
+    "seconds": 6.1,
+    "avg_prompt_tokens": 381
+  },
+  {
+    "experiment": "exp2-fewshot",
+    "setting": "retrieved k=1",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.5806451612903226,
+    "pass@1": 0.5806451612903226,
+    "pass@k": 0.5806451612903226,
+    "voted": 0.5806451612903226,
+    "seconds": 4.8,
+    "avg_prompt_tokens": 168
+  },
+  {
+    "experiment": "exp2-fewshot",
+    "setting": "retrieved k=3",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.5483870967741935,
+    "pass@1": 0.5483870967741935,
+    "pass@k": 0.5483870967741935,
+    "voted": 0.5483870967741935,
+    "seconds": 7.3,
+    "avg_prompt_tokens": 334
+  },
+  {
+    "experiment": "exp2-fewshot",
+    "setting": "retrieved k=5",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.4838709677419355,
+    "pass@1": 0.4838709677419355,
+    "pass@k": 0.4838709677419355,
+    "voted": 0.4838709677419355,
+    "seconds": 8.0,
+    "avg_prompt_tokens": 513
+  }
+]

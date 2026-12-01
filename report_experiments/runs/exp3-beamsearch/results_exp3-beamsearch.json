@@ -1,0 +1,57 @@
+[
+  {
+    "experiment": "exp3-beamsearch",
+    "setting": "greedy",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.5161290322580645,
+    "pass@1": 0.5161290322580645,
+    "pass@k": 0.5161290322580645,
+    "voted": 0.5161290322580645,
+    "seconds": 3.8
+  },
+  {
+    "experiment": "exp3-beamsearch",
+    "setting": "beam=2",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.6129032258064516,
+    "pass@1": 0.6129032258064516,
+    "pass@k": 0.6129032258064516,
+    "voted": 0.6129032258064516,
+    "seconds": 8.0
+  },
+  {
+    "experiment": "exp3-beamsearch",
+    "setting": "beam=4",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.6129032258064516,
+    "pass@1": 0.6129032258064516,
+    "pass@k": 0.6129032258064516,
+    "voted": 0.6129032258064516,
+    "seconds": 12.9
+  },
+  {
+    "experiment": "exp3-beamsearch",
+    "setting": "beam=8",
+    "n_tasks": 31,
+    "candidates": 1,
+    "first": 0.6451612903225806,
+    "pass@1": 0.6451612903225806,
+    "pass@k": 0.6451612903225806,
+    "voted": 0.6451612903225806,
+    "seconds": 21.3
+  },
+  {
+    "experiment": "exp3-beamsearch",
+    "setting": "beam=8, return 8 + vote",
+    "n_tasks": 31,
+    "candidates": 8,
+    "first": 0.6451612903225806,
+    "pass@1": 0.6008064516129032,
+    "pass@k": 0.8064516129032258,
+    "voted": 0.6451612903225806,
+    "seconds": 24.4
+  }
+]
