@@ -1,2 +1,6 @@
 .ipynb_checkpoints/
 __pycache__/
+*.zip
+data/
+.venv/
+report_experiments/runs/
