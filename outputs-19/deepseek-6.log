@@ -1,0 +1,52 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   2%|▏         | 6/291 [00:00<00:04, 57.12it/s]Loading weights:   8%|▊         | 23/291 [00:00<00:02, 115.10it/s]Loading weights:  14%|█▎        | 40/291 [00:00<00:01, 132.91it/s]Loading weights:  19%|█▊        | 54/291 [00:00<00:01, 135.51it/s]Loading weights:  23%|██▎       | 68/291 [00:00<00:01, 137.07it/s]Loading weights:  29%|██▉       | 85/291 [00:00<00:01, 141.65it/s]Loading weights:  34%|███▍      | 100/291 [00:00<00:01, 142.05it/s]Loading weights:  40%|███▉      | 115/291 [00:00<00:01, 139.93it/s]Loading weights:  44%|████▍     | 129/291 [00:01<00:01, 115.86it/s]Loading weights:  52%|█████▏    | 150/291 [00:01<00:01, 133.98it/s]Loading weights:  57%|█████▋    | 167/291 [00:01<00:00, 138.69it/s]Loading weights:  63%|██████▎   | 182/291 [00:01<00:00, 140.40it/s]Loading weights:  68%|██████▊   | 197/291 [00:01<00:00, 136.36it/s]Loading weights:  73%|███████▎  | 211/291 [00:01<00:00, 126.79it/s]Loading weights:  77%|███████▋  | 225/291 [00:01<00:00, 127.20it/s]Loading weights:  83%|████████▎ | 242/291 [00:01<00:00, 133.70it/s]Loading weights:  88%|████████▊ | 257/291 [00:01<00:00, 131.16it/s]Loading weights:  93%|█████████▎| 271/291 [00:02<00:00, 122.63it/s]Loading weights:  99%|█████████▉| 288/291 [00:02<00:00, 133.84it/s]Loading weights: 100%|██████████| 291/291 [00:02<00:00, 132.76it/s]
+deepseek retrieved6 holdout: 1/20
+deepseek retrieved6 holdout: 2/20
+deepseek retrieved6 holdout: 3/20
+deepseek retrieved6 holdout: 4/20
+deepseek retrieved6 holdout: 5/20
+deepseek retrieved6 holdout: 6/20
+deepseek retrieved6 holdout: 7/20
+deepseek retrieved6 holdout: 8/20
+deepseek retrieved6 holdout: 9/20
+deepseek retrieved6 holdout: 10/20
+deepseek retrieved6 holdout: 11/20
+deepseek retrieved6 holdout: 12/20
+deepseek retrieved6 holdout: 13/20
+deepseek retrieved6 holdout: 14/20
+deepseek retrieved6 holdout: 15/20
+deepseek retrieved6 holdout: 16/20
+deepseek retrieved6 holdout: 17/20
+deepseek retrieved6 holdout: 18/20
+deepseek retrieved6 holdout: 19/20
+deepseek retrieved6 holdout: 20/20
+deepseek retrieved6 dev: 1/31
+deepseek retrieved6 dev: 2/31
+deepseek retrieved6 dev: 3/31
+deepseek retrieved6 dev: 4/31
+deepseek retrieved6 dev: 5/31
+deepseek retrieved6 dev: 6/31
+deepseek retrieved6 dev: 7/31
+deepseek retrieved6 dev: 8/31
+deepseek retrieved6 dev: 9/31
+deepseek retrieved6 dev: 10/31
+deepseek retrieved6 dev: 11/31
+deepseek retrieved6 dev: 12/31
+deepseek retrieved6 dev: 13/31
+deepseek retrieved6 dev: 14/31
+deepseek retrieved6 dev: 15/31
+deepseek retrieved6 dev: 16/31
+deepseek retrieved6 dev: 17/31
+deepseek retrieved6 dev: 18/31
+deepseek retrieved6 dev: 19/31
+deepseek retrieved6 dev: 20/31
+deepseek retrieved6 dev: 21/31
+deepseek retrieved6 dev: 22/31
+deepseek retrieved6 dev: 23/31
+deepseek retrieved6 dev: 24/31
+deepseek retrieved6 dev: 25/31
+deepseek retrieved6 dev: 26/31
+deepseek retrieved6 dev: 27/31
+deepseek retrieved6 dev: 28/31
+deepseek retrieved6 dev: 29/31
+deepseek retrieved6 dev: 30/31
+deepseek retrieved6 dev: 31/31

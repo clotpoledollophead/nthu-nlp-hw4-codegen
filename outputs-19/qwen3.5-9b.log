@@ -1,0 +1,220 @@
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:   0%|          | 1/427 [00:01<10:59,  1.55s/it]Loading weights:   0%|          | 2/427 [00:03<11:28,  1.62s/it]Loading weights:   3%|▎         | 12/427 [00:03<01:15,  5.50it/s]Loading weights:   4%|▍         | 17/427 [00:03<00:53,  7.69it/s]Loading weights:   6%|▌         | 26/427 [00:03<00:28, 14.06it/s]Loading weights:   7%|▋         | 32/427 [00:03<00:23, 16.54it/s]Loading weights:  10%|▉         | 41/427 [00:04<00:16, 23.07it/s]Loading weights:  11%|█         | 46/427 [00:04<00:16, 23.01it/s]Loading weights:  12%|█▏        | 50/427 [00:04<00:15, 24.14it/s]Loading weights:  15%|█▍        | 62/427 [00:04<00:09, 37.26it/s]Loading weights:  16%|█▌        | 68/427 [00:04<00:11, 31.29it/s]Loading weights:  19%|█▊        | 80/427 [00:05<00:08, 41.39it/s]Loading weights:  20%|██        | 86/427 [00:05<00:07, 42.69it/s]Loading weights:  22%|██▏       | 94/427 [00:05<00:07, 43.43it/s]Loading weights:  23%|██▎       | 99/427 [00:05<00:09, 36.11it/s]Loading weights:  24%|██▍       | 104/427 [00:05<00:09, 35.45it/s]Loading weights:  27%|██▋       | 115/427 [00:05<00:06, 45.24it/s]Loading weights:  28%|██▊       | 120/427 [00:06<00:07, 41.12it/s]Loading weights:  30%|██▉       | 127/427 [00:06<00:06, 45.71it/s]Loading weights:  31%|███       | 133/427 [00:06<00:06, 46.09it/s]Loading weights:  32%|███▏      | 138/427 [00:06<00:06, 43.02it/s]Loading weights:  34%|███▍      | 146/427 [00:06<00:05, 50.71it/s]Loading weights:  36%|███▌      | 152/427 [00:06<00:07, 36.08it/s]Loading weights:  37%|███▋      | 157/427 [00:06<00:07, 34.41it/s]Loading weights:  39%|███▉      | 168/427 [00:07<00:05, 45.67it/s]Loading weights:  41%|████      | 174/427 [00:07<00:07, 35.41it/s]Loading weights:  43%|████▎     | 184/427 [00:07<00:05, 46.52it/s]Loading weights:  44%|████▍     | 190/427 [00:07<00:05, 40.45it/s]Loading weights:  47%|████▋     | 199/427 [00:07<00:05, 43.38it/s]Loading weights:  48%|████▊     | 204/427 [00:08<00:05, 40.98it/s]Loading weights:  49%|████▉     | 209/427 [00:08<00:06, 34.82it/s]Loading weights:  52%|█████▏    | 220/427 [00:08<00:04, 45.26it/s]Loading weights:  53%|█████▎    | 225/427 [00:08<00:04, 43.55it/s]Loading weights:  54%|█████▍    | 230/427 [00:08<00:04, 39.47it/s]Loading weights:  56%|█████▌    | 239/427 [00:08<00:04, 44.44it/s]Loading weights:  57%|█████▋    | 244/427 [00:08<00:04, 41.69it/s]Loading weights:  59%|█████▉    | 252/427 [00:09<00:03, 49.75it/s]Loading weights:  60%|██████    | 258/427 [00:09<00:04, 36.40it/s]Loading weights:  62%|██████▏   | 263/427 [00:09<00:04, 35.37it/s]Loading weights:  64%|██████▍   | 273/427 [00:09<00:03, 45.46it/s]Loading weights:  65%|██████▌   | 279/427 [00:09<00:03, 40.86it/s]Loading weights:  67%|██████▋   | 288/427 [00:09<00:02, 48.58it/s]Loading weights:  69%|██████▉   | 294/427 [00:10<00:03, 37.93it/s]Loading weights:  71%|███████   | 304/427 [00:10<00:02, 48.75it/s]Loading weights:  73%|███████▎  | 310/427 [00:10<00:02, 41.61it/s]Loading weights:  74%|███████▍  | 315/427 [00:10<00:03, 35.04it/s]Loading weights:  77%|███████▋  | 327/427 [00:10<00:02, 46.94it/s]Loading weights:  78%|███████▊  | 333/427 [00:11<00:02, 36.99it/s]Loading weights:  81%|████████  | 345/427 [00:11<00:01, 43.07it/s]Loading weights:  82%|████████▏ | 350/427 [00:11<00:01, 40.21it/s]Loading weights:  84%|████████▍ | 359/427 [00:11<00:01, 44.46it/s]Loading weights:  85%|████████▌ | 364/427 [00:11<00:01, 36.74it/s]Loading weights:  86%|████████▌ | 368/427 [00:12<00:01, 33.91it/s]Loading weights:  89%|████████▉ | 379/427 [00:12<00:01, 43.91it/s]Loading weights:  90%|████████▉ | 384/427 [00:12<00:01, 42.48it/s]Loading weights:  91%|█████████ | 389/427 [00:12<00:00, 40.22it/s]Loading weights:  93%|█████████▎| 398/427 [00:12<00:00, 45.22it/s]Loading weights:  96%|█████████▌| 408/427 [00:12<00:00, 55.94it/s]Loading weights:  97%|█████████▋| 414/427 [00:12<00:00, 48.79it/s]Loading weights:  98%|█████████▊| 420/427 [00:13<00:00, 43.99it/s]Loading weights: 100%|██████████| 427/427 [00:13<00:00, 32.41it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+qwen3.5-9b retrieved3 holdout: 2/20
+qwen3.5-9b retrieved3 holdout: 4/20
+qwen3.5-9b retrieved3 holdout: 6/20
+qwen3.5-9b retrieved3 holdout: 8/20
+qwen3.5-9b retrieved3 holdout: 10/20
+qwen3.5-9b retrieved3 holdout: 12/20
+qwen3.5-9b retrieved3 holdout: 14/20
+qwen3.5-9b retrieved3 holdout: 16/20
+qwen3.5-9b retrieved3 holdout: 18/20
+qwen3.5-9b retrieved3 holdout: 20/20
+qwen3.5-9b retrieved3 dev: 2/31
+qwen3.5-9b retrieved3 dev: 4/31
+qwen3.5-9b retrieved3 dev: 6/31
+qwen3.5-9b retrieved3 dev: 8/31
+qwen3.5-9b retrieved3 dev: 10/31
+qwen3.5-9b retrieved3 dev: 12/31
+qwen3.5-9b retrieved3 dev: 14/31
+qwen3.5-9b retrieved3 dev: 16/31
+qwen3.5-9b retrieved3 dev: 18/31
+qwen3.5-9b retrieved3 dev: 20/31
+qwen3.5-9b retrieved3 dev: 22/31
+qwen3.5-9b retrieved3 dev: 24/31
+qwen3.5-9b retrieved3 dev: 26/31
+qwen3.5-9b retrieved3 dev: 28/31
+qwen3.5-9b retrieved3 dev: 30/31
+qwen3.5-9b retrieved3 dev: 31/31
+qwen3.5-9b retrieved6 holdout: 2/20
+qwen3.5-9b retrieved6 holdout: 4/20
+qwen3.5-9b retrieved6 holdout: 6/20
+qwen3.5-9b retrieved6 holdout: 8/20
+qwen3.5-9b retrieved6 holdout: 10/20
+qwen3.5-9b retrieved6 holdout: 12/20
+qwen3.5-9b retrieved6 holdout: 14/20
+Traceback (most recent call last):
+  File "/tmp/hw4-v19/run.py", line 7, in <module>
+    exec(compile(cell.source, "<V19 notebook>", "exec"), scope)
+  File "<V19 notebook>", line 132, in <module>
+  File "<V19 notebook>", line 114, in generate
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/generation/utils.py", line 2802, in generate
+    result = decoding_method(
+             ^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/generation/utils.py", line 3002, in _sample
+    outputs = self._prefill(
+              ^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/generation/utils.py", line 4109, in _prefill
+    return self(**model_inputs, return_dict=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/utils/generic.py", line 939, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1717, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/utils/generic.py", line 1068, in wrapper
+    output = func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/utils/output_capturing.py", line 286, in wrapper
+    outputs = func(self, *args, **kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 1292, in forward
+    hidden_states = decoder_layer(
+                    ^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/modeling_layers.py", line 109, in __call__
+    return super().__call__(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 889, in forward
+    hidden_states = self.linear_attn(
+                    ^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1736, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1747, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/integrations/accelerate.py", line 1010, in wrapped
+    output = forward_func(self, *args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 639, in forward
+    core_attn_out, last_recurrent_state = torch_chunk_gated_delta_rule(
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/integrations/hub_kernels.py", line 885, in wrapped
+    return implementation(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/models/qwen3_5/modeling_qwen3_5.py", line 413, in torch_chunk_gated_delta_rule
+    query = query * cum_decay.exp().unsqueeze(-1)
+            ~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 256.00 MiB. GPU 0 has a total capacity of 23.56 GiB of which 139.38 MiB is free. Including non-PyTorch memory, this process has 23.40 GiB memory in use. Of the allocated memory 21.60 GiB is allocated by PyTorch, and 1.49 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:   0%|          | 1/427 [00:00<02:02,  3.46it/s]Loading weights:   0%|          | 2/427 [00:00<02:09,  3.29it/s]Loading weights:   6%|▋         | 27/427 [00:00<00:07, 55.30it/s]Loading weights:  11%|█         | 46/427 [00:00<00:04, 83.62it/s]Loading weights:  16%|█▌        | 67/427 [00:00<00:03, 113.52it/s]Loading weights:  22%|██▏       | 92/427 [00:01<00:02, 148.44it/s]Loading weights:  26%|██▌       | 111/427 [00:01<00:02, 152.53it/s]Loading weights:  31%|███       | 133/427 [00:01<00:01, 162.07it/s]Loading weights:  36%|███▌      | 153/427 [00:01<00:01, 165.53it/s]Loading weights:  41%|████      | 174/427 [00:01<00:01, 176.30it/s]Loading weights:  47%|████▋     | 200/427 [00:01<00:01, 195.91it/s]Loading weights:  52%|█████▏    | 221/427 [00:01<00:01, 195.99it/s]Loading weights:  57%|█████▋    | 242/427 [00:01<00:00, 186.66it/s]Loading weights:  61%|██████▏   | 262/427 [00:01<00:00, 182.76it/s]Loading weights:  68%|██████▊   | 289/427 [00:02<00:00, 205.41it/s]Loading weights:  73%|███████▎  | 310/427 [00:02<00:00, 195.70it/s]Loading weights:  78%|███████▊  | 331/427 [00:02<00:00, 198.73it/s]Loading weights:  82%|████████▏ | 352/427 [00:02<00:00, 196.09it/s]Loading weights:  87%|████████▋ | 372/427 [00:02<00:00, 186.57it/s]Loading weights:  93%|█████████▎| 398/427 [00:02<00:00, 203.19it/s]Loading weights:  98%|█████████▊| 419/427 [00:02<00:00, 181.70it/s]Loading weights: 100%|██████████| 427/427 [00:02<00:00, 154.36it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+qwen3.5-9b retrieved3 holdout: 1/20
+qwen3.5-9b retrieved3 holdout: 2/20
+qwen3.5-9b retrieved3 holdout: 3/20
+qwen3.5-9b retrieved3 holdout: 4/20
+qwen3.5-9b retrieved3 holdout: 5/20
+qwen3.5-9b retrieved3 holdout: 6/20
+qwen3.5-9b retrieved3 holdout: 7/20
+qwen3.5-9b retrieved3 holdout: 8/20
+qwen3.5-9b retrieved3 holdout: 9/20
+qwen3.5-9b retrieved3 holdout: 10/20
+qwen3.5-9b retrieved3 holdout: 11/20
+qwen3.5-9b retrieved3 holdout: 12/20
+qwen3.5-9b retrieved3 holdout: 13/20
+qwen3.5-9b retrieved3 holdout: 14/20
+qwen3.5-9b retrieved3 holdout: 15/20
+qwen3.5-9b retrieved3 holdout: 16/20
+qwen3.5-9b retrieved3 holdout: 17/20
+qwen3.5-9b retrieved3 holdout: 18/20
+qwen3.5-9b retrieved3 holdout: 19/20
+qwen3.5-9b retrieved3 holdout: 20/20
+qwen3.5-9b retrieved3 dev: 1/31
+qwen3.5-9b retrieved3 dev: 2/31
+qwen3.5-9b retrieved3 dev: 3/31
+qwen3.5-9b retrieved3 dev: 4/31
+qwen3.5-9b retrieved3 dev: 5/31
+qwen3.5-9b retrieved3 dev: 6/31
+qwen3.5-9b retrieved3 dev: 7/31
+qwen3.5-9b retrieved3 dev: 8/31
+qwen3.5-9b retrieved3 dev: 9/31
+qwen3.5-9b retrieved3 dev: 10/31
+qwen3.5-9b retrieved3 dev: 11/31
+qwen3.5-9b retrieved3 dev: 12/31
+qwen3.5-9b retrieved3 dev: 13/31
+qwen3.5-9b retrieved3 dev: 14/31
+qwen3.5-9b retrieved3 dev: 15/31
+qwen3.5-9b retrieved3 dev: 16/31
+qwen3.5-9b retrieved3 dev: 17/31
+qwen3.5-9b retrieved3 dev: 18/31
+qwen3.5-9b retrieved3 dev: 19/31
+qwen3.5-9b retrieved3 dev: 20/31
+qwen3.5-9b retrieved3 dev: 21/31
+qwen3.5-9b retrieved3 dev: 22/31
+qwen3.5-9b retrieved3 dev: 23/31
+qwen3.5-9b retrieved3 dev: 24/31
+qwen3.5-9b retrieved3 dev: 25/31
+qwen3.5-9b retrieved3 dev: 26/31
+qwen3.5-9b retrieved3 dev: 27/31
+qwen3.5-9b retrieved3 dev: 28/31
+qwen3.5-9b retrieved3 dev: 29/31
+qwen3.5-9b retrieved3 dev: 30/31
+qwen3.5-9b retrieved3 dev: 31/31
+qwen3.5-9b retrieved6 holdout: 1/20
+qwen3.5-9b retrieved6 holdout: 2/20
+qwen3.5-9b retrieved6 holdout: 3/20
+qwen3.5-9b retrieved6 holdout: 4/20
+qwen3.5-9b retrieved6 holdout: 5/20
+qwen3.5-9b retrieved6 holdout: 6/20
+qwen3.5-9b retrieved6 holdout: 7/20
+qwen3.5-9b retrieved6 holdout: 8/20
+qwen3.5-9b retrieved6 holdout: 9/20
+qwen3.5-9b retrieved6 holdout: 10/20
+qwen3.5-9b retrieved6 holdout: 11/20
+qwen3.5-9b retrieved6 holdout: 12/20
+qwen3.5-9b retrieved6 holdout: 13/20
+qwen3.5-9b retrieved6 holdout: 14/20
+qwen3.5-9b retrieved6 holdout: 15/20
+qwen3.5-9b retrieved6 holdout: 16/20
+qwen3.5-9b retrieved6 holdout: 17/20
+qwen3.5-9b retrieved6 holdout: 18/20
+qwen3.5-9b retrieved6 holdout: 19/20
+qwen3.5-9b retrieved6 holdout: 20/20
+qwen3.5-9b retrieved6 dev: 1/31
+qwen3.5-9b retrieved6 dev: 2/31
+qwen3.5-9b retrieved6 dev: 3/31
+qwen3.5-9b retrieved6 dev: 4/31
+qwen3.5-9b retrieved6 dev: 5/31
+qwen3.5-9b retrieved6 dev: 6/31
+qwen3.5-9b retrieved6 dev: 7/31
+qwen3.5-9b retrieved6 dev: 8/31
+qwen3.5-9b retrieved6 dev: 9/31
+qwen3.5-9b retrieved6 dev: 10/31
+qwen3.5-9b retrieved6 dev: 11/31
+qwen3.5-9b retrieved6 dev: 12/31
+qwen3.5-9b retrieved6 dev: 13/31
+qwen3.5-9b retrieved6 dev: 14/31
+qwen3.5-9b retrieved6 dev: 15/31
+qwen3.5-9b retrieved6 dev: 16/31
+qwen3.5-9b retrieved6 dev: 17/31
+qwen3.5-9b retrieved6 dev: 18/31
+qwen3.5-9b retrieved6 dev: 19/31
+qwen3.5-9b retrieved6 dev: 20/31
+qwen3.5-9b retrieved6 dev: 21/31
+qwen3.5-9b retrieved6 dev: 22/31
+qwen3.5-9b retrieved6 dev: 23/31
+qwen3.5-9b retrieved6 dev: 24/31
+qwen3.5-9b retrieved6 dev: 25/31
+qwen3.5-9b retrieved6 dev: 26/31
+qwen3.5-9b retrieved6 dev: 27/31
+qwen3.5-9b retrieved6 dev: 28/31
+qwen3.5-9b retrieved6 dev: 29/31
+qwen3.5-9b retrieved6 dev: 30/31
+qwen3.5-9b retrieved6 dev: 31/31

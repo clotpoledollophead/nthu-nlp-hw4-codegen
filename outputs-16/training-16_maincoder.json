@@ -1,0 +1,37 @@
+{
+  "model": "Maincode/Maincoder-1B",
+  "revision": "088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5",
+  "base_parameters": 1026203136,
+  "generation": {
+    "base": {
+      "holdout": {
+        "9_candidates_seconds": 87.34,
+        "18_candidates_seconds": 175.77
+      },
+      "dev": {
+        "9_candidates_seconds": 132.53,
+        "18_candidates_seconds": 271.53
+      }
+    },
+    "lora": {
+      "holdout": {
+        "9_candidates_seconds": 89.79,
+        "18_candidates_seconds": 182.75
+      },
+      "dev": {
+        "9_candidates_seconds": 138.95,
+        "18_candidates_seconds": 282.07
+      }
+    }
+  },
+  "fine_tuning": {
+    "model_params_with_adapter": 1027481088,
+    "trainable_parameters": 1277952,
+    "fit_tasks": 80,
+    "epoch_loss": [
+      1.0235247030854224,
+      0.6439057305455208
+    ],
+    "lora_seconds": 5.0
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "methods": {
+        "fixed_two-qwen": {
+          "vote": 15,
+          "coverage": 17,
+          "gained": [],
+          "lost": []
+        },
+        "fixed_three": {
+          "vote": 16,
+          "coverage": 17,
+          "gained": [],
+          "lost": []
+        },
+        "fixed_coder-7b": {
+          "vote": 15,
+          "coverage": 17,
+          "gained": [],
+          "lost": []
+        },
+        "fixed_qwen3.5-9b": {
+          "vote": 14,
+          "coverage": 15,
+          "gained": [],
+          "lost": []
+        },
+        "fixed_deepseek": {
+          "vote": 12,
+          "coverage": 14,
+          "gained": [],
+          "lost": []
+        },
+        "retrieved3_two-qwen": {
+          "vote": 15,
+          "coverage": 18,
+          "gained": [
+            "MBPP/801"
+          ],
+          "lost": [
+            "MBPP/735"
+          ]
+        },
+        "retrieved3_three": {
+          "vote": 15,
+          "coverage": 18,
+          "gained": [],
+          "lost": [
+            "MBPP/735"
+          ]
+        },
+        "retrieved3_coder-7b": {
+          "vote": 13,
+          "coverage": 18,
+          "gained": [],
+          "lost": [
+            "MBPP/735",
+            "MBPP/745"
+          ]
+        },
+        "retrieved3_qwen3.5-9b": {
+          "vote": 13,
+          "coverage": 14,
+          "gained": [
+            "MBPP/801"
+          ],
+          "lost": [
+            "MBPP/735",
+            "MBPP/784"
+          ]
+        },
+        "retrieved3_deepseek": {
+          "vote": 0,
+          "coverage": 0,
+          "gained": [],
+          "lost": [
+            "MBPP/726",
+            "MBPP/611",
+            "MBPP/781",
+            "MBPP/606",
+            "MBPP/735",
+            "MBPP/800",
+            "MBPP/759",
+            "MBPP/801",
+            "MBPP/629",
+            "MBPP/799",
+            "MBPP/740",
+            "MBPP/745"
+          ]
+        },
+        "retrieved6_two-qwen": {
+          "vote": 14,
+          "coverage": 18,
+          "gained": [],
+          "lost": [
+            "MBPP/784"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 14,
+            "coverage": 18,
+            "gained": [
+              "MBPP/735"
+            ],
+            "lost": [
+              "MBPP/801",
+              "MBPP/784"
+            ]
+          }
+        },
+        "retrieved6_three": {
+          "vote": 14,
+          "coverage": 18,
+          "gained": [],
+          "lost": [
+            "MBPP/801",
+            "MBPP/784"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 14,
+            "coverage": 18,
+            "gained": [
+              "MBPP/735"
+            ],
+            "lost": [
+              "MBPP/801",
+              "MBPP/784"
+            ]
+          }
+        },
+        "retrieved6_coder-7b": {
+          "vote": 12,
+          "coverage": 17,
+          "gained": [],
+          "lost": [
+            "MBPP/735",
+            "MBPP/809",
+            "MBPP/745"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 12,
+            "coverage": 17,
+            "gained": [],
+            "lost": [
+              "MBPP/809"
+            ]
+          }
+        },
+        "retrieved6_qwen3.5-9b": {
+          "vote": 14,
+          "coverage": 14,
+          "gained": [
+            "MBPP/801"
+          ],
+          "lost": [
+            "MBPP/784"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 14,
+            "coverage": 14,
+            "gained": [
+              "MBPP/735"
+            ],
+            "lost": []
+          }
+        },
+        "retrieved6_deepseek": {
+          "vote": 0,
+          "coverage": 0,
+          "gained": [],
+          "lost": [
+            "MBPP/726",
+            "MBPP/611",
+            "MBPP/781",
+            "MBPP/606",
+            "MBPP/735",
+            "MBPP/800",
+            "MBPP/759",
+            "MBPP/801",
+            "MBPP/629",
+            "MBPP/799",
+            "MBPP/740",
+            "MBPP/745"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 0,
+            "coverage": 0,
+            "gained": [],
+            "lost": []
+          }
+        }
+      }
+    },
+    "dev": {
+      "tasks": 31,
+      "methods": {
+        "fixed_two-qwen": {
+          "vote": 24,
+          "coverage": 25,
+          "gained": [],
+          "lost": []
+        },
+        "fixed_three": {
+          "vote": 24,
+          "coverage": 26,
+          "gained": [],
+          "lost": []
+        },
+        "fixed_coder-7b": {
+          "vote": 23,
+          "coverage": 25,
+          "gained": [],
+          "lost": []
+        },
+        "fixed_qwen3.5-9b": {
+          "vote": 21,
+          "coverage": 22,
+          "gained": [],
+          "lost": []
+        },
+        "fixed_deepseek": {
+          "vote": 21,
+          "coverage": 25,
+          "gained": [],
+          "lost": []
+        },
+        "retrieved3_two-qwen": {
+          "vote": 23,
+          "coverage": 27,
+          "gained": [],
+          "lost": [
+            "MBPP/596"
+          ]
+        },
+        "retrieved3_three": {
+          "vote": 23,
+          "coverage": 27,
+          "gained": [],
+          "lost": [
+            "MBPP/596"
+          ]
+        },
+        "retrieved3_coder-7b": {
+          "vote": 21,
+          "coverage": 25,
+          "gained": [
+            "MBPP/597"
+          ],
+          "lost": [
+            "MBPP/589",
+            "MBPP/592",
+            "MBPP/596"
+          ]
+        },
+        "retrieved3_qwen3.5-9b": {
+          "vote": 22,
+          "coverage": 24,
+          "gained": [
+            "MBPP/578"
+          ],
+          "lost": []
+        },
+        "retrieved3_deepseek": {
+          "vote": 0,
+          "coverage": 0,
+          "gained": [],
+          "lost": [
+            "MBPP/555",
+            "MBPP/558",
+            "MBPP/559",
+            "MBPP/560",
+            "MBPP/562",
+            "MBPP/564",
+            "MBPP/565",
+            "MBPP/568",
+            "MBPP/569",
+            "MBPP/573",
+            "MBPP/576",
+            "MBPP/577",
+            "MBPP/578",
+            "MBPP/585",
+            "MBPP/587",
+            "MBPP/588",
+            "MBPP/589",
+            "MBPP/593",
+            "MBPP/596",
+            "MBPP/597",
+            "MBPP/598"
+          ]
+        },
+        "retrieved6_two-qwen": {
+          "vote": 24,
+          "coverage": 27,
+          "gained": [
+            "MBPP/560"
+          ],
+          "lost": [
+            "MBPP/581"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 24,
+            "coverage": 27,
+            "gained": [
+              "MBPP/560",
+              "MBPP/596"
+            ],
+            "lost": [
+              "MBPP/581"
+            ]
+          }
+        },
+        "retrieved6_three": {
+          "vote": 24,
+          "coverage": 27,
+          "gained": [
+            "MBPP/560"
+          ],
+          "lost": [
+            "MBPP/581"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 24,
+            "coverage": 27,
+            "gained": [
+              "MBPP/560",
+              "MBPP/596"
+            ],
+            "lost": [
+              "MBPP/581"
+            ]
+          }
+        },
+        "retrieved6_coder-7b": {
+          "vote": 24,
+          "coverage": 26,
+          "gained": [
+            "MBPP/560",
+            "MBPP/597"
+          ],
+          "lost": [
+            "MBPP/555"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 24,
+            "coverage": 26,
+            "gained": [
+              "MBPP/560",
+              "MBPP/589",
+              "MBPP/592",
+              "MBPP/596"
+            ],
+            "lost": [
+              "MBPP/555"
+            ]
+          }
+        },
+        "retrieved6_qwen3.5-9b": {
+          "vote": 22,
+          "coverage": 23,
+          "gained": [
+            "MBPP/560",
+            "MBPP/578"
+          ],
+          "lost": [
+            "MBPP/585"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 22,
+            "coverage": 23,
+            "gained": [
+              "MBPP/560"
+            ],
+            "lost": [
+              "MBPP/585"
+            ]
+          }
+        },
+        "retrieved6_deepseek": {
+          "vote": 0,
+          "coverage": 0,
+          "gained": [],
+          "lost": [
+            "MBPP/555",
+            "MBPP/558",
+            "MBPP/559",
+            "MBPP/560",
+            "MBPP/562",
+            "MBPP/564",
+            "MBPP/565",
+            "MBPP/568",
+            "MBPP/569",
+            "MBPP/573",
+            "MBPP/576",
+            "MBPP/577",
+            "MBPP/578",
+            "MBPP/585",
+            "MBPP/587",
+            "MBPP/588",
+            "MBPP/589",
+            "MBPP/593",
+            "MBPP/596",
+            "MBPP/597",
+            "MBPP/598"
+          ],
+          "relative_to_retrieved3": {
+            "vote": 0,
+            "coverage": 0,
+            "gained": [],
+            "lost": []
+          }
+        }
+      }
+    }
+  },
+  "retrieval_pool": [
+    "MBPP/607",
+    "MBPP/739",
+    "MBPP/798",
+    "MBPP/608",
+    "MBPP/633",
+    "MBPP/731",
+    "MBPP/753",
+    "MBPP/803",
+    "MBPP/749",
+    "MBPP/746",
+    "MBPP/756",
+    "MBPP/787",
+    "MBPP/772",
+    "MBPP/625",
+    "MBPP/720",
+    "MBPP/805",
+    "MBPP/796",
+    "MBPP/794",
+    "MBPP/742",
+    "MBPP/612",
+    "MBPP/643",
+    "MBPP/775",
+    "MBPP/725",
+    "MBPP/635",
+    "MBPP/610",
+    "MBPP/638",
+    "MBPP/752",
+    "MBPP/765",
+    "MBPP/632",
+    "MBPP/797",
+    "MBPP/791",
+    "MBPP/628",
+    "MBPP/785",
+    "MBPP/748",
+    "MBPP/766",
+    "MBPP/734",
+    "MBPP/788",
+    "MBPP/764",
+    "MBPP/640",
+    "MBPP/754",
+    "MBPP/627",
+    "MBPP/721",
+    "MBPP/722",
+    "MBPP/618",
+    "MBPP/736",
+    "MBPP/616",
+    "MBPP/804",
+    "MBPP/741",
+    "MBPP/738",
+    "MBPP/737",
+    "MBPP/644",
+    "MBPP/744",
+    "MBPP/637",
+    "MBPP/808",
+    "MBPP/792",
+    "MBPP/604",
+    "MBPP/751",
+    "MBPP/619",
+    "MBPP/723",
+    "MBPP/622",
+    "MBPP/617",
+    "MBPP/782",
+    "MBPP/603",
+    "MBPP/641",
+    "MBPP/750",
+    "MBPP/777",
+    "MBPP/758",
+    "MBPP/769",
+    "MBPP/773",
+    "MBPP/747",
+    "MBPP/770",
+    "MBPP/783",
+    "MBPP/780",
+    "MBPP/639",
+    "MBPP/620",
+    "MBPP/786",
+    "MBPP/762",
+    "MBPP/760",
+    "MBPP/732",
+    "MBPP/624"
+  ],
+  "models": {
+    "coder-7b": {
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "parameters_loaded": 7615616512,
+      "transformers": "5.17.0",
+      "runs": {
+        "retrieved3_holdout": {
+          "seconds": 60.15,
+          "mean_prompt_tokens": 392.8
+        },
+        "retrieved3_dev": {
+          "seconds": 125.34,
+          "mean_prompt_tokens": 379.5
+        },
+        "retrieved6_holdout": {
+          "seconds": 114.36,
+          "mean_prompt_tokens": 687.7
+        },
+        "retrieved6_dev": {
+          "seconds": 173.9,
+          "mean_prompt_tokens": 669.2
+        }
+      }
+    },
+    "qwen3.5-9b": {
+      "model": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "parameters_loaded": 8953803264,
+      "transformers": "5.17.0",
+      "runs": {
+        "retrieved3_holdout": {
+          "seconds": 100.31,
+          "mean_prompt_tokens": 412.9
+        },
+        "retrieved3_dev": {
+          "seconds": 182.25,
+          "mean_prompt_tokens": 399.6
+        },
+        "retrieved6_holdout": {
+          "seconds": 125.17,
+          "mean_prompt_tokens": 722.7
+        },
+        "retrieved6_dev": {
+          "seconds": 204.18,
+          "mean_prompt_tokens": 703.6
+        }
+      }
+    },
+    "deepseek": {
+      "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
+      "revision": "e5d64addd26a6a1db0f9b863abf6ee3141936807",
+      "parameters_loaded": 6740512768,
+      "transformers": "5.17.0",
+      "runs": {
+        "retrieved3_holdout": {
+          "seconds": 105.77,
+          "mean_prompt_tokens": 423.4
+        },
+        "retrieved3_dev": {
+          "seconds": 207.23,
+          "mean_prompt_tokens": 410.1
+        },
+        "retrieved6_holdout": {
+          "seconds": 99.87,
+          "mean_prompt_tokens": 744.5
+        },
+        "retrieved6_dev": {
+          "seconds": 278.38,
+          "mean_prompt_tokens": 719.4
+        }
+      }
+    }
+  }
+}

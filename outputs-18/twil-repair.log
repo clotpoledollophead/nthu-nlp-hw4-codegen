@@ -1,0 +1,10 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/wasi_python/runner.py:316: RuntimeWarning: wasi_python: not using the module cache at /tmp/hw4-v18/wasi-cache: /tmp/hw4-v18, on the way to it, may be written by others (mode 775) and is not sticky; set $WASI_PYTHON_CACHE to a folder of yours
+  return _run_checked_flushed(wt, checked, host, cache, artifacts, None)
+The tokenizer you are loading from '/home/S115065538/.cache/huggingface/hub/models--Maincode--Maincoder-1B/snapshots/088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Maincoder on cuda, 1,026,203,136 parameters. 24 repair requests.
+Maincoder repairs:   0%|          | 0/4 [00:00<?, ?it/s]Decoded 6/24 repairs.
+Maincoder repairs:  25%|██▌       | 1/4 [00:02<00:08,  2.73s/it]Decoded 12/24 repairs.
+Maincoder repairs:  50%|█████     | 2/4 [00:05<00:05,  2.53s/it]Decoded 18/24 repairs.
+Maincoder repairs:  75%|███████▌  | 3/4 [00:07<00:02,  2.29s/it]Decoded 24/24 repairs.
+Maincoder repairs: 100%|██████████| 4/4 [00:09<00:00,  2.36s/it]Maincoder repairs: 100%|██████████| 4/4 [00:09<00:00,  2.40s/it]
+twil: saved 24 repairs

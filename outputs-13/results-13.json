@@ -1,0 +1,59 @@
+{
+  "model": "zai-org/GLM-4-9B-0414",
+  "model_revision": "645b8482494e31b6b752272bf7f7f273ef0f3caf",
+  "candidate_count_per_model": 9,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20
+  },
+  "seed": 2026,
+  "tie_break_order": [
+    "coder-7b",
+    "qwen3.5-9b",
+    "glm-4-9b"
+  ],
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "correct": {
+        "v3": 15,
+        "glm": 11,
+        "v13": 14
+      },
+      "coverage": {
+        "v3": 17,
+        "glm": 13,
+        "v13": 17
+      },
+      "glm_greedy_correct": 11,
+      "glm_executable_candidates": 179,
+      "first_passing_by_glm": [],
+      "first_passing_selected": [],
+      "gains": [],
+      "losses": [
+        "MBPP/802"
+      ]
+    },
+    "dev": {
+      "tasks": 31,
+      "correct": {
+        "v3": 24,
+        "glm": 24,
+        "v13": 24
+      },
+      "coverage": {
+        "v3": 25,
+        "glm": 25,
+        "v13": 25
+      },
+      "glm_greedy_correct": 24,
+      "glm_executable_candidates": 270,
+      "first_passing_by_glm": [],
+      "first_passing_selected": [],
+      "gains": [],
+      "losses": []
+    }
+  },
+  "elapsed_minutes": 3.77
+}

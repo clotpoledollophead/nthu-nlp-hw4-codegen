@@ -1,0 +1,90 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "seed": 2026,
+  "batch_size": 4,
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 1.0,
+    "top_k": 0
+  },
+  "max_new_tokens": 512,
+  "few_shot_ids": [
+    "MBPP/623",
+    "MBPP/728",
+    "MBPP/757"
+  ],
+  "prompts": {
+    "control": "Return only concise Python source. Define the requested function with its exact name. Include any required standard-library imports. Follow all rules and edge cases. Do not include a docstring, test or explanation.",
+    "contract": "Implement the exact supplied Python signature. Preserve the return structure and output order required by the task. Handle edge cases implied by the specification. If example calls are provided, use them to understand argument types and shapes. Return only the complete Python function and any required imports."
+  },
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "candidates_per_task": 9,
+      "arms": {
+        "control": {
+          "greedy_pass": 12,
+          "coverage": 17,
+          "vote_pass": 15,
+          "valid_candidates": 169
+        },
+        "contract": {
+          "greedy_pass": 16,
+          "coverage": 16,
+          "vote_pass": 16,
+          "valid_candidates": 163
+        }
+      },
+      "shifts": {
+        "coverage": {
+          "gains": [],
+          "losses": [
+            "MBPP/735"
+          ]
+        },
+        "vote_pass": {
+          "gains": [
+            "MBPP/801",
+            "MBPP/631"
+          ],
+          "losses": [
+            "MBPP/735"
+          ]
+        }
+      }
+    },
+    "dev": {
+      "tasks": 31,
+      "candidates_per_task": 9,
+      "arms": {
+        "control": {
+          "greedy_pass": 21,
+          "coverage": 25,
+          "vote_pass": 23,
+          "valid_candidates": 239
+        },
+        "contract": {
+          "greedy_pass": 21,
+          "coverage": 25,
+          "vote_pass": 21,
+          "valid_candidates": 237
+        }
+      },
+      "shifts": {
+        "coverage": {
+          "gains": [],
+          "losses": []
+        },
+        "vote_pass": {
+          "gains": [],
+          "losses": [
+            "MBPP/592",
+            "MBPP/596"
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_minutes": 5.49
+}

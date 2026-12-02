@@ -1,0 +1,53 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<03:22,  1.43it/s]Loading weights:   1%|          | 2/291 [00:01<03:42,  1.30it/s]Loading weights:   2%|▏         | 5/291 [00:01<01:12,  3.97it/s]Loading weights:   4%|▍         | 13/291 [00:01<00:21, 12.64it/s]Loading weights:   6%|▌         | 17/291 [00:01<00:17, 15.67it/s]Loading weights:   8%|▊         | 22/291 [00:02<00:12, 20.90it/s]Loading weights:   9%|▉         | 26/291 [00:02<00:11, 22.93it/s]Loading weights:  11%|█         | 31/291 [00:02<00:09, 27.75it/s]Loading weights:  12%|█▏        | 35/291 [00:02<00:09, 28.30it/s]Loading weights:  14%|█▎        | 40/291 [00:02<00:07, 32.52it/s]Loading weights:  15%|█▌        | 44/291 [00:02<00:07, 31.36it/s]Loading weights:  17%|█▋        | 49/291 [00:02<00:06, 34.71it/s]Loading weights:  18%|█▊        | 53/291 [00:02<00:07, 32.71it/s]Loading weights:  20%|█▉        | 58/291 [00:03<00:06, 35.78it/s]Loading weights:  21%|██▏       | 62/291 [00:03<00:06, 33.15it/s]Loading weights:  23%|██▎       | 67/291 [00:03<00:06, 36.09it/s]Loading weights:  24%|██▍       | 71/291 [00:03<00:06, 34.04it/s]Loading weights:  26%|██▌       | 76/291 [00:03<00:05, 37.47it/s]Loading weights:  27%|██▋       | 80/291 [00:03<00:06, 34.51it/s]Loading weights:  29%|██▉       | 85/291 [00:03<00:05, 37.93it/s]Loading weights:  31%|███       | 89/291 [00:03<00:05, 35.03it/s]Loading weights:  32%|███▏      | 94/291 [00:04<00:05, 37.12it/s]Loading weights:  34%|███▎      | 98/291 [00:04<00:05, 33.90it/s]Loading weights:  35%|███▌      | 103/291 [00:04<00:05, 37.15it/s]Loading weights:  37%|███▋      | 107/291 [00:04<00:05, 35.20it/s]Loading weights:  38%|███▊      | 112/291 [00:04<00:04, 37.74it/s]Loading weights:  40%|███▉      | 116/291 [00:04<00:05, 34.26it/s]Loading weights:  42%|████▏     | 121/291 [00:04<00:04, 36.61it/s]Loading weights:  43%|████▎     | 125/291 [00:04<00:04, 33.83it/s]Loading weights:  45%|████▍     | 130/291 [00:05<00:04, 36.34it/s]Loading weights:  46%|████▌     | 134/291 [00:05<00:04, 33.79it/s]Loading weights:  48%|████▊     | 139/291 [00:05<00:04, 36.38it/s]Loading weights:  49%|████▉     | 143/291 [00:05<00:04, 33.61it/s]Loading weights:  51%|█████     | 148/291 [00:05<00:03, 35.77it/s]Loading weights:  52%|█████▏    | 152/291 [00:05<00:04, 33.35it/s]Loading weights:  54%|█████▍    | 157/291 [00:05<00:03, 35.87it/s]Loading weights:  55%|█████▌    | 161/291 [00:05<00:03, 33.53it/s]Loading weights:  57%|█████▋    | 166/291 [00:06<00:03, 35.92it/s]Loading weights:  58%|█████▊    | 170/291 [00:06<00:03, 33.08it/s]Loading weights:  60%|██████    | 175/291 [00:06<00:03, 35.72it/s]Loading weights:  62%|██████▏   | 179/291 [00:06<00:03, 32.86it/s]Loading weights:  63%|██████▎   | 184/291 [00:06<00:02, 36.09it/s]Loading weights:  65%|██████▍   | 188/291 [00:06<00:03, 33.36it/s]Loading weights:  66%|██████▋   | 193/291 [00:06<00:02, 35.93it/s]Loading weights:  68%|██████▊   | 197/291 [00:07<00:02, 33.49it/s]Loading weights:  69%|██████▉   | 202/291 [00:07<00:02, 36.14it/s]Loading weights:  71%|███████   | 206/291 [00:07<00:02, 33.17it/s]Loading weights:  73%|███████▎  | 211/291 [00:07<00:02, 35.87it/s]Loading weights:  74%|███████▍  | 215/291 [00:07<00:02, 33.54it/s]Loading weights:  76%|███████▌  | 220/291 [00:07<00:01, 35.76it/s]Loading weights:  77%|███████▋  | 224/291 [00:07<00:02, 32.79it/s]Loading weights:  79%|███████▊  | 229/291 [00:07<00:01, 34.41it/s]Loading weights:  80%|████████  | 233/291 [00:08<00:01, 29.92it/s]Loading weights:  82%|████████▏ | 238/291 [00:08<00:01, 31.80it/s]Loading weights:  83%|████████▎ | 242/291 [00:08<00:01, 31.06it/s]Loading weights:  85%|████████▍ | 247/291 [00:08<00:01, 34.76it/s]Loading weights:  86%|████████▋ | 251/291 [00:08<00:01, 33.09it/s]Loading weights:  88%|████████▊ | 256/291 [00:08<00:00, 35.65it/s]Loading weights:  89%|████████▉ | 260/291 [00:08<00:00, 32.51it/s]Loading weights:  91%|█████████ | 265/291 [00:09<00:00, 35.51it/s]Loading weights:  92%|█████████▏| 269/291 [00:09<00:00, 33.03it/s]Loading weights:  94%|█████████▍| 274/291 [00:09<00:00, 35.82it/s]Loading weights:  96%|█████████▌| 278/291 [00:09<00:00, 33.04it/s]Loading weights:  97%|█████████▋| 283/291 [00:09<00:00, 35.87it/s]Loading weights:  99%|█████████▊| 287/291 [00:09<00:00, 32.93it/s]Loading weights: 100%|██████████| 291/291 [00:09<00:00, 29.93it/s]
+stable loaded 8,250,462,208 parameters. Full checkpoint stores 8,250,462,208.
+stable holdout: 1/20
+stable holdout: 2/20
+stable holdout: 3/20
+stable holdout: 4/20
+stable holdout: 5/20
+stable holdout: 6/20
+stable holdout: 7/20
+stable holdout: 8/20
+stable holdout: 9/20
+stable holdout: 10/20
+stable holdout: 11/20
+stable holdout: 12/20
+stable holdout: 13/20
+stable holdout: 14/20
+stable holdout: 15/20
+stable holdout: 16/20
+stable holdout: 17/20
+stable holdout: 18/20
+stable holdout: 19/20
+stable holdout: 20/20
+stable dev: 1/31
+stable dev: 2/31
+stable dev: 3/31
+stable dev: 4/31
+stable dev: 5/31
+stable dev: 6/31
+stable dev: 7/31
+stable dev: 8/31
+stable dev: 9/31
+stable dev: 10/31
+stable dev: 11/31
+stable dev: 12/31
+stable dev: 13/31
+stable dev: 14/31
+stable dev: 15/31
+stable dev: 16/31
+stable dev: 17/31
+stable dev: 18/31
+stable dev: 19/31
+stable dev: 20/31
+stable dev: 21/31
+stable dev: 22/31
+stable dev: 23/31
+stable dev: 24/31
+stable dev: 25/31
+stable dev: 26/31
+stable dev: 27/31
+stable dev: 28/31
+stable dev: 29/31
+stable dev: 30/31
+stable dev: 31/31

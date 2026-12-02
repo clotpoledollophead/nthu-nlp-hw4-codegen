@@ -1,0 +1,37 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+  "base_parameters": 1543714304,
+  "generation": {
+    "base": {
+      "holdout": {
+        "9_candidates_seconds": 24.41,
+        "18_candidates_seconds": 40.66
+      },
+      "dev": {
+        "9_candidates_seconds": 36.91,
+        "18_candidates_seconds": 62.69
+      }
+    },
+    "lora": {
+      "holdout": {
+        "9_candidates_seconds": 39.89,
+        "18_candidates_seconds": 71.65
+      },
+      "dev": {
+        "9_candidates_seconds": 49.31,
+        "18_candidates_seconds": 106.31
+      }
+    }
+  },
+  "fine_tuning": {
+    "model_params_with_adapter": 1544803840,
+    "trainable_parameters": 1089536,
+    "fit_tasks": 80,
+    "epoch_loss": [
+      0.5658287368714809,
+      0.4805301383137703
+    ],
+    "lora_seconds": 6.26
+  }
+}

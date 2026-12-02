@@ -1,0 +1,16 @@
+{
+  "model": "deepseek-ai/deepseek-coder-6.7b-instruct",
+  "revision": "e5d64addd26a6a1db0f9b863abf6ee3141936807",
+  "parameters_loaded": 6740512768,
+  "transformers": "5.17.0",
+  "runs": {
+    "retrieved3_holdout": {
+      "seconds": 105.77,
+      "mean_prompt_tokens": 423.4
+    },
+    "retrieved3_dev": {
+      "seconds": 207.23,
+      "mean_prompt_tokens": 410.1
+    }
+  }
+}

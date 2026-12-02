@@ -1,0 +1,239 @@
+{
+  "generators": {
+    "twil": {
+      "model": "webAI-Official/TwIL-8B",
+      "revision": "9563ba7dfb70eeca4a26654b195011cbf818e7d9",
+      "loaded_parameters": 8791592960,
+      "stored_parameters": 8791592960,
+      "transformers": "5.17.0",
+      "splits": {
+        "holdout": {
+          "tasks": 20,
+          "seconds_this_run": 120.17
+        },
+        "dev": {
+          "tasks": 31,
+          "seconds_this_run": 214.34
+        }
+      }
+    },
+    "nimbus": {
+      "model": "Nimbus-Labs/Nimbus-9B-v2.1",
+      "revision": "a34d3ba77986e3cef28d3845c1c59ee3352b68d5",
+      "loaded_parameters": 8953803264,
+      "stored_parameters": 9409813744,
+      "transformers": "5.17.0",
+      "splits": {
+        "holdout": {
+          "tasks": 20,
+          "seconds_this_run": 105.06
+        },
+        "dev": {
+          "tasks": 31,
+          "seconds_this_run": 161.03
+        }
+      }
+    },
+    "stable": {
+      "model": "ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
+      "revision": "10cdaf9b486f1cf0273ad968459dbe2d21a1482a",
+      "loaded_parameters": 8250462208,
+      "stored_parameters": 8250462208,
+      "transformers": "5.3.0",
+      "splits": {
+        "holdout": {
+          "tasks": 20,
+          "seconds_this_run": 449.85
+        },
+        "dev": {
+          "tasks": 31,
+          "seconds_this_run": 819.3
+        }
+      }
+    }
+  },
+  "repair_runs": {
+    "twil": {
+      "device": "cuda",
+      "parameters": 1026203136,
+      "dtype": "torch.bfloat16",
+      "model": "Maincode/Maincoder-1B",
+      "revision": "088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5"
+    },
+    "nimbus": {
+      "device": "cuda",
+      "parameters": 1026203136,
+      "dtype": "torch.bfloat16",
+      "model": "Maincode/Maincoder-1B",
+      "revision": "088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5"
+    },
+    "stable": {
+      "device": "cuda",
+      "parameters": 1026203136,
+      "dtype": "torch.bfloat16",
+      "model": "Maincode/Maincoder-1B",
+      "revision": "088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5"
+    }
+  },
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "methods": {
+        "coder-7b_single": {
+          "vote": 15,
+          "coverage": 17
+        },
+        "qwen3.5-9b_single": {
+          "vote": 14,
+          "coverage": 15
+        },
+        "twil_single": {
+          "vote": 13,
+          "coverage": 17
+        },
+        "nimbus_single": {
+          "vote": 13,
+          "coverage": 14
+        },
+        "stable_single": {
+          "vote": 13,
+          "coverage": 16
+        },
+        "coder-7b_pair": {
+          "vote": 15,
+          "coverage": 17,
+          "gained": [],
+          "lost": []
+        },
+        "twil_pair": {
+          "vote": 14,
+          "coverage": 17,
+          "gained": [],
+          "lost": [
+            "MBPP/802"
+          ]
+        },
+        "nimbus_pair": {
+          "vote": 15,
+          "coverage": 15,
+          "gained": [
+            "MBPP/801"
+          ],
+          "lost": [
+            "MBPP/802"
+          ]
+        },
+        "stable_pair": {
+          "vote": 14,
+          "coverage": 16,
+          "gained": [],
+          "lost": [
+            "MBPP/745"
+          ]
+        },
+        "twil_repair": {
+          "vote": 14,
+          "coverage": 17,
+          "gained": [],
+          "lost": [],
+          "attempts": 8
+        },
+        "nimbus_repair": {
+          "vote": 15,
+          "coverage": 15,
+          "gained": [],
+          "lost": [],
+          "attempts": 8
+        },
+        "stable_repair": {
+          "vote": 14,
+          "coverage": 16,
+          "gained": [],
+          "lost": [],
+          "attempts": 10
+        }
+      }
+    },
+    "dev": {
+      "tasks": 31,
+      "methods": {
+        "coder-7b_single": {
+          "vote": 23,
+          "coverage": 25
+        },
+        "qwen3.5-9b_single": {
+          "vote": 21,
+          "coverage": 22
+        },
+        "twil_single": {
+          "vote": 18,
+          "coverage": 24
+        },
+        "nimbus_single": {
+          "vote": 21,
+          "coverage": 25
+        },
+        "stable_single": {
+          "vote": 20,
+          "coverage": 22
+        },
+        "coder-7b_pair": {
+          "vote": 24,
+          "coverage": 25,
+          "gained": [],
+          "lost": []
+        },
+        "twil_pair": {
+          "vote": 21,
+          "coverage": 24,
+          "gained": [],
+          "lost": [
+            "MBPP/578",
+            "MBPP/581",
+            "MBPP/596"
+          ]
+        },
+        "nimbus_pair": {
+          "vote": 21,
+          "coverage": 25,
+          "gained": [],
+          "lost": [
+            "MBPP/578",
+            "MBPP/581",
+            "MBPP/596"
+          ]
+        },
+        "stable_pair": {
+          "vote": 22,
+          "coverage": 23,
+          "gained": [],
+          "lost": [
+            "MBPP/581",
+            "MBPP/596"
+          ]
+        },
+        "twil_repair": {
+          "vote": 21,
+          "coverage": 24,
+          "gained": [],
+          "lost": [],
+          "attempts": 16
+        },
+        "nimbus_repair": {
+          "vote": 21,
+          "coverage": 25,
+          "gained": [],
+          "lost": [],
+          "attempts": 16
+        },
+        "stable_repair": {
+          "vote": 22,
+          "coverage": 23,
+          "gained": [],
+          "lost": [],
+          "attempts": 14
+        }
+      }
+    }
+  }
+}

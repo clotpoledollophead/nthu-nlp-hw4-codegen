@@ -1,0 +1,64 @@
+Few-shot IDs: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Evaluation tasks: {'holdout': 20, 'dev': 31}
+Traceback (most recent call last):
+  File "/tmp/hw4-v16.03Tisn5M/run_model.py", line 271, in <module>
+    run_model(sys.argv[1])
+  File "/tmp/hw4-v16.03Tisn5M/run_model.py", line 251, in run_model
+    model, tokenizer = load_generator(tag)
+                       ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hw4-v16.03Tisn5M/run_model.py", line 114, in load_generator
+    tokenizer = AutoTokenizer.from_pretrained(spec["id"], padding_side="left", **options)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hw4-v16.03Tisn5M/packages/transformers/models/auto/tokenization_auto.py", line 1156, in from_pretrained
+    return tokenizer_class.from_pretrained(pretrained_model_name_or_path, *inputs, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hw4-v16.03Tisn5M/packages/transformers/tokenization_utils_base.py", line 2113, in from_pretrained
+    return cls._from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hw4-v16.03Tisn5M/packages/transformers/tokenization_utils_base.py", line 2395, in _from_pretrained
+    tokenizer = cls._patch_mistral_regex(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hw4-v16.03Tisn5M/packages/transformers/tokenization_utils_base.py", line 2438, in _patch_mistral_regex
+    if _is_local or is_base_mistral(pretrained_model_name_or_path):
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hw4-v16.03Tisn5M/packages/transformers/tokenization_utils_base.py", line 2432, in is_base_mistral
+    model = model_info(model_id)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hw4-v16.03Tisn5M/packages/huggingface_hub/utils/_validators.py", line 114, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hw4-v16.03Tisn5M/packages/huggingface_hub/hf_api.py", line 2660, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hw4-v16.03Tisn5M/packages/huggingface_hub/utils/_http.py", line 106, in send
+    raise OfflineModeIsEnabled(
+huggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/api/models/Maincode/Maincoder-1B: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.
+Few-shot IDs: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Evaluation tasks: {'holdout': 20, 'dev': 31}
+The tokenizer you are loading from '/home/S115065538/.cache/huggingface/hub/models--Maincode--Maincoder-1B/snapshots/088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+`torch_dtype` is deprecated! Use `dtype` instead!
+maincoder loaded: 1,026,203,136 full-model parameters, torch.bfloat16.
+maincoder base holdout:   0%|          | 0/5 [00:00<?, ?it/s]maincoder base holdout:  20%|██        | 1/5 [00:40<02:40, 40.05s/it]maincoder base holdout:  40%|████      | 2/5 [01:19<01:59, 39.91s/it]Few-shot IDs: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Evaluation tasks: {'holdout': 20, 'dev': 31}
+The tokenizer you are loading from '/home/S115065538/.cache/huggingface/hub/models--Maincode--Maincoder-1B/snapshots/088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+`torch_dtype` is deprecated! Use `dtype` instead!
+maincoder loaded: 1,026,203,136 full-model parameters, torch.bfloat16.
+maincoder base holdout:   0%|          | 0/5 [00:00<?, ?it/s]maincoder base holdout:  20%|██        | 1/5 [00:35<02:21, 35.33s/it]maincoder base holdout:  40%|████      | 2/5 [01:10<01:46, 35.45s/it]maincoder base holdout:  60%|██████    | 3/5 [01:45<01:09, 34.90s/it]maincoder base holdout:  80%|████████  | 4/5 [02:20<00:34, 34.90s/it]maincoder base holdout: 100%|██████████| 5/5 [02:55<00:00, 35.22s/it]maincoder base holdout: 100%|██████████| 5/5 [02:55<00:00, 35.16s/it]
+Saved maincoder base for holdout.
+maincoder base dev:   0%|          | 0/8 [00:00<?, ?it/s]maincoder base dev:  12%|█▎        | 1/8 [00:34<04:01, 34.53s/it]maincoder base dev:  25%|██▌       | 2/8 [01:11<03:34, 35.74s/it]maincoder base dev:  38%|███▊      | 3/8 [01:45<02:55, 35.02s/it]maincoder base dev:  50%|█████     | 4/8 [02:19<02:19, 34.76s/it]maincoder base dev:  62%|██████▎   | 5/8 [02:54<01:44, 34.68s/it]maincoder base dev:  75%|███████▌  | 6/8 [03:28<01:08, 34.47s/it]maincoder base dev:  88%|████████▊ | 7/8 [04:03<00:34, 34.65s/it]maincoder base dev: 100%|██████████| 8/8 [04:31<00:00, 32.62s/it]maincoder base dev: 100%|██████████| 8/8 [04:31<00:00, 33.94s/it]
+Saved maincoder base for dev.
+maincoder epoch 1/2: loss 1.0235
+maincoder epoch 2/2: loss 0.6439
+maincoder lora holdout:   0%|          | 0/5 [00:00<?, ?it/s]maincoder lora holdout:  20%|██        | 1/5 [00:37<02:30, 37.56s/it]maincoder lora holdout:  40%|████      | 2/5 [01:14<01:50, 36.90s/it]maincoder lora holdout:  60%|██████    | 3/5 [01:49<01:12, 36.30s/it]maincoder lora holdout:  80%|████████  | 4/5 [02:25<00:36, 36.19s/it]maincoder lora holdout: 100%|██████████| 5/5 [03:02<00:00, 36.54s/it]maincoder lora holdout: 100%|██████████| 5/5 [03:02<00:00, 36.55s/it]
+Saved maincoder lora for holdout.
+maincoder lora dev:   0%|          | 0/8 [00:00<?, ?it/s]maincoder lora dev:  12%|█▎        | 1/8 [00:36<04:14, 36.42s/it]maincoder lora dev:  25%|██▌       | 2/8 [01:12<03:37, 36.30s/it]maincoder lora dev:  38%|███▊      | 3/8 [01:48<02:59, 35.97s/it]maincoder lora dev:  50%|█████     | 4/8 [02:24<02:24, 36.06s/it]maincoder lora dev:  62%|██████▎   | 5/8 [03:00<01:47, 35.99s/it]maincoder lora dev:  75%|███████▌  | 6/8 [03:35<01:11, 35.84s/it]maincoder lora dev:  88%|████████▊ | 7/8 [04:12<00:36, 36.05s/it]maincoder lora dev: 100%|██████████| 8/8 [04:42<00:00, 34.06s/it]maincoder lora dev: 100%|██████████| 8/8 [04:42<00:00, 35.26s/it]
+Saved maincoder lora for dev.

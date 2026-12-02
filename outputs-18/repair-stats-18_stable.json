@@ -1,0 +1,7 @@
+{
+  "device": "cuda",
+  "parameters": 1026203136,
+  "dtype": "torch.bfloat16",
+  "model": "Maincode/Maincoder-1B",
+  "revision": "088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5"
+}

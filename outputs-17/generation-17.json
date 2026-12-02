@@ -1,0 +1,5 @@
+{
+  "device": "cpu",
+  "parameters": 1026203136,
+  "dtype": "torch.float32"
+}

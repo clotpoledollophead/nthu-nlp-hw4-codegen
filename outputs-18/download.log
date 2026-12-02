@@ -1,0 +1,63 @@
+Downloading twil
+Downloading nimbus
+Downloading stable
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s][A
+
+Fetching 27 files:   0%|          | 0/27 [00:00<?, ?it/s][A[A
+
+Fetching 27 files:  15%|█▍        | 4/27 [00:00<00:05,  4.52it/s][A[AFetching 7 files:  57%|█████▋    | 4/7 [00:01<00:00,  3.27it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:20<00:03,  3.33s/it]
+Fetching 10 files:  10%|█         | 1/10 [00:19<02:59, 19.99s/it][A
+
+Fetching 27 files:  26%|██▌       | 7/27 [00:19<00:57,  2.86s/it][A[A
+
+Fetching 27 files:  30%|██▉       | 8/27 [03:46<08:58, 28.32s/it][A[A
+
+Fetching 27 files:  33%|███▎      | 9/27 [03:51<07:42, 25.67s/it][A[A
+Fetching 10 files:  20%|██        | 2/10 [03:55<15:43, 117.89s/it][A
+Fetching 10 files:  30%|███       | 3/10 [03:56<09:10, 78.70s/it] [A
+Fetching 10 files:  50%|█████     | 5/10 [03:56<03:56, 47.28s/it][A
+Fetching 10 files:  70%|███████   | 7/10 [04:00<01:42, 34.30s/it][A
+Fetching 10 files:  70%|███████   | 7/10 [04:19<01:51, 37.14s/it][A
+
+Fetching 27 files:  37%|███▋      | 10/27 [04:30<07:40, 27.08s/it][A[A
+
+Fetching 27 files:  41%|████      | 11/27 [05:30<08:01, 30.07s/it][A[A
+
+Fetching 27 files:  44%|████▍     | 12/27 [09:30<11:53, 47.55s/it][A[A
+
+Fetching 27 files:  48%|████▊     | 13/27 [10:33<11:22, 48.74s/it][A[A
+
+Fetching 27 files:  52%|█████▏    | 14/27 [11:19<10:31, 48.56s/it][A[A
+
+Fetching 27 files:  56%|█████▌    | 15/27 [11:41<09:20, 46.75s/it][A[A
+
+Fetching 27 files:  59%|█████▉    | 16/27 [13:11<09:03, 49.45s/it][A[A
+
+Fetching 27 files:  63%|██████▎   | 17/27 [13:11<07:45, 46.58s/it][A[A
+
+Fetching 27 files:  67%|██████▋   | 18/27 [13:12<06:36, 44.02s/it][A[A
+
+Fetching 27 files:  70%|███████   | 19/27 [13:13<05:33, 41.74s/it][A[A
+
+Fetching 27 files:  74%|███████▍  | 20/27 [13:13<04:37, 39.69s/it][A[A
+
+Fetching 27 files:  78%|███████▊  | 21/27 [13:17<03:47, 37.99s/it][A[A
+
+Fetching 27 files:  81%|████████▏ | 22/27 [13:18<03:01, 36.30s/it][A[A
+
+Fetching 27 files:  85%|████████▌ | 23/27 [13:19<02:19, 34.76s/it][A[A
+
+Fetching 27 files:  89%|████████▉ | 24/27 [13:20<01:40, 33.36s/it][A[A
+
+Fetching 27 files:  93%|█████████▎| 25/27 [13:38<01:05, 32.74s/it][A[A
+Fetching 10 files:  80%|████████  | 8/10 [13:41<03:25, 102.65s/it][A
+Fetching 10 files:  90%|█████████ | 9/10 [13:50<01:32, 92.28s/it] [A
+
+Fetching 27 files:  96%|█████████▋| 26/27 [13:52<00:32, 32.00s/it][A[A
+
+Fetching 27 files: 100%|██████████| 27/27 [13:59<00:00, 31.11s/it][A[AFetching 27 files: 100%|██████████| 27/27 [13:59<00:00, 31.11s/it]
+READY nimbus /workspace/hf_cache/hub/models--Nimbus-Labs--Nimbus-9B-v2.1/snapshots/a34d3ba77986e3cef28d3845c1c59ee3352b68d5
+
+Fetching 10 files: 100%|██████████| 10/10 [14:07<00:00, 84.80s/it][AFetching 10 files: 100%|██████████| 10/10 [14:07<00:00, 84.80s/it]
+READY stable /workspace/hf_cache/hub/models--ByteDance-Seed--Stable-DiffCoder-8B-Instruct/snapshots/10cdaf9b486f1cf0273ad968459dbe2d21a1482a

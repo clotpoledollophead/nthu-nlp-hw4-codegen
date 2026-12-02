@@ -1,0 +1,17 @@
+{
+  "model": "ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
+  "revision": "10cdaf9b486f1cf0273ad968459dbe2d21a1482a",
+  "loaded_parameters": 8250462208,
+  "stored_parameters": 8250462208,
+  "transformers": "5.3.0",
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "seconds_this_run": 449.85
+    },
+    "dev": {
+      "tasks": 31,
+      "seconds_this_run": 819.3
+    }
+  }
+}

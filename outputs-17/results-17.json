@@ -1,0 +1,47 @@
+{
+  "repair_model": "Maincode/Maincoder-1B",
+  "revision": "088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5",
+  "generation": {
+    "device": "cpu",
+    "parameters": 1026203136,
+    "dtype": "torch.float32"
+  },
+  "splits": {
+    "holdout": {
+      "routed": 4,
+      "repair_attempts": 39,
+      "executable_repairs": 35,
+      "baseline_correct": 15,
+      "gated_correct": 15,
+      "all_correct": 15,
+      "baseline_coverage": 17,
+      "gated_changed": 0,
+      "all_changed": 0,
+      "tasks": 20,
+      "tasks_with_passing_repair": 15,
+      "repair_only_coverage": [],
+      "gated_gained": [],
+      "gated_lost": [],
+      "all_gained": [],
+      "all_lost": []
+    },
+    "dev": {
+      "routed": 6,
+      "repair_attempts": 60,
+      "executable_repairs": 57,
+      "baseline_correct": 24,
+      "gated_correct": 24,
+      "all_correct": 24,
+      "baseline_coverage": 25,
+      "gated_changed": 0,
+      "all_changed": 0,
+      "tasks": 31,
+      "tasks_with_passing_repair": 22,
+      "repair_only_coverage": [],
+      "gated_gained": [],
+      "gated_lost": [],
+      "all_gained": [],
+      "all_lost": []
+    }
+  }
+}

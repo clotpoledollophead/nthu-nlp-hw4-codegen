@@ -1,0 +1,10 @@
+{
+  "model_params_with_adapter": 1027481088,
+  "trainable_parameters": 1277952,
+  "fit_tasks": 80,
+  "epoch_loss": [
+    1.0235247030854224,
+    0.6439057305455208
+  ],
+  "lora_seconds": 5.0
+}

@@ -1,0 +1,20 @@
+{"task_id": "MBPP/726", "text": "[6, 10, 0, null]\n"}
+{"task_id": "MBPP/611", "text": "[5, 100, 6, 100]\n"}
+{"task_id": "MBPP/781", "text": "[False, True, True, False]\n"}
+{"task_id": "MBPP/767", "text": "[2, 6, 10, 0]\n"}
+{"task_id": "MBPP/606", "text": "[0.0, 3.141592653589793, 6.283185307179586, 1.5707963267948966]\n"}
+{"task_id": "MBPP/735", "text": "[]"}
+{"task_id": "MBPP/800", "text": "[]"}
+{"task_id": "MBPP/630", "text": "[null, null, null, null]\n"}
+{"task_id": "MBPP/615", "text": "[4.0, -5.0, 0.0, 100.0]\n"}
+{"task_id": "MBPP/759", "text": "[]"}
+{"task_id": "MBPP/801", "text": "[0, 3, 2, 3]\n"}
+{"task_id": "MBPP/784", "text": "[12, null, null, 680]\n"}
+{"task_id": "MBPP/631", "text": "[\"hello_world\", \"hello world\", \"hello_world\"]\n"}
+{"task_id": "MBPP/629", "text": "[[\"2\", \"4\", \"6\"], [], [\"0\", \"2\", \"4\"], [\"0\", \"-2\"]]\n"}
+{"task_id": "MBPP/799", "text": "[\"2\", \"536870912\", \"1073741824\", \"2147483648\"]\n"}
+{"task_id": "MBPP/626", "text": "[12.5, 0.5, 0.0, 25.0]\n"}
+{"task_id": "MBPP/740", "text": "[{\"1\": 2, \"2\": 3, \"3\": 4}, null, {\"1\": 2}]\n"}
+{"task_id": "MBPP/809", "text": "[False, False, True, False]\n"}
+{"task_id": "MBPP/802", "text": "[3, 1, 0, 1]\n"}
+{"task_id": "MBPP/745", "text": "[1, 10, 100, 0]\n"}

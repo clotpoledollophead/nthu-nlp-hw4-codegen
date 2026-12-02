@@ -1,0 +1,129 @@
+{
+  "models": [
+    "coder-7b",
+    "qwen3.5-9b",
+    "deepseek-coder-6.7b"
+  ],
+  "extra_samples": {
+    "coder-7b": 8,
+    "deepseek-coder-6.7b": 9
+  },
+  "deepseek_revision": "e5d64addd26a6a1db0f9b863abf6ee3141936807",
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "flagged": 4,
+      "empty": {
+        "baseline": 0,
+        "selector_only": 0,
+        "extra_coder": 0,
+        "v11": 0
+      },
+      "changed_vs_baseline": {
+        "selector_only": 0,
+        "extra_coder": 0,
+        "v11": 0
+      },
+      "v11_changes_vs_extra_coder": 0,
+      "v11_selection_reasons": {
+        "baseline_consensus": 16,
+        "baseline_retained": 4
+      },
+      "contract_checks_on_flagged": 0,
+      "probe_runs": 0,
+      "probe_failures": 0,
+      "valid_extra_candidates": {
+        "coder-7b": 29,
+        "deepseek-coder-6.7b": 36
+      },
+      "correct": {
+        "baseline": 15,
+        "selector": 15,
+        "coder": 15,
+        "v11": 15
+      },
+      "coverage": {
+        "baseline": 17,
+        "coder": 17,
+        "v11": 17
+      },
+      "first_passing": [],
+      "first_passing_from_deepseek_after_coder": [],
+      "gains": [],
+      "losses": []
+    },
+    "dev": {
+      "tasks": 31,
+      "flagged": 6,
+      "empty": {
+        "baseline": 0,
+        "selector_only": 0,
+        "extra_coder": 0,
+        "v11": 0
+      },
+      "changed_vs_baseline": {
+        "selector_only": 0,
+        "extra_coder": 0,
+        "v11": 0
+      },
+      "v11_changes_vs_extra_coder": 0,
+      "v11_selection_reasons": {
+        "baseline_consensus": 25,
+        "baseline_retained": 6
+      },
+      "contract_checks_on_flagged": 0,
+      "probe_runs": 0,
+      "probe_failures": 0,
+      "valid_extra_candidates": {
+        "coder-7b": 42,
+        "deepseek-coder-6.7b": 53
+      },
+      "correct": {
+        "baseline": 24,
+        "selector": 24,
+        "coder": 24,
+        "v11": 24
+      },
+      "coverage": {
+        "baseline": 25,
+        "coder": 25,
+        "v11": 25
+      },
+      "first_passing": [],
+      "first_passing_from_deepseek_after_coder": [],
+      "gains": [],
+      "losses": []
+    },
+    "test": {
+      "tasks": 600,
+      "flagged": 123,
+      "empty": {
+        "baseline": 2,
+        "selector_only": 2,
+        "extra_coder": 2,
+        "v11": 1
+      },
+      "changed_vs_baseline": {
+        "selector_only": 1,
+        "extra_coder": 2,
+        "v11": 15
+      },
+      "v11_changes_vs_extra_coder": 14,
+      "v11_selection_reasons": {
+        "baseline_consensus": 477,
+        "baseline_retained": 108,
+        "supported": 13,
+        "contract": 1,
+        "empty": 1
+      },
+      "contract_checks_on_flagged": 3,
+      "probe_runs": 17,
+      "probe_failures": 0,
+      "valid_extra_candidates": {
+        "coder-7b": 805,
+        "deepseek-coder-6.7b": 983
+      }
+    }
+  },
+  "notebook_elapsed_minutes": 1.36
+}

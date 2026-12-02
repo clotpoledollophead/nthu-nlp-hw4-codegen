@@ -1,0 +1,17 @@
+{
+  "model": "Nimbus-Labs/Nimbus-9B-v2.1",
+  "revision": "a34d3ba77986e3cef28d3845c1c59ee3352b68d5",
+  "loaded_parameters": 8953803264,
+  "stored_parameters": 9409813744,
+  "transformers": "5.17.0",
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "seconds_this_run": 105.06
+    },
+    "dev": {
+      "tasks": 31,
+      "seconds_this_run": 161.03
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "parameters_loaded": 8953803264,
+  "transformers": "5.17.0",
+  "runs": {
+    "retrieved3_holdout": {
+      "seconds": 100.31,
+      "mean_prompt_tokens": 412.9
+    },
+    "retrieved3_dev": {
+      "seconds": 182.25,
+      "mean_prompt_tokens": 399.6
+    },
+    "retrieved6_holdout": {
+      "seconds": 125.17,
+      "mean_prompt_tokens": 722.7
+    },
+    "retrieved6_dev": {
+      "seconds": 204.18,
+      "mean_prompt_tokens": 703.6
+    }
+  }
+}

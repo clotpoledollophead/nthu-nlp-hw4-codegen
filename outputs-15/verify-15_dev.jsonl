@@ -1,0 +1,31 @@
+{"task_id": "MBPP/555", "text": "[24, 0, 100, 0]\n"}
+{"task_id": "MBPP/556", "text": "[4, 0, 0, 1]\n"}
+{"task_id": "MBPP/558", "text": "[6, 0, 9, 0]\n"}
+{"task_id": "MBPP/559", "text": "[10, 1, -1, 6]\n"}
+{"task_id": "MBPP/560", "text": "[1, 2, 3, 4, 5, 6, 10, 20, 30, 40]\n"}
+{"task_id": "MBPP/562", "text": "[4, 3, 5, 0]\n"}
+{"task_id": "MBPP/564", "text": "[6, 0, 3, 0]\n"}
+{"task_id": "MBPP/565", "text": "[]"}
+{"task_id": "MBPP/568", "text": "[[], [], []]\n"}
+{"task_id": "MBPP/569", "text": "[\"['apple', 'banana', 'cherry']\", \"['l', 'm', 'n']\", \"['hello', 'world']\", \"['only', 'single']\"]\n"}
+{"task_id": "MBPP/572", "text": "[null, null, null, null]\n"}
+{"task_id": "MBPP/573", "text": "[24, 1, 5, 1]\n"}
+{"task_id": "MBPP/574", "text": "[150.79644737231007, 0.0, 0.0, 12.566370614359172]\n"}
+{"task_id": "MBPP/576", "text": "[true, false, true, false]\n"}
+{"task_id": "MBPP/577", "text": "[12, 0, 1, 1]\n"}
+{"task_id": "MBPP/578", "text": "[1, 4, 7, 2, 5, 8, 3, 6, 9, None, None, None]\n"}
+{"task_id": "MBPP/580", "text": "[null, null, null]\n"}
+{"task_id": "MBPP/581", "text": "[104.0, 100.0, 4.0, 400.0]\n"}
+{"task_id": "MBPP/582", "text": "[]"}
+{"task_id": "MBPP/584", "text": "[[\"quickly\", [8, 15]], [\"broadly\", [13, 20]], [null], [null]]\n"}
+{"task_id": "MBPP/585", "text": "[\"[{'name': 'cherry', 'price': 2.0}, {'name': 'apple', 'price': 1.5}]\", \"[{'name': 'book', 'price': 10.0}]\", \"[]\", \"[{'name': 'hat', 'price': 15.0}]\"]\n"}
+{"task_id": "MBPP/587", "text": "[\"(1, 2, 3)\", \"('a', 'b', 'c')\", \"()\", \"(True, False)\"]\n"}
+{"task_id": "MBPP/588", "text": "[7, 0, 12, 0]\n"}
+{"task_id": "MBPP/589", "text": "[[-1, 0, 1, 4, 9, 16], [1], [16], [0]]\n"}
+{"task_id": "MBPP/590", "text": "[1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0]\n"}
+{"task_id": "MBPP/592", "text": "[15, 1, 1, 21]\n"}
+{"task_id": "MBPP/593", "text": "[\"0.0.0.0\", \"0.0.1.0\", \"1.0.0.0\", \"0.0.0.0\"]\n"}
+{"task_id": "MBPP/595", "text": "[2, null, 3, 3]\n"}
+{"task_id": "MBPP/596", "text": "[24, 16, 0, 48]\n"}
+{"task_id": "MBPP/597", "text": "[5, 4, 1, 6]\n"}
+{"task_id": "MBPP/598", "text": "[True, True, True, False]\n"}

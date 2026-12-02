@@ -1,0 +1,315 @@
+{
+  "models": {
+    "qwen": {
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "base_parameters": 1543714304,
+      "generation": {
+        "base": {
+          "holdout": {
+            "9_candidates_seconds": 24.41,
+            "18_candidates_seconds": 40.66
+          },
+          "dev": {
+            "9_candidates_seconds": 36.91,
+            "18_candidates_seconds": 62.69
+          }
+        },
+        "lora": {
+          "holdout": {
+            "9_candidates_seconds": 39.89,
+            "18_candidates_seconds": 71.65
+          },
+          "dev": {
+            "9_candidates_seconds": 49.31,
+            "18_candidates_seconds": 106.31
+          }
+        }
+      },
+      "fine_tuning": {
+        "model_params_with_adapter": 1544803840,
+        "trainable_parameters": 1089536,
+        "fit_tasks": 80,
+        "epoch_loss": [
+          0.5658287368714809,
+          0.4805301383137703
+        ],
+        "lora_seconds": 6.26
+      }
+    },
+    "maincoder": {
+      "model": "Maincode/Maincoder-1B",
+      "revision": "088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5",
+      "base_parameters": 1026203136,
+      "generation": {
+        "base": {
+          "holdout": {
+            "9_candidates_seconds": 87.34,
+            "18_candidates_seconds": 175.77
+          },
+          "dev": {
+            "9_candidates_seconds": 132.53,
+            "18_candidates_seconds": 271.53
+          }
+        },
+        "lora": {
+          "holdout": {
+            "9_candidates_seconds": 89.79,
+            "18_candidates_seconds": 182.75
+          },
+          "dev": {
+            "9_candidates_seconds": 138.95,
+            "18_candidates_seconds": 282.07
+          }
+        }
+      },
+      "fine_tuning": {
+        "model_params_with_adapter": 1027481088,
+        "trainable_parameters": 1277952,
+        "fit_tasks": 80,
+        "epoch_loss": [
+          1.0235247030854224,
+          0.6439057305455208
+        ],
+        "lora_seconds": 5.0
+      }
+    }
+  },
+  "fit_size": 80,
+  "candidates_per_strategy": 18,
+  "few_shot_ids": [
+    "MBPP/623",
+    "MBPP/728",
+    "MBPP/757"
+  ],
+  "v3_reference": {
+    "dev": {
+      "vote": 24,
+      "coverage": 25
+    },
+    "holdout": {
+      "vote": 15,
+      "coverage": 17
+    }
+  },
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "methods": {
+        "qwen_base": {
+          "vote": 9,
+          "greedy": 10,
+          "coverage": 17,
+          "executable": 304
+        },
+        "qwen_lora": {
+          "vote": 9,
+          "greedy": 10,
+          "coverage": 16,
+          "executable": 268
+        },
+        "maincoder_base": {
+          "vote": 11,
+          "greedy": 10,
+          "coverage": 14,
+          "executable": 288
+        },
+        "maincoder_lora": {
+          "vote": 9,
+          "greedy": 8,
+          "coverage": 12,
+          "executable": 239
+        },
+        "pair_qwen_base_maincoder_base": {
+          "vote": 10,
+          "greedy": 10,
+          "coverage": 17,
+          "executable": 299
+        },
+        "pair_qwen_lora_maincoder_lora": {
+          "vote": 10,
+          "greedy": 10,
+          "coverage": 16,
+          "executable": 257
+        },
+        "pair_qwen_lora_maincoder_base": {
+          "vote": 10,
+          "greedy": 10,
+          "coverage": 18,
+          "executable": 284
+        },
+        "pair_qwen_base_maincoder_lora": {
+          "vote": 11,
+          "greedy": 10,
+          "coverage": 16,
+          "executable": 272
+        }
+      },
+      "lora_changes": {
+        "qwen": {
+          "vote": {
+            "gains": [
+              "MBPP/802"
+            ],
+            "losses": [
+              "MBPP/781"
+            ]
+          },
+          "coverage": {
+            "gains": [],
+            "losses": [
+              "MBPP/631"
+            ]
+          }
+        },
+        "maincoder": {
+          "vote": {
+            "gains": [
+              "MBPP/740"
+            ],
+            "losses": [
+              "MBPP/735",
+              "MBPP/784",
+              "MBPP/809"
+            ]
+          },
+          "coverage": {
+            "gains": [
+              "MBPP/801"
+            ],
+            "losses": [
+              "MBPP/784",
+              "MBPP/631",
+              "MBPP/745"
+            ]
+          }
+        },
+        "paired_lora": {
+          "vote": {
+            "gains": [
+              "MBPP/611",
+              "MBPP/802"
+            ],
+            "losses": [
+              "MBPP/781",
+              "MBPP/784"
+            ]
+          },
+          "coverage": {
+            "gains": [
+              "MBPP/615"
+            ],
+            "losses": [
+              "MBPP/735",
+              "MBPP/631"
+            ]
+          }
+        }
+      }
+    },
+    "dev": {
+      "tasks": 31,
+      "methods": {
+        "qwen_base": {
+          "vote": 19,
+          "greedy": 18,
+          "coverage": 24,
+          "executable": 435
+        },
+        "qwen_lora": {
+          "vote": 20,
+          "greedy": 16,
+          "coverage": 23,
+          "executable": 407
+        },
+        "maincoder_base": {
+          "vote": 22,
+          "greedy": 20,
+          "coverage": 24,
+          "executable": 398
+        },
+        "maincoder_lora": {
+          "vote": 20,
+          "greedy": 16,
+          "coverage": 22,
+          "executable": 357
+        },
+        "pair_qwen_base_maincoder_base": {
+          "vote": 22,
+          "greedy": 18,
+          "coverage": 24,
+          "executable": 426
+        },
+        "pair_qwen_lora_maincoder_lora": {
+          "vote": 20,
+          "greedy": 16,
+          "coverage": 23,
+          "executable": 391
+        },
+        "pair_qwen_lora_maincoder_base": {
+          "vote": 22,
+          "greedy": 16,
+          "coverage": 24,
+          "executable": 415
+        },
+        "pair_qwen_base_maincoder_lora": {
+          "vote": 20,
+          "greedy": 18,
+          "coverage": 24,
+          "executable": 402
+        }
+      },
+      "lora_changes": {
+        "qwen": {
+          "vote": {
+            "gains": [
+              "MBPP/589",
+              "MBPP/593"
+            ],
+            "losses": [
+              "MBPP/555"
+            ]
+          },
+          "coverage": {
+            "gains": [],
+            "losses": [
+              "MBPP/572"
+            ]
+          }
+        },
+        "maincoder": {
+          "vote": {
+            "gains": [],
+            "losses": [
+              "MBPP/581",
+              "MBPP/589"
+            ]
+          },
+          "coverage": {
+            "gains": [],
+            "losses": [
+              "MBPP/560",
+              "MBPP/572"
+            ]
+          }
+        },
+        "paired_lora": {
+          "vote": {
+            "gains": [],
+            "losses": [
+              "MBPP/581",
+              "MBPP/589"
+            ]
+          },
+          "coverage": {
+            "gains": [],
+            "losses": [
+              "MBPP/572"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "scoring_seconds": 56.25
+}

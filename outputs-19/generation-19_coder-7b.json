@@ -1,0 +1,24 @@
+{
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "parameters_loaded": 7615616512,
+  "transformers": "5.17.0",
+  "runs": {
+    "retrieved3_holdout": {
+      "seconds": 60.15,
+      "mean_prompt_tokens": 392.8
+    },
+    "retrieved3_dev": {
+      "seconds": 125.34,
+      "mean_prompt_tokens": 379.5
+    },
+    "retrieved6_holdout": {
+      "seconds": 114.36,
+      "mean_prompt_tokens": 687.7
+    },
+    "retrieved6_dev": {
+      "seconds": 173.9,
+      "mean_prompt_tokens": 669.2
+    }
+  }
+}

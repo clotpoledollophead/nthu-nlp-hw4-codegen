@@ -1,0 +1,17 @@
+{
+  "model": "webAI-Official/TwIL-8B",
+  "revision": "9563ba7dfb70eeca4a26654b195011cbf818e7d9",
+  "loaded_parameters": 8791592960,
+  "stored_parameters": 8791592960,
+  "transformers": "5.17.0",
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "seconds_this_run": 120.17
+    },
+    "dev": {
+      "tasks": 31,
+      "seconds_this_run": 214.34
+    }
+  }
+}

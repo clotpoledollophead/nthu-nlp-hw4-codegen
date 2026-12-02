@@ -1,0 +1,80 @@
+{
+  "models": {
+    "propose": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "verify": "Qwen/Qwen3.5-9B",
+    "deepseek": "deepseek-ai/deepseek-coder-6.7b-instruct"
+  },
+  "samples_per_generator": 8,
+  "minimum_agreed_tests": 2,
+  "splits": {
+    "holdout": {
+      "tasks": 20,
+      "v3_correct": 15,
+      "plain_correct": 16,
+      "generated_tests_correct": 16,
+      "v3_coverage": 17,
+      "fixed_pool_coverage": 17,
+      "new_passing_candidate_tasks": [],
+      "proposed_tests": 66,
+      "agreed_tests": 17,
+      "tasks_with_two_agreed_tests": 5,
+      "tasks_actually_probed": 3,
+      "changed_outputs": 1,
+      "gains": [],
+      "losses": [],
+      "passing_programs_probed": 22,
+      "passing_programs_rejected": 0,
+      "all_passing_removed_tasks": [],
+      "reference_audit": {
+        "proposed": {
+          "matches": 35,
+          "mismatches": 21,
+          "reference_errors": 10
+        },
+        "agreed": {
+          "matches": 16,
+          "mismatches": 1,
+          "reference_errors": 0
+        }
+      }
+    },
+    "dev": {
+      "tasks": 31,
+      "v3_correct": 24,
+      "plain_correct": 24,
+      "generated_tests_correct": 24,
+      "v3_coverage": 25,
+      "fixed_pool_coverage": 26,
+      "new_passing_candidate_tasks": [
+        "MBPP/580"
+      ],
+      "proposed_tests": 113,
+      "agreed_tests": 52,
+      "tasks_with_two_agreed_tests": 16,
+      "tasks_actually_probed": 12,
+      "changed_outputs": 0,
+      "gains": [],
+      "losses": [],
+      "passing_programs_probed": 148,
+      "passing_programs_rejected": 56,
+      "all_passing_removed_tasks": [
+        "MBPP/556",
+        "MBPP/564",
+        "MBPP/597"
+      ],
+      "reference_audit": {
+        "proposed": {
+          "matches": 55,
+          "mismatches": 33,
+          "reference_errors": 25
+        },
+        "agreed": {
+          "matches": 33,
+          "mismatches": 8,
+          "reference_errors": 11
+        }
+      }
+    }
+  },
+  "evaluation_minutes": 0.37
+}
