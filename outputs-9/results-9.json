@@ -1,0 +1,50 @@
+{
+  "version": 9,
+  "secondary_model": "ibm-granite/granite-8b-code-instruct-4k",
+  "pinned_revision": "b996987fb31d62d4cb4a19adad1f06ee8a3d6109",
+  "secondary_parameter_count": 8054910976,
+  "dev": {
+    "task_count": 31,
+    "greedy": {
+      "coder-7b": 21,
+      "granite-8b-code": 14
+    },
+    "standalone_vote": {
+      "coder-7b": 23,
+      "granite-8b-code": 19
+    },
+    "candidate_coverage": {
+      "coder-7b": 25,
+      "granite-8b-code": 24,
+      "qwen3.5-9b": 22
+    },
+    "combined_order": [
+      "coder-7b",
+      "granite-8b-code"
+    ],
+    "combined_correct": 24,
+    "combined_coverage": 26,
+    "secondary_only_vs_7b": [
+      "MBPP/572"
+    ],
+    "v3_correct": 24,
+    "v3_coverage": 25,
+    "first_passing_vs_v3": [
+      "MBPP/572"
+    ],
+    "lost_coverage_vs_v3": [],
+    "vote_gains_vs_v3": [],
+    "vote_losses_vs_v3": []
+  },
+  "test": {
+    "tasks": 600,
+    "empty_outputs": 3,
+    "changed_vs_v3": 73,
+    "failed_candidates": {
+      "coder-7b": 481,
+      "granite-8b-code": 472
+    },
+    "candidates_per_model": 5400
+  },
+  "elapsed_minutes": 52.51
+}
