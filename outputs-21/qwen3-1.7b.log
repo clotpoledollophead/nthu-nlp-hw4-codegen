@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:22<00:22, 22.34s/it]Fetching 2 files: 100%|██████████| 2/2 [00:50<00:00, 25.84s/it]Fetching 2 files: 100%|██████████| 2/2 [00:50<00:00, 25.31s/it]
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 17562.86it/s]
+nominal size 1.7B, counted 1,720,574,976 parameters
+qwen3-1.7b: Qwen/Qwen3-1.7B 1,720,574,976 params, eos [151645, 151643]
+qwen3-1.7b: greedy 56/131 vote 61/131 coverage 72/131 pass@1 41.9% | dev vote 16/31 | 2.9 min

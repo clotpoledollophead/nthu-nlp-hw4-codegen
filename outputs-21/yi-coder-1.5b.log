@@ -1,0 +1,3 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+yi-coder-1.5b: 01-ai/Yi-Coder-1.5B-Chat 1,476,495,360 params, eos [7, 2]
+yi-coder-1.5b: greedy 74/131 vote 81/131 coverage 102/131 pass@1 46.7% | dev vote 22/31 | 5.3 min

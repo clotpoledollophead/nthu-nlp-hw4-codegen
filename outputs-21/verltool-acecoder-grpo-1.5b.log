@@ -1,0 +1,5 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 13134.20it/s]
+nominal size 1.5B, counted 1,543,714,304 parameters
+verltool-acecoder-grpo-1.5b: /workspace/hf_cache/models/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step 1,543,714,304 params, eos [151645, 151643]
+verltool-acecoder-grpo-1.5b: greedy 79/131 vote 92/131 coverage 106/131 pass@1 59.8% | dev vote 23/31 | 3.1 min

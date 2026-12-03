@@ -1,0 +1,14 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+train 4 tasks, eval dev 4, holdout 4
+Qwen/Qwen2.5-Coder-1.5B-Instruct: 1,562,179,072 parameters, 18,464,768 trainable (LoRA r=16)
+/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+EVAL epoch 0: dev: greedy 4/4 vote 4/4 cover 4/4 p@1 30.6% | holdout: greedy 2/4 vote 2/4 cover 2/4 p@1 36.1%
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+step 0 ep 1 {'step': 0, 'epoch': 1, 'reward': 0.25, 'solved': 0.25, 'groups_with_signal': 2, 'n_groups': 4, 'loss': 0.5632, 'grad_norm': 0.4695, 'tokens': 1020} 0.3 min
+EVAL epoch 1: dev: greedy 3/4 vote 3/4 cover 3/4 p@1 27.8% | holdout: greedy 2/4 vote 1/4 cover 3/4 p@1 33.3%
+done in 0.6 min

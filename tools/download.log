@@ -1,0 +1,77 @@
+ByteDance-Seed/Seed-Coder-8B-Instruct@1c5af72afa: 10 files, 15.38 GB -> /workspace/hf_cache/models/Seed-Coder-8B-Instruct
+got generation_config.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got tokenizer.json (11.3 MB) sha256 ok
+  0.16/15.38 GB  2.76 MB/s  elapsed 1 min, ~94 min left
+  0.74/15.38 GB  6.31 MB/s  elapsed 2 min, ~40 min left
+  1.29/15.38 GB  7.34 MB/s  elapsed 3 min, ~33 min left
+  1.51/15.38 GB  6.45 MB/s  elapsed 4 min, ~37 min left
+got model-00004-of-00004.safetensors (1548.0 MB) sha256 ok
+  1.63/15.38 GB  5.55 MB/s  elapsed 5 min, ~42 min left
+  2.24/15.38 GB  6.38 MB/s  elapsed 6 min, ~35 min left
+  2.84/15.38 GB  6.93 MB/s  elapsed 7 min, ~31 min left
+  3.46/15.38 GB  7.38 MB/s  elapsed 8 min, ~28 min left
+  4.10/15.38 GB  7.78 MB/s  elapsed 9 min, ~25 min left
+  4.78/15.38 GB  8.16 MB/s  elapsed 10 min, ~22 min left
+  5.56/15.38 GB  8.62 MB/s  elapsed 11 min, ~19 min left
+  6.09/15.38 GB  8.66 MB/s  elapsed 12 min, ~18 min left
+got model-00002-of-00004.safetensors (4688.2 MB) sha256 ok
+  6.14/15.38 GB  8.06 MB/s  elapsed 13 min, ~20 min left
+  6.85/15.38 GB  8.35 MB/s  elapsed 14 min, ~17 min left
+  7.67/15.38 GB  8.73 MB/s  elapsed 15 min, ~15 min left
+  8.44/15.38 GB  9.01 MB/s  elapsed 16 min, ~13 min left
+  9.29/15.38 GB  9.33 MB/s  elapsed 17 min, ~11 min left
+  10.13/15.38 GB  9.60 MB/s  elapsed 18 min, ~9 min left
+  10.72/15.38 GB  9.63 MB/s  elapsed 19 min, ~8 min left
+got model-00001-of-00004.safetensors (4732.1 MB) sha256 ok
+  11.23/15.38 GB  9.58 MB/s  elapsed 20 min, ~7 min left
+  12.27/15.38 GB  9.97 MB/s  elapsed 21 min, ~5 min left
+  13.22/15.38 GB  10.25 MB/s  elapsed 22 min, ~4 min left
+  14.16/15.38 GB  10.51 MB/s  elapsed 23 min, ~2 min left
+  15.05/15.38 GB  10.70 MB/s  elapsed 24 min, ~1 min left
+  15.37/15.38 GB  10.50 MB/s  elapsed 25 min, ~0 min left
+got model-00003-of-00004.safetensors (4768.2 MB) sha256 ok
+DONE ByteDance-Seed/Seed-Coder-8B-Instruct in 25.3 min, 15.38 GB
+2026-12-03T14:17:40+08:00 SEED DONE
+TIGER-Lab/AceCoder-Qwen2.5-Coder-7B-Ins-Rule@b230c078df: 13 files, 28.39 GB -> /workspace/hf_cache/models/AceCoder-Qwen2.5-Coder-7B-Ins-Rule
+got generation_config.json (0.0 MB)
+got added_tokens.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got merges.txt (1.6 MB)
+got vocab.json (2.6 MB)
+got tokenizer.json (10.9 MB) sha256 ok
+  0.85/28.39 GB  14.55 MB/s  elapsed 1 min, ~32 min left
+  2.04/28.39 GB  17.43 MB/s  elapsed 2 min, ~26 min left
+got model-00004-of-00004.safetensors (2079.0 MB) sha256 ok
+  3.43/28.39 GB  19.53 MB/s  elapsed 3 min, ~22 min left
+  4.92/28.39 GB  20.99 MB/s  elapsed 4 min, ~19 min left
+  5.87/28.39 GB  20.05 MB/s  elapsed 5 min, ~19 min left
+  6.75/28.39 GB  19.19 MB/s  elapsed 6 min, ~19 min left
+  8.40/28.39 GB  20.48 MB/s  elapsed 7 min, ~17 min left
+  10.09/28.39 GB  21.52 MB/s  elapsed 8 min, ~15 min left
+got model-00003-of-00004.safetensors (8260.5 MB) sha256 ok
+  11.19/28.39 GB  21.21 MB/s  elapsed 9 min, ~14 min left
+  11.73/28.39 GB  20.02 MB/s  elapsed 10 min, ~14 min left
+  12.71/28.39 GB  19.71 MB/s  elapsed 11 min, ~14 min left
+  14.43/28.39 GB  20.52 MB/s  elapsed 12 min, ~12 min left
+  16.05/28.39 GB  21.06 MB/s  elapsed 13 min, ~10 min left
+  17.59/28.39 GB  21.44 MB/s  elapsed 14 min, ~9 min left
+  17.59/28.39 GB  20.01 MB/s  elapsed 15 min, ~9 min left
+  18.73/28.39 GB  19.97 MB/s  elapsed 16 min, ~8 min left
+got model-00001-of-00004.safetensors (9303.4 MB) sha256 ok
+  19.86/28.39 GB  19.94 MB/s  elapsed 17 min, ~7 min left
+  21.58/28.39 GB  20.46 MB/s  elapsed 18 min, ~6 min left
+  23.41/28.39 GB  21.03 MB/s  elapsed 19 min, ~4 min left
+  23.45/28.39 GB  20.01 MB/s  elapsed 20 min, ~4 min left
+  24.25/28.39 GB  19.71 MB/s  elapsed 21 min, ~4 min left
+  25.71/28.39 GB  19.95 MB/s  elapsed 22 min, ~2 min left
+  27.35/28.39 GB  20.29 MB/s  elapsed 23 min, ~1 min left
+got model-00002-of-00004.safetensors (9408.5 MB) sha256 ok
+DONE TIGER-Lab/AceCoder-Qwen2.5-Coder-7B-Ins-Rule in 23.9 min, 28.39 GB
+2026-12-03T14:41:36+08:00 ACECODER DONE

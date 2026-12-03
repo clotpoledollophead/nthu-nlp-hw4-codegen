@@ -1,0 +1,4 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  84%|████████▎ | 283/338 [00:00<00:00, 2819.42it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2879.41it/s]
+qwen2.5-coder-1.5b: Qwen/Qwen2.5-Coder-1.5B-Instruct 1,543,714,304 params, eos [151645, 151643]
+qwen2.5-coder-1.5b: greedy 72/131 vote 74/131 coverage 96/131 pass@1 38.6% | dev vote 19/31 | 3.0 min

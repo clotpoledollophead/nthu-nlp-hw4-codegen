@@ -1,0 +1,11 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+arm rft: 80 train tasks, 256 examples (176 self-generated), eval dev 31, holdout 20
+01-ai/Yi-Coder-1.5B-Chat: nominal 1.5B, counted 1,491,486,720, trainable 14,991,360
+EVAL epoch 0: dev: greedy 20/31 vote 22/31 cover 23/31 p@1 52.0% | holdout: greedy 11/20 vote 11/20 cover 14/20 p@1 46.1%
+epoch 1: train loss 0.2200 (0.7 min)
+EVAL epoch 1: dev: greedy 19/31 vote 20/31 cover 24/31 p@1 49.8% | holdout: greedy 12/20 vote 13/20 cover 16/20 p@1 46.7%
+epoch 2: train loss 0.1680 (3.4 min)
+EVAL epoch 2: dev: greedy 18/31 vote 23/31 cover 25/31 p@1 52.3% | holdout: greedy 12/20 vote 13/20 cover 17/20 p@1 45.6%
+epoch 3: train loss 0.1415 (6.1 min)
+EVAL epoch 3: dev: greedy 19/31 vote 20/31 cover 22/31 p@1 51.6% | holdout: greedy 12/20 vote 13/20 cover 16/20 p@1 47.2%
+done in 8.1 min

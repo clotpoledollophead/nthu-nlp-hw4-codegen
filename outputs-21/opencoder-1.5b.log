@@ -1,0 +1,3 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+opencoder-1.5b: infly/OpenCoder-1.5B-Instruct 1,905,650,880 params, eos [96539, 96506]
+opencoder-1.5b: greedy 71/131 vote 79/131 coverage 98/131 pass@1 44.7% | dev vote 21/31 | 5.5 min

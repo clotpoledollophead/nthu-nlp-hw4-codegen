@@ -1,0 +1,16 @@
+{
+ "tag": "yi-coder-1.5b",
+ "hub_id": "01-ai/Yi-Coder-1.5B-Chat",
+ "adapter": null,
+ "counted_params": 1476495360,
+ "generation_min": 27.8,
+ "dev": {
+  "greedy": 20,
+  "vote": 22,
+  "coverage": 23
+ },
+ "test_failed": 4,
+ "test_vote_changed_greedy": 104,
+ "test_same_as_v3": 416,
+ "n_test": 600
+}

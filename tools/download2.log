@@ -1,0 +1,122 @@
+01-ai/Yi-Coder-9B-Chat@356a1f8d4e: 10 files, 16.45 GB -> /workspace/hf_cache/models/Yi-Coder-9B-Chat
+got generation_config.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got tokenizer.model (1.0 MB) sha256 ok
+got model-00004-of-00004.safetensors (2652.1 MB) sha256 ok
+  2.99/16.45 GB  51.05 MB/s  elapsed 1 min, ~4 min left
+  5.85/16.45 GB  49.89 MB/s  elapsed 2 min, ~4 min left
+got model-00001-of-00004.safetensors (4704.2 MB) sha256 ok
+  7.37/16.45 GB  41.91 MB/s  elapsed 3 min, ~4 min left
+  10.81/16.45 GB  46.13 MB/s  elapsed 4 min, ~2 min left
+  11.70/16.45 GB  39.95 MB/s  elapsed 5 min, ~2 min left
+  11.70/16.45 GB  33.29 MB/s  elapsed 6 min, ~2 min left
+  11.70/16.45 GB  28.54 MB/s  elapsed 7 min, ~3 min left
+got model-00003-of-00004.safetensors (4738.2 MB) sha256 ok
+  13.55/16.45 GB  28.92 MB/s  elapsed 8 min, ~2 min left
+  16.25/16.45 GB  30.82 MB/s  elapsed 9 min, ~0 min left
+got model-00002-of-00004.safetensors (4746.2 MB) sha256 ok
+DONE 01-ai/Yi-Coder-9B-Chat in 9.2 min, 16.45 GB
+2026-12-03T17:04:51+08:00 01-ai/Yi-Coder-9B-Chat DONE
+infly/OpenCoder-8B-Instruct@01badbbf10: 13 files, 14.48 GB -> /workspace/hf_cache/models/OpenCoder-8B-Instruct
+got generation_config.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got added_tokens.json (0.0 MB)
+got LICENSE (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got tokenization_inflm.py (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got tokenizer.model (1.5 MB) sha256 ok
+got model-00004-of-00004.safetensors (755.0 MB) sha256 ok
+  1.10/14.48 GB  18.71 MB/s  elapsed 1 min, ~12 min left
+  1.10/14.48 GB  9.35 MB/s  elapsed 2 min, ~24 min left
+  1.10/14.48 GB  6.24 MB/s  elapsed 3 min, ~37 min left
+  2.81/14.48 GB  11.99 MB/s  elapsed 4 min, ~17 min left
+  4.87/14.48 GB  16.61 MB/s  elapsed 5 min, ~10 min left
+got model-00002-of-00004.safetensors (4688.2 MB) sha256 ok
+  6.82/14.48 GB  19.39 MB/s  elapsed 6 min, ~7 min left
+  6.95/14.48 GB  16.95 MB/s  elapsed 7 min, ~8 min left
+  6.95/14.48 GB  14.83 MB/s  elapsed 8 min, ~9 min left
+  8.56/14.48 GB  16.22 MB/s  elapsed 9 min, ~6 min left
+got model-00003-of-00004.safetensors (4688.2 MB) sha256 ok
+  10.08/14.48 GB  17.20 MB/s  elapsed 10 min, ~4 min left
+  12.09/14.48 GB  18.76 MB/s  elapsed 11 min, ~2 min left
+  12.81/14.48 GB  18.22 MB/s  elapsed 12 min, ~2 min left
+  12.81/14.48 GB  16.82 MB/s  elapsed 13 min, ~2 min left
+  14.47/14.48 GB  17.64 MB/s  elapsed 14 min, ~0 min left
+got model-00001-of-00004.safetensors (4691.2 MB) sha256 ok
+DONE infly/OpenCoder-8B-Instruct in 14.1 min, 14.48 GB
+2026-12-03T17:18:57+08:00 infly/OpenCoder-8B-Instruct DONE
+Qwen/Qwen3-8B@b968826d9c: 13 files, 15.27 GB -> /workspace/hf_cache/models/Qwen3-8B
+got generation_config.json (0.0 MB)
+got config.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got LICENSE (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got merges.txt (1.6 MB)
+got vocab.json (2.6 MB)
+got tokenizer.json (10.9 MB) sha256 ok
+got model-00005-of-00005.safetensors (1187.0 MB) sha256 ok
+  1.25/15.27 GB  21.37 MB/s  elapsed 1 min, ~11 min left
+  3.23/15.27 GB  27.58 MB/s  elapsed 2 min, ~7 min left
+got model-00004-of-00005.safetensors (3040.2 MB) sha256 ok
+  4.18/15.27 GB  23.77 MB/s  elapsed 3 min, ~8 min left
+  4.19/15.27 GB  17.86 MB/s  elapsed 4 min, ~11 min left
+  5.78/15.27 GB  19.74 MB/s  elapsed 5 min, ~8 min left
+  7.81/15.27 GB  22.23 MB/s  elapsed 6 min, ~6 min left
+got model-00003-of-00005.safetensors (3776.2 MB) sha256 ok
+  9.36/15.27 GB  22.83 MB/s  elapsed 7 min, ~4 min left
+  10.04/15.27 GB  21.41 MB/s  elapsed 8 min, ~4 min left
+  10.04/15.27 GB  19.03 MB/s  elapsed 9 min, ~5 min left
+  11.55/15.27 GB  19.71 MB/s  elapsed 10 min, ~3 min left
+got model-00002-of-00005.safetensors (3808.2 MB) sha256 ok
+  13.49/15.27 GB  20.94 MB/s  elapsed 11 min, ~1 min left
+  15.27/15.27 GB  21.72 MB/s  elapsed 12 min, ~0 min left
+got model-00001-of-00005.safetensors (3811.1 MB) sha256 ok
+DONE Qwen/Qwen3-8B in 12.0 min, 15.27 GB
+2026-12-03T17:31:00+08:00 Qwen/Qwen3-8B DONE
+microsoft/NextCoder-7B@962f9fabe1: 16 files, 28.39 GB -> /workspace/hf_cache/models/NextCoder-7B
+got generation_config.json (0.0 MB)
+got added_tokens.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got merges.txt (1.6 MB)
+got vocab.json (2.6 MB)
+got tokenizer.json (10.9 MB) sha256 ok
+  0.59/28.39 GB  10.15 MB/s  elapsed 1 min, ~47 min left
+  0.64/28.39 GB  5.46 MB/s  elapsed 2 min, ~87 min left
+got model-00007-of-00007.safetensors (2079.0 MB) sha256 ok
+  2.05/28.39 GB  11.63 MB/s  elapsed 3 min, ~39 min left
+  4.06/28.39 GB  17.34 MB/s  elapsed 4 min, ~24 min left
+got model-00006-of-00007.safetensors (3493.2 MB) sha256 ok
+  5.65/28.39 GB  19.30 MB/s  elapsed 5 min, ~20 min left
+  6.45/28.39 GB  18.35 MB/s  elapsed 6 min, ~20 min left
+  6.52/28.39 GB  15.90 MB/s  elapsed 7 min, ~23 min left
+  8.49/28.39 GB  18.12 MB/s  elapsed 8 min, ~19 min left
+got model-00002-of-00007.safetensors (4557.2 MB) sha256 ok
+  10.33/28.39 GB  19.59 MB/s  elapsed 9 min, ~16 min left
+  12.31/28.39 GB  21.01 MB/s  elapsed 10 min, ~13 min left
+  12.31/28.39 GB  19.10 MB/s  elapsed 11 min, ~14 min left
+  12.33/28.39 GB  17.53 MB/s  elapsed 12 min, ~16 min left
+got model-00003-of-00007.safetensors (4704.2 MB) sha256 ok
+  14.50/28.39 GB  19.04 MB/s  elapsed 13 min, ~12 min left
+  16.25/28.39 GB  19.81 MB/s  elapsed 14 min, ~10 min left
+  18.08/28.39 GB  20.57 MB/s  elapsed 15 min, ~9 min left
+  18.17/28.39 GB  19.38 MB/s  elapsed 16 min, ~9 min left
+  18.22/28.39 GB  18.29 MB/s  elapsed 17 min, ~9 min left
+got model-00004-of-00007.safetensors (4704.2 MB) sha256 ok
+  19.21/28.39 GB  18.21 MB/s  elapsed 18 min, ~9 min left
+  21.07/28.39 GB  18.92 MB/s  elapsed 19 min, ~7 min left
+  22.70/28.39 GB  19.37 MB/s  elapsed 20 min, ~5 min left
+  23.73/28.39 GB  19.28 MB/s  elapsed 21 min, ~4 min left
+got model-00001-of-00007.safetensors (4746.1 MB) sha256 ok
+  24.13/28.39 GB  18.72 MB/s  elapsed 22 min, ~4 min left
+  26.12/28.39 GB  19.38 MB/s  elapsed 23 min, ~2 min left
+got model-00005-of-00007.safetensors (4767.3 MB) sha256 ok
+DONE microsoft/NextCoder-7B in 23.9 min, 28.39 GB
+2026-12-03T17:54:53+08:00 microsoft/NextCoder-7B DONE

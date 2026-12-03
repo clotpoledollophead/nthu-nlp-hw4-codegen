@@ -1,0 +1,25 @@
+VerlTool/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step@3150a6fcc6: 9 files, 3.32 GB -> /workspace/hf_cache/models/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step
+got generation_config.json (0.0 MB)
+got added_tokens.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got merges.txt (1.6 MB)
+got vocab.json (2.6 MB)
+got tokenizer.json (10.9 MB) sha256 ok
+  1.27/3.32 GB  21.75 MB/s  elapsed 1 min, ~2 min left
+  2.65/3.32 GB  22.64 MB/s  elapsed 2 min, ~1 min left
+got model.safetensors (3389.6 MB) sha256 ok
+DONE VerlTool/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step in 2.6 min, 3.32 GB
+dmaheshwar22/qwen-1.5b-coder-sft-v1@7eed233924: 10 files, 0.03 GB -> /workspace/hf_cache/models/qwen-1.5b-coder-sft-v1
+got added_tokens.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got adapter_config.json (0.0 MB)
+got chat_template.jinja (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got README.md (0.0 MB)
+got merges.txt (1.6 MB)
+got vocab.json (2.6 MB)
+got tokenizer.json (10.9 MB) sha256 ok
+got adapter_model.safetensors (16.7 MB) sha256 ok
+DONE dmaheshwar22/qwen-1.5b-coder-sft-v1 in 0.3 min, 0.03 GB

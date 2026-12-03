@@ -1,0 +1,5 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 16865.15it/s]
+nominal size 9.0B, counted 8,829,407,232 parameters
+yi-coder-9b: /workspace/hf_cache/models/Yi-Coder-9B-Chat 8,829,407,232 params, eos [7, 2]
+yi-coder-9b: greedy 95/131 vote 101/131 coverage 111/131 pass@1 67.4% | dev vote 23/31 | 14.6 min

@@ -1,0 +1,18 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Traceback (most recent call last):
+  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-21/bench21.py", line 59, in <module>
+    model = AutoModelForCausalLM.from_pretrained(args.hub_id, **{dtype_kw: torch.bfloat16}, **opts).to("cuda")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 553, in from_pretrained
+    model_class = get_class_from_dynamic_module(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 553, in get_class_from_dynamic_module
+    return get_class_in_module(class_name, final_module, force_reload=force_download)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/transformers/dynamic_module_utils.py", line 250, in get_class_in_module
+    module_spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/workspace/hf_cache/modules/transformers_modules/Maincode/Maincoder-1B/088ec98640bdeb105f46a9ef6a1370ed5d0d2ea5/modelling_maincoder.py", line 25, in <module>
+    from transformers.masking_utils import create_causal_mask
+ModuleNotFoundError: No module named 'transformers.masking_utils'

@@ -26,10 +26,10 @@
 | E13 | 2026-12-01 | Version 5：V3，但 prompt 加入呼叫參數 | Coder-7B + Qwen3.5-9B | 74.2% → **77.4%**（合併） | 0.8450 | 完成 |
 | E14 | 2026-12-01 | Version 6：用 V5 補救 V3 的低共識題目 | Coder-7B + Qwen3.5-9B | V3 投票 77.4% → V6 **77.4%** | 待填 | 本機重現完成 |
 | E15 | 2026-12-02 | Version 7：encoder–decoder 修補候選程式 | Coder-7B + Qwen3.5-9B + CodeT5+ 220M | V3 投票 77.4% → V7 **77.4%** | 待填 | 本機完成 |
-| E16 | 2026-12-02 | Version 8：用 DeepSeek-Coder 替換 9B | Coder-7B + DeepSeek-Coder 6.7B | 67.7% → 74.2%（合併） | 待填 | 本機完成 |
+| E16 | 2026-12-02 | Version 8：用 DeepSeek-Coder 替換 9B | Coder-7B + DeepSeek-Coder 6.7B | 67.7% → 74.2%（合併） | 0.8000 | 完成 |
 | E17 | 2026-12-02 | Version 9：用 Granite Code 替換 9B | Coder-7B + Granite 8B Code | 67.7% → 77.4%（合併） | 0.8100 | 完成 |
 | E18 | 2026-12-02 | Version 10：Granite 生成，CodeT5+ 檢查與重排 | Granite 8B Code + CodeT5+ 220M | Granite 投票 61.3% → 67.7%（重排） | 待填 | 本機完成 |
-| E19 | 2026-12-02 | Version 11：對 V3 低共識題目加算並重排 | Coder-7B + Qwen3.5-9B + DeepSeek-Coder 6.7B | V3 投票 77.4% → V11 77.4% | 待填 | 本機完成 |
+| E19 | 2026-12-02 | Version 11：對 V3 低共識題目加算並重排 | Coder-7B + Qwen3.5-9B + DeepSeek-Coder 6.7B | V3 投票 77.4% → V11 77.4% | 0.8300 | 完成 |
 | E20 | 2026-12-02 | Version 12：原始 prompt 與回傳規格 prompt 的 A/B 比較 | Coder-7B | 投票 23/31 → 21/31 | — | 本機評估完成 |
 | E21 | 2026-12-02 | Version 13：在 V3 上加 GLM-4-9B | Coder-7B + Qwen3.5-9B + GLM-4-9B | V3 投票 24/31 → 24/31 | — | 本機評估完成 |
 | E22 | 2026-12-02 | Version 14：SmolLM2 用 LoRA 學習重排 V3 候選 | Coder-7B + Qwen3.5-9B + SmolLM2-1.7B | V3 投票 24/31 → 19/31 | — | 本機評估完成 |
@@ -38,6 +38,16 @@
 | E25 | 2026-12-02 | Version 17：凍結 Maincoder 修補 V3 候選 | Coder-7B + Qwen3.5-9B + Maincoder-1B | V3 投票 24/31 → 24/31 | — | 本機評估完成 |
 | E26 | 2026-12-02 | Version 18：三個 Coder-7B 替代模型 | 固定 Qwen3.5-9B，分別搭配 TwIL、Nimbus 和 Stable-DiffCoder | 最佳替代組 dev 22/31，V3 24/31 | — | 本機評估完成 |
 | E27 | 2026-12-02 | Version 19：檢索 3 或 6 個 in-context 範例 | V3 兩個 Qwen，另測 V15 加 DeepSeek | 6 個範例 dev 24/31，保留題 14/20 | — | 本機評估完成 |
+| E28 | 2026-12-02 | Version 20：合併 V3／V4／V5 候選投票（離線） | Coder-7B + Qwen3.5-9B | V3 投票 24/31 → 23/31 | 未提交 | 離線評估完成 |
+| E29 | 2026-12-03 | 2B 以下程式模型 benchmark（131 題 MBPP） | 6 個凍結小模型 | 最佳：Yi-Coder-1.5B 投票 81/131 | — | 完成 |
+| E30 | 2026-12-03 | RLVR：GRPO + LoRA（以 assert 為獎勵） | Qwen2.5-Coder-1.5B（另跑 Yi-Coder、OpenCoder） | Qwen dev pass@1 31.9% → 62.7%；Yi 52.0% → 63.1%（保留題 46.1% → 50.6%）；投票持平 | — | 完成 |
+| E31 | 2026-12-03 | RLVR 改用 pass@k／unlikeliness 獎勵 | Qwen2.5-Coder-1.5B | unlikeliness 保留題覆蓋 12 → 15（E30 為 10），pass@1 較低 | — | 完成 |
+| E32 | 2026-12-03 | 最佳小模型純推論（無微調） | Yi-Coder-1.5B-Chat | Dev greedy 20/31 → 投票 22/31 | 待填 | 完成 |
+| E33 | 2026-12-03 | LoRA SFT：參考解 vs 自產正確解（RFT） | Yi-Coder-1.5B-Chat | 參考解：pass@1 下降；RFT epoch 2 投票 dev 22 → 23、保留題 11 → 13 | — | 完成 |
+| E34 | 2026-12-03 | 公開 ≤10B 程式微調模型：Seed-Coder-8B、AceCoder-7B | Seed-Coder 單獨；離線與 V3 模型組合 | Seed-Coder 投票 102/131（dev 25/31）；Seed + Coder-7B 108/131 vs V3 98/131；AceCoder 93/131 | — | 完成 |
+| E35 | 2026-12-03 | 公開 1.5B 程式微調模型 | VerlTool AceCoder-GRPO-1.5B、dmaheshwar22 SFT | VerlTool 投票 92/131（≤2B 最佳）；SFT 74/131 | — | 完成 |
+| E36 | 2026-12-03 | **Version 21**：Coder-7B + Seed-Coder-8B | Seed-Coder-8B + Coder-7B | Dev 24/31 → **25/31**；Test 與 V3 不同 57/600 | 待填 | 完成 |
+| E37 | 2026-12-03 | Seed-Coder 的其他搭檔與取樣變化 | Yi-Coder-9B、OpenCoder-8B、Qwen3-8B、NextCoder-7B；Seed T/seed/prompt 變化 | – | — | 執行中 |
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = version 3 的程式碼 + 報告（2026-12-01 整理）。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。如果之後的版本分數更高，要記得更新這個檔案和報告。
 
@@ -288,12 +298,12 @@ V4 和 V5 同時改動了 18 題，其中 11 題給出相同的新輸出。Publi
 | 版本 | Dev 合併投票 | Dev 至少有一個候選通過 | Test 與 V3 不同 | 空輸出 | Public LB |
 |---|---:|---:|---:|---:|---:|
 | V3 | 24/31 | 25/31 | 0 | 2 | 0.8500 |
-| V8 | 23/31 | 26/31 | 81 | 2 | 待填 |
+| V8 | 23/31 | 26/31 | 81 | 2 | 0.8000 |
 | V9 | 24/31 | 26/31 | 73 | 3 | 0.8100 |
 
 DeepSeek 和 Granite 分別帶來一份原本缺少的正解。兩份正解都只有一個候選支持，合併投票都選了其他輸出。
 
-V9 的 public 分數比 V3 低 0.0400。兩版用相同的 7B 候選且在 dev 逐題對錯一致，結果支持保留 V3 的 9B 搭配。逐題 public 對錯與 private 分數仍待確認。若要衡量 CodeT5+ 重排的影響，可用同一批 Granite 候選比較單獨投票與 V10。 [Kaggle 提交紀錄](https://www.kaggle.com/competitions/nthu-nlp-2026-assignment-4-code-generation/submissions)
+V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模型均共用 V3 的 Coder-7B 候選，dev 各多一題有通過的候選，但最後的 public 分數都下降。結果支持保留 V3 的 9B 搭配。逐題 public 對錯與 private 分數仍待確認。若要衡量 CodeT5+ 重排的影響，可用同一批 Granite 候選比較單獨投票與 V10。 [Kaggle 提交紀錄](https://www.kaggle.com/competitions/nthu-nlp-2026-assignment-4-code-generation/submissions)
 
 ## E18：Version 10（Granite + CodeT5+ 檢查器）
 
@@ -308,7 +318,8 @@ V9 的 public 分數比 V3 低 0.0400。兩版用相同的 7B 候選且在 dev �
 - 沙箱執行後檢查題目明示的回傳型別和排序，並將各模型的候選票數按候選數正規化。替換符合要求的有效 V3 答案時，需至少兩個模型各自支持新答案，且加權分數更高。新答案需通過反轉呼叫順序並重跑一筆已提供輸入的一致性檢查。
 - Dev 標記 6/31 題，保留題標記 4/20 題。原始投票、只改選擇規則、再加 7B、再加 DeepSeek 四組結果都相同，**dev 24/31，保留題 15/20**。新候選沒有讓任何原本缺少正解的題目首次通過。
 - V3 在 dev 有 6 題的全部候選都未通過。路由只選到其中 2 題，另外 4 題是兩個模型同時支持錯誤輸出，包含 DeepSeek 曾在 V8 解出的 MBPP/580。
-- Test 對 123/600 題加算。最終有 13 題的輸出值與 V3 不同，另有 2 題只改變布林與整數型別。空輸出由 2 題降到 1 題。11:00:40 完成並驗證 600 筆 CSV，Public LB／Private LB 待填。 [V11 notebook](NLP_HW4_NTHU_115065538-11.ipynb) · [V11 指標](outputs-11/results-11.json) · [V11 CSV](outputs-11/submission-11.csv)
+- Test 對 123/600 題加算。最終有 13 題的輸出值與 V3 不同，另有 2 題只改變布林與整數型別。空輸出由 2 題降到 1 題。11:00:40 完成並驗證 600 筆 CSV。
+- **Public LB 0.8300**，比 V3 低 0.0200；Private LB 待填。V11 相對 V3 只改了 15 題，public 卻淨降 0.02，表示落在 public 部分的改動大多改錯。被改動的都是 V3 兩個模型沒有共同支持的題目，這次結果顯示在這些題目上用額外樣本、型別／排序規則和加權分數重選，表現不如 V3 原本的投票。其中 2 題只把布林改成整數或反過來；若評分會比較型別，這兩題可能也受影響。不採用。 [V11 notebook](NLP_HW4_NTHU_115065538-11.ipynb) · [V11 指標](outputs-11/results-11.json) · [V11 CSV](outputs-11/submission-11.csv)
 
 ## E20：Version 12（強調函式簽名與回傳規格）
 
@@ -407,6 +418,201 @@ V9 的 public 分數比 V3 低 0.0400。兩版用相同的 7B 候選且在 dev �
 
 - 從三個檢索範例增至六個，兩個組合跨 51 題的票選皆為 38/51。兩者在 dev 改對 MBPP/560、596，改錯 MBPP/581；保留題改對 MBPP/735，改錯 MBPP/801、784。固定三個範例搭配三個模型的 40/51 仍是本次最高票選分數。
 - 六個檢索範例的平均 prompt 長度約 676–729 tokens，三個約 385–415。18:40:14–19:03:58 本機執行，只評估有標準答案的題目。 [V19 notebook](NLP_HW4_NTHU_115065538-19.ipynb) · [V19 指標](outputs-19/results-19.json)
+
+## E28：Version 20（合併 V3／V4／V5 候選投票）
+
+- **動機**：V3、V4、V5 用同兩個模型，public 都在 0.845–0.85，在 600 題中有 536 題輸出相同。想知道把三版候選合併、加大候選池後，投票會不會更穩。V11（0.8300）之後，這是唯一不加新選擇規則的改法。
+- **設定**：不重新生成，只用已存的原始輸出重新在沙箱執行並投票。五組設定：7B（V3 設定＝V4）、7B（V5 加呼叫參數）、9B（V3）、9B（V4，T=1.0）、9B（V5），每組 1 greedy + 8 取樣，共 45 個候選。順序為各組 greedy 在前、取樣在後，V3 的兩組排最前面，平手時偏向 V3。仍是 2 個模型、只做推論。
+- **檢查**：同一流程只用 V3 兩組時，test 輸出與 `submission-3.csv` 600/600 相同。
+- **結果**（dev 31 題；保留題沒有 V4／V5 設定的候選，未評估）：
+
+  | 候選池 | 候選數 | Dev 投票 | Dev 覆蓋 | Test 與 V3 不同 | 空輸出 |
+  |---|---:|---:|---:|---:|---:|
+  | V3 | 18 | **24/31** | 25/31 | 0 | 2 |
+  | V3 + 9B（V4） | 27 | 23/31 | 25/31 | 16 | 2 |
+  | V3 + V5 | 36 | 23/31 | 26/31 | 27 | 0 |
+  | 五組全部（V20） | 45 | 23/31 | 26/31 | 31 | 0 |
+
+  - 三種合併都只失去 MBPP/581，沒有改對任何題目。V5 帶來的新覆蓋題沒有被投票選中。
+  - Test 改動的 31 題中，新答案的票數從 3 到 30 票（共 45 票）不等，許多是低共識題目，正是 V11 改錯的那一類。
+- **結論**：不採用，也不建議用提交次數測試。候選池變大沒有改善 dev，而 test 上的改動集中在低共識題目，V4（改 27 題）、V5（改 55 題）、V11（改 15 題）在這類題目上的 public 結果分別為持平、−0.005、−0.02。腳本與結果在 [outputs-20/](outputs-20/)（`pool20.py`、`pool20.json`、`submission-20.csv`）。
+
+## E29：2B 以下程式模型 benchmark
+
+- **目的**：替「微調小模型」挑選底模。廠商公布的 MBPP 分數用的 prompt 與評測工具不同，無法直接比較，因此在本機用同一流程重測。
+- **設定**：V3 的 system prompt 與 3 個固定範例，每題 1 greedy + 8 取樣（T=1.0），執行投票，以 assert 評分。題目為 dev 31 題加 train 中非範例的 100 題，共 131 題；這一步沒有訓練，所以 train 題可以拿來評估。腳本 [outputs-21/bench21.py](outputs-21/bench21.py)，tmux `hw4-e29`／`hw4-e29b`。
+- **參數量查證**：Qwen3-1.7B 實為 2.03B，本次以實際參數量判斷而排除。Qwen3.5-2B 只載入文字部分為 1.88B。
+- **規則判讀更正（2026-12-03）**：模型大小限制以**模型名稱上標示的大小**為準，不是實際計算的參數量。名稱標示 ≤ 2B 的模型都可以微調：Qwen3-1.7B（之後補測）與 Qwen3.5-2B 都符合。不過 Qwen3.5-2B 在本表只有 55/131，是程式模型中最弱的，不建議作為底模。
+
+  | 模型 | 參數 | Greedy | 投票 | 覆蓋 | pass@1 | Dev 投票 | 生成時間 |
+  |---|---:|---:|---:|---:|---:|---:|---:|
+  | **Yi-Coder-1.5B-Chat** | 1.48B | 74 | **81** | **102** | **46.7%** | 22/31 | 5.3 分 |
+  | OpenCoder-1.5B-Instruct | 1.91B | 71 | 79 | 98 | 44.7% | 21/31 | 5.5 分 |
+  | DeepSeek-Coder-1.3B-Instruct | 1.35B | 68 | 78 | 98 | 43.4% | 18/31 | 9.2 分 |
+  | Qwen2.5-Coder-1.5B-Instruct | 1.54B | 72 | 74 | 96 | 38.6% | 19/31 | 3.0 分 |
+  | Qwen3.5-2B（non-thinking） | 1.88B | 47 | 55 | 81 | 27.3% | 15/31 | 5.9 分 |
+  | Qwen3.5-0.8B（non-thinking） | 0.75B | 36 | 37 | 54 | 15.8% | 11/31 | 8.8 分 |
+| Qwen3-1.7B（non-thinking，補測） | 名稱 1.7B（實際 2.03B） | 56 | 61 | 72 | 41.9% | 16/31 | 2.9 分 |
+
+  （分數皆為 /131。）
+- **Maincoder-1B** 的自帶程式碼在 transformers 4.47 缺少模組，在 5.17 有 RoPE、權重綁定與 mask 介面多處不相容，未納入。V16（E24）在 dev＋保留題 51 題上的凍結投票為 33/51，同一表中 Qwen2.5-Coder-1.5B 為 28/51，可作參考。
+- **結論**：通用模型 Qwen3.5 遠不如同尺寸的程式模型。Yi-Coder、OpenCoder、DeepSeek 三者接近，彼此差距 2–3 題，在雜訊範圍內；Qwen2.5-Coder-1.5B 投票較低。
+
+## E30：RLVR（GRPO + LoRA，以 assert 為獎勵）
+
+- **依據**：[Improving SLMs for Code Generation with RL from Verification Feedback](https://arxiv.org/pdf/2605.30478)（Qwen3-0.6B／Llama3.2-1B + LoRA 在 MBPP 上用 RLVR，pass@1 最多 +13 個百分點）；GRPO（Shao et al. 2024）。
+- **設定**：腳本 [outputs-22/grpo22.py](outputs-22/grpo22.py)，自行實作（`.venv`：transformers 4.47、peft 0.14，沒有用 trl）。
+  - 訓練題：train 中扣掉 3 個範例與 V7 起使用的 20 題保留題後的 80 題，每步 4 題、每題取 8 個樣本（T=1.0），最長 384 tokens。
+  - 獎勵：在沙箱逐條執行該題的 assert，r = 0.5 × 通過比例 + 0.5 × 全部通過。組內標準化成 advantage，所有樣本獎勵相同的組不更新。
+  - 每批只做一次梯度更新（on-policy，不需要 importance ratio），token 平均的 loss，不加 KL，梯度裁剪 1.0。
+  - LoRA r=16、α=32，套在所有 attention 與 MLP 投影層，LoRA 權重為 fp32；AdamW lr 2e-5，8 epochs（160 步）。
+  - 評估（不參與訓練）：dev 31 題與保留題 20 題，每題 1 greedy + 8 取樣後投票，每 2 epochs 一次並存 adapter。
+- **規則**：訓練的模型含 LoRA 共 1,562,179,072 參數（< 2B），只用作業提供的 train 題與其 assert，沒有外部資料。
+
+### Qwen2.5-Coder-1.5B（tmux `hw4-e30`，09:03–09:38，35.2 分鐘）
+
+| Epoch | 訓練獎勵 | Dev greedy | Dev 投票 | Dev 覆蓋 | Dev pass@1 | 保留題 greedy | 保留題投票 | 保留題覆蓋 | 保留題 pass@1 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | – | 16 | 16 | 18 | 31.9% | 7 | 9 | 12 | 23.3% |
+| 2 | 0.35 | 18 | **22** | 24 | 43.0% | 7 | **10** | **14** | 30.6% |
+| 4 | 0.53 | 19 | **22** | **25** | 54.5% | 7 | **10** | 13 | 35.0% |
+| 6 | 0.63 | 18 | 19 | 23 | 59.1% | 7 | **10** | 13 | 38.3% |
+| 8 | 0.73 | **20** | 21 | 22 | **62.7%** | 7 | 9 | 10 | **41.1%** |
+
+- **單一答案品質大幅提升**：沒有訓練過的 dev 與保留題，pass@1 分別從 31.9% → 62.7%、23.3% → 41.1%，而且一路上升。dev pass@1 62.7% 已與 Coder-7B（61.6%）相當。這是所有微調實驗（E03–E05、E10、E24）中第一次明顯進步；SFT 類方法都是持平或下降。
+- **多樣性在 epoch 4 之後下降**：候選覆蓋在保留題從 14 降到 10、在 dev 從 25 降到 22，投票也隨之下降。這是 RLVR 常見的現象：pass@1 上升但 pass@k 下降，模型的答案越來越集中。
+- **選擇**：要拿來投票時用 epoch 2–4 的 adapter；只看單一答案時用 epoch 8。epoch 0 的 dev 投票（16/31）比 E29 的同一模型（19/31）低，差異來自取樣雜訊，所以投票的 +6 題要保守看待，pass@1（9 個候選的平均）較穩定。
+### Yi-Coder-1.5B 與 OpenCoder-1.5B（同一設定，10:04–10:54，各約 47 分鐘）
+
+| 模型 | Epoch | Dev 投票 | Dev 覆蓋 | Dev pass@1 | 保留題投票 | 保留題覆蓋 | 保留題 pass@1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Yi-Coder | 0 | 22 | 23 | 52.0% | 11 | 14 | 46.1% |
+| Yi-Coder | 4 | 20 | 24 | 60.2% | **12** | 15 | 49.4% |
+| Yi-Coder | 8 | 21 | 24 | **63.1%** | 11 | **16** | **50.6%** |
+| OpenCoder | 0 | 20 | 24 | 54.1% | 11 | 12 | 44.4% |
+| OpenCoder | 4 | 21 | 23 | 57.0% | 11 | 15 | **51.7%** |
+| OpenCoder | 8 | 20 | 22 | 55.2% | 10 | 13 | 51.1% |
+
+- 起點較強的兩個模型，RLVR 的增幅較小。Yi-Coder 的 pass@1 在 dev +11、保留題 +4.5 個百分點，而且覆蓋沒有下降（保留題 14 → 16）；OpenCoder 在 dev +1、保留題 +7 個百分點。
+- 兩者的投票分數都持平（±1–2 題，雜訊範圍內）。訓練後的 Yi-Coder 與 Qwen 的 dev pass@1 相近（63.1% vs 62.7%），但 Yi-Coder 保留題 pass@1 高很多（50.6% vs 41.1%）、覆蓋也較好（16 vs 10）。
+- **目前最好的小模型是 RLVR 後的 Yi-Coder-1.5B（epoch 8）**。
+
+- **後續**：用 pass@k／unlikeliness 獎勵處理 Qwen 的多樣性下降（E31）。若要用於 V3 投票，應只作第三個投票者或決勝者，避免重蹈 V2 的覆轍。
+
+## E31：RLVR 改用 pass@k／unlikeliness 獎勵
+
+- **目的**：E30 中 Qwen 的候選多樣性在 epoch 4 之後下降（保留題覆蓋 14 → 10）。測試兩篇針對此問題的方法，其餘設定與 E30 完全相同（同底模、同種子，epoch 0 結果一致）。
+  - **pass@k**（[Chen et al. 2025](https://arxiv.org/abs/2508.10751)）：以全部 assert 通過為答對，k=4，用論文的解析式計算 advantage；8 個樣本中答對 ≥ 5 個的題目沒有梯度。
+  - **unlikeliness**（[He, Fried & Welleck, EMNLP 2025](https://arxiv.org/abs/2506.02355)）：同一題答對的樣本中，依目前模型的序列機率排序，最可能的獎勵 ×(1−0.25)，最不可能的 ×1，再做標準 GRPO。
+- 腳本 [outputs-22/grpo22.py](outputs-22/grpo22.py) 的 `--objective`；tmux `hw4-e31`，10:57–11:59（pass@k 42.9 分、unlikeliness 60.2 分）。
+
+| 方法 | Epoch | Dev 投票 | Dev 覆蓋 | Dev pass@1 | 保留題投票 | 保留題覆蓋 | 保留題 pass@1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 起點 | 0 | 16 | 18 | 31.9% | 9 | 12 | 23.3% |
+| E30 GRPO | 8 | 21 | 22 | **62.7%** | 9 | 10 | **41.1%** |
+| pass@k | 8 | 21 | 24 | 48.4% | 9 | 12 | 31.1% |
+| unlikeliness | 6 | **22** | **25** | 53.8% | **10** | 12 | 30.6% |
+| unlikeliness | 8 | **22** | **25** | 52.7% | **10** | **15** | 37.2% |
+
+- **unlikeliness 有效地保住多樣性**：epoch 8 的覆蓋在 dev 為 25（E30 為 22）、保留題為 15（E30 為 10，起點 12），是三種方法中唯一讓保留題覆蓋高於起點的。代價是 pass@1 較低（dev 52.7% vs 62.7%）。
+- **pass@k 學得慢**：多數步驟只有 1–2 組有梯度，pass@1 增幅最小；覆蓋維持在起點，沒有下降。
+- 投票分數三種方法都在雜訊範圍內（±1–2 題）。
+- 與 E30 的 Yi-Coder 相比（epoch 8：保留題覆蓋 16、pass@1 50.6%），在 Qwen 上修改獎勵仍不如直接換成較強的底模。
+
+## E32：最佳小模型純推論（Yi-Coder-1.5B-Chat）
+
+- **依據**：E29 中 Yi-Coder-1.5B-Chat 在 131 題上投票最高（81/131）；補測的 Qwen3-1.7B 只有 61/131。依使用者要求，**不做任何微調、不套 adapter**。
+- **設定**：V3 的 prompt 與 3 個範例，每題 1 greedy + 8 取樣（T=1.0），沙箱執行後投票。腳本 [outputs-23/infer23.py](outputs-23/infer23.py)，tmux `hw4-e32`，11:52–12:21（生成 27.8 分鐘）。
+- **結果**：Dev greedy 20/31 → 投票 **22/31**（覆蓋 23/31）；Test 執行失敗 4/600，**與 V3 輸出相同 416/600**。提交檔 [submission-23_yi-coder-1.5b.csv](outputs-23/submission-23_yi-coder-1.5b.csv)。
+- Public LB 待填。預期明顯低於 V3（0.85），作為「單一小模型純推論」的基準。
+
+## E33：LoRA SFT（參考解 vs 自產正確解）
+
+- **底模**：Yi-Coder-1.5B-Chat（E29 最佳）。腳本 [outputs-24/sft24.py](outputs-24/sft24.py)，tmux `hw4-e33-ref`／`hw4-e33-rft`，12:56–13:06（各約 8 分鐘）。
+- **兩組資料**（都只用 80 題訓練題，排除 3 個範例與 20 題保留題）：
+  - **ref**：80 份官方參考解，與作業投影片的範例做法相同。
+  - **rft**（rejection-sampling 微調，STaR／[ReST-EM](https://arxiv.org/abs/2312.06585)）：80 份參考解，加上 E29 中 Yi-Coder 自己在這些題目上產生、通過 assert 的不重複答案（每題最多 4 份），共 176 份，合計 256 筆。
+- **訓練**：LoRA r=16、α=32、dropout 0.05，套在所有 attention 與 MLP 投影層；lr 1e-4（10 步 warmup 後線性下降），batch 8，3 epochs；prompt 與 V3 相同，只對答案部分算 loss。含 LoRA 1,491,486,720 參數（名稱 1.5B）。
+- **評估**：dev 31 題與保留題 20 題，每題 1 greedy + 8 取樣（T=1.0）後投票，每個 epoch 一次。
+
+| 組 | Epoch | 訓練 loss | Dev 投票 | Dev 覆蓋 | Dev pass@1 | 保留題投票 | 保留題覆蓋 | 保留題 pass@1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 起點 | 0 | – | 22 | 23 | 52.0% | 11 | 14 | 46.1% |
+| ref | 1 | 0.402 | 21 | 24 | 48.8% | 12 | 15 | 47.2% |
+| ref | 2 | 0.313 | 21 | 24 | 38.0% | 11 | **17** | 40.0% |
+| ref | 3 | 0.261 | 16 | 21 | 34.1% | 11 | 14 | 37.8% |
+| rft | 1 | 0.220 | 20 | 24 | 49.8% | **13** | 16 | 46.7% |
+| rft | 2 | 0.168 | **23** | **25** | 52.3% | **13** | **17** | 45.6% |
+| rft | 3 | 0.142 | 20 | 22 | 51.6% | **13** | 16 | 47.2% |
+
+- **只用參考解會傷害模型**：pass@1 一路下降（dev 52.0% → 34.1%、保留題 46.1% → 37.8%），與 E03、E24 在其他底模上的結果一致。可能原因是參考解的寫法與模型自己的風格不同，而且只有 80 筆。
+- **自產正確解（RFT）沒有這個問題**：pass@1 大致維持，覆蓋與投票上升。epoch 2 跨兩組題目的投票為 **36/51**（起點 33/51），是所有小模型設定中最高的；RLVR 後的 Yi-Coder（E30 epoch 8）為 32/51。+3 題在 51 題上仍接近雜訊範圍。
+- **RLVR 與 RFT 的取捨**：RLVR 提高單一答案的正確率（dev pass@1 63.1%），RFT 保留多樣性、提高投票與覆蓋。本系統以投票為主，RFT 較適合。
+- 報告 Q2 可用：ICL（3 個範例，起點）vs SFT（參考解，下降）vs RFT（持平或略升）vs RLVR（pass@1 上升、投票持平）。
+
+## E34：公開的 ≤10B 程式微調模型（Seed-Coder-8B、AceCoder-7B）
+
+- **模型**（只做推論，名稱 ≤10B）：
+  - [ByteDance-Seed/Seed-Coder-8B-Instruct](https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct)：Llama 架構，8,250,462,208 參數。
+  - [TIGER-Lab/AceCoder-Qwen2.5-Coder-7B-Ins-Rule](https://huggingface.co/TIGER-Lab/AceCoder-Qwen2.5-Coder-7B-Ins-Rule)：Qwen2.5-Coder-7B-Instruct 用 AceCode-87K 測資做 RL。
+- **下載**：伺服器的單一連線約 10 MB 後就會卡住，`hf download`、Xet、鏡像站都一樣。改用自寫的平行分段下載器 [tools/pdl.py](tools/pdl.py)：每 2 MB 一段，每段開新連線，128 段同時下載，最後用 Hub 公布的 SHA-256 驗證。實際速度 6–20 MB/s，Seed-Coder 15.4 GB 約 25 分鐘。模型放在 `/workspace/hf_cache/models/`。
+- **Benchmark**：與 E29 相同的 131 題（dev 31 + 100 題非範例訓練題），V3 prompt 與 3 個範例，1 greedy + 8 取樣（T=1.0），執行投票。腳本 [outputs-21/bench21.py](outputs-21/bench21.py)，`run_seed.sh`／`run_ace.sh`，GPU 1。
+- **Seed-Coder-8B 結果**（14:17–14:28，生成 9.5 分鐘）：greedy 100/131、投票 **102/131**、覆蓋 115/131、pass@1 67.3%；dev 投票 **25/31**（V3 兩模型合併為 24/31）。是目前單一模型最高。
+- **離線投票模擬**（[outputs-25/vote25.py](outputs-25/vote25.py)，只用已存的候選，131 題）：V3 的 Coder-7B／Qwen3.5-9B 候選取自 `outputs-3`（dev）與 `outputs-7`（fit 80 + holdout 20），prompt 與範例相同。
+
+| 組合（greedy 先後順序） | Dev /31 | Train /100 | 全部 /131 | 覆蓋 | 相對 V3 |
+|---|---:|---:|---:|---:|---|
+| V3：Coder-7B + Qwen3.5-9B | 24 | 74 | 98 | 112 | – |
+| Seed-Coder 單獨 | 25 | 77 | 102 | 115 | +11 −7 |
+| Seed-Coder + Qwen3.5-9B（取代 7B） | 24 | **81** | **105** | 115 | +10 −3 |
+| **Coder-7B + Seed-Coder（取代 9B）** | **25** | 80 | **105** | **117** | **+9 −2** |
+| Coder-7B + Qwen3.5-9B + Seed-Coder | 24 | 79 | 103 | 117 | +7 −2 |
+| Seed-Coder + Coder-7B + Qwen3.5-9B | 25 | 80 | 105 | 117 | +9 −2 |
+| **Seed-Coder + Coder-7B（Seed greedy 先）** | **26** | **82** | **108** | 117 | **+12 −2** |
+| AceCoder-7B 單獨 | 22 | 71 | 93 | 112 | +4 −9 |
+| AceCoder + Qwen3.5-9B（取代 7B） | 23 | 75 | 98 | 113 | +4 −4 |
+| Seed-Coder + AceCoder | 24 | 77 | 101 | 117 | +6 −3 |
+| Seed + Coder-7B + VerlTool-1.5B（E35） | 25 | 78 | 103 | 119 | +10 −5 |
+| Seed + Coder-7B + Yi-Coder-1.5B | 25 | 76 | 101 | 117 | +7 −4 |
+| （對照）Coder-7B + Yi-Coder-1.5B | 23 | 71 | 94 | 112 | +4 −8 |
+
+- **AceCoder-7B 結果**（14:41–14:48，生成 6.3 分鐘）：greedy 88/131、投票 93/131、覆蓋 112/131、pass@1 63.8%；dev 投票 22/31。比 Seed-Coder 差，任何組合都沒有超過 V3。
+- **結論**：Seed-Coder-8B 取代 Qwen3.5-9B 最好；Seed-Coder 的答案放前面（V3 規則會這樣排，因為它的 dev greedy 較高）時 131 題 98 → **108**（dev 24 → 26）。再加第三個較弱的模型只會拉低。做成 Version 21（E36）。
+
+## E35：公開的 1.5B 程式微調模型（VerlTool AceCoder-GRPO、dmaheshwar22 SFT）
+
+- **模型**（都以 Qwen2.5-Coder-1.5B-Instruct 為底，只做推論）：
+  - [VerlTool/acecoder-…-qwen2.5-coder-1.5b-instruct-grpo-69k-…-280-step](https://huggingface.co/VerlTool/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step)：用 AceCode-87K 測資做 GRPO（與 AceCoder-7B 同一套資料）。下載時排除 467 MB 的 `step_records.zip`。
+  - [dmaheshwar22/qwen-1.5b-coder-sft-v1](https://huggingface.co/dmaheshwar22/qwen-1.5b-coder-sft-v1)：LoRA（r16、α32、只有 attention），用 MBPP-train 自產正確解做 rejection-sampling SFT。用 [tools/merge_lora.py](tools/merge_lora.py) 手動合併（W += α/r·BA），避開 peft 版本不合。
+- **Benchmark**：與 E29 同一套 131 題（`run_small2*.sh`、`run_vgrpo.sh`，GPU 0／1 平行）。
+
+| 模型 | Greedy | 投票 /131 | 覆蓋 | pass@1 | Dev 投票 |
+|---|---:|---:|---:|---:|---:|
+| 原始 Qwen2.5-Coder-1.5B（E29） | 72 | 74 | 96 | 38.6% | 19 |
+| dmaheshwar22 SFT v1 | 69 | 74 | 96 | 37.9% | 18 |
+| Yi-Coder-1.5B（E29 最佳） | 74 | 81 | 102 | 46.7% | 22 |
+| **VerlTool AceCoder-GRPO-1.5B** | **79** | **92** | **106** | **59.8%** | **23** |
+
+- **結論**：大規模 RL（AceCode-87K）的 1.5B 模型比原始模型多 18 題，是目前最好的 ≤2B 模型；與我們 E30 只用 80 題做的 RLVR 相比，差別在資料量。小規模 SFT 沒有效果。但加到 Seed-Coder + Coder-7B 當第三票仍會變差（108 → 103）。
+
+## E36：Version 21（Coder-7B + Seed-Coder-8B）
+
+- **檔案**：[NLP_HW4_NTHU_115065538-21.ipynb](NLP_HW4_NTHU_115065538-21.ipynb)，由 [outputs-v21/make_v21.py](outputs-v21/make_v21.py) 從 V3 notebook 產生；結果在 `outputs-v21/`。
+- **設定**：與 V3 相同（system prompt、3 個範例、每個模型 1 greedy + 8 取樣、執行投票、依 dev greedy 決定平手順序），只把 Qwen3.5-9B 換成 Seed-Coder-8B-Instruct；Seed-Coder 取樣 T=1.0、關閉 top-p／top-k（與 7B 相同，也是 E34 比較用的設定）。
+- **規則**：2 個模型，都只做推論；Seed-Coder 8,250,462,208 參數（名稱 8B）。
+- **T4 fp16 檢查**（[outputs-v21/fp16_check.py](outputs-v21/fp16_check.py)）：Seed-Coder 用 fp16 跑 dev greedy 25/31，與 bf16 相同；25/31 題文字完全相同，沒有格式錯誤。
+- **執行**：本機兩張 GPU，tmux `hw4-v21`，15:36–17:00（共 1.39 小時：7B 32.2 分鐘，Seed-Coder 49.7 分鐘）。本機用 `HF_HUB_OFFLINE=1`，Seed-Coder 權重從 E34 的下載資料夾以 symlink 放進 HF cache。
+- **結果**：
+  - Dev：7B greedy 21 → 投票 23；Seed-Coder greedy 25 → 投票 25；合併（順序 Seed-Coder、7B）**25/31**（V3 24/31）。離線模擬為 26/31，差 1 題是取樣隨機性。
+  - Test：執行失敗 2/600（與 V3 相同）；投票改變第一個 greedy 答案 70/600；與 V1（只有 7B）不同 53/600；**與 V3 不同 57/600**。
+  - 提交檔 [outputs-v21/submission-21.csv](outputs-v21/submission-21.csv)。Public LB 待填。
+- **注意**：V11 的經驗是改動 V3 的答案容易降分；這次是換掉整個第二模型，131 題的離線證據（+10 題）比 V11 強很多。
+
+## E37：Seed-Coder 的其他搭檔與取樣變化（排程中）
+
+- **搭檔候選**（取代 Coder-7B，名稱 ≤10B）：Yi-Coder-9B-Chat、OpenCoder-8B-Instruct、Qwen3-8B（non-thinking）、NextCoder-7B。下載 [tools/dl_queue2.sh](tools/dl_queue2.sh)，benchmark [outputs-21/run_e36.sh](outputs-21/run_e36.sh)（GPU 0／1 各一條佇列）。
+- **Seed-Coder 取樣變化**：T=0.7 + top-p 0.95；T=1.2；不用 system prompt；第二組取樣 seed（與第一組合併 = 每題 16 個樣本）。`bench21.py` 新增 `--sample-seed`（只改取樣 seed，範例不變）。
+- 全部完成後自動重跑 [outputs-25/vote25.py](outputs-25/vote25.py)，結果寫入 `outputs-25/vote25-e36.log`。結果待填。
 
 ---
 

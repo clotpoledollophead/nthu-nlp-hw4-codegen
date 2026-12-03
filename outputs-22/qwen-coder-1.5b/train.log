@@ -1,0 +1,48 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+train 80 tasks, eval dev 31, holdout 20
+Qwen/Qwen2.5-Coder-1.5B-Instruct: 1,562,179,072 parameters, 18,464,768 trainable (LoRA r=16)
+/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/home/S115065538/nthu-nlp-hw4-codegen/.venv/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+EVAL epoch 0: dev: greedy 16/31 vote 16/31 cover 18/31 p@1 31.9% | holdout: greedy 7/20 vote 9/20 cover 12/20 p@1 23.3%
+`use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+step 0 ep 1 {'step': 0, 'epoch': 1, 'reward': 0.4688, 'groups_with_signal': 4, 'n_groups': 4, 'loss': -0.09391, 'grad_norm': 0.2565, 'tokens': 1658} 0.2 min
+step 5 ep 1 {'step': 5, 'epoch': 1, 'reward': 0.0625, 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.25184, 'grad_norm': 0.3517, 'tokens': 744} 1.6 min
+step 10 ep 1 {'step': 10, 'epoch': 1, 'reward': 0.3021, 'groups_with_signal': 2, 'n_groups': 4, 'loss': 0.26153, 'grad_norm': 0.5384, 'tokens': 807} 2.6 min
+step 15 ep 1 {'step': 15, 'epoch': 1, 'reward': 0.1055, 'groups_with_signal': 4, 'n_groups': 4, 'loss': -0.22094, 'grad_norm': 0.2653, 'tokens': 2207} 4.1 min
+step 20 ep 2 {'step': 20, 'epoch': 2, 'reward': 0.5156, 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.03967, 'grad_norm': 0.405, 'tokens': 985} 4.9 min
+step 25 ep 2 {'step': 25, 'epoch': 2, 'reward': 0.375, 'groups_with_signal': 4, 'n_groups': 4, 'loss': 0.01604, 'grad_norm': 0.3284, 'tokens': 2136} 6.0 min
+step 30 ep 2 {'step': 30, 'epoch': 2, 'reward': 0.1667, 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.02681, 'grad_norm': 0.5171, 'tokens': 587} 6.9 min
+step 35 ep 2 {'step': 35, 'epoch': 2, 'reward': 0.6406, 'groups_with_signal': 4, 'n_groups': 4, 'loss': -0.04445, 'grad_norm': 0.4802, 'tokens': 1175} 7.9 min
+EVAL epoch 2: dev: greedy 18/31 vote 22/31 cover 24/31 p@1 43.0% | holdout: greedy 7/20 vote 10/20 cover 14/20 p@1 30.6%
+step 40 ep 3 {'step': 40, 'epoch': 3, 'reward': 0.3437, 'groups_with_signal': 4, 'n_groups': 4, 'loss': -0.26019, 'grad_norm': 0.3797, 'tokens': 1536} 10.4 min
+step 45 ep 3 {'step': 45, 'epoch': 3, 'reward': 0.5807, 'groups_with_signal': 4, 'n_groups': 4, 'loss': 0.43602, 'grad_norm': 0.5658, 'tokens': 1162} 11.5 min
+step 50 ep 3 {'step': 50, 'epoch': 3, 'reward': 0.4635, 'groups_with_signal': 4, 'n_groups': 4, 'loss': -0.11349, 'grad_norm': 0.192, 'tokens': 3435} 12.9 min
+step 55 ep 3 {'step': 55, 'epoch': 3, 'reward': 0.4479, 'groups_with_signal': 4, 'n_groups': 4, 'loss': -0.09199, 'grad_norm': 0.305, 'tokens': 2801} 13.9 min
+step 60 ep 4 {'step': 60, 'epoch': 4, 'reward': 0.4792, 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.03666, 'grad_norm': 0.3803, 'tokens': 1459} 14.6 min
+step 65 ep 4 {'step': 65, 'epoch': 4, 'reward': 0.651, 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.03353, 'grad_norm': 0.5978, 'tokens': 900} 15.6 min
+step 70 ep 4 {'step': 70, 'epoch': 4, 'reward': 0.4375, 'groups_with_signal': 4, 'n_groups': 4, 'loss': -0.01908, 'grad_norm': 0.3302, 'tokens': 1961} 16.7 min
+step 75 ep 4 {'step': 75, 'epoch': 4, 'reward': 0.3854, 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.01161, 'grad_norm': 0.4505, 'tokens': 1614} 17.7 min
+EVAL epoch 4: dev: greedy 19/31 vote 22/31 cover 25/31 p@1 54.5% | holdout: greedy 7/20 vote 10/20 cover 13/20 p@1 35.0%
+step 80 ep 5 {'step': 80, 'epoch': 5, 'reward': 0.4922, 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.03409, 'grad_norm': 0.4184, 'tokens': 1400} 20.5 min
+step 85 ep 5 {'step': 85, 'epoch': 5, 'reward': 0.5312, 'groups_with_signal': 1, 'n_groups': 4, 'loss': 0.05776, 'grad_norm': 1.5264, 'tokens': 260} 21.4 min
+step 90 ep 5 {'step': 90, 'epoch': 5, 'reward': 0.5313, 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.23884, 'grad_norm': 0.8365, 'tokens': 708} 22.2 min
+step 95 ep 5 {'step': 95, 'epoch': 5, 'reward': 0.4375, 'groups_with_signal': 1, 'n_groups': 4, 'loss': 0.00658, 'grad_norm': 0.949, 'tokens': 345} 23.2 min
+step 100 ep 6 {'step': 100, 'epoch': 6, 'reward': 0.4271, 'groups_with_signal': 2, 'n_groups': 4, 'loss': 0.08334, 'grad_norm': 0.8353, 'tokens': 632} 24.2 min
+step 105 ep 6 {'step': 105, 'epoch': 6, 'reward': 0.7188, 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.11207, 'grad_norm': 1.3001, 'tokens': 251} 25.2 min
+step 110 ep 6 {'step': 110, 'epoch': 6, 'reward': 0.5573, 'groups_with_signal': 1, 'n_groups': 4, 'loss': 0.01486, 'grad_norm': 1.1481, 'tokens': 313} 26.2 min
+step 115 ep 6 {'step': 115, 'epoch': 6, 'reward': 0.6914, 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.30845, 'grad_norm': 0.643, 'tokens': 1326} 27.0 min
+EVAL epoch 6: dev: greedy 18/31 vote 19/31 cover 23/31 p@1 59.1% | holdout: greedy 7/20 vote 10/20 cover 13/20 p@1 38.3%
+step 120 ep 7 {'step': 120, 'epoch': 7, 'reward': 0.4688, 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.08049, 'grad_norm': 2.283, 'tokens': 199} 29.1 min
+step 125 ep 7 {'step': 125, 'epoch': 7, 'reward': 0.3672, 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.10356, 'grad_norm': 0.8039, 'tokens': 1019} 29.9 min
+step 130 ep 7 {'step': 130, 'epoch': 7, 'reward': 0.7708, 'groups_with_signal': 1, 'n_groups': 4, 'loss': 0.04105, 'grad_norm': 1.0888, 'tokens': 627} 30.6 min
+step 135 ep 7 {'step': 135, 'epoch': 7, 'reward': 0.7292, 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.06211, 'grad_norm': 0.5978, 'tokens': 1425} 31.3 min
+step 140 ep 8 {'step': 140, 'epoch': 8, 'reward': 0.7461, 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.04936, 'grad_norm': 0.5348, 'tokens': 1035} 31.8 min
+step 145 ep 8 {'step': 145, 'epoch': 8, 'reward': 0.9062, 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.05352, 'grad_norm': 0.5971, 'tokens': 1846} 32.8 min
+step 150 ep 8 {'step': 150, 'epoch': 8, 'reward': 0.776, 'groups_with_signal': 1, 'n_groups': 4, 'loss': 0.05388, 'grad_norm': 1.0483, 'tokens': 937} 33.3 min
+step 155 ep 8 {'step': 155, 'epoch': 8, 'reward': 0.5417, 'groups_with_signal': 0, 'n_groups': 4, 'loss': 1e-05, 'grad_norm': 0.0006, 'tokens': 262} 33.8 min
+EVAL epoch 8: dev: greedy 20/31 vote 21/31 cover 22/31 p@1 62.7% | holdout: greedy 7/20 vote 9/20 cover 10/20 p@1 41.1%
+done in 35.2 min

@@ -1,0 +1,5 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 17679.54it/s]
+nominal size 8.0B, counted 8,190,735,360 parameters
+qwen3-8b: /workspace/hf_cache/models/Qwen3-8B 8,190,735,360 params, eos [151645, 151643]
+qwen3-8b: greedy 75/131 vote 78/131 coverage 86/131 pass@1 57.4% | dev vote 18/31 | 7.5 min

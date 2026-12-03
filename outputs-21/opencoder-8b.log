@@ -1,0 +1,7 @@
+<unknown>:36: SyntaxWarning: invalid escape sequence '\p'
+/workspace/hf_cache/modules/transformers_modules/OpenCoder_hyphen_8B_hyphen_Instruct/f9057f6812fbc119/tokenization_inflm.py:36: SyntaxWarning: invalid escape sequence '\p'
+  PATTERN = Regex("(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}{1,3}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+\s+(\S)+")
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 171/291 [00:00<00:00, 1702.25it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2367.10it/s]
+nominal size 8.0B, counted 7,771,262,976 parameters
+opencoder-8b: /workspace/hf_cache/models/OpenCoder-8B-Instruct 7,771,262,976 params, eos [96539, 96506]

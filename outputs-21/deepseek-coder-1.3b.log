@@ -1,0 +1,4 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 3718.16it/s]
+deepseek-coder-1.3b: deepseek-ai/deepseek-coder-1.3b-instruct 1,346,471,936 params, eos [32021]
+deepseek-coder-1.3b: greedy 68/131 vote 78/131 coverage 98/131 pass@1 43.4% | dev vote 18/31 | 9.2 min
