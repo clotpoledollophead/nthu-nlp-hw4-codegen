@@ -1,0 +1,12 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 19253.28it/s]
+Loading weights: 100%|██████████| 291/291 [00:00<00:00, 13661.31it/s]
+judge seed direct: 396 prompts, 0.8 min
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 19928.93it/s]
+judge c7 direct: 396 prompts, 0.7 min
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 15892.31it/s]
+judge seed cot: 396 prompts, 11.1 min
+judge c7 cot: 396 prompts, 15.4 min

@@ -1,0 +1,546 @@
+{
+ "c7_cot mu=0.5": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": []
+ },
+ "c7_cot mu=1": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": []
+ },
+ "c7_cot mu=2": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": []
+ },
+ "c7_cot mu=3": {
+  "train": 79,
+  "dev": 25,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/747",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot mu=5": {
+  "train": 79,
+  "dev": 25,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/747",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot mu=10": {
+  "train": 77,
+  "dev": 23,
+  "gain": [
+   "MBPP/631",
+   "MBPP/756",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/596",
+   "MBPP/597",
+   "MBPP/608",
+   "MBPP/644",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/735",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/809"
+  ]
+ },
+ "c7_direct mu=0.5": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": []
+ },
+ "c7_direct mu=1": {
+  "train": 83,
+  "dev": 25,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/581"
+  ]
+ },
+ "c7_direct mu=2": {
+  "train": 83,
+  "dev": 25,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/581"
+  ]
+ },
+ "c7_direct mu=3": {
+  "train": 81,
+  "dev": 25,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_direct mu=5": {
+  "train": 82,
+  "dev": 24,
+  "gain": [
+   "MBPP/756",
+   "MBPP/769",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/581",
+   "MBPP/747",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_direct mu=10": {
+  "train": 81,
+  "dev": 23,
+  "gain": [
+   "MBPP/756",
+   "MBPP/769",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/721",
+   "MBPP/747",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "seed_cot mu=0.5": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "seed_cot mu=1": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "seed_cot mu=2": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "seed_cot mu=3": {
+  "train": 81,
+  "dev": 25,
+  "gain": [
+   "MBPP/622"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/747",
+   "MBPP/809"
+  ]
+ },
+ "seed_cot mu=5": {
+  "train": 82,
+  "dev": 24,
+  "gain": [
+   "MBPP/622",
+   "MBPP/753"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/747",
+   "MBPP/809"
+  ]
+ },
+ "seed_cot mu=10": {
+  "train": 79,
+  "dev": 23,
+  "gain": [
+   "MBPP/622",
+   "MBPP/753",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/597",
+   "MBPP/721",
+   "MBPP/731",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/783",
+   "MBPP/809"
+  ]
+ },
+ "seed_direct mu=0.5": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "seed_direct mu=1": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "seed_direct mu=2": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "seed_direct mu=3": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "seed_direct mu=5": {
+  "train": 80,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/624",
+   "MBPP/809"
+  ]
+ },
+ "seed_direct mu=10": {
+  "train": 79,
+  "dev": 24,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/624",
+   "MBPP/747",
+   "MBPP/752",
+   "MBPP/777",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot+c7_direct+seed_cot+seed_direct mu=0.5": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": []
+ },
+ "c7_cot+c7_direct+seed_cot+seed_direct mu=1": {
+  "train": 81,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/747",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot+c7_direct+seed_cot+seed_direct mu=2": {
+  "train": 79,
+  "dev": 24,
+  "gain": [
+   "MBPP/756",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/747",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot+c7_direct+seed_cot+seed_direct mu=3": {
+  "train": 78,
+  "dev": 22,
+  "gain": [
+   "MBPP/753",
+   "MBPP/756",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/597",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/783",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot+c7_direct+seed_cot+seed_direct mu=5": {
+  "train": 77,
+  "dev": 22,
+  "gain": [
+   "MBPP/753",
+   "MBPP/756",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/597",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/752",
+   "MBPP/783",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot+c7_direct+seed_cot+seed_direct mu=10": {
+  "train": 76,
+  "dev": 22,
+  "gain": [
+   "MBPP/631",
+   "MBPP/753",
+   "MBPP/756",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/597",
+   "MBPP/644",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/752",
+   "MBPP/781",
+   "MBPP/783",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_direct+seed_direct mu=0.5": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": []
+ },
+ "c7_direct+seed_direct mu=1": {
+  "train": 83,
+  "dev": 25,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/581"
+  ]
+ },
+ "c7_direct+seed_direct mu=2": {
+  "train": 81,
+  "dev": 25,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_direct+seed_direct mu=3": {
+  "train": 80,
+  "dev": 25,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/747",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_direct+seed_direct mu=5": {
+  "train": 81,
+  "dev": 24,
+  "gain": [
+   "MBPP/622",
+   "MBPP/756",
+   "MBPP/769",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/624",
+   "MBPP/721",
+   "MBPP/747",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_direct+seed_direct mu=10": {
+  "train": 79,
+  "dev": 23,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753",
+   "MBPP/756",
+   "MBPP/769",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/581",
+   "MBPP/596",
+   "MBPP/597",
+   "MBPP/624",
+   "MBPP/721",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/752",
+   "MBPP/777",
+   "MBPP/781",
+   "MBPP/788",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot+seed_cot mu=0.5": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": []
+ },
+ "c7_cot+seed_cot mu=1": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": []
+ },
+ "c7_cot+seed_cot mu=2": {
+  "train": 80,
+  "dev": 26,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/721",
+   "MBPP/747",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot+seed_cot mu=3": {
+  "train": 79,
+  "dev": 24,
+  "gain": [
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/596",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/747",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot+seed_cot mu=5": {
+  "train": 79,
+  "dev": 23,
+  "gain": [
+   "MBPP/753",
+   "MBPP/756",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/596",
+   "MBPP/597",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/783",
+   "MBPP/809"
+  ]
+ },
+ "c7_cot+seed_cot mu=10": {
+  "train": 77,
+  "dev": 23,
+  "gain": [
+   "MBPP/753",
+   "MBPP/756",
+   "MBPP/780"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/596",
+   "MBPP/597",
+   "MBPP/644",
+   "MBPP/721",
+   "MBPP/734",
+   "MBPP/735",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/783",
+   "MBPP/809"
+  ]
+ }
+}

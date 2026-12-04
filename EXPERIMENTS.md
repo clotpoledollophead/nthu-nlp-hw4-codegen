@@ -48,10 +48,14 @@
 | E35 | 2026-12-03 | 公開 1.5B 程式微調模型 | VerlTool AceCoder-GRPO-1.5B、dmaheshwar22 SFT | VerlTool 投票 92/131（≤2B 最佳）；SFT 74/131 | — | 完成 |
 | E36 | 2026-12-03 | **Version 21**：Coder-7B + Seed-Coder-8B | Seed-Coder-8B + Coder-7B | Dev 24/31 → **25/31**；Test 與 V3 不同 57/600 | **0.8950**（最佳） | 完成 |
 | E37 | 2026-12-03 | Seed-Coder 的其他搭檔與取樣變化 | Yi-Coder-9B、OpenCoder-8B、Qwen3-8B、NextCoder-7B；Seed T/seed/prompt 變化 | 都沒有超過 V21 的 108/131；Seed T=0.7 + 7B 為 107 | — | 完成 |
-| E38 | 2026-12-03 | Version 22：V21 的 Seed-Coder 改 T=0.7、top-p 0.95 | Seed-Coder-8B + Coder-7B | Dev 25/31（同 V21）；Test 與 V21 不同 27/600；離線預估 107/131 | 待填 | 完成 |
+| E38 | 2026-12-03 | Version 22：V21 的 Seed-Coder 改 T=0.7、top-p 0.95 | Seed-Coder-8B + Coder-7B | Dev 25/31（同 V21）；Test 與 V21 不同 27/600；離線預估 107/131 | 0.8700 | 不採用（V21 0.8950） |
 | E39 | 2026-12-03 | GLM-4-9B 當 Seed-Coder 的搭檔 | GLM-4-9B-0414（T=1.0／T=0.7） | GLM 單獨 93/131；Seed + GLM 102/131（V21 108） | — | 完成 |
 | E40 | 2026-12-04 | Seed-Coder 的 hard prompt 搜尋 | 6 種 system prompt、5 種 few-shot 設定 | 沒有變體在 + Coder-7B 時超過原 prompt（訓練題 77/92） | — | 完成 |
-| E41 | 2026-12-04 | 其他主模型／搭檔候選；無 Seed 的備案 | DPO／MBPP Coder-7B、CodeQwen1.5、Granite 4.1、Gemma-4-E4B、Ministral-3、Seed-Coder-Reasoning；Yi-Coder-9B + Coder-7B | 備案 Yi-9B + 7B 103/131；其餘執行中 | — | 執行中 |
+| E41 | 2026-12-04 | 其他主模型／搭檔候選；無 Seed 的備案 | DPO／MBPP Coder-7B、CodeQwen1.5、Granite 4.1、Gemma-4-E4B、Ministral-3、Seed-Coder-Reasoning；Yi-Coder-9B + Coder-7B | 最佳搭檔 seed+MBPP-7B 106、最佳替代主模型 Yi-9B+7B 103，皆低於 V21 108；Reasoning 太慢 | — | 不採用 |
+| E42 | 2026-12-04 | V21 候選的重新排序：log-prob 與輸出預測 | Seed-Coder-8B + Coder-7B（不加模型） | log-prob 全部 ≤108；兩模型輸出預測 μ=2 為 111/131（train 85、dev 26），μ 1–5 皆 ≥109 | — | → V23 |
+| E43 | 2026-12-04 | V21 加第三個投票模型（全權重、0.5、0.25、只決勝） | Seed + 7B + 11 個候選之一 | 全權重 100–106；最佳 109（Granite 4.1 或 Yi-9B，0.25 權重） | — | 不採用 |
+| E44 | 2026-12-04 | 推論時協作：兩模型互相審查（交叉檢查） | Seed-Coder-8B + Coder-7B 當裁判 | 二選一正確率 64–75%；最佳 109/131（+1） | — | 不採用 |
+| E45 | 2026-12-04 | Version 23：V21 + 輸出預測投票（E42） | Seed-Coder-8B + Coder-7B（只推論） | Dev 25 → **26/31**；Test 與 V21 不同 32/600；本機 1.00 h | 待填 | 完成 |
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = version 3 的程式碼 + 報告（2026-12-01 整理）。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。如果之後的版本分數更高，要記得更新這個檔案和報告。
 
@@ -651,8 +655,9 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **檔案**：[NLP_HW4_NTHU_115065538-22.ipynb](NLP_HW4_NTHU_115065538-22.ipynb)，由 [outputs-v22/make_v22.py](outputs-v22/make_v22.py) 從 V21 產生；結果在 `outputs-v22/`。
 - **設定**：與 V21 完全相同，只把 Seed-Coder 的取樣改成 T=0.7、top-p 0.95（E37 中 Seed-Coder 單獨最好的設定）。
 - **執行**：本機 GPU 0（GPU 1 在跑 OpenCoder），tmux `hw4-v22`，22:05–23:21（共 1.26 小時：7B 31.6 分鐘，Seed-Coder 42.8 分鐘；T=0.7 的答案較短，比 V21 快 7 分鐘）。
-- **結果**：Dev 7B greedy 21 → 投票 23；Seed-Coder greedy 25 → 投票 25；合併 **25/31**（與 V21 相同）。Test 執行失敗 3/600（V21 為 2）；**與 V21 不同 27/600**，與 V3 不同 60/600。提交檔 [outputs-v22/submission-22.csv](outputs-v22/submission-22.csv)。Public LB 待填。
+- **結果**：Dev 7B greedy 21 → 投票 23；Seed-Coder greedy 25 → 投票 25；合併 **25/31**（與 V21 相同）。Test 執行失敗 3/600（V21 為 2）；**與 V21 不同 27/600**，與 V3 不同 60/600。提交檔 [outputs-v22/submission-22.csv](outputs-v22/submission-22.csv)。**Public LB 0.8700**（V21 0.8950，−0.025）。
 - **預期**：131 題離線模擬為 107（V21 108），dev 也持平，預期 LB 與 V21 差不多；只有 27 題不同，差距最多約 ±0.03 的範圍。
+- **結論**：LB 掉 0.025，符合離線模擬 V21 略好（108 vs 107）。Seed-Coder 單獨在 T=0.7 較好，但與 Coder-7B 合併時 T=1.0 的樣本較多樣、投票較有用。維持 V21。
 
 ## E39：GLM-4-9B 當 Seed-Coder 的搭檔
 
@@ -693,6 +698,103 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **結論**：部分 prompt 讓 Seed-Coder 單獨稍好（style +3、literal 與 1 例 +2），但與 Coder-7B 合併後都沒有超過原 prompt；差距 1–4 題，在雜訊範圍內。0 個範例明顯最差、5 個範例也沒有比 3 個好。V21 的 prompt 維持不變。
 - **備案（E41 一部分）**：不用 Seed-Coder 時，Yi-Coder-9B + Coder-7B 為 103/131（V21 108、V3 98）。
+
+---
+
+## E41：其他主模型／搭檔候選
+
+- **檔案**：outputs-21/bench21.py（新增 `--vlm`、`--generic-tokenizer`）；結果在 outputs-21/results-21_<tag>.json、raw-21_<tag>.jsonl；模擬 outputs-25/vote25.py → outputs-25/vote25-e41b.log
+- **設定**：與 V21 相同 prompt（3 個固定範例）、1 greedy + 8 samples（T=1.0），131 題 benchmark。候選：ranjanrajib DPO-Coder-7B、jahyungu Qwen2.5-Coder-7B_mbpp、CodeQwen1.5-7B-Chat、granite-4.1-8b、gemma-4-E4B-it、Ministral-3-8B-Instruct-2512、Seed-Coder-8B-Reasoning。每個都試「取代 Coder-7B（Seed 先）」與「取代 Seed-Coder」。
+- **規則**：都只做推論，名稱 ≤10B；換掉現有模型之一，總數仍 ≤3。
+- **執行**：本機 GPU 0/1，2026-12-03～12-04。
+- **修正**：CodeQwen1.5 在 transformers 5 被對到 Qwen2Tokenizer、解碼成 `<0x0A>`／`▁` 亂碼（第一次 0/131）→ 改用 `PreTrainedTokenizerFast` 讀 tokenizer.json。Ministral-3、Gemma-4 是多模態 checkpoint → 用 `AutoModelForImageTextToText`。Seed-Coder-Reasoning 的 template 不支援 system role → `--no-system`；batch 2 OOM → batch 1。
+- **結果（131 題，V21 = seed+c7 108、V3 98）**：
+
+| 模型 | 單獨投票 | Seed + X（取代 7B） | X + Coder-7B（取代 Seed） | 覆蓋（Seed + X） |
+|---|---|---|---|---|
+| Granite 4.1 8B | 98 | 105 | 100 | 117 |
+| DPO-Coder-7B | 94 | 104 | 94 | 119 |
+| MBPP-Coder-7B | 89 | **106** | 95 | **120** |
+| CodeQwen1.5-7B | 88 | 102 | 97 | 118 |
+| Gemma-4-E4B | 88 | 105 | 92 | 116 |
+| Ministral-3-8B | 85 | 102 | 96 / 98（7B 先） | 117 |
+| Yi-Coder-9B（E37） | 101 | — | 103 | 114 |
+| VerlTool AceCoder-GRPO-1.5B（E35） | 92 | 105（1.5B 先：104） | 98 | 118 |
+
+- **Seed-Coder-Reasoning**：2 題 probe 花 3.8 分鐘（batch 1，最多 3072 tokens），greedy 0/2、pass@1 33%；推理中會把 few-shot 範例當成要解的題目。600 題在 Kaggle T4 12 小時內跑不完，不做完整 131 題。
+- **結論**：沒有任何組合超過 V21（108）。MBPP 訓練過的 7B 覆蓋最高（120），但投票選對的少。不用 Seed-Coder 的最佳備案是 Yi-Coder-9B + Coder-7B（103）。V21 維持不變。
+
+---
+
+## E42：V21 候選的重新排序（log-prob、輸出預測）
+
+- **檔案**：outputs-26/rerank26.py（prep／logp／predict／score）、score26b.py；結果 score26.log、score26b.log
+- **動機**：131 題中 117 題至少有一個正確候選，V21 投票選對 108 題，最多可再多 9 題。只用 V21 的兩個模型，不加新模型、不算梯度。
+- **設定**：候選與 V21 相同（Seed-Coder greedy、7B greedy、Seed 8 樣本、7B 8 樣本），依輸出分群投票。
+  - **log-prob**：模型在 V21 prompt 下對每個答案的平均 token log-prob（fw），以及「由程式碼反推題目敘述」的 log-prob（rev，coder-reviewer）。規則：平手決勝、投票數 + λ·分數、機率加權投票。
+  - **輸出預測**：只給題目敘述和呼叫（例如 `find_Odd_Pair([5, 4, 7, 2, 1], 5)`），讓模型直接回答回傳值（3 個 few-shot 範例各取 2 個 assert 當示範；不使用任何期望值）。每個呼叫 1 greedy + 4 樣本（T=0.7）。每群的分數 = 票數 + μ·Σ（每個輸入上與預測相同的比例）。
+- **執行**：本機 GPU 0（log-prob：Seed 5.5 分、7B 4.7 分）、GPU 1（預測 423 個呼叫：Seed 10.9 分、7B 7.5 分）。
+- **結果（131 題；V21 108 = train 82 + dev 26）**：
+  - log-prob（fw、rev、兩模型平均、機率加權）：全部 ≤108，λ 越大越差。不採用。
+  - 單一模型的 greedy 預測與正確輸出相同的比例：Seed 241/423、7B 244/423。
+  - 輸出預測：
+
+| 預測來源 | μ=0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|---|---|
+| 兩模型，各 5 個預測 | 108 | 109 | 110 | **111** | 110 | 110 | 109 | 109 |
+| 兩模型，各 3 個預測 | 108 | 110 | 110 | 110 | 109 | 109 | 109 | 108 |
+| 兩模型，只用 greedy | 107 | 109 | 109 | 109 | 109 | 106 | 108 | 108 |
+| 只有 Seed | 108 | 107 | 107 | 109 | 108 | 107 | 108 | 107 |
+| 只有 7B | 107 | 107 | 107 | 109 | 108 | 107 | 108 | 106 |
+
+  - 兩模型 μ=2：+4（MBPP/622、631、753、756）−1（MBPP/801），全部在 train；dev 維持 26。
+- **結論**：兩模型合併的預測在 μ=1–5 都不低於 109，是穩定的平台，單一模型的預測則不穩定。但改善只有 +3 題且全在 train，dev 沒有獨立確認，且是從約 70 條規則中挑出的。成本：88/131 題有超過一個輸出群，只有這些題需要預測。若做 V23，可重用 V21 的 test 候選，只需加跑兩模型的預測。
+
+---
+
+## E43：第三個投票模型
+
+- **檔案**：outputs-26/three26.py；結果 three26.log
+- **設定**：V21 的 18 個候選再加第三個模型的 9 個候選。第三個模型每票權重 1、0.5、0.25，或只在 V21 平手時決勝。
+- **結果（131 題，V21 108）**：
+
+| 第三個模型 | 權重 1 | 0.5 | 0.25 | 只決勝 |
+|---|---|---|---|---|
+| Granite 4.1 | 105 | 105 | 109 | 109 |
+| Yi-Coder-9B | 106 | 108 | 109 | 108 |
+| MBPP-7B | 105 | 107 | 106 | 106 |
+| DPO-7B | 103 | 105 | 106 | 108 |
+| AceCoder-7B | 100 | 103 | 105 | 107 |
+| OpenCoder-8B | 106 | 106 | 106 | 107 |
+| Gemma-4-E4B | 105 | 107 | 108 | 108 |
+| VerlTool-1.5B | 103 | 106 | 107 | 108 |
+| CodeQwen1.5 | 105 | 105 | 107 | 107 |
+| Ministral-3 | 104 | 107 | 107 | 107 |
+| GLM-4-9B | 104 | 104 | 107 | 108 |
+
+- **結論**：全權重一定變差；最好只有 +1（雜訊範圍），還要佔用最後一個模型名額並增加 Kaggle 時間。不採用。
+
+## E44：推論時協作（兩模型交叉檢查）
+
+- **檔案**：outputs-26/judge26.py；結果 judge26_score.log、judge26_<模型>_<方式>.jsonl
+- **設定**：88 題候選有分歧，取 V21 投票前 3 大輸出群，每對群各取一個程式，給模型看題目、兩個程式、以及兩者輸出不同的呼叫（不給期望值），問哪個符合題目。兩種順序（A/B 互換）、兩個模型都判斷，共 396 個判斷／模型。
+  - **直接回答**：讀下一個 token 的 A／B 機率。兩種順序的 log-odds 平均以抵消位置偏好（直接回答幾乎總是選 B）。
+  - **先推理**：greedy 最多 600 tokens，最後一行「Answer: A/B」。
+  - 分數 = 票數 + μ·（兩兩比較的勝率總和）。
+- **執行**：本機。直接回答 0.7–0.8 分；推理 Seed 11.1 分、7B 15.4 分。
+- **結果**：恰好一方正確的比較中，選對比例：7B 直接 89/119、7B 推理 82/114、Seed 直接 79/119、Seed 推理 75/117。合併後最佳 109/131（μ=0.5 的多種組合，+1 −0）；μ ≥ 2 幾乎都變差（最差 98）。
+- **結論**：裁判的正確率（64–75%）不足以推翻投票：投票已經選對的題目多，被裁判改錯的比改對的多。比 E42 的輸出預測（111）差，不採用。
+
+---
+
+## E45：Version 23（V21 + 輸出預測）
+
+- **檔案**：NLP_HW4_NTHU_115065538-23.ipynb（由 outputs-v23/make_v23.py 從 V21 產生）；結果在 outputs-v23/（submission-23.csv、candidates-23.jsonl、predictions-23_<模型>.jsonl、執行後的 notebook）
+- **設定**：候選與 V21 完全相同（模型、prompt、seed、取樣）。新增第 6 節：先執行所有候選，候選輸出有分歧的題目重新載入兩個模型，對每個呼叫預測回傳值（只看題目敘述，1 greedy + 4 樣本，T=0.7、top-p 0.95，最多 160 tokens，批次 8；few-shot 為 3 個範例題各 2 個 assert）。勝者 = 票數 + 2 ×（預測相符比例，對輸入與模型加總）最高的輸出群；平手取較前面的候選。PRED_STOP_HOURS = 11.0 之後不再預測，剩下的題目用原本投票。
+- **規則**：仍是 2 個模型、只推論、無梯度；預測不看候選程式、不使用期望值。
+- **執行**：本機 GPU 0+1，2026-12-04 11:45–12:45（1.00 h）。本機用 `HW4_REUSE_RAW` 重用 V21 的候選（Kaggle 上不設定，會重新生成）。有分歧的題目 396（dev + test），每個模型 1254 個呼叫；預測 7B 24.8 分、Seed 34.1 分。smoke（4 題）通過。
+- **結果**：Dev V21 投票 25/31 → **V23 26/31**。Test 執行失敗 2/600；輸出預測改變 31/600 題答案，與 submission-21.csv 不同 32/600（另外 1 題是重新執行候選時的差異）。Public LB 待填。
+- **Kaggle 時間**：V21 的生成時間再加兩次載入模型與約 1 小時（本機）的預測；T4 較慢，預期多 2–3 小時，在 12 小時內，超時則自動回到原本投票。
 
 ---
 

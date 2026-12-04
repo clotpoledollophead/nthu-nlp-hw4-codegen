@@ -1,0 +1,78 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+logp: ['seed', 'c7'] | predictions: ['seed', 'c7']
+pred seed: greedy prediction equals a correct candidate's output 241/423 calls (parsed 417/423)
+pred c7: greedy prediction equals a correct candidate's output 244/423 calls (parsed 419/423)
+131 tasks (31 dev); any correct candidate: 117
+rule                                     train  dev  all  vs V21
+vote (V21)                                  82   26  108  +0 -0
+vote, ties by fw_seed                       81   26  107  +0 -1
+vote + 1*fw_seed                            81   26  107  +0 -1
+vote + 2*fw_seed                            81   26  107  +0 -1
+vote + 4*fw_seed                            81   26  107  +0 -1
+vote + 8*fw_seed                            80   26  106  +0 -2
+vote + 16*fw_seed                           80   25  105  +0 -3
+vote, ties by rev_seed                      81   26  107  +0 -1
+vote + 1*rev_seed                           81   26  107  +0 -1
+vote + 2*rev_seed                           81   26  107  +0 -1
+vote + 4*rev_seed                           80   26  106  +0 -2
+vote + 8*rev_seed                           78   26  104  +0 -4
+vote + 16*rev_seed                          78   26  104  +0 -4
+prob-weighted vote seed                     81   26  107  +0 -1
+vote, ties by fw_c7                         81   26  107  +0 -1
+vote + 1*fw_c7                              81   26  107  +0 -1
+vote + 2*fw_c7                              81   26  107  +0 -1
+vote + 4*fw_c7                              80   26  106  +0 -2
+vote + 8*fw_c7                              81   25  106  +2 -4
+vote + 16*fw_c7                             75   24   99  +0 -9
+vote, ties by rev_c7                        81   26  107  +0 -1
+vote + 1*rev_c7                             81   26  107  +0 -1
+vote + 2*rev_c7                             81   26  107  +0 -1
+vote + 4*rev_c7                             80   26  106  +0 -2
+vote + 8*rev_c7                             79   25  104  +0 -4
+vote + 16*rev_c7                            78   24  102  +0 -6
+prob-weighted vote c7                       80   26  106  +0 -2
+vote + 1*(fw_seed+fw_c7)/2                  81   26  107  +0 -1
+vote + 2*(fw_seed+fw_c7)/2                  81   26  107  +0 -1
+vote + 4*(fw_seed+fw_c7)/2                  81   26  107  +0 -1
+vote + 8*(fw_seed+fw_c7)/2                  80   26  106  +0 -2
+vote, ties by pg_seed                       82   26  108  +0 -0
+vote + 0.5*pg_seed                          82   26  108  +0 -0
+vote + 1*pg_seed                            81   26  107  +0 -1
+vote + 2*pg_seed                            83   26  109  +3 -2
+vote + 3*pg_seed                            81   26  107  +3 -4
+vote + 5*pg_seed                            80   26  106  +4 -6
+vote + 10*pg_seed                           77   26  103  +3 -8
+vote, ties by ps_seed                       82   26  108  +0 -0
+vote + 0.5*ps_seed                          82   26  108  +0 -0
+vote + 1*ps_seed                            81   26  107  +0 -1
+vote + 2*ps_seed                            83   26  109  +3 -2
+vote + 3*ps_seed                            81   26  107  +3 -4
+vote + 5*ps_seed                            81   26  107  +4 -5
+vote + 10*ps_seed                           80   26  106  +4 -6
+vote, ties by pg_c7                         82   26  108  +0 -0
+vote + 0.5*pg_c7                            81   26  107  +0 -1
+vote + 1*pg_c7                              82   26  108  +2 -2
+vote + 2*pg_c7                              83   25  108  +3 -3
+vote + 3*pg_c7                              81   25  106  +3 -5
+vote + 5*pg_c7                              81   25  106  +4 -6
+vote + 10*pg_c7                             79   24  103  +4 -9
+vote, ties by ps_c7                         82   26  108  +0 -0
+vote + 0.5*ps_c7                            81   26  107  +0 -1
+vote + 1*ps_c7                              81   26  107  +0 -1
+vote + 2*ps_c7                              84   25  109  +3 -2
+vote + 3*ps_c7                              82   25  107  +3 -4
+vote + 5*ps_c7                              81   25  106  +4 -6
+vote + 10*ps_c7                             82   25  107  +5 -6
+vote + 1*(ps_seed+ps_c7)                    83   26  109  +2 -1
+vote + 2*(ps_seed+ps_c7)                    85   26  111  +4 -1
+vote + 3*(ps_seed+ps_c7)                    84   26  110  +4 -2
+vote + 5*(ps_seed+ps_c7)                    83   26  109  +4 -3
+vote + 1*ps_seed + 2*fw_seed                82   26  108  +0 -0
+vote + 1*ps_seed + 4*fw_seed                82   26  108  +0 -0
+vote + 1*ps_seed + 8*fw_seed                82   26  108  +0 -0
+vote + 2*ps_seed + 2*fw_seed                83   26  109  +3 -2
+vote + 2*ps_seed + 4*fw_seed                84   26  110  +3 -1
+vote + 2*ps_seed + 8*fw_seed                82   26  108  +1 -1
+vote + 3*ps_seed + 2*fw_seed                81   26  107  +3 -4
+vote + 3*ps_seed + 4*fw_seed                82   26  108  +3 -3
+vote + 3*ps_seed + 8*fw_seed                83   26  109  +4 -3

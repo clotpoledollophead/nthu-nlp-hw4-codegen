@@ -1,0 +1,15 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+judges: ['c7_cot', 'c7_direct', 'seed_cot', 'seed_direct']
+c7_cot           picks the correct program in 82/114 pairs where exactly one is correct
+c7_direct        picks the correct program in 89/119 pairs where exactly one is correct
+seed_cot         picks the correct program in 75/117 pairs where exactly one is correct
+seed_direct      picks the correct program in 79/119 pairs where exactly one is correct
+V21 vote: 108 (82/26)
+judges                                           mu=0.5           mu=1           mu=2           mu=3           mu=5          mu=10
+c7_cot                                   109(83/26) +1-0 109(83/26) +1-0 109(83/26) +1-0 104(79/25) +1-5 104(79/25) +1-5 100(77/23) +3-11
+c7_direct                                109(83/26) +1-0 108(83/25) +1-1 108(83/25) +1-1 106(81/25) +1-3 106(82/24) +3-5 104(81/23) +3-7
+seed_cot                                 108(82/26) +0-0 108(82/26) +0-0 108(82/26) +0-0 106(81/25) +1-3 106(82/24) +2-4 102(79/23) +3-9
+seed_direct                              108(82/26) +0-0 108(82/26) +0-0 108(82/26) +0-0 108(82/26) +0-0 106(80/26) +0-2 103(79/24) +3-8
+c7_cot+c7_direct+seed_cot+seed_direct    109(83/26) +1-0 107(81/26) +1-2 103(79/24) +2-7 100(78/22) +3-11  99(77/22) +3-12  98(76/22) +4-14
+c7_direct+seed_direct                    109(83/26) +1-0 108(83/25) +1-1 106(81/25) +1-3 105(80/25) +1-4 105(81/24) +4-7 102(79/23) +6-12
+c7_cot+seed_cot                          109(83/26) +1-0 109(83/26) +1-0 106(80/26) +1-3 103(79/24) +1-6 102(79/23) +3-9 100(77/23) +3-11

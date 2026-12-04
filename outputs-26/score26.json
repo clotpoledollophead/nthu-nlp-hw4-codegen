@@ -1,0 +1,784 @@
+{
+ "vote (V21)": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote, ties by fw_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 1*fw_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 2*fw_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 4*fw_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 8*fw_seed": {
+  "train": 80,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787",
+   "MBPP/788"
+  ]
+ },
+ "vote + 16*fw_seed": {
+  "train": 80,
+  "dev": 25,
+  "gain": [],
+  "loss": [
+   "MBPP/581",
+   "MBPP/787",
+   "MBPP/788"
+  ]
+ },
+ "vote, ties by rev_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 1*rev_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 2*rev_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 4*rev_seed": {
+  "train": 80,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/750",
+   "MBPP/787"
+  ]
+ },
+ "vote + 8*rev_seed": {
+  "train": 78,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/604",
+   "MBPP/750",
+   "MBPP/787",
+   "MBPP/788"
+  ]
+ },
+ "vote + 16*rev_seed": {
+  "train": 78,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/604",
+   "MBPP/750",
+   "MBPP/787",
+   "MBPP/788"
+  ]
+ },
+ "prob-weighted vote seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote, ties by fw_c7": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 1*fw_c7": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 2*fw_c7": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 4*fw_c7": {
+  "train": 80,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/750",
+   "MBPP/787"
+  ]
+ },
+ "vote + 8*fw_c7": {
+  "train": 81,
+  "dev": 25,
+  "gain": [
+   "MBPP/622",
+   "MBPP/738"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/604",
+   "MBPP/750",
+   "MBPP/787"
+  ]
+ },
+ "vote + 16*fw_c7": {
+  "train": 75,
+  "dev": 24,
+  "gain": [],
+  "loss": [
+   "MBPP/572",
+   "MBPP/581",
+   "MBPP/604",
+   "MBPP/722",
+   "MBPP/739",
+   "MBPP/750",
+   "MBPP/787",
+   "MBPP/788",
+   "MBPP/801"
+  ]
+ },
+ "vote, ties by rev_c7": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 1*rev_c7": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 2*rev_c7": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 4*rev_c7": {
+  "train": 80,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/750",
+   "MBPP/787"
+  ]
+ },
+ "vote + 8*rev_c7": {
+  "train": 79,
+  "dev": 25,
+  "gain": [],
+  "loss": [
+   "MBPP/572",
+   "MBPP/750",
+   "MBPP/787",
+   "MBPP/788"
+  ]
+ },
+ "vote + 16*rev_c7": {
+  "train": 78,
+  "dev": 24,
+  "gain": [],
+  "loss": [
+   "MBPP/572",
+   "MBPP/581",
+   "MBPP/750",
+   "MBPP/787",
+   "MBPP/788",
+   "MBPP/801"
+  ]
+ },
+ "prob-weighted vote c7": {
+  "train": 80,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/750",
+   "MBPP/787"
+  ]
+ },
+ "vote + 1*(fw_seed+fw_c7)/2": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 2*(fw_seed+fw_c7)/2": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 4*(fw_seed+fw_c7)/2": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/787"
+  ]
+ },
+ "vote + 8*(fw_seed+fw_c7)/2": {
+  "train": 80,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/750",
+   "MBPP/787"
+  ]
+ },
+ "vote, ties by pg_seed": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote + 0.5*pg_seed": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote + 1*pg_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/801"
+  ]
+ },
+ "vote + 2*pg_seed": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/801"
+  ]
+ },
+ "vote + 3*pg_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/734",
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ },
+ "vote + 5*pg_seed": {
+  "train": 80,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/734",
+   "MBPP/735",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ },
+ "vote + 10*pg_seed": {
+  "train": 77,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/753"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/637",
+   "MBPP/734",
+   "MBPP/735",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/783",
+   "MBPP/801"
+  ]
+ },
+ "vote, ties by ps_seed": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote + 0.5*ps_seed": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote + 1*ps_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/801"
+  ]
+ },
+ "vote + 2*ps_seed": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/801"
+  ]
+ },
+ "vote + 3*ps_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/734",
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ },
+ "vote + 5*ps_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/734",
+   "MBPP/735",
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ },
+ "vote + 10*ps_seed": {
+  "train": 80,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/734",
+   "MBPP/735",
+   "MBPP/742",
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ },
+ "vote, ties by pg_c7": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote + 0.5*pg_c7": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/750"
+  ]
+ },
+ "vote + 1*pg_c7": {
+  "train": 82,
+  "dev": 26,
+  "gain": [
+   "MBPP/622",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/750",
+   "MBPP/801"
+  ]
+ },
+ "vote + 2*pg_c7": {
+  "train": 83,
+  "dev": 25,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/750",
+   "MBPP/801"
+  ]
+ },
+ "vote + 3*pg_c7": {
+  "train": 81,
+  "dev": 25,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/604",
+   "MBPP/750",
+   "MBPP/801",
+   "MBPP/809"
+  ]
+ },
+ "vote + 5*pg_c7": {
+  "train": 81,
+  "dev": 25,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/604",
+   "MBPP/750",
+   "MBPP/787",
+   "MBPP/801",
+   "MBPP/809"
+  ]
+ },
+ "vote + 10*pg_c7": {
+  "train": 79,
+  "dev": 24,
+  "gain": [
+   "MBPP/612",
+   "MBPP/622",
+   "MBPP/753",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/592",
+   "MBPP/604",
+   "MBPP/750",
+   "MBPP/777",
+   "MBPP/783",
+   "MBPP/787",
+   "MBPP/801",
+   "MBPP/809"
+  ]
+ },
+ "vote, ties by ps_c7": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote + 0.5*ps_c7": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/750"
+  ]
+ },
+ "vote + 1*ps_c7": {
+  "train": 81,
+  "dev": 26,
+  "gain": [],
+  "loss": [
+   "MBPP/750"
+  ]
+ },
+ "vote + 2*ps_c7": {
+  "train": 84,
+  "dev": 25,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/750"
+  ]
+ },
+ "vote + 3*ps_c7": {
+  "train": 82,
+  "dev": 25,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/604",
+   "MBPP/750",
+   "MBPP/809"
+  ]
+ },
+ "vote + 5*ps_c7": {
+  "train": 81,
+  "dev": 25,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/604",
+   "MBPP/750",
+   "MBPP/783",
+   "MBPP/801",
+   "MBPP/809"
+  ]
+ },
+ "vote + 10*ps_c7": {
+  "train": 82,
+  "dev": 25,
+  "gain": [
+   "MBPP/612",
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/572",
+   "MBPP/604",
+   "MBPP/750",
+   "MBPP/783",
+   "MBPP/801",
+   "MBPP/809"
+  ]
+ },
+ "vote + 1*(ps_seed+ps_c7)": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631"
+  ],
+  "loss": [
+   "MBPP/801"
+  ]
+ },
+ "vote + 2*(ps_seed+ps_c7)": {
+  "train": 85,
+  "dev": 26,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/801"
+  ]
+ },
+ "vote + 3*(ps_seed+ps_c7)": {
+  "train": 84,
+  "dev": 26,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ },
+ "vote + 5*(ps_seed+ps_c7)": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753",
+   "MBPP/756"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ },
+ "vote + 1*ps_seed + 2*fw_seed": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote + 1*ps_seed + 4*fw_seed": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote + 1*ps_seed + 8*fw_seed": {
+  "train": 82,
+  "dev": 26,
+  "gain": [],
+  "loss": []
+ },
+ "vote + 2*ps_seed + 2*fw_seed": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/801"
+  ]
+ },
+ "vote + 2*ps_seed + 4*fw_seed": {
+  "train": 84,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631"
+  ],
+  "loss": [
+   "MBPP/801"
+  ]
+ },
+ "vote + 2*ps_seed + 8*fw_seed": {
+  "train": 82,
+  "dev": 26,
+  "gain": [
+   "MBPP/622"
+  ],
+  "loss": [
+   "MBPP/801"
+  ]
+ },
+ "vote + 3*ps_seed + 2*fw_seed": {
+  "train": 81,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/734",
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ },
+ "vote + 3*ps_seed + 4*fw_seed": {
+  "train": 82,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ },
+ "vote + 3*ps_seed + 8*fw_seed": {
+  "train": 83,
+  "dev": 26,
+  "gain": [
+   "MBPP/610",
+   "MBPP/622",
+   "MBPP/631",
+   "MBPP/753"
+  ],
+  "loss": [
+   "MBPP/624",
+   "MBPP/747",
+   "MBPP/801"
+  ]
+ }
+}
