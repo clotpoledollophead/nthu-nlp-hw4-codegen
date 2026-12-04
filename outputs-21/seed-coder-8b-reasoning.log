@@ -1,0 +1,32 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 18346.85it/s]
+nominal size 8.0B, counted 8,250,462,208 parameters
+seed-coder-8b-reasoning: /workspace/hf_cache/models/Seed-Coder-8B-Reasoning-bf16 8,250,462,208 params, eos [2]
+Traceback (most recent call last):
+  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-21/bench21.py", line 156, in <module>
+    gr = gen(b); sa = gen(b, 8)
+         ^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-21/bench21.py", line 141, in gen
+    prompts = [tok.apply_chat_template(chat(r), tokenize=False, add_generation_prompt=True, **kw) for r in batch]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/tokenization_utils_base.py", line 3108, in apply_chat_template
+    rendered_chat, generation_indices = render_jinja_template(
+                                        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 581, in render_jinja_template
+    rendered_chat = compiled_template.render(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/jinja2/environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/jinja2/environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "<template>", line 1, in top-level template code
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/jinja2/sandbox.py", line 401, in call
+    return __context.call(__obj, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/transformers/utils/chat_template_utils.py", line 479, in raise_exception
+    raise jinja2.exceptions.TemplateError(message)
+jinja2.exceptions.TemplateError: System role not supported

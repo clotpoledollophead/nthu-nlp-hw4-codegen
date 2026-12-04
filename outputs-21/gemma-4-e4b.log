@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 551/2076 [00:00<00:00, 5495.67it/s]Loading weights:  91%|█████████ | 1879/2076 [00:00<00:00, 10063.31it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 9879.02it/s] 
+nominal size 4.0B, counted 7,941,100,832 parameters
+gemma-4-e4b: /workspace/hf_cache/models/gemma-4-E4B-it 7,941,100,832 params, eos [1, 106, 50]
+gemma-4-e4b: greedy 88/131 vote 88/131 coverage 99/131 pass@1 64.8% | dev vote 21/31 | 10.0 min

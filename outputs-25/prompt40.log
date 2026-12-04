@@ -1,0 +1,14 @@
+12 variants (missing: []); 123 common tasks (31 dev, 92 train)
+variant                  alone train alone dev  pass@1 | +7B train +7B dev +7B all
+seed-coder-8b                     73        25   68.5% |        77      26     103
+seed-fs-1                         75        24   72.1% |        77      24     101
+seed-sp-style                     76        25   69.5% |        76      25     101
+seed-sp-literal                   75        25   69.3% |        76      26     102
+seed-sp-expert                    71        25   66.8% |        75      25     100
+seed-sp-full                      74        25   69.2% |        75      26     101
+seed-sp-edge                      73        25   70.5% |        74      26     100
+seed-fs-seed1                     73        25   71.1% |        74      25      99
+seed-sp-minimal                   73        24   67.5% |        73      25      98
+seed-fs-seed2                     72        25   67.3% |        73      26      99
+seed-fs-5                         70        25   67.8% |        72      26      98
+seed-fs-0                         69        25   66.8% |        71      25      96

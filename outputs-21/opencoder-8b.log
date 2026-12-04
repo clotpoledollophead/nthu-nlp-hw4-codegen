@@ -5,3 +5,4 @@ Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
 Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 171/291 [00:00<00:00, 1702.25it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2367.10it/s]
 nominal size 8.0B, counted 7,771,262,976 parameters
 opencoder-8b: /workspace/hf_cache/models/OpenCoder-8B-Instruct 7,771,262,976 params, eos [96539, 96506]
+opencoder-8b: greedy 83/131 vote 90/131 coverage 108/131 pass@1 54.0% | dev vote 22/31 | 44.7 min

@@ -1,0 +1,21 @@
+{
+ "dev_pass_at_1": {
+  "7b": 0.6165,
+  "seed": 0.6989
+ },
+ "dev_coverage": {
+  "7b": 25,
+  "seed": 27
+ },
+ "dev_both": 25,
+ "dev_only_7b": [],
+ "dev_only_seed": [
+  "MBPP/572",
+  "MBPP/580"
+ ],
+ "test_failed_candidates": {
+  "7b": 0.0891,
+  "seed": 0.062
+ },
+ "test_same_vote_7b_vs_seed": 505
+}

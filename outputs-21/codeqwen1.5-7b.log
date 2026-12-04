@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/387 [00:00<?, ?it/s]Loading weights: 100%|██████████| 387/387 [00:00<00:00, 22218.82it/s]
+nominal size 7.0B, counted 7,250,284,544 parameters
+codeqwen1.5-7b: /workspace/hf_cache/models/CodeQwen1.5-7B-Chat 7,250,284,544 params, eos [4, 2]
+codeqwen1.5-7b: greedy 81/131 vote 88/131 coverage 106/131 pass@1 47.2% | dev vote 21/31 | 13.9 min

@@ -1,0 +1,138 @@
+{
+ "tasks": 123,
+ "dev": 31,
+ "table": {
+  "seed-coder-8b": {
+   "alone": {
+    "dev": 25,
+    "train": 73
+   },
+   "with_c7": {
+    "dev": 26,
+    "train": 77
+   },
+   "p1": 84.22222222222219
+  },
+  "seed-sp-edge": {
+   "alone": {
+    "dev": 25,
+    "train": 73
+   },
+   "with_c7": {
+    "dev": 26,
+    "train": 74
+   },
+   "p1": 86.66666666666661
+  },
+  "seed-sp-style": {
+   "alone": {
+    "dev": 25,
+    "train": 76
+   },
+   "with_c7": {
+    "dev": 25,
+    "train": 76
+   },
+   "p1": 85.44444444444443
+  },
+  "seed-sp-literal": {
+   "alone": {
+    "dev": 25,
+    "train": 75
+   },
+   "with_c7": {
+    "dev": 26,
+    "train": 76
+   },
+   "p1": 85.2222222222222
+  },
+  "seed-sp-expert": {
+   "alone": {
+    "dev": 25,
+    "train": 71
+   },
+   "with_c7": {
+    "dev": 25,
+    "train": 75
+   },
+   "p1": 82.22222222222221
+  },
+  "seed-sp-minimal": {
+   "alone": {
+    "dev": 24,
+    "train": 73
+   },
+   "with_c7": {
+    "dev": 25,
+    "train": 73
+   },
+   "p1": 82.99999999999999
+  },
+  "seed-sp-full": {
+   "alone": {
+    "dev": 25,
+    "train": 74
+   },
+   "with_c7": {
+    "dev": 26,
+    "train": 75
+   },
+   "p1": 85.11111111111106
+  },
+  "seed-fs-0": {
+   "alone": {
+    "dev": 25,
+    "train": 69
+   },
+   "with_c7": {
+    "dev": 25,
+    "train": 71
+   },
+   "p1": 82.11111111111104
+  },
+  "seed-fs-1": {
+   "alone": {
+    "dev": 24,
+    "train": 75
+   },
+   "with_c7": {
+    "dev": 24,
+    "train": 77
+   },
+   "p1": 88.66666666666664
+  },
+  "seed-fs-5": {
+   "alone": {
+    "dev": 25,
+    "train": 70
+   },
+   "with_c7": {
+    "dev": 26,
+    "train": 72
+   },
+   "p1": 83.4444444444444
+  },
+  "seed-fs-seed1": {
+   "alone": {
+    "dev": 25,
+    "train": 73
+   },
+   "with_c7": {
+    "dev": 25,
+    "train": 74
+   },
+   "p1": 87.44444444444444
+  },
+  "seed-fs-seed2": {
+   "alone": {
+    "dev": 25,
+    "train": 72
+   },
+   "with_c7": {
+    "dev": 26,
+    "train": 73
+   },
+   "p1": 82.77777777777776
+  }
+ }
+}

@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  56%|█████▌    | 163/291 [00:00<00:00, 1618.87it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2388.99it/s]
+nominal size 8.0B, counted 8,250,462,208 parameters
+probe-seedr: /workspace/hf_cache/models/Seed-Coder-8B-Reasoning-bf16 8,250,462,208 params, eos [2]
+probe-seedr: greedy 0/2 vote 2/2 coverage 2/2 pass@1 33.3% | dev vote 2/31 | 3.8 min

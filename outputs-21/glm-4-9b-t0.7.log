@@ -1,0 +1,5 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/523 [00:00<?, ?it/s]Loading weights: 100%|██████████| 523/523 [00:00<00:00, 5356.81it/s]
+nominal size 9.0B, counted 9,400,279,040 parameters
+glm-4-9b-t0.7: /workspace/hf_cache/models/GLM-4-9B-0414 9,400,279,040 params, eos [151329, 151336, 151338]
+glm-4-9b-t0.7: greedy 90/131 vote 89/131 coverage 97/131 pass@1 66.8% | dev vote 24/31 | 9.3 min

@@ -1,0 +1,61 @@
+{
+ "tag": "probe-seedr",
+ "hub_id": "/workspace/hf_cache/models/Seed-Coder-8B-Reasoning-bf16",
+ "params": 8250462208,
+ "generation_min": 3.8,
+ "score": {
+  "dev": {
+   "greedy": 0,
+   "vote": 2,
+   "coverage": 2,
+   "pass_at_1": 0.3333,
+   "n": 2
+  },
+  "train": {
+   "greedy": 0,
+   "vote": 0,
+   "coverage": 0,
+   "pass_at_1": 0.0,
+   "n": 0
+  },
+  "all": {
+   "greedy": 0,
+   "vote": 2,
+   "coverage": 2,
+   "pass_at_1": 0.3333,
+   "n": 2
+  }
+ },
+ "per_task": {
+  "MBPP/555": {
+   "split": "dev",
+   "passed": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "winner": 1
+  },
+  "MBPP/556": {
+   "split": "dev",
+   "passed": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 1
+  }
+ }
+}

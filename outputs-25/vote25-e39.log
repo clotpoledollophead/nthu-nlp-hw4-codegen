@@ -1,0 +1,69 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+sources ['c7', 'q9', 'seed', 'ace', 'yi', 'vgrpo', 'dsft', 'yi9', 'oc8', 'q3', 'next', 'seed07', 'seeds1', 'seednosys', 'seed12', 'glm', 'glm07']; 131 common tasks (31 dev)
+combo                              dev/31  train/100  all/131  cover  vs V3
+V3 (c7+q9)                             24       74      98    112  +0 -0
+seed alone                             25       77     102    115  +11 -7
+seed+q9 (replace 7B)                   24       81     105    115  +10 -3
+c7+seed (replace 9B)                   25       80     105    117  +9 -2
+c7+q9+seed                             24       79     103    117  +7 -2
+seed+c7+q9 (seed greedy first)         25       80     105    117  +9 -2
+ace alone                              22       71      93    112  +4 -9
+ace+q9 (replace 7B)                    23       75      98    113  +4 -4
+c7+ace (replace 9B)                    23       72      95    112  +4 -7
+c7+q9+ace                              24       72      96    113  +2 -4
+ace+c7+q9 (ace greedy first)           24       72      96    113  +2 -4
+yi alone                               22       59      81    102  +6 -23
+yi+q9 (replace 7B)                     24       68      92    107  +5 -11
+c7+yi (replace 9B)                     23       71      94    112  +4 -8
+c7+q9+yi                               24       74      98    113  +3 -3
+yi+c7+q9 (yi greedy first)             25       72      97    113  +5 -6
+vgrpo alone                            23       69      92    106  +7 -13
+vgrpo+q9 (replace 7B)                  23       72      95    111  +6 -9
+c7+vgrpo (replace 9B)                  24       74      98    113  +7 -7
+c7+q9+vgrpo                            24       75      99    115  +5 -4
+vgrpo+c7+q9 (vgrpo greedy first)       24       75      99    115  +6 -5
+dsft alone                             18       56      74     96  +6 -30
+dsft+q9 (replace 7B)                   22       67      89    112  +4 -13
+c7+dsft (replace 9B)                   24       70      94    115  +4 -8
+c7+q9+dsft                             24       72      96    117  +1 -3
+dsft+c7+q9 (dsft greedy first)         24       73      97    117  +3 -4
+seed+c7 (V21 order if seed greedy wins)     26       82     108    117  +12 -2
+seed+c7+vgrpo                          25       78     103    119  +10 -5
+seed+c7+yi                             25       76     101    117  +7 -4
+seed x2 (16 samples)                   25       77     102    117  +11 -7
+seed x2 + c7                           26       81     107    117  +12 -3
+seednosys alone                        25       78     103    114  +11 -6
+seednosys+c7                           25       81     106    115  +10 -2
+seed12 alone                           23       77     100    110  +12 -10
+seed12+c7                              26       79     105    115  +11 -4
+seed07 alone                           24       81     105    115  +12 -5
+seed07+c7                              24       83     107    117  +12 -3
+yi9 alone                              23       78     101    111  +10 -7
+seed+yi9                               24       81     105    116  +12 -5
+yi9+seed                               24       79     103    116  +10 -5
+seed+c7+yi9                            25       81     106    117  +11 -3
+oc8 alone                              22       68      90    108  +9 -17
+seed+oc8                               25       74      99    117  +9 -8
+oc8+seed                               25       76     101    117  +10 -7
+seed+c7+oc8                            26       80     106    119  +10 -2
+q3 alone                               18       60      78     86  +4 -24
+seed+q3                                22       70      92    116  +8 -14
+q3+seed                                21       68      89    116  +6 -15
+seed+c7+q3                             25       74      99    117  +9 -8
+next alone                             22       64      86    108  +6 -18
+seed+next                              26       80     106    119  +10 -2
+next+seed                              26       79     105    119  +10 -3
+seed+c7+next                           26       77     103    119  +8 -3
+seed+seed07                            25       82     107    117  +14 -5
+seed07+seed                            25       81     106    117  +13 -5
+seed+c7+seed07                         25       82     107    118  +13 -4
+glm alone                              24       69      93    108  +8 -13
+seed+glm                               25       77     102    118  +9 -5
+glm+seed                               25       75     100    118  +8 -6
+seed+c7+glm                            25       79     104    118  +10 -4
+glm07 alone                            24       65      89     97  +7 -16
+seed+glm07                             26       71      97    117  +9 -10
+glm07+seed                             25       70      95    117  +8 -11
+seed+c7+glm07                          25       75     100    117  +9 -7
+seed+ace                               24       77     101    117  +6 -3
+seed+ace+q9                            24       77     101    117  +5 -2

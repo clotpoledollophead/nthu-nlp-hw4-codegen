@@ -37,7 +37,11 @@ for tag, name in (("seed", "seed-coder-8b"), ("ace", "acecoder-7b"), ("yi", "yi-
                   ("vgrpo", "verltool-acecoder-grpo-1.5b"), ("dsft", "qwen-1.5b-coder-sft-v1"),
                   ("yi9", "yi-coder-9b"), ("oc8", "opencoder-8b"), ("q3", "qwen3-8b"), ("next", "nextcoder-7b"),
                   ("seed07", "seed-coder-8b-t0.7"), ("seeds1", "seed-coder-8b-s1"),
-                  ("seednosys", "seed-coder-8b-nosys"), ("seed12", "seed-coder-8b-t1.2")):
+                  ("seednosys", "seed-coder-8b-nosys"), ("seed12", "seed-coder-8b-t1.2"),
+                  ("glm", "glm-4-9b"), ("glm07", "glm-4-9b-t0.7"),
+                  ("dpo7", "dpo-coder-7b"), ("mbpp7", "mbpp-coder-7b"), ("cq15", "codeqwen1.5-7b"),
+                  ("gran41", "granite-4.1-8b"), ("gem4", "gemma-4-e4b"), ("mini3", "ministral-3-8b"),
+                  ("seedr", "seed-coder-8b-reasoning")):
     p = ROOT / f"outputs-21/raw-21_{name}.jsonl"
     if (ROOT / f"outputs-21/results-21_{name}.json").exists():
         SRC[tag] = load(p)
@@ -82,7 +86,18 @@ if "seed" in SRC:
         if t in SRC:
             combos[f"{t} alone"] = [t]
             combos[f"{t}+c7"] = [t, "c7"]
-    for t in ("yi9", "oc8", "q3", "next", "seed07"):
+    # Backups without Seed-Coder: Yi-Coder-9B as the main model with Coder-7B.
+    if "yi9" in SRC:
+        combos["yi9+c7 (no Seed)"] = ["yi9", "c7"]
+        combos["c7+yi9 (no Seed)"] = ["c7", "yi9"]
+    # E41: each new model as Seed-Coder's partner (replacing Coder-7B) and as the main model (replacing Seed-Coder).
+    for t in ("dpo7", "mbpp7", "cq15", "gran41", "gem4", "mini3", "seedr"):
+        if t in SRC:
+            combos[f"{t} alone"] = [t]
+            combos[f"seed+{t} (replace 7B)"] = ["seed", t]
+            combos[f"{t}+c7 (replace Seed)"] = [t, "c7"]
+            combos[f"c7+{t} (replace Seed, 7B first)"] = ["c7", t]
+    for t in ("yi9", "oc8", "q3", "next", "seed07", "glm", "glm07"):
         if t in SRC:
             combos[f"{t} alone"] = [t]
             combos[f"seed+{t}"] = ["seed", t]

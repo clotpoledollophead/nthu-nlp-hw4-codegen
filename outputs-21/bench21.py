@@ -25,6 +25,15 @@ ap.add_argument("--top-p", type=float, default=1.0)
 ap.add_argument("--no-system", action="store_true")
 ap.add_argument("--strip-think", action="store_true")
 ap.add_argument("--sample-seed", type=int, default=None, help="torch seed for sampling (default: SEED); few-shot examples unchanged")
+# E40 hard prompt search: system prompt wording and few-shot examples (inference only).
+ap.add_argument("--vlm", action="store_true",
+                help="multimodal checkpoint (e.g. Ministral-3): load with AutoModelForImageTextToText, text input only")
+ap.add_argument("--generic-tokenizer", action="store_true",
+                help="load tokenizer.json with PreTrainedTokenizerFast (CodeQwen1.5: transformers 5 maps it to the wrong class)")
+ap.add_argument("--system", default="base", help="system prompt variant, see SYSTEM_PROMPTS")
+ap.add_argument("--n-shots", type=int, default=3, help="number of few-shot examples")
+ap.add_argument("--shot-seed", type=int, default=None,
+                help="draw all examples with this seed (default: the V3 examples, then extra ones from seed 1)")
 args = ap.parse_args()
 
 os.environ.setdefault("HW4_DATA_DIR", str(ROOT / "data"))
@@ -46,13 +55,34 @@ import random, torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, GenerationConfig
 
 SEED = 2026
-SYSTEM_PROMPT = (
-    "Return only concise Python source. Define the requested function with its exact name. "
-    "Include any required standard-library imports. Follow all rules and edge cases. "
-    "Do not include a docstring, test or explanation."
-)
-SHOTS = random.Random(SEED).sample(g["train_rows"], 3)
-shot_ids = {s["task_id"] for s in SHOTS}
+BASE = ("Return only concise Python source. Define the requested function with its exact name. "
+        "Include any required standard-library imports. Follow all rules and edge cases. "
+        "Do not include a docstring, test or explanation.")
+SYSTEM_PROMPTS = {
+    "base": BASE,
+    "edge": BASE + " Handle edge cases such as empty inputs, zero, negative numbers and duplicates. "
+            "Return exactly the type the task implies (bool, int, float, str, list, tuple or dict).",
+    "style": BASE + " Match the conventions of the examples: return the result instead of printing it, "
+             "keep the given signature, and prefer the simplest direct solution.",
+    "literal": BASE + " When the description is ambiguous, choose its most literal and most common "
+               "interpretation, as a standard textbook exercise would.",
+    "expert": "You are an expert Python programmer solving short programming exercises. " + BASE,
+    "minimal": "Write the requested Python function. Reply with one Python code block only.",
+    "full": "You are an expert Python programmer solving short programming exercises. " + BASE +
+            " Handle edge cases such as empty inputs, zero, negative numbers and duplicates. "
+            "Return exactly the type the task implies. When the description is ambiguous, choose its most "
+            "literal and most common interpretation.",
+}
+SYSTEM_PROMPT = SYSTEM_PROMPTS[args.system]
+V3_SHOTS = random.Random(SEED).sample(g["train_rows"], 3)
+if args.shot_seed is not None:
+    SHOTS = random.Random(args.shot_seed).sample(g["train_rows"], args.n_shots)
+else:  # the V3 examples first; extra examples are drawn from the remaining tasks with seed 1
+    rest = [r for r in g["train_rows"] if r not in V3_SHOTS]
+    SHOTS = (V3_SHOTS + random.Random(1).sample(rest, max(0, args.n_shots - 3)))[: args.n_shots]
+# Never score a task that is a few-shot example in this run or in V3 (so results stay comparable).
+shot_ids = {s["task_id"] for s in SHOTS} | {s["task_id"] for s in V3_SHOTS}
+print("system:", args.system, "| shots:", [s["task_id"] for s in SHOTS], flush=True)
 rows = [dict(r, split="dev") for r in g["dev_rows"]] + \
        [dict(r, split="train") for r in g["train_rows"] if r["task_id"] not in shot_ids]
 if args.limit:
@@ -86,10 +116,18 @@ if args.strip_think:
 opts = dict(trust_remote_code=args.trust)
 if args.cache:
     opts["cache_dir"] = args.cache
-tok = AutoTokenizer.from_pretrained(args.hub_id, padding_side="left", **opts)
+if args.generic_tokenizer:
+    from transformers import PreTrainedTokenizerFast
+    tok = PreTrainedTokenizerFast.from_pretrained(args.hub_id, padding_side="left", **opts)
+else:
+    tok = AutoTokenizer.from_pretrained(args.hub_id, padding_side="left", **opts)
 import transformers
 dtype_kw = "dtype" if int(transformers.__version__.split(".")[0]) >= 5 else "torch_dtype"
-model = AutoModelForCausalLM.from_pretrained(args.hub_id, **{dtype_kw: torch.bfloat16}, **opts).to("cuda")
+if args.vlm:
+    from transformers import AutoModelForImageTextToText as _Auto
+else:
+    _Auto = AutoModelForCausalLM
+model = _Auto.from_pretrained(args.hub_id, **{dtype_kw: torch.bfloat16}, **opts).to("cuda")
 model.eval(); model.requires_grad_(False)
 n_params = sum(p.numel() for p in model.parameters())
 size_limit = 10 if args.inference_only else 2  # inference-only models: under 10B; trained: at most 2B

@@ -1,0 +1,178 @@
+ranjanrajib/DPO-trained-Qwen2.5-Python-Coder-7B@9207a0dce8: 13 files, 14.50 GB -> /workspace/hf_cache/models/DPO-trained-Qwen2.5-Python-Coder-7B
+got tokenizer_config.json (0.0 MB)
+got adapter/tokenizer_config.json (0.0 MB)
+got adapter/adapter_config.json (0.0 MB)
+got config.json (0.0 MB)
+got adapter/chat_template.jinja (0.0 MB)
+got chat_template.jinja (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got tokenizer.json (10.9 MB) sha256 ok
+got adapter/adapter_model.safetensors (308.1 MB) sha256 ok
+  2.64/14.50 GB  45.12 MB/s  elapsed 1 min, ~4 min left
+got model-00004-of-00004.safetensors (3297.2 MB) sha256 ok
+  5.83/14.50 GB  49.75 MB/s  elapsed 2 min, ~3 min left
+  5.83/14.50 GB  33.17 MB/s  elapsed 3 min, ~4 min left
+got model-00003-of-00004.safetensors (3685.7 MB) sha256 ok
+  8.26/14.50 GB  35.23 MB/s  elapsed 4 min, ~3 min left
+  10.78/14.50 GB  36.80 MB/s  elapsed 5 min, ~2 min left
+got model-00002-of-00004.safetensors (3738.2 MB) sha256 ok
+  11.69/14.50 GB  33.24 MB/s  elapsed 6 min, ~1 min left
+  11.69/14.50 GB  28.50 MB/s  elapsed 7 min, ~2 min left
+  11.69/14.50 GB  24.93 MB/s  elapsed 8 min, ~2 min left
+got model-00001-of-00004.safetensors (3804.6 MB) sha256 ok
+DONE ranjanrajib/DPO-trained-Qwen2.5-Python-Coder-7B in 8.9 min, 14.50 GB
+2026-12-04T00:18:48+08:00 ranjanrajib/DPO-trained-Qwen2.5-Python-Coder-7B DONE
+jahyungu/Qwen2.5-Coder-7B-Instruct_mbpp@dff0ccb423: 14 files, 14.20 GB -> /workspace/hf_cache/models/Qwen2.5-Coder-7B-Instruct_mbpp
+got generation_config.json (0.0 MB)
+got added_tokens.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got chat_template.jinja (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got merges.txt (1.6 MB)
+got vocab.json (2.6 MB)
+got tokenizer.json (10.9 MB) sha256 ok
+got model-00004-of-00004.safetensors (1039.5 MB) sha256 ok
+  2.60/14.20 GB  44.41 MB/s  elapsed 1 min, ~4 min left
+  3.01/14.20 GB  25.71 MB/s  elapsed 2 min, ~7 min left
+  3.01/14.20 GB  17.14 MB/s  elapsed 3 min, ~11 min left
+  3.01/14.20 GB  12.85 MB/s  elapsed 4 min, ~15 min left
+got model-00003-of-00004.safetensors (4130.2 MB) sha256 ok
+  6.18/14.20 GB  21.10 MB/s  elapsed 5 min, ~6 min left
+  8.87/14.20 GB  25.23 MB/s  elapsed 6 min, ~4 min left
+  8.87/14.20 GB  21.63 MB/s  elapsed 7 min, ~4 min left
+  8.87/14.20 GB  18.92 MB/s  elapsed 8 min, ~5 min left
+  8.87/14.20 GB  16.82 MB/s  elapsed 9 min, ~5 min left
+got model-00001-of-00004.safetensors (4651.7 MB) sha256 ok
+  9.66/14.20 GB  16.49 MB/s  elapsed 10 min, ~5 min left
+  11.80/14.20 GB  18.31 MB/s  elapsed 11 min, ~2 min left
+got model-00002-of-00004.safetensors (4704.2 MB) sha256 ok
+DONE jahyungu/Qwen2.5-Coder-7B-Instruct_mbpp in 12.0 min, 14.20 GB
+2026-12-04T00:30:47+08:00 jahyungu/Qwen2.5-Coder-7B-Instruct_mbpp DONE
+Qwen/CodeQwen1.5-7B-Chat@7b0cc3380f: 11 files, 13.51 GB -> /workspace/hf_cache/models/CodeQwen1.5-7B-Chat
+got generation_config.json (0.0 MB)
+got config.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got LICENSE (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got tokenizer.model (1.4 MB) sha256 ok
+got tokenizer.json (4.3 MB)
+  0.51/13.51 GB  8.76 MB/s  elapsed 1 min, ~25 min left
+  0.51/13.51 GB  4.38 MB/s  elapsed 2 min, ~51 min left
+  2.19/13.51 GB  12.46 MB/s  elapsed 3 min, ~15 min left
+got model-00004-of-00004.safetensors (2585.1 MB) sha256 ok
+  4.22/13.51 GB  17.99 MB/s  elapsed 4 min, ~9 min left
+  6.15/13.51 GB  21.00 MB/s  elapsed 5 min, ~6 min left
+got model-00001-of-00004.safetensors (3713.2 MB) sha256 ok
+  6.37/13.51 GB  18.12 MB/s  elapsed 6 min, ~7 min left
+  6.37/13.51 GB  15.53 MB/s  elapsed 7 min, ~8 min left
+  8.73/13.51 GB  18.62 MB/s  elapsed 8 min, ~4 min left
+got model-00002-of-00004.safetensors (3765.3 MB) sha256 ok
+  11.55/13.51 GB  21.89 MB/s  elapsed 9 min, ~2 min left
+  12.23/13.51 GB  20.87 MB/s  elapsed 10 min, ~1 min left
+  12.23/13.51 GB  18.97 MB/s  elapsed 11 min, ~1 min left
+  12.23/13.51 GB  17.39 MB/s  elapsed 12 min, ~1 min left
+got model-00003-of-00004.safetensors (3765.3 MB) sha256 ok
+DONE Qwen/CodeQwen1.5-7B-Chat in 12.8 min, 13.51 GB
+2026-12-04T00:43:34+08:00 Qwen/CodeQwen1.5-7B-Chat DONE
+ibm-granite/granite-4.1-8b@1504002f65: 14 files, 16.38 GB -> /workspace/hf_cache/models/granite-4.1-8b
+got generation_config.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got chat_template.jinja (0.0 MB)
+got model.sig (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got merges.txt (0.9 MB)
+got vocab.json (1.5 MB)
+got tokenizer.json (6.8 MB)
+got model-00004-of-00004.safetensors (2660.1 MB) sha256 ok
+  3.51/16.38 GB  59.86 MB/s  elapsed 1 min, ~4 min left
+  4.56/16.38 GB  38.91 MB/s  elapsed 2 min, ~5 min left
+  4.56/16.38 GB  25.94 MB/s  elapsed 3 min, ~8 min left
+  4.56/16.38 GB  19.46 MB/s  elapsed 4 min, ~10 min left
+  6.40/16.38 GB  21.86 MB/s  elapsed 5 min, ~8 min left
+got model-00001-of-00004.safetensors (4608.2 MB) sha256 ok
+  8.95/16.38 GB  25.45 MB/s  elapsed 6 min, ~5 min left
+  10.42/16.38 GB  25.40 MB/s  elapsed 7 min, ~4 min left
+  10.42/16.38 GB  22.22 MB/s  elapsed 8 min, ~5 min left
+  10.42/16.38 GB  19.75 MB/s  elapsed 9 min, ~5 min left
+  11.74/16.38 GB  20.03 MB/s  elapsed 10 min, ~4 min left
+got model-00003-of-00004.safetensors (4740.2 MB) sha256 ok
+  15.29/16.38 GB  23.72 MB/s  elapsed 11 min, ~1 min left
+  16.28/16.38 GB  23.15 MB/s  elapsed 12 min, ~0 min left
+  16.28/16.38 GB  21.37 MB/s  elapsed 13 min, ~0 min left
+  16.28/16.38 GB  19.84 MB/s  elapsed 14 min, ~0 min left
+got model-00002-of-00004.safetensors (4760.2 MB) sha256 ok
+DONE ibm-granite/granite-4.1-8b in 14.8 min, 16.38 GB
+2026-12-04T00:58:25+08:00 ibm-granite/granite-4.1-8b DONE
+google/gemma-4-E4B-it@4ecc2ba63b: 7 files, 14.92 GB -> /workspace/hf_cache/models/gemma-4-E4B-it
+got generation_config.json (0.0 MB)
+got processor_config.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got config.json (0.0 MB)
+got chat_template.jinja (0.0 MB)
+got tokenizer.json (30.7 MB) sha256 ok
+  3.17/14.92 GB  54.18 MB/s  elapsed 1 min, ~4 min left
+  5.74/14.92 GB  48.94 MB/s  elapsed 2 min, ~3 min left
+  5.74/14.92 GB  32.64 MB/s  elapsed 3 min, ~5 min left
+  5.74/14.92 GB  24.48 MB/s  elapsed 4 min, ~6 min left
+  7.10/14.92 GB  24.25 MB/s  elapsed 5 min, ~6 min left
+  10.94/14.92 GB  31.12 MB/s  elapsed 6 min, ~2 min left
+  11.60/14.92 GB  28.27 MB/s  elapsed 7 min, ~2 min left
+  11.60/14.92 GB  24.74 MB/s  elapsed 8 min, ~2 min left
+  11.60/14.92 GB  21.99 MB/s  elapsed 9 min, ~3 min left
+  12.46/14.92 GB  21.26 MB/s  elapsed 10 min, ~2 min left
+  14.92/14.92 GB  23.16 MB/s  elapsed 11 min, ~0 min left
+got model.safetensors (15251.7 MB) sha256 ok
+DONE google/gemma-4-E4B-it in 11.2 min, 14.92 GB
+2026-12-04T01:09:36+08:00 google/gemma-4-E4B-it DONE
+mistralai/Ministral-3-8B-Instruct-2512@d2ff65a33f: 13 files, 9.74 GB -> /workspace/hf_cache/models/Ministral-3-8B-Instruct-2512
+got generation_config.json (0.0 MB)
+got processor_config.json (0.0 MB)
+got params.json (0.0 MB)
+got config.json (0.0 MB)
+got SYSTEM_PROMPT.txt (0.0 MB)
+got chat_template.jinja (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got model.safetensors.index.json (0.1 MB)
+got tekken.json (16.0 MB) sha256 ok
+got tokenizer.json (16.3 MB) sha256 ok
+got model-00003-of-00003.safetensors (424.1 MB) sha256 ok
+  2.51/9.74 GB  42.77 MB/s  elapsed 1 min, ~3 min left
+  2.51/9.74 GB  21.44 MB/s  elapsed 2 min, ~6 min left
+  2.51/9.74 GB  14.29 MB/s  elapsed 3 min, ~9 min left
+  4.21/9.74 GB  17.95 MB/s  elapsed 4 min, ~5 min left
+got model-00001-of-00003.safetensors (4752.2 MB) sha256 ok
+  8.33/9.74 GB  28.44 MB/s  elapsed 5 min, ~1 min left
+  8.37/9.74 GB  23.81 MB/s  elapsed 6 min, ~1 min left
+  8.37/9.74 GB  20.41 MB/s  elapsed 7 min, ~1 min left
+  8.37/9.74 GB  17.86 MB/s  elapsed 8 min, ~1 min left
+got model-00002-of-00003.safetensors (4761.6 MB) sha256 ok
+DONE mistralai/Ministral-3-8B-Instruct-2512 in 9.0 min, 9.74 GB
+2026-12-04T01:18:34+08:00 mistralai/Ministral-3-8B-Instruct-2512 DONE
+ByteDance-Seed/Seed-Coder-8B-Reasoning-bf16@aa14634327: 10 files, 15.38 GB -> /workspace/hf_cache/models/Seed-Coder-8B-Reasoning-bf16
+got generation_config.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got tokenizer.json (11.3 MB) sha256 ok
+got model-00004-of-00004.safetensors (1548.0 MB) sha256 ok
+  2.81/15.38 GB  48.02 MB/s  elapsed 1 min, ~4 min left
+  4.48/15.38 GB  38.19 MB/s  elapsed 2 min, ~5 min left
+  4.48/15.38 GB  25.46 MB/s  elapsed 3 min, ~7 min left
+  4.48/15.38 GB  19.10 MB/s  elapsed 4 min, ~10 min left
+got model-00002-of-00004.safetensors (4688.2 MB) sha256 ok
+  6.10/15.38 GB  20.83 MB/s  elapsed 5 min, ~8 min left
+  9.70/15.38 GB  27.60 MB/s  elapsed 6 min, ~4 min left
+  10.33/15.38 GB  25.19 MB/s  elapsed 7 min, ~3 min left
+  10.33/15.38 GB  22.04 MB/s  elapsed 8 min, ~4 min left
+  10.33/15.38 GB  19.60 MB/s  elapsed 9 min, ~4 min left
+got model-00001-of-00004.safetensors (4732.1 MB) sha256 ok
+  11.03/15.38 GB  18.83 MB/s  elapsed 10 min, ~4 min left
+  14.59/15.38 GB  22.63 MB/s  elapsed 11 min, ~1 min left
+got model-00003-of-00004.safetensors (4768.2 MB) sha256 ok
+DONE ByteDance-Seed/Seed-Coder-8B-Reasoning-bf16 in 11.3 min, 15.38 GB
+2026-12-04T01:29:54+08:00 ByteDance-Seed/Seed-Coder-8B-Reasoning-bf16 DONE

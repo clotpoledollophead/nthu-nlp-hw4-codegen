@@ -54,3 +54,53 @@
 2026-12-03T18:03:53+08:00 DONE nextcoder-7b: nextcoder-7b: greedy 85/131 vote 86/131 coverage 108/131 pass@1 50.5% | dev vote 22/31 | 7.7 min
 2026-12-03T18:11:52+08:00 VOTE25 E36 DONE
 2026-12-03T21:27:08+08:00 START opencoder-8b (GPU 1, --trust)
+2026-12-03T22:12:32+08:00 DONE opencoder-8b: opencoder-8b: greedy 83/131 vote 90/131 coverage 108/131 pass@1 54.0% | dev vote 22/31 | 44.7 min
+2026-12-03T22:19:19+08:00 VOTE25 E37 DONE
+2026-12-03T23:45:12+08:00 START glm-4-9b-t0.7 (GPU 0)
+2026-12-03T23:45:12+08:00 START glm-4-9b (GPU 1)
+2026-12-03T23:54:53+08:00 DONE glm-4-9b: glm-4-9b: greedy 90/131 vote 93/131 coverage 108/131 pass@1 65.1% | dev vote 24/31 | 9.0 min
+2026-12-03T23:55:13+08:00 DONE glm-4-9b-t0.7: glm-4-9b-t0.7: greedy 90/131 vote 89/131 coverage 97/131 pass@1 66.8% | dev vote 24/31 | 9.3 min
+2026-12-03T23:59:44+08:00 START seed-sp-edge (GPU 0)
+2026-12-03T23:59:44+08:00 START seed-sp-expert (GPU 1)
+2026-12-04T00:03:48+08:00 VOTE25 E39 DONE
+2026-12-04T00:10:06+08:00 DONE seed-sp-expert: seed-sp-expert: greedy 102/131 vote 100/131 coverage 112/131 pass@1 65.8% | dev vote 25/31 | 9.7 min
+2026-12-04T00:10:06+08:00 START seed-sp-minimal (GPU 1)
+2026-12-04T00:11:42+08:00 DONE seed-sp-edge: seed-sp-edge: greedy 104/131 vote 102/131 coverage 114/131 pass@1 69.2% | dev vote 25/31 | 11.2 min
+2026-12-04T00:11:42+08:00 START seed-sp-style (GPU 0)
+2026-12-04T00:20:55+08:00 DONE seed-sp-minimal: seed-sp-minimal: greedy 100/131 vote 102/131 coverage 116/131 pass@1 66.8% | dev vote 24/31 | 10.2 min
+2026-12-04T00:20:55+08:00 START seed-sp-full (GPU 1)
+2026-12-04T00:23:01+08:00 DONE seed-sp-style: seed-sp-style: greedy 103/131 vote 105/131 coverage 114/131 pass@1 68.1% | dev vote 25/31 | 10.6 min
+2026-12-04T00:23:01+08:00 START seed-sp-literal (GPU 0)
+2026-12-04T00:31:54+08:00 DONE seed-sp-full: seed-sp-full: greedy 102/131 vote 104/131 coverage 112/131 pass@1 68.2% | dev vote 25/31 | 10.4 min
+2026-12-04T00:31:54+08:00 START seed-fs-5 (GPU 1)
+2026-12-04T00:34:32+08:00 DONE seed-sp-literal: seed-sp-literal: greedy 102/131 vote 105/131 coverage 112/131 pass@1 68.3% | dev vote 25/31 | 10.8 min
+2026-12-04T00:34:32+08:00 START seed-fs-0 (GPU 0)
+2026-12-04T00:43:31+08:00 DONE seed-fs-0: seed-fs-0: greedy 95/131 vote 99/131 coverage 111/131 pass@1 66.3% | dev vote 25/31 | 8.3 min
+2026-12-04T00:43:31+08:00 START seed-fs-1 (GPU 0)
+2026-12-04T00:43:46+08:00 DONE seed-fs-5: seed-fs-5: greedy 97/129 vote 99/129 coverage 114/129 pass@1 67.5% | dev vote 25/31 | 11.3 min
+2026-12-04T00:43:46+08:00 START seed-fs-seed2 (GPU 1)
+2026-12-04T00:52:57+08:00 DONE seed-fs-1: seed-fs-1: greedy 97/131 vote 102/131 coverage 111/131 pass@1 70.4% | dev vote 24/31 | 8.8 min
+2026-12-04T00:52:57+08:00 START seed-fs-seed1 (GPU 0)
+2026-12-04T00:54:25+08:00 DONE seed-fs-seed2: seed-fs-seed2: greedy 91/128 vote 100/128 coverage 114/128 pass@1 66.9% | dev vote 25/31 | 10.1 min
+2026-12-04T00:54:25+08:00 E40 QUEUE 1 END
+2026-12-04T00:54:52+08:00 START mbpp-coder-7b (GPU 1)
+2026-12-04T01:03:28+08:00 DONE mbpp-coder-7b: mbpp-coder-7b: greedy 82/131 vote 89/131 coverage 110/131 pass@1 50.5% | dev vote 20/31 | 7.9 min
+2026-12-04T01:03:28+08:00 START granite-4.1-8b (GPU 1)
+2026-12-04T01:04:32+08:00 DONE seed-fs-seed1: seed-fs-seed1: greedy 99/128 vote 100/128 coverage 109/128 pass@1 70.0% | dev vote 25/31 | 10.9 min
+2026-12-04T01:04:32+08:00 E40 QUEUE 0 END
+2026-12-04T01:04:52+08:00 START dpo-coder-7b (GPU 0)
+2026-12-04T01:11:03+08:00 PROMPT40 DONE
+2026-12-04T01:13:20+08:00 DONE granite-4.1-8b: granite-4.1-8b: greedy 95/131 vote 98/131 coverage 112/131 pass@1 67.7% | dev vote 23/31 | 9.2 min
+2026-12-04T01:13:28+08:00 DONE dpo-coder-7b: dpo-coder-7b: greedy 88/131 vote 94/131 coverage 109/131 pass@1 61.8% | dev vote 24/31 | 7.8 min
+2026-12-04T01:13:28+08:00 START codeqwen1.5-7b (GPU 0)
+2026-12-04T01:18:53+08:00 E41 QUEUE 1 END
+2026-12-04T01:42:54+08:00 START gemma-4-e4b (GPU 0)
+2026-12-04T01:53:40+08:00 DONE gemma-4-e4b: gemma-4-e4b: greedy 88/131 vote 88/131 coverage 99/131 pass@1 64.8% | dev vote 21/31 | 10.0 min
+2026-12-04T01:53:40+08:00 START seed-coder-8b-reasoning (GPU 0)
+2026-12-04T01:53:53+08:00 FAIL seed-coder-8b-reasoning (see seed-coder-8b-reasoning.log)
+2026-12-04T01:53:53+08:00 E41 QUEUE 0 END
+2026-12-04T02:06:34+08:00 VOTE25 E41 DONE
+2026-12-04T07:27:58+08:00 START codeqwen1.5-7b (GPU 0, generic tokenizer)
+2026-12-04T07:42:46+08:00 DONE codeqwen1.5-7b: codeqwen1.5-7b: greedy 81/131 vote 88/131 coverage 106/131 pass@1 47.2% | dev vote 21/31 | 13.9 min
+2026-12-04T07:43:10+08:00 START ministral-3-8b (GPU 0, --vlm)
+2026-12-04T07:56:34+08:00 DONE ministral-3-8b: ministral-3-8b: greedy 75/131 vote 85/131 coverage 101/131 pass@1 48.8% | dev vote 23/31 | 12.4 min

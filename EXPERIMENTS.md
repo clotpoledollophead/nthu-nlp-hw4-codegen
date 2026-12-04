@@ -46,8 +46,12 @@
 | E33 | 2026-12-03 | LoRA SFT：參考解 vs 自產正確解（RFT） | Yi-Coder-1.5B-Chat | 參考解：pass@1 下降；RFT epoch 2 投票 dev 22 → 23、保留題 11 → 13 | — | 完成 |
 | E34 | 2026-12-03 | 公開 ≤10B 程式微調模型：Seed-Coder-8B、AceCoder-7B | Seed-Coder 單獨；離線與 V3 模型組合 | Seed-Coder 投票 102/131（dev 25/31）；Seed + Coder-7B 108/131 vs V3 98/131；AceCoder 93/131 | — | 完成 |
 | E35 | 2026-12-03 | 公開 1.5B 程式微調模型 | VerlTool AceCoder-GRPO-1.5B、dmaheshwar22 SFT | VerlTool 投票 92/131（≤2B 最佳）；SFT 74/131 | — | 完成 |
-| E36 | 2026-12-03 | **Version 21**：Coder-7B + Seed-Coder-8B | Seed-Coder-8B + Coder-7B | Dev 24/31 → **25/31**；Test 與 V3 不同 57/600 | 待填 | 完成 |
-| E37 | 2026-12-03 | Seed-Coder 的其他搭檔與取樣變化 | Yi-Coder-9B、OpenCoder-8B、Qwen3-8B、NextCoder-7B；Seed T/seed/prompt 變化 | – | — | 執行中 |
+| E36 | 2026-12-03 | **Version 21**：Coder-7B + Seed-Coder-8B | Seed-Coder-8B + Coder-7B | Dev 24/31 → **25/31**；Test 與 V3 不同 57/600 | **0.8950**（最佳） | 完成 |
+| E37 | 2026-12-03 | Seed-Coder 的其他搭檔與取樣變化 | Yi-Coder-9B、OpenCoder-8B、Qwen3-8B、NextCoder-7B；Seed T/seed/prompt 變化 | 都沒有超過 V21 的 108/131；Seed T=0.7 + 7B 為 107 | — | 完成 |
+| E38 | 2026-12-03 | Version 22：V21 的 Seed-Coder 改 T=0.7、top-p 0.95 | Seed-Coder-8B + Coder-7B | Dev 25/31（同 V21）；Test 與 V21 不同 27/600；離線預估 107/131 | 待填 | 完成 |
+| E39 | 2026-12-03 | GLM-4-9B 當 Seed-Coder 的搭檔 | GLM-4-9B-0414（T=1.0／T=0.7） | GLM 單獨 93/131；Seed + GLM 102/131（V21 108） | — | 完成 |
+| E40 | 2026-12-04 | Seed-Coder 的 hard prompt 搜尋 | 6 種 system prompt、5 種 few-shot 設定 | 沒有變體在 + Coder-7B 時超過原 prompt（訓練題 77/92） | — | 完成 |
+| E41 | 2026-12-04 | 其他主模型／搭檔候選；無 Seed 的備案 | DPO／MBPP Coder-7B、CodeQwen1.5、Granite 4.1、Gemma-4-E4B、Ministral-3、Seed-Coder-Reasoning；Yi-Coder-9B + Coder-7B | 備案 Yi-9B + 7B 103/131；其餘執行中 | — | 執行中 |
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = version 3 的程式碼 + 報告（2026-12-01 整理）。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。如果之後的版本分數更高，要記得更新這個檔案和報告。
 
@@ -605,14 +609,90 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **結果**：
   - Dev：7B greedy 21 → 投票 23；Seed-Coder greedy 25 → 投票 25；合併（順序 Seed-Coder、7B）**25/31**（V3 24/31）。離線模擬為 26/31，差 1 題是取樣隨機性。
   - Test：執行失敗 2/600（與 V3 相同）；投票改變第一個 greedy 答案 70/600；與 V1（只有 7B）不同 53/600；**與 V3 不同 57/600**。
-  - 提交檔 [outputs-v21/submission-21.csv](outputs-v21/submission-21.csv)。Public LB 待填。
-- **注意**：V11 的經驗是改動 V3 的答案容易降分；這次是換掉整個第二模型，131 題的離線證據（+10 題）比 V11 強很多。
+  - 提交檔 [outputs-v21/submission-21.csv](outputs-v21/submission-21.csv)。**Public LB 0.8950**（V3 0.8500，+0.045，目前最佳）。
+- **結論**：採用。131 題離線模擬（98 → 108）正確預測了 LB 的進步；V11 只改低共識題而降分，這次換掉整個第二模型則明顯上升。之後的實驗以 V21 為基準。
 
-## E37：Seed-Coder 的其他搭檔與取樣變化（排程中）
+## E37：Seed-Coder 的其他搭檔與取樣變化
 
-- **搭檔候選**（取代 Coder-7B，名稱 ≤10B）：Yi-Coder-9B-Chat、OpenCoder-8B-Instruct、Qwen3-8B（non-thinking）、NextCoder-7B。下載 [tools/dl_queue2.sh](tools/dl_queue2.sh)，benchmark [outputs-21/run_e36.sh](outputs-21/run_e36.sh)（GPU 0／1 各一條佇列）。
+- **搭檔候選**（取代 Coder-7B，名稱 ≤10B）：Yi-Coder-9B-Chat、OpenCoder-8B-Instruct（需要 `--trust`，生成常跑到 512 token 上限，44.7 分鐘）、Qwen3-8B（non-thinking）、NextCoder-7B。下載 [tools/dl_queue2.sh](tools/dl_queue2.sh)，benchmark [outputs-21/run_e36.sh](outputs-21/run_e36.sh)、`run_oc8.sh`。
 - **Seed-Coder 取樣變化**：T=0.7 + top-p 0.95；T=1.2；不用 system prompt；第二組取樣 seed（與第一組合併 = 每題 16 個樣本）。`bench21.py` 新增 `--sample-seed`（只改取樣 seed，範例不變）。
-- 全部完成後自動重跑 [outputs-25/vote25.py](outputs-25/vote25.py)，結果寫入 `outputs-25/vote25-e36.log`。結果待填。
+- **單一模型**（131 題）：
+
+| 模型 | Greedy | 投票 /131 | 覆蓋 | pass@1 | Dev 投票 |
+|---|---:|---:|---:|---:|---:|
+| **Seed-Coder T=0.7、top-p 0.95** | 100 | **105** | 115 | **73.8%** | 24 |
+| Seed-Coder 無 system prompt | 101 | 103 | 114 | 66.8% | 25 |
+| Seed-Coder T=1.0（E34） | 100 | 102 | 115 | 67.3% | 25 |
+| Yi-Coder-9B-Chat | – | 101 | 111 | – | 23 |
+| Seed-Coder T=1.2 | 100 | 100 | 110 | 57.2% | 23 |
+| OpenCoder-8B-Instruct | 83 | 90 | 108 | 54.0% | 22 |
+| NextCoder-7B | 85 | 86 | 108 | 50.5% | 22 |
+| Qwen3-8B（non-thinking） | 75 | 78 | 86 | 57.4% | 18 |
+
+- **組合**（離線投票，[outputs-25/vote25-e37.log](outputs-25/vote25-e37.log)）：
+
+| 組合（greedy 先後順序） | Dev /31 | 全部 /131 |
+|---|---:|---:|
+| **Seed + Coder-7B（V21）** | **26** | **108** |
+| Seed T=0.7 + Coder-7B（V22） | 24 | 107 |
+| Seed ×2（16 樣本）+ Coder-7B | 26 | 107 |
+| Seed + Seed T=0.7 | 25 | 107 |
+| Seed + NextCoder | 26 | 106 |
+| Seed 無 system + Coder-7B | 25 | 106 |
+| Seed + Coder-7B + OpenCoder-8B | 26 | 106 |
+| Seed + Yi-Coder-9B | 24 | 105 |
+| Seed + OpenCoder-8B | 25 | 99 |
+| Seed + Qwen3-8B | 22 | 92 |
+
+- **結論**：沒有任何組合超過 V21（108/131）。Coder-7B 仍是 Seed-Coder 最好的搭檔；更多樣本、改溫度、去掉 system prompt、加第三個模型都持平或下降。T=0.7 讓 Seed-Coder 單獨變好，但與 Coder-7B 合併後差不多（107）。另外，最終系統加上報告實驗的 Coder-1.5B 已經是 3 個模型，之後的改動只能替換、不能再加。
+
+## E38：Version 22（V21 + Seed-Coder T=0.7）
+
+- **檔案**：[NLP_HW4_NTHU_115065538-22.ipynb](NLP_HW4_NTHU_115065538-22.ipynb)，由 [outputs-v22/make_v22.py](outputs-v22/make_v22.py) 從 V21 產生；結果在 `outputs-v22/`。
+- **設定**：與 V21 完全相同，只把 Seed-Coder 的取樣改成 T=0.7、top-p 0.95（E37 中 Seed-Coder 單獨最好的設定）。
+- **執行**：本機 GPU 0（GPU 1 在跑 OpenCoder），tmux `hw4-v22`，22:05–23:21（共 1.26 小時：7B 31.6 分鐘，Seed-Coder 42.8 分鐘；T=0.7 的答案較短，比 V21 快 7 分鐘）。
+- **結果**：Dev 7B greedy 21 → 投票 23；Seed-Coder greedy 25 → 投票 25；合併 **25/31**（與 V21 相同）。Test 執行失敗 3/600（V21 為 2）；**與 V21 不同 27/600**，與 V3 不同 60/600。提交檔 [outputs-v22/submission-22.csv](outputs-v22/submission-22.csv)。Public LB 待填。
+- **預期**：131 題離線模擬為 107（V21 108），dev 也持平，預期 LB 與 V21 差不多；只有 27 題不同，差距最多約 ±0.03 的範圍。
+
+## E39：GLM-4-9B 當 Seed-Coder 的搭檔
+
+- **依據**：V13 中 GLM-4-9B-0414 的 dev pass@1 最高（74.9%），但從未在 131 題上評估。權重在 `~/.cache/huggingface/hub`（V13 固定的 revision 645b848），以 `/workspace/hf_cache/models/GLM-4-9B-0414` symlink 讓名稱帶有大小。9,400,279,040 參數（名稱 9B），只做推論。
+- **執行**：[outputs-21/run_glm.sh](outputs-21/run_glm.sh)，兩種取樣平行：GPU 0 T=0.7、top-p 0.8（V13 設定），GPU 1 T=1.0；23:45–23:55。
+
+| 設定 | 131 題 | Dev |
+|---|---:|---:|
+| GLM 單獨 T=1.0 | 93 | 24 |
+| GLM 單獨 T=0.7 | 89 | 24 |
+| Seed + GLM（T=1.0） | 102 | 25 |
+| Seed + GLM（T=0.7） | 97 | 26 |
+| Seed + Coder-7B + GLM | 104 | 25 |
+| **Seed + Coder-7B（V21）** | **108** | **26** |
+
+- **結論**：GLM 在 dev 上的高分沒有延續到 100 題訓練題（69/100 vs Seed 77、Coder-7B 組合 82）。不採用；Coder-7B 仍是最好的搭檔。再次說明只看 31 題 dev 會誤判。
+
+## E40：Seed-Coder 的 hard prompt 搜尋
+
+- **規則**：只做推論、不計算梯度，沒有用其他 LLM 產生 prompt（變體由我們手寫），因此合法。soft prompt tuning 需要對 8B 模型反向傳播，超過「有梯度 < 2B」的限制，不做。
+- **變體**（`bench21.py` 新增 `--system`、`--n-shots`、`--shot-seed`）：system prompt 6 種（edge：強調邊界情況與回傳型別；style：照範例慣例；literal：模糊時取最字面的解讀；expert：加上「expert Python programmer」；minimal：一句話；full：edge + literal + expert）；few-shot 5 種（0、1、5 個範例；另兩組隨機 3 例，seed 1、2）。
+- **公平性**：任何一組用過的範例都不計分，所有變體在相同的 123 題（dev 31 + 訓練題 92）上比較；以訓練題選擇、dev 確認。分析 [outputs-25/prompt40.py](outputs-25/prompt40.py)，結果 `outputs-25/prompt40.log`。執行 23:59–01:05，[outputs-21/run_e40.sh](outputs-21/run_e40.sh)。
+
+| 變體 | Seed 單獨 訓練 /92 | Seed pass@1 | + Coder-7B 訓練 /92 | + Coder-7B dev | + Coder-7B 全部 /123 |
+|---|---:|---:|---:|---:|---:|
+| **原 prompt（V21）** | 73 | 68.5% | **77** | **26** | **103** |
+| 1 個範例 | 75 | 72.1% | 77 | 24 | 101 |
+| style | **76** | 69.5% | 76 | 25 | 101 |
+| literal | 75 | 69.3% | 76 | 26 | 102 |
+| full | 74 | 69.2% | 75 | 26 | 101 |
+| expert | 71 | 66.8% | 75 | 25 | 100 |
+| edge | 73 | 70.5% | 74 | 26 | 100 |
+| 範例 seed 1 | 73 | 71.1% | 74 | 25 | 99 |
+| minimal | 73 | 67.5% | 73 | 25 | 98 |
+| 範例 seed 2 | 72 | 67.3% | 73 | 26 | 99 |
+| 5 個範例 | 70 | 67.8% | 72 | 26 | 98 |
+| 0 個範例 | 69 | 66.8% | 71 | 25 | 96 |
+
+- **結論**：部分 prompt 讓 Seed-Coder 單獨稍好（style +3、literal 與 1 例 +2），但與 Coder-7B 合併後都沒有超過原 prompt；差距 1–4 題，在雜訊範圍內。0 個範例明顯最差、5 個範例也沒有比 3 個好。V21 的 prompt 維持不變。
+- **備案（E41 一部分）**：不用 Seed-Coder 時，Yi-Coder-9B + Coder-7B 為 103/131（V21 108、V3 98）。
 
 ---
 
