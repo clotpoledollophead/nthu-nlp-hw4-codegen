@@ -1,0 +1,5 @@
+E53 co-training, evaluated on 51 unseen tasks (31 dev + 20 holdout)
+round mode      grpo g/v/cov       yi g/v/cov       oc g/v/cov     trio g/v/cov
+    0 base          29/36/40         31/33/39         31/32/37         29/38/44   trio dev 24/31
+    1 self          31/36/42         28/31/39         29/31/35         31/35/43   trio dev 23/31
+    2 self          28/30/39         29/33/39         29/29/34         28/35/43   trio dev 21/31

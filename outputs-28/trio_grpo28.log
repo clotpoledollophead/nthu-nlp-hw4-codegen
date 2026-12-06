@@ -1,0 +1,9 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+51 unseen tasks (31 dev + 20 holdout); cells: vote (dev part) / at least one correct
+epoch         qwen           yi           oc   3-model vote
+    0   26(17)/36    35(22)/39    32(20)/41      34(21)/45 
+    2   29(21)/36    34(21)/37    31(20)/37      35(23)/41 
+    4   29(20)/33    32(19)/41    32(21)/36      33(21)/43 
+    6   27(18)/32    32(20)/39    32(21)/34      34(21)/40 
+    8   29(21)/31    33(21)/40    33(21)/35      33(22)/41 
+each model at its best epoch {'qwen': 2, 'yi': 0, 'oc': 8}: 3-model vote 36(23)/41  (epochs chosen on these same tasks: optimistic)

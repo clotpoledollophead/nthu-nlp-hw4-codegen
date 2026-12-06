@@ -1,0 +1,95 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 19560.34it/s]
+lora (training lora on 2e1fd397ee46e1388853d2af2c993145b0f1098a): 18,464,768 trainable parameters, lr 0.0001
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+lora epoch 1: mean loss 0.4618
+lora epoch 2: mean loss 0.3291
+lora epoch 3: mean loss 0.2736
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.78s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.78s/it]
+lora: 30 steps in 0.6 min -> /workspace/hf_cache/models/peft29/lora-q15-1.5b
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 13800.95it/s]
+dora (training dora on 2e1fd397ee46e1388853d2af2c993145b0f1098a): 19,109,888 trainable parameters, lr 0.0001
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+dora epoch 1: mean loss 0.4581
+dora epoch 2: mean loss 0.3193
+dora epoch 3: mean loss 0.2646
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.82s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.82s/it]
+dora: 30 steps in 1.1 min -> /workspace/hf_cache/models/peft29/dora-q15-1.5b
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 15888.58it/s]
+loraplus (training loraplus on 2e1fd397ee46e1388853d2af2c993145b0f1098a): 18,464,768 trainable parameters, lr 0.0001
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+loraplus epoch 1: mean loss 0.4532
+loraplus epoch 2: mean loss 0.2359
+loraplus epoch 3: mean loss 0.0884
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]
+loraplus: 30 steps in 0.6 min -> /workspace/hf_cache/models/peft29/loraplus-q15-1.5b
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 15233.00it/s]
+loha (training loha on 2e1fd397ee46e1388853d2af2c993145b0f1098a): 36,929,536 trainable parameters, lr 0.0003
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+loha epoch 1: mean loss 0.4830
+loha epoch 2: mean loss 0.4397
+loha epoch 3: mean loss 0.4272
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.80s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.80s/it]
+loha: 30 steps in 1.0 min -> /workspace/hf_cache/models/peft29/loha-q15-1.5b
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 19256.39it/s]
+adalora (training adalora on 2e1fd397ee46e1388853d2af2c993145b0f1098a): 27,701,856 trainable parameters, lr 0.0001
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+Traceback (most recent call last):
+  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-29/peft29.py", line 172, in <module>
+    net.base_model.update_and_allocate(step)
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/tuners/adalora/model.py", line 352, in update_and_allocate
+    _, rank_pattern = self.rankallocator.update_and_allocate(self.model, global_step)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/tuners/adalora/layer.py", line 490, in update_and_allocate
+    self.update_ipt(model)
+  File "/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/tuners/adalora/layer.py", line 419, in update_ipt
+    self.ipt[n] = (p * p.grad).abs().detach()
+                   ~~^~~~~~~~
+TypeError: unsupported operand type(s) for *: 'Parameter' and 'NoneType'
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 23087.29it/s]
+vera (training vera on 2e1fd397ee46e1388853d2af2c993145b0f1098a): 695,296 trainable parameters, lr 0.003
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+vera epoch 1: mean loss 0.4848
+vera epoch 2: mean loss 0.4430
+vera epoch 3: mean loss 0.4323
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.80s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.80s/it]
+vera: 30 steps in 0.8 min -> /workspace/hf_cache/models/peft29/vera-q15-1.5b
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 15268.28it/s]
+bitfit (training bitfit on 2e1fd397ee46e1388853d2af2c993145b0f1098a): 57,344 trainable parameters, lr 0.001
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+bitfit epoch 1: mean loss 0.4803
+bitfit epoch 2: mean loss 0.4425
+bitfit epoch 3: mean loss 0.4377
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.76s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.76s/it]
+bitfit: 30 steps in 0.5 min -> /workspace/hf_cache/models/peft29/bitfit-q15-1.5b
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 318/338 [00:00<00:00, 3177.99it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 3309.00it/s]
+lora>ia3 (training ia3 on lora-q15-1.5b): 265,216 trainable parameters, lr 0.003
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+lora>ia3 epoch 1: mean loss 0.2675
+lora>ia3 epoch 2: mean loss 0.2081
+lora>ia3 epoch 3: mean loss 0.1897
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]
+lora>ia3: 30 steps in 0.5 min -> /workspace/hf_cache/models/peft29/lora-then-ia3-q15-1.5b

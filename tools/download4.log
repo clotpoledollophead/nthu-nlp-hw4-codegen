@@ -1,0 +1,27 @@
+ibm-granite/granite-4.0-1b@6a7381ba1f: 10 files, 3.05 GB -> /workspace/hf_cache/models/granite-4.0-1b
+got generation_config.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got chat_template.jinja (0.0 MB)
+got model.sig (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got merges.txt (0.9 MB)
+got vocab.json (1.5 MB)
+got tokenizer.json (6.8 MB)
+  3.01/3.05 GB  51.39 MB/s  elapsed 1 min, ~0 min left
+  3.05/3.05 GB  26.00 MB/s  elapsed 2 min, ~0 min left
+got model.safetensors (3112.4 MB) sha256 ok
+DONE ibm-granite/granite-4.0-1b in 2.1 min, 3.05 GB
+agentica-org/DeepCoder-1.5B-Preview@103033da54: 8 files, 6.63 GB -> /workspace/hf_cache/models/DeepCoder-1.5B-Preview
+got generation_config.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got tokenizer.json (10.9 MB) sha256 ok
+  1.97/6.63 GB  33.61 MB/s  elapsed 1 min, ~2 min left
+got model-00002-of-00002.safetensors (2013.9 MB) sha256 ok
+  3.69/6.63 GB  31.51 MB/s  elapsed 2 min, ~2 min left
+  6.28/6.63 GB  35.75 MB/s  elapsed 3 min, ~0 min left
+got model-00001-of-00002.safetensors (4765.2 MB) sha256 ok
+DONE agentica-org/DeepCoder-1.5B-Preview in 3.3 min, 6.63 GB

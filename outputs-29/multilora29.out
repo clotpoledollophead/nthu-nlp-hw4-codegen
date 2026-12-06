@@ -1,0 +1,35 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+E59 multi-LoRA, Qwen2.5-Coder-1.5B, 51 unseen tasks (31 dev + 20 balanced holdout); types {'math': 16, 'collection': 25, 'string': 10}
+                                                  all  dev
+base: greedy                                       28   19
+base: vote                                         29   19
+base: >=1 correct                                  36   22
+uniform: greedy                                    26   16
+uniform: vote                                      29   18
+uniform: >=1 correct                               37   23
+x-string: greedy                                   24   15
+x-string: vote                                     28   19
+x-string: >=1 correct                              34   20
+x-collection: greedy                               21   16
+x-collection: vote                                 25   19
+x-collection: >=1 correct                          34   23
+x-math: greedy                                     21   16
+x-math: vote                                       27   19
+x-math: >=1 correct                                33   22
+merged: greedy                                     24   18
+merged: vote                                       26   20
+merged: >=1 correct                                37   25
+hard routing (expert of the task's type): vote     27   20
+hard routing: greedy                               22   17
+oracle routing (any expert's vote right)           31   22
+pooled vote of the 3 experts (27 candidates)       28   20
+pooled >=1 correct                                 39   24
+
+vote by type: string/10 collection/25 math/16
+  base                   5            17       7
+  uniform                6            17       6
+  x-string               6            16       6
+  x-collection           5            14       6
+  x-math                 6            14       7
+  hard routing           6            14       7
+  merged                 6            15       5

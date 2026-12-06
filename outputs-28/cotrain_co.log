@@ -1,0 +1,43 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 19278.27it/s]
+grpo: LoRA on 196 layers, 18,464,768 trainable parameters
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+grpo epoch 1: mean loss 0.3059
+grpo epoch 2: mean loss 0.2237
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.79s/it]
+grpo: trained 72 steps in 1.6 min -> /workspace/hf_cache/models/cotrain28/co-r1-grpo-1.5b
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 14679.93it/s]
+yi: LoRA on 168 layers, 14,991,360 trainable parameters
+yi epoch 1: mean loss 0.2561
+yi epoch 2: mean loss 0.1870
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.71s/it]
+yi: trained 72 steps in 1.8 min -> /workspace/hf_cache/models/cotrain28/co-r1-yi-1.5b
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+grpo: solves 74/80 fit tasks; 304 examples = 80 references + 4 own + 220 from peers; peers cover 1 fit tasks it never solved
+yi: solves 73/80 fit tasks; 304 examples = 80 references + 2 own + 222 from peers; peers cover 2 fit tasks it never solved
+oc: solves 73/80 fit tasks; 304 examples = 80 references + 3 own + 221 from peers; peers cover 2 fit tasks it never solved
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 19832.75it/s]
+grpo: LoRA on 196 layers, 18,464,768 trainable parameters
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+grpo epoch 1: mean loss 0.3232
+grpo epoch 2: mean loss 0.2392
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.82s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.82s/it]
+grpo: trained 76 steps in 1.6 min -> /workspace/hf_cache/models/cotrain28/co-r2-grpo-1.5b
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 19910.97it/s]
+yi: LoRA on 168 layers, 14,991,360 trainable parameters
+yi epoch 1: mean loss 0.2647
+yi epoch 2: mean loss 0.1915
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.72s/it]
+yi: trained 76 steps in 1.9 min -> /workspace/hf_cache/models/cotrain28/co-r2-yi-1.5b
+<unknown>:36: SyntaxWarning: invalid escape sequence '\p'
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 15651.72it/s]
+oc: LoRA on 168 layers, 16,539,648 trainable parameters
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+oc epoch 1: mean loss 0.3261
+oc epoch 2: mean loss 0.2449
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.28s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.28s/it]
+oc: trained 76 steps in 1.9 min -> /workspace/hf_cache/models/cotrain28/co-r2-oc-1.5b

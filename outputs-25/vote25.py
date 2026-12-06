@@ -41,7 +41,8 @@ for tag, name in (("seed", "seed-coder-8b"), ("ace", "acecoder-7b"), ("yi", "yi-
                   ("glm", "glm-4-9b"), ("glm07", "glm-4-9b-t0.7"),
                   ("dpo7", "dpo-coder-7b"), ("mbpp7", "mbpp-coder-7b"), ("cq15", "codeqwen1.5-7b"),
                   ("gran41", "granite-4.1-8b"), ("gem4", "gemma-4-e4b"), ("mini3", "ministral-3-8b"),
-                  ("seedr", "seed-coder-8b-reasoning")):
+                  ("seedr", "seed-coder-8b-reasoning"),
+                  ("bolt", "bolt-e4b"), ("boltth", "bolt-e4b-think2s")):
     p = ROOT / f"outputs-21/raw-21_{name}.jsonl"
     if (ROOT / f"outputs-21/results-21_{name}.json").exists():
         SRC[tag] = load(p)
@@ -91,12 +92,17 @@ if "seed" in SRC:
         combos["yi9+c7 (no Seed)"] = ["yi9", "c7"]
         combos["c7+yi9 (no Seed)"] = ["c7", "yi9"]
     # E41: each new model as Seed-Coder's partner (replacing Coder-7B) and as the main model (replacing Seed-Coder).
-    for t in ("dpo7", "mbpp7", "cq15", "gran41", "gem4", "mini3", "seedr"):
+    for t in ("dpo7", "mbpp7", "cq15", "gran41", "gem4", "mini3", "seedr", "bolt", "boltth"):
         if t in SRC:
             combos[f"{t} alone"] = [t]
             combos[f"seed+{t} (replace 7B)"] = ["seed", t]
             combos[f"{t}+c7 (replace Seed)"] = [t, "c7"]
             combos[f"c7+{t} (replace Seed, 7B first)"] = ["c7", t]
+    for t in ("boltth",):  # E49: Bolt E4B thinking as a third voter, and with Seed + Coder-7B in other orders
+        if t in SRC:
+            combos[f"seed+c7+{t}"] = ["seed", "c7", t]
+            combos[f"seed+{t}+c7"] = ["seed", t, "c7"]
+            combos[f"{t}+seed (Bolt greedy first)"] = [t, "seed"]
     for t in ("yi9", "oc8", "q3", "next", "seed07", "glm", "glm07"):
         if t in SRC:
             combos[f"{t} alone"] = [t]

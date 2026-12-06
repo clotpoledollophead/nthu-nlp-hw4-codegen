@@ -1,0 +1,26 @@
+nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16@49843eed8d: 16 files, 14.92 GB -> /dev/shm/hw4m/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
+got generation_config.json (0.0 MB)
+got privacy.md (0.0 MB)
+got processor_config.json (0.0 MB)
+got .gitattributes (0.0 MB)
+got safety.md (0.0 MB)
+got explainability.md (0.0 MB)
+got bias.md (0.0 MB)
+got config.json (0.0 MB)
+got handler.py (0.0 MB)
+got chat_template.jinja (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got README.md (0.1 MB)
+got model.safetensors.index.json (0.2 MB)
+got tokenizer.json (30.7 MB) sha256 ok
+got model-frozen-shared-kv.safetensors (105.0 MB) sha256 ok
+  2.98/14.92 GB  50.83 MB/s  elapsed 1 min, ~4 min left
+  6.19/14.92 GB  52.85 MB/s  elapsed 2 min, ~3 min left
+  9.24/14.92 GB  52.59 MB/s  elapsed 3 min, ~2 min left
+  11.69/14.92 GB  49.87 MB/s  elapsed 4 min, ~1 min left
+  11.69/14.92 GB  39.91 MB/s  elapsed 5 min, ~1 min left
+  11.69/14.92 GB  33.26 MB/s  elapsed 6 min, ~2 min left
+  12.23/14.92 GB  29.81 MB/s  elapsed 7 min, ~2 min left
+  14.92/14.92 GB  31.82 MB/s  elapsed 8 min, ~0 min left
+got model-00001-of-00001.safetensors (15146.7 MB) sha256 ok
+DONE nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 in 8.8 min, 14.92 GB

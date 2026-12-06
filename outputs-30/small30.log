@@ -1,0 +1,20 @@
+E72 small-model temperature (frozen models, 131 tasks; vote = greedy + 8 of 16 samples, mean of 300 draws)
+model                   T greedy  pass@1 cover(17)   vote   sd
+Qwen2.5-Coder-1.5B    0.2     72   55.6%        88   76.7  1.3
+Qwen2.5-Coder-1.5B    0.4     72   52.5%        96   75.8  1.5
+Qwen2.5-Coder-1.5B    0.6     72   50.9%       102   78.7  1.9
+Qwen2.5-Coder-1.5B    0.8     72   45.1%       107   78.6  2.0
+Qwen2.5-Coder-1.5B    1.0     72   37.3%       102   74.5  2.1
+Qwen2.5-Coder-1.5B    1.2     72   22.3%        96   73.5  2.0
+VerlTool-GRPO-1.5B    0.2     79   62.7%        94   82.9  1.2
+VerlTool-GRPO-1.5B    0.4     79   62.2%       100   84.6  1.4
+VerlTool-GRPO-1.5B    0.6     79   60.2%       101   84.8  1.6
+VerlTool-GRPO-1.5B    0.8     79   58.4%       110   85.0  1.4
+VerlTool-GRPO-1.5B    1.0     79   58.6%       108   90.1  1.7
+VerlTool-GRPO-1.5B    1.2     79   50.1%       106   84.7  1.7
+Yi-Coder-1.5B         0.2     74   56.8%        91   78.5  1.1
+Yi-Coder-1.5B         0.4     74   55.3%        94   81.0  1.4
+Yi-Coder-1.5B         0.6     74   52.4%       100   81.8  1.5
+Yi-Coder-1.5B         0.8     74   51.5%       103   84.6  1.9
+Yi-Coder-1.5B         1.0     74   46.7%       106   82.2  2.0
+Yi-Coder-1.5B         1.2     74   41.6%       107   81.2  2.1

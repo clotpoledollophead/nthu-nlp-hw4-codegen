@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: []
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  23%|██▎       | 78/339 [00:00<00:00, 774.19it/s]Loading weights:  62%|██████▏   | 210/339 [00:00<00:00, 1076.22it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 1169.00it/s]
+nominal size 1.5B, counted 1,777,088,000 parameters
+probe-deepcoder: /workspace/hf_cache/models/DeepCoder-1.5B-Preview 1,777,088,000 params, eos [151643, 151647]
+probe-deepcoder: greedy 1/3 vote 3/3 coverage 3/3 pass@1 81.5% | dev vote 3/31 | 3.1 min

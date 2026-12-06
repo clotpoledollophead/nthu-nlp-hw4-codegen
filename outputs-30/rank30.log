@@ -1,0 +1,15 @@
+E71 LoRA rank sweep, Qwen2.5-Coder-1.5B, 51 unseen tasks; vote/cover/dev = mean of 2 sample sets
+model                    loss greedy  vote  cover   dev  pass@1
+base (no training)          -     28  29.0   35.0  19.5   36.6%
+LoRA r1                /workspace/hf_cache/models/rank30/r1-q15-1.5b     26  27.0   37.0  18.0   33.9%
+LoRA r2                /workspace/hf_cache/models/rank30/r2-q15-1.5b     25  28.5   34.0  20.0   33.3%
+LoRA r4                /workspace/hf_cache/models/rank30/r4-q15-1.5b     22  27.5   35.0  19.5   32.6%
+LoRA r8                /workspace/hf_cache/models/rank30/r8-q15-1.5b     23  27.0   35.0  18.0   30.8%
+LoRA r16               /workspace/hf_cache/models/rank30/r16-q15-1.5b     26  27.0   37.0  18.5   33.2%
+LoRA r32               /workspace/hf_cache/models/rank30/r32-q15-1.5b     26  28.5   35.5  19.5   35.9%
+LoRA r64               /workspace/hf_cache/models/rank30/r64-q15-1.5b     28  28.5   35.5  19.0   36.3%
+LoRA r128              /workspace/hf_cache/models/rank30/r128-q15-1.5b     23  26.5   32.5  17.0   35.5%
+LoRA r256              /workspace/hf_cache/models/rank30/r256-q15-1.5b     23  25.0   31.0  17.0   34.4%
+LoRA r4-rs             /workspace/hf_cache/models/rank30/r4-rs-q15-1.5b     26  28.5   35.0  20.0   30.5%
+LoRA r64-rs            /workspace/hf_cache/models/rank30/r64-rs-q15-1.5b     26  28.0   35.5  18.5   34.2%
+LoRA r256-rs           /workspace/hf_cache/models/rank30/r256-rs-q15-1.5b     25  28.0   34.5  19.0   38.6%

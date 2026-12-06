@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+E53 co-training, evaluated on 51 unseen tasks (31 dev + 20 holdout)
+round mode      grpo g/v/cov       yi g/v/cov       oc g/v/cov     trio g/v/cov
+    0 base          29/36/40         31/33/39         31/32/37         29/38/44   trio dev 24/31
+    1 co            28/30/35         29/34/40         30/32/37         28/33/41   trio dev 21/31
+    2 co            30/34/39         30/32/38         25/29/40         30/33/45   trio dev 22/31

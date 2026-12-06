@@ -1,0 +1,80 @@
+{"task_id": "MBPP/607", "code": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n  s = match.start()\n  e = match.end()\n  return (match.re.pattern, s, e)"}
+{"task_id": "MBPP/749", "code": "def sort_numeric_strings(nums_str):\n    result = [int(x) for x in nums_str]\n    result.sort()\n    return result"}
+{"task_id": "MBPP/756", "code": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n                return True\n        else:\n                return False"}
+{"task_id": "MBPP/787", "code": "import re\ndef text_match_three(text):\n        patterns = 'ab{3}?'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/772", "code": "def remove_length(test_str, K):\n  temp = test_str.split()\n  res = [ele for ele in temp if len(ele) != K]\n  res = ' '.join(res)\n  return (res)"}
+{"task_id": "MBPP/794", "code": "import re\ndef text_starta_endb(text):\n        patterns = 'a.*?b$'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/643", "code": "import re\ndef text_match_wordz_middle(text):\n        return bool(re.search(r'\\Bz\\B',  text))"}
+{"task_id": "MBPP/725", "code": "import re\ndef extract_quotation(text1):\n  return (re.findall(r'\"(.*?)\"', text1))"}
+{"task_id": "MBPP/628", "code": "def replace_spaces(string):\n  return string.replace(\" \", \"%20\")"}
+{"task_id": "MBPP/785", "code": "def tuple_str_int(test_str):\n  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n  return (res)"}
+{"task_id": "MBPP/748", "code": "import re\ndef capital_words_spaces(str1):\n  return re.sub(r\"(\\w)([A-Z])\", r\"\\1 \\2\", str1)"}
+{"task_id": "MBPP/788", "code": "def new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])"}
+{"task_id": "MBPP/764", "code": "def number_ctr(str):\n      number_ctr= 0\n      for i in range(len(str)):\n          if str[i] >= '0' and str[i] <= '9': number_ctr += 1\n      return  number_ctr"}
+{"task_id": "MBPP/741", "code": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n        if s[i] != s[0] :\n            return False\n    return True"}
+{"task_id": "MBPP/737", "code": "import re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\ndef check_str(string):\n    return re.search(regex, string)"}
+{"task_id": "MBPP/619", "code": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n      res += ele\n  res += dig\n  return (res)"}
+{"task_id": "MBPP/773", "code": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n    s = match.start()\n    e = match.end()\n    return (text[s:e], s, e)"}
+{"task_id": "MBPP/639", "code": "def sample_nam(sample_names):\n  sample_names=list(filter(lambda el:el[0].isupper() and el[1:].islower(),sample_names))\n  return len(''.join(sample_names))"}
+{"task_id": "MBPP/732", "code": "import re\ndef replace_specialchar(text):\n return (re.sub(\"[ ,.]\", \":\", text))"}
+{"task_id": "MBPP/624", "code": "def is_upper(string):\n  return (string.upper())"}
+{"task_id": "MBPP/607", "code": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n  s = match.start()\n  e = match.end()\n  return (match.re.pattern, s, e)"}
+{"task_id": "MBPP/749", "code": "def sort_numeric_strings(nums_str):\n    result = [int(x) for x in nums_str]\n    result.sort()\n    return result"}
+{"task_id": "MBPP/756", "code": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n                return True\n        else:\n                return False"}
+{"task_id": "MBPP/787", "code": "import re\ndef text_match_three(text):\n        patterns = 'ab{3}?'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/772", "code": "def remove_length(test_str, K):\n  temp = test_str.split()\n  res = [ele for ele in temp if len(ele) != K]\n  res = ' '.join(res)\n  return (res)"}
+{"task_id": "MBPP/794", "code": "import re\ndef text_starta_endb(text):\n        patterns = 'a.*?b$'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/643", "code": "import re\ndef text_match_wordz_middle(text):\n        return bool(re.search(r'\\Bz\\B',  text))"}
+{"task_id": "MBPP/725", "code": "import re\ndef extract_quotation(text1):\n  return (re.findall(r'\"(.*?)\"', text1))"}
+{"task_id": "MBPP/628", "code": "def replace_spaces(string):\n  return string.replace(\" \", \"%20\")"}
+{"task_id": "MBPP/785", "code": "def tuple_str_int(test_str):\n  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n  return (res)"}
+{"task_id": "MBPP/748", "code": "import re\ndef capital_words_spaces(str1):\n  return re.sub(r\"(\\w)([A-Z])\", r\"\\1 \\2\", str1)"}
+{"task_id": "MBPP/788", "code": "def new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])"}
+{"task_id": "MBPP/764", "code": "def number_ctr(str):\n      number_ctr= 0\n      for i in range(len(str)):\n          if str[i] >= '0' and str[i] <= '9': number_ctr += 1\n      return  number_ctr"}
+{"task_id": "MBPP/741", "code": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n        if s[i] != s[0] :\n            return False\n    return True"}
+{"task_id": "MBPP/737", "code": "import re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\ndef check_str(string):\n    return re.search(regex, string)"}
+{"task_id": "MBPP/619", "code": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n      res += ele\n  res += dig\n  return (res)"}
+{"task_id": "MBPP/773", "code": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n    s = match.start()\n    e = match.end()\n    return (text[s:e], s, e)"}
+{"task_id": "MBPP/639", "code": "def sample_nam(sample_names):\n  sample_names=list(filter(lambda el:el[0].isupper() and el[1:].islower(),sample_names))\n  return len(''.join(sample_names))"}
+{"task_id": "MBPP/732", "code": "import re\ndef replace_specialchar(text):\n return (re.sub(\"[ ,.]\", \":\", text))"}
+{"task_id": "MBPP/624", "code": "def is_upper(string):\n  return (string.upper())"}
+{"task_id": "MBPP/607", "code": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n  s = match.start()\n  e = match.end()\n  return (match.re.pattern, s, e)"}
+{"task_id": "MBPP/749", "code": "def sort_numeric_strings(nums_str):\n    result = [int(x) for x in nums_str]\n    result.sort()\n    return result"}
+{"task_id": "MBPP/756", "code": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n                return True\n        else:\n                return False"}
+{"task_id": "MBPP/787", "code": "import re\ndef text_match_three(text):\n        patterns = 'ab{3}?'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/772", "code": "def remove_length(test_str, K):\n  temp = test_str.split()\n  res = [ele for ele in temp if len(ele) != K]\n  res = ' '.join(res)\n  return (res)"}
+{"task_id": "MBPP/794", "code": "import re\ndef text_starta_endb(text):\n        patterns = 'a.*?b$'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/643", "code": "import re\ndef text_match_wordz_middle(text):\n        return bool(re.search(r'\\Bz\\B',  text))"}
+{"task_id": "MBPP/725", "code": "import re\ndef extract_quotation(text1):\n  return (re.findall(r'\"(.*?)\"', text1))"}
+{"task_id": "MBPP/628", "code": "def replace_spaces(string):\n  return string.replace(\" \", \"%20\")"}
+{"task_id": "MBPP/785", "code": "def tuple_str_int(test_str):\n  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n  return (res)"}
+{"task_id": "MBPP/748", "code": "import re\ndef capital_words_spaces(str1):\n  return re.sub(r\"(\\w)([A-Z])\", r\"\\1 \\2\", str1)"}
+{"task_id": "MBPP/788", "code": "def new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])"}
+{"task_id": "MBPP/764", "code": "def number_ctr(str):\n      number_ctr= 0\n      for i in range(len(str)):\n          if str[i] >= '0' and str[i] <= '9': number_ctr += 1\n      return  number_ctr"}
+{"task_id": "MBPP/741", "code": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n        if s[i] != s[0] :\n            return False\n    return True"}
+{"task_id": "MBPP/737", "code": "import re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\ndef check_str(string):\n    return re.search(regex, string)"}
+{"task_id": "MBPP/619", "code": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n      res += ele\n  res += dig\n  return (res)"}
+{"task_id": "MBPP/773", "code": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n    s = match.start()\n    e = match.end()\n    return (text[s:e], s, e)"}
+{"task_id": "MBPP/639", "code": "def sample_nam(sample_names):\n  sample_names=list(filter(lambda el:el[0].isupper() and el[1:].islower(),sample_names))\n  return len(''.join(sample_names))"}
+{"task_id": "MBPP/732", "code": "import re\ndef replace_specialchar(text):\n return (re.sub(\"[ ,.]\", \":\", text))"}
+{"task_id": "MBPP/624", "code": "def is_upper(string):\n  return (string.upper())"}
+{"task_id": "MBPP/607", "code": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n  s = match.start()\n  e = match.end()\n  return (match.re.pattern, s, e)"}
+{"task_id": "MBPP/749", "code": "def sort_numeric_strings(nums_str):\n    result = [int(x) for x in nums_str]\n    result.sort()\n    return result"}
+{"task_id": "MBPP/756", "code": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n                return True\n        else:\n                return False"}
+{"task_id": "MBPP/787", "code": "import re\ndef text_match_three(text):\n        patterns = 'ab{3}?'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/772", "code": "def remove_length(test_str, K):\n  temp = test_str.split()\n  res = [ele for ele in temp if len(ele) != K]\n  res = ' '.join(res)\n  return (res)"}
+{"task_id": "MBPP/794", "code": "import re\ndef text_starta_endb(text):\n        patterns = 'a.*?b$'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/643", "code": "import re\ndef text_match_wordz_middle(text):\n        return bool(re.search(r'\\Bz\\B',  text))"}
+{"task_id": "MBPP/725", "code": "import re\ndef extract_quotation(text1):\n  return (re.findall(r'\"(.*?)\"', text1))"}
+{"task_id": "MBPP/628", "code": "def replace_spaces(string):\n  return string.replace(\" \", \"%20\")"}
+{"task_id": "MBPP/785", "code": "def tuple_str_int(test_str):\n  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n  return (res)"}
+{"task_id": "MBPP/748", "code": "import re\ndef capital_words_spaces(str1):\n  return re.sub(r\"(\\w)([A-Z])\", r\"\\1 \\2\", str1)"}
+{"task_id": "MBPP/788", "code": "def new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])"}
+{"task_id": "MBPP/764", "code": "def number_ctr(str):\n      number_ctr= 0\n      for i in range(len(str)):\n          if str[i] >= '0' and str[i] <= '9': number_ctr += 1\n      return  number_ctr"}
+{"task_id": "MBPP/741", "code": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n        if s[i] != s[0] :\n            return False\n    return True"}
+{"task_id": "MBPP/737", "code": "import re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\ndef check_str(string):\n    return re.search(regex, string)"}
+{"task_id": "MBPP/619", "code": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n      res += ele\n  res += dig\n  return (res)"}
+{"task_id": "MBPP/773", "code": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n    s = match.start()\n    e = match.end()\n    return (text[s:e], s, e)"}
+{"task_id": "MBPP/639", "code": "def sample_nam(sample_names):\n  sample_names=list(filter(lambda el:el[0].isupper() and el[1:].islower(),sample_names))\n  return len(''.join(sample_names))"}
+{"task_id": "MBPP/732", "code": "import re\ndef replace_specialchar(text):\n return (re.sub(\"[ ,.]\", \":\", text))"}
+{"task_id": "MBPP/624", "code": "def is_upper(string):\n  return (string.upper())"}

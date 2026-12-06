@@ -1,0 +1,11 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 16602.41it/s]
+  0/1194 calls, 0.9 min
+  80/1194 calls, 9.5 min
+  160/1194 calls, 18.1 min
+  240/1194 calls, 26.7 min
+  320/1194 calls, 34.8 min
+  400/1194 calls, 43.4 min
+  480/1194 calls, 52.1 min
+  560/1194 calls, 60.6 min
+  640/1194 calls, 69.2 min

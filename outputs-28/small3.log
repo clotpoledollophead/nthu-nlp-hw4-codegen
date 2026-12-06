@@ -1,0 +1,58 @@
+
+== plain candidates (V21 = 108/131) ==
+models (best order)     best  dev worst order
+-- 1 model(s), top 8 --
+grpo                      92   23          92
+yi                        81   22          81
+oc                        79   21          79
+dc                        75   16          75
+q15                       74   19          74
+sft                       74   18          74
+gr1                       73   19          73
+-- 2 model(s), top 8 --
+dc+grpo                  100   23          98
+yi+grpo                   96   25          95
+sft+grpo                  95   23          94
+oc+grpo                   94   24          93
+grpo+q15                  94   23          93
+grpo+gr1                  94   23          93
+dc+oc                     92   20          91
+dc+yi                     91   21          90
+-- 3 model(s), top 8 --
+yi+grpo+dc               100   25          99
+dc+grpo+gr1               99   23          97
+dc+grpo+oc                98   23          96
+grpo+q15+dc               98   23          97
+sft+grpo+dc               98   23          97
+yi+grpo+q15               95   25          94
+yi+grpo+gr1               95   25          94
+oc+grpo+q15               95   24          93
+
+== beam candidates (V21 = 108/131) ==
+models (best order)     best  dev worst order
+-- 1 model(s), top 8 --
+grpo                      85   23          85
+yi                        84   20          84
+oc                        82   21          82
+q15                       81   20          81
+sft                       76   19          76
+dc                        75   16          75
+gr1                       73   19          73
+-- 2 model(s), top 8 --
+grpo+yi                   91   25          89
+oc+yi                     91   23          90
+grpo+dc                   90   24          89
+dc+oc                     90   21          89
+yi+dc                     89   20          89
+grpo+oc                   88   24          88
+grpo+q15                  88   23          88
+grpo+sft                  87   24          85
+-- 3 model(s), top 8 --
+grpo+yi+dc                94   25          92
+oc+yi+dc                  94   23          92
+oc+dc+gr1                 94   22          92
+oc+yi+grpo                93   25          92
+oc+yi+gr1                 93   23          90
+grpo+yi+q15               92   25          89
+grpo+dc+gr1               92   24          90
+oc+yi+q15                 92   23          90

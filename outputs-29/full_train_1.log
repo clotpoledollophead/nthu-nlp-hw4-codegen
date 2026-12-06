@@ -1,0 +1,11 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 22977.27it/s]
+full-lo (training full-lo on 2e1fd397ee46e1388853d2af2c993145b0f1098a): 1,543,714,304 trainable parameters, lr 3e-06
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+full-lo epoch 1: mean loss 0.4688
+full-lo epoch 2: mean loss 0.3463
+full-lo epoch 3: mean loss 0.2792
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.92s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.92s/it]
+full-lo: 30 steps in 0.7 min -> /workspace/hf_cache/models/peft29/full-lo-q15-1.5b

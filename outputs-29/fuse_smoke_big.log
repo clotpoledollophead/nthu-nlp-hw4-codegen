@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  75%|███████▌  | 219/291 [00:00<00:00, 2170.64it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2720.34it/s]
+seed: /workspace/hf_cache/models/Seed-Coder-8B-Instruct 8,250,462,208 params on cuda:0, eos [2]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 279/339 [00:00<00:00, 2781.12it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2713.49it/s]
+c7: /workspace/hf_cache/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242 7,615,616,512 params on cuda:1, eos [151643, 151645]
+[1/1] MBPP/555 steps 28 agree 25 wins {'seed': 28, 'c7': 25} | 0.1 min, eta 0 min

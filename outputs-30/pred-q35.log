@@ -1,0 +1,18 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 382/427 [00:00<00:00, 3771.98it/s]Loading weights: 100%|██████████| 427/427 [00:00<00:00, 4002.58it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  0/423 calls, 0.1 min
+  40/423 calls, 1.2 min
+  80/423 calls, 2.6 min
+  120/423 calls, 4.1 min
+  160/423 calls, 5.3 min
+  200/423 calls, 6.6 min
+  240/423 calls, 7.7 min
+  280/423 calls, 9.1 min
+  320/423 calls, 10.4 min
+  360/423 calls, 12.0 min
+  400/423 calls, 13.0 min
+pred30 q35: 423 calls, parsed 2051/2115, 13.5 min

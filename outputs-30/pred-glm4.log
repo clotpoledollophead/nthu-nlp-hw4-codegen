@@ -1,0 +1,14 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/523 [00:00<?, ?it/s]Loading weights:  96%|█████████▋| 504/523 [00:00<00:00, 5039.10it/s]Loading weights: 100%|██████████| 523/523 [00:00<00:00, 5090.90it/s]
+  0/423 calls, 0.1 min
+  40/423 calls, 1.1 min
+  80/423 calls, 2.4 min
+  120/423 calls, 3.7 min
+  160/423 calls, 4.8 min
+  200/423 calls, 5.9 min
+  240/423 calls, 7.2 min
+  280/423 calls, 8.4 min
+  320/423 calls, 9.5 min
+  360/423 calls, 11.1 min
+  400/423 calls, 12.0 min
+pred30 glm4: 423 calls, parsed 2067/2115, 12.4 min

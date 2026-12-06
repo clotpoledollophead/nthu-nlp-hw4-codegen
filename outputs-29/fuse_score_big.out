@@ -1,0 +1,11 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+E58 word-by-word fusion, group big (seed + c7), unit word, 131 tasks (dev 31)
+steps per answer 20.9; all models proposed the same piece in 76% of steps; chosen piece was each model's own: seed 97%, c7 79%
+  fused answer alone                         99   dev 24
+  seed greedy alone                         100   dev 25
+  c7 greedy alone                            85   dev 21
+  group vote (no fusion)                    108   dev 26
+  group vote + fused answer first           106   dev 26
+  group vote + fused answer last            105   dev 26
+  fused right, every group greedy wrong       2   dev 0
+  fused right, no group candidate right       0   dev 0

@@ -1,0 +1,17 @@
+test  MBPP/252   runnable 17/18 winner group 13 | outputs [[1.0, 0.0], [4.0, 0.0], [5.0, 0.0]]
+      code: 'import cmath\n\ndef convert(number):\n  polar_coord = cmath.polar(number)\n  return polar_coord'
+test  MBPP/363   runnable 17/18 winner group 17 | outputs [[[5, 7, 8], [6, 8, 10], [7, 12, 5]], [[9, 10, 11], [12, 13, 14], [15, 16, 17]], [[20, 21, 22], [23,
+      code: 'def add_K_element(test_list, K):\n  res = tuple(tuple(x + K for x in t) for t in test_list)\n  return res'
+label MBPP/572   runnable 16/18 winner group 15 | vote correct True | any correct True
+label MBPP/580   runnable 16/18 winner group  6 | vote correct False | any correct True
+label MBPP/617   runnable 12/18 winner group  8 | vote correct False | any correct False
+label MBPP/640   runnable 16/18 winner group 16 | vote correct False | any correct False
+label MBPP/721   runnable 16/18 winner group 14 | vote correct False | any correct True
+label MBPP/734   runnable 15/18 winner group 14 | vote correct True | any correct True
+label MBPP/747   runnable 14/18 winner group  7 | vote correct False | any correct True
+label MBPP/758   runnable  2/18 winner group  1 | vote correct False | any correct True
+label MBPP/765   runnable  9/18 winner group  1 | vote correct False | any correct False
+label MBPP/780   runnable 11/18 winner group 11 | vote correct False | any correct False
+label MBPP/785   runnable 17/18 winner group 17 | vote correct True | any correct True
+label MBPP/803   runnable  0/18 winner group  0 | vote correct True | any correct True
+label MBPP/808   runnable 17/18 winner group 15 | vote correct True | any correct True

@@ -1,0 +1,21 @@
+E60 PEFT methods, Qwen2.5-Coder-1.5B, 51 unseen tasks (31 dev + 20 balanced holdout)
+method             greedy vote cover  dev  pass@1
+base                   28   29    36   19   34.8%
+hand-lora (E57)        26   29    37   18   34.1%
+lora                   26   30    39   18   33.8%
+rslora                 25   27    32   19   37.0%
+dora                   26   28    33   18   29.7%
+pissa                  22   25    32   16   36.0%
+loraplus               22   27    33   19   33.6%
+loha                   24   27    33   19   32.1%
+lokr                   24   23    33   17   31.1%
+adalora                27   29    38   19   37.0%
+oft                    25   28    35   19   32.6%
+vera                   25   27    35   19   33.3%
+ia3                    24   31    37   21   32.1%
+bitfit                 25   25    35   18   32.8%
+lora+bitfit            26   28    36   18   32.6%
+full                   23   28    35   20   41.7%
+full-lo                26   30    39   21   34.1%
+lora>ia3               28   27    35   18   33.6%
+ia3>lora               26   29    35   19   38.7%

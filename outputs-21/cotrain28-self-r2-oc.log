@@ -1,0 +1,9 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+<unknown>:36: SyntaxWarning: invalid escape sequence '\p'
+/workspace/hf_cache/modules/transformers_modules/self_hyphen_r2_hyphen_oc_hyphen_1_dot_5b/f9057f6812fbc119/tokenization_inflm.py:36: SyntaxWarning: invalid escape sequence '\p'
+  PATTERN = Regex("(?i:'s|'t|'re|'ve|'m|'ll|'d)|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}{1,3}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+\s+(\S)+")
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 23068.78it/s]
+nominal size 1.5B, counted 1,905,650,880 parameters
+cotrain28-self-r2-oc: /workspace/hf_cache/models/cotrain28/self-r2-oc-1.5b 1,905,650,880 params, eos [96539, 96506]
+cotrain28-self-r2-oc: greedy 90/131 vote 93/131 coverage 103/131 pass@1 54.6% | dev vote 18/31 | 3.9 min

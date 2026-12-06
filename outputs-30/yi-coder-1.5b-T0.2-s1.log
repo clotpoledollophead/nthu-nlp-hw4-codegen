@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 18727.63it/s]
+nominal size 1.5B, counted 1,476,495,360 parameters
+yi-coder-1.5b-T0.2-s1: 01-ai/Yi-Coder-1.5B-Chat 1,476,495,360 params, eos [7, 2]
+yi-coder-1.5b-T0.2-s1: greedy 74/131 vote 77/131 coverage 90/131 pass@1 56.4% | dev vote 20/31 | 3.2 min

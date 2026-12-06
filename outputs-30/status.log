@@ -1,0 +1,240 @@
+2026-12-05T17:38:14+08:00 START seed-coder-8b-s2 (GPU 0)
+2026-12-05T17:38:14+08:00 START coder-7b-s0 (GPU 1)
+2026-12-05T17:45:21+08:00 DONE coder-7b-s0: coder-7b-s0: greedy 84/131 vote 91/131 coverage 111/131 pass@1 61.2% | dev vote 22/31 | 6.5 min
+2026-12-05T17:45:21+08:00 START coder-7b-s1 (GPU 1)
+2026-12-05T17:49:50+08:00 DONE seed-coder-8b-s2: seed-coder-8b-s2: greedy 100/131 vote 101/131 coverage 115/131 pass@1 66.4% | dev vote 24/31 | 10.9 min
+2026-12-05T17:49:50+08:00 START seed-coder-8b-s3 (GPU 0)
+2026-12-05T17:52:46+08:00 DONE coder-7b-s1: coder-7b-s1: greedy 84/131 vote 98/131 coverage 113/131 pass@1 61.2% | dev vote 24/31 | 6.8 min
+2026-12-05T17:52:46+08:00 START coder-7b-s2 (GPU 1)
+2026-12-05T18:00:01+08:00 DONE coder-7b-s2: coder-7b-s2: greedy 84/131 vote 94/131 coverage 110/131 pass@1 62.6% | dev vote 24/31 | 6.7 min
+2026-12-05T18:00:01+08:00 START coder-7b-s3 (GPU 1)
+2026-12-05T18:00:53+08:00 DONE seed-coder-8b-s3: seed-coder-8b-s3: greedy 100/131 vote 103/131 coverage 114/131 pass@1 68.4% | dev vote 24/31 | 10.5 min
+2026-12-05T18:00:53+08:00 START seed-coder-8b-s4 (GPU 0)
+2026-12-05T18:07:06+08:00 DONE coder-7b-s3: coder-7b-s3: greedy 84/131 vote 94/131 coverage 108/131 pass@1 61.0% | dev vote 23/31 | 6.5 min
+2026-12-05T18:07:06+08:00 START coder-7b-s4 (GPU 1)
+2026-12-05T18:12:01+08:00 DONE seed-coder-8b-s4: seed-coder-8b-s4: greedy 100/131 vote 104/131 coverage 115/131 pass@1 67.6% | dev vote 25/31 | 10.6 min
+2026-12-05T18:12:01+08:00 START seed-coder-8b-s5 (GPU 0)
+2026-12-05T18:14:06+08:00 DONE coder-7b-s4: coder-7b-s4: greedy 84/131 vote 94/131 coverage 112/131 pass@1 61.5% | dev vote 23/31 | 6.4 min
+2026-12-05T18:14:06+08:00 START coder-7b-s5 (GPU 1)
+2026-12-05T18:21:20+08:00 DONE coder-7b-s5: coder-7b-s5: greedy 84/131 vote 93/131 coverage 111/131 pass@1 63.1% | dev vote 24/31 | 6.7 min
+2026-12-05T18:21:20+08:00 GPU 1 END
+2026-12-05T18:21:30+08:00 START repair coder-7b (GPU 1)
+2026-12-05T18:22:52+08:00 DONE repair coder-7b
+2026-12-05T18:22:53+08:00 DONE seed-coder-8b-s5: seed-coder-8b-s5: greedy 100/131 vote 101/131 coverage 114/131 pass@1 66.6% | dev vote 25/31 | 10.3 min
+2026-12-05T18:22:53+08:00 START seed-coder-8b-s6 (GPU 0)
+2026-12-05T18:33:17+08:00 DONE seed-coder-8b-s6: seed-coder-8b-s6: greedy 100/131 vote 103/131 coverage 111/131 pass@1 66.2% | dev vote 25/31 | 9.7 min
+2026-12-05T18:33:17+08:00 GPU 0 END
+2026-12-05T18:33:30+08:00 START repair seed-coder-8b (GPU 0)
+2026-12-05T18:35:25+08:00 DONE repair seed-coder-8b
+2026-12-05T18:40:23+08:00 START seed-coder-8b-T0.7-s0 (GPU 0)
+2026-12-05T18:40:23+08:00 START coder-7b-T0.7-s0 (GPU 1)
+2026-12-05T18:47:00+08:00 DONE coder-7b-T0.7-s0: coder-7b-T0.7-s0: greedy 84/131 vote 93/131 coverage 112/131 pass@1 66.2% | dev vote 23/31 | 6.1 min
+2026-12-05T18:47:00+08:00 START coder-7b-T0.7-s1 (GPU 1)
+2026-12-05T18:49:54+08:00 DONE seed-coder-8b-T0.7-s0: seed-coder-8b-T0.7-s0: greedy 100/131 vote 102/131 coverage 110/131 pass@1 72.4% | dev vote 24/31 | 9.0 min
+2026-12-05T18:49:54+08:00 START seed-coder-8b-T0.7-s1 (GPU 0)
+2026-12-05T18:53:41+08:00 DONE coder-7b-T0.7-s1: coder-7b-T0.7-s1: greedy 84/131 vote 86/131 coverage 108/131 pass@1 64.2% | dev vote 23/31 | 6.1 min
+2026-12-05T18:53:41+08:00 START coder-7b-T0.7-s2 (GPU 1)
+2026-12-05T18:59:26+08:00 DONE seed-coder-8b-T0.7-s1: seed-coder-8b-T0.7-s1: greedy 100/131 vote 104/131 coverage 113/131 pass@1 73.1% | dev vote 25/31 | 9.0 min
+2026-12-05T18:59:26+08:00 START seed-coder-8b-T0.7-s2 (GPU 0)
+2026-12-05T19:00:21+08:00 DONE coder-7b-T0.7-s2: coder-7b-T0.7-s2: greedy 84/131 vote 95/131 coverage 110/131 pass@1 65.5% | dev vote 24/31 | 6.1 min
+2026-12-05T19:00:21+08:00 START coder-7b-T0.7-s3 (GPU 1)
+2026-12-05T19:07:05+08:00 DONE coder-7b-T0.7-s3: coder-7b-T0.7-s3: greedy 84/131 vote 93/131 coverage 108/131 pass@1 64.2% | dev vote 24/31 | 6.2 min
+2026-12-05T19:07:05+08:00 START coder-7b-T0.4-s0 (GPU 1)
+2026-12-05T19:09:12+08:00 DONE seed-coder-8b-T0.7-s2: seed-coder-8b-T0.7-s2: greedy 100/131 vote 100/131 coverage 111/131 pass@1 70.7% | dev vote 25/31 | 9.2 min
+2026-12-05T19:09:12+08:00 START seed-coder-8b-T0.7-s3 (GPU 0)
+2026-12-05T19:13:29+08:00 DONE coder-7b-T0.4-s0: coder-7b-T0.4-s0: greedy 84/131 vote 91/131 coverage 106/131 pass@1 66.6% | dev vote 23/31 | 5.9 min
+2026-12-05T19:13:29+08:00 START coder-7b-T0.4-s1 (GPU 1)
+2026-12-05T19:19:11+08:00 DONE seed-coder-8b-T0.7-s3: seed-coder-8b-T0.7-s3: greedy 100/131 vote 105/131 coverage 112/131 pass@1 72.9% | dev vote 25/31 | 9.4 min
+2026-12-05T19:19:11+08:00 START seed-coder-8b-T0.4-s0 (GPU 0)
+2026-12-05T19:19:56+08:00 DONE coder-7b-T0.4-s1: coder-7b-T0.4-s1: greedy 84/131 vote 90/131 coverage 104/131 pass@1 65.7% | dev vote 23/31 | 5.9 min
+2026-12-05T19:19:56+08:00 START coder-7b-T0.4-s2 (GPU 1)
+2026-12-05T19:26:20+08:00 DONE coder-7b-T0.4-s2: coder-7b-T0.4-s2: greedy 84/131 vote 92/131 coverage 106/131 pass@1 67.4% | dev vote 23/31 | 5.9 min
+2026-12-05T19:26:20+08:00 START coder-7b-T0.4-s3 (GPU 1)
+2026-12-05T19:28:06+08:00 DONE seed-coder-8b-T0.4-s0: seed-coder-8b-T0.4-s0: greedy 100/131 vote 102/131 coverage 110/131 pass@1 75.7% | dev vote 24/31 | 8.4 min
+2026-12-05T19:28:06+08:00 START seed-coder-8b-T0.4-s1 (GPU 0)
+2026-12-05T19:32:42+08:00 DONE coder-7b-T0.4-s3: coder-7b-T0.4-s3: greedy 84/131 vote 95/131 coverage 103/131 pass@1 65.9% | dev vote 24/31 | 5.9 min
+2026-12-05T19:32:42+08:00 TEMP GPU 1 END
+2026-12-05T19:37:16+08:00 DONE seed-coder-8b-T0.4-s1: seed-coder-8b-T0.4-s1: greedy 100/131 vote 103/131 coverage 112/131 pass@1 76.6% | dev vote 25/31 | 8.6 min
+2026-12-05T19:37:16+08:00 START seed-coder-8b-T0.4-s2 (GPU 0)
+2026-12-05T19:45:50+08:00 DONE seed-coder-8b-T0.4-s2: seed-coder-8b-T0.4-s2: greedy 100/131 vote 105/131 coverage 110/131 pass@1 76.2% | dev vote 25/31 | 8.0 min
+2026-12-05T19:45:50+08:00 START seed-coder-8b-T0.4-s3 (GPU 0)
+2026-12-05T19:54:30+08:00 DONE seed-coder-8b-T0.4-s3: seed-coder-8b-T0.4-s3: greedy 100/131 vote 104/131 coverage 113/131 pass@1 76.5% | dev vote 25/31 | 8.1 min
+2026-12-05T19:54:30+08:00 TEMP GPU 0 END
+2026-12-05T21:37:10+08:00 START conf-seed-coder-8b (GPU 0)
+2026-12-05T21:37:10+08:00 START beam-coder-7b (GPU 1)
+2026-12-05T21:46:37+08:00 DONE beam-coder-7b: coder-7b-beam8: greedy 94/131 vote 95/131 coverage 114/131 pass@1 63.4% | dev vote 23/31 | 8.9 min
+2026-12-05T21:46:37+08:00 START conf-coder-7b (GPU 1)
+2026-12-05T22:16:21+08:00 DONE conf-coder-7b: coder-7b: done in 29.6 min
+2026-12-05T22:16:21+08:00 AFTER GPU 1 END
+2026-12-05T22:16:42+08:00 START rank30-r1-q15.train (GPU 1)
+2026-12-05T22:16:48+08:00 DONE conf-seed-coder-8b: seed-coder-8b: done in 39.5 min
+2026-12-05T22:16:48+08:00 START beam-seed-coder-8b (GPU 0)
+2026-12-05T22:17:22+08:00 DONE rank30-r1-q15.train: r1: 30 steps in 0.6 min, last epoch loss 0.4515 -> /workspace/hf_cache/models/rank30/r1-q15-1.5b
+2026-12-05T22:17:22+08:00 START rank30-r1-q15 (GPU 1)
+2026-12-05T22:20:57+08:00 DONE rank30-r1-q15: rank30-r1-q15: greedy 74/131 vote 73/131 coverage 99/131 pass@1 35.8% | dev vote 19/31 | 3.0 min
+2026-12-05T22:20:57+08:00 START rank30-r1-q15-s1 (GPU 1)
+2026-12-05T22:24:35+08:00 DONE rank30-r1-q15-s1: rank30-r1-q15-s1: greedy 74/131 vote 76/131 coverage 99/131 pass@1 39.3% | dev vote 17/31 | 3.0 min
+2026-12-05T22:24:35+08:00 START rank30-r2-q15.train (GPU 1)
+2026-12-05T22:25:15+08:00 DONE rank30-r2-q15.train: r2: 30 steps in 0.6 min, last epoch loss 0.4274 -> /workspace/hf_cache/models/rank30/r2-q15-1.5b
+2026-12-05T22:25:15+08:00 START rank30-r2-q15 (GPU 1)
+2026-12-05T22:29:15+08:00 DONE rank30-r2-q15: rank30-r2-q15: greedy 77/131 vote 77/131 coverage 95/131 pass@1 36.0% | dev vote 20/31 | 3.4 min
+2026-12-05T22:29:15+08:00 START rank30-r2-q15-s1 (GPU 1)
+2026-12-05T22:31:45+08:00 DONE beam-seed-coder-8b: seed-coder-8b-beam8: greedy 103/131 vote 104/131 coverage 115/131 pass@1 67.5% | dev vote 25/31 | 14.4 min
+2026-12-05T22:31:45+08:00 AFTER GPU 0 END
+2026-12-05T22:32:12+08:00 START qwen2.5-coder-1.5b-T0.2-s0 (GPU 0)
+2026-12-05T22:33:12+08:00 DONE rank30-r2-q15-s1: rank30-r2-q15-s1: greedy 77/131 vote 77/131 coverage 95/131 pass@1 36.6% | dev vote 20/31 | 3.3 min
+2026-12-05T22:33:12+08:00 START rank30-r4-q15.train (GPU 1)
+2026-12-05T22:33:52+08:00 DONE rank30-r4-q15.train: r4: 30 steps in 0.6 min, last epoch loss 0.3953 -> /workspace/hf_cache/models/rank30/r4-q15-1.5b
+2026-12-05T22:33:52+08:00 START rank30-r4-q15 (GPU 1)
+2026-12-05T22:34:35+08:00 DONE qwen2.5-coder-1.5b-T0.2-s0: qwen2.5-coder-1.5b-T0.2-s0: greedy 72/131 vote 78/131 coverage 86/131 pass@1 55.8% | dev vote 19/31 | 1.9 min
+2026-12-05T22:34:35+08:00 START qwen2.5-coder-1.5b-T0.2-s1 (GPU 0)
+2026-12-05T22:37:28+08:00 DONE qwen2.5-coder-1.5b-T0.2-s1: qwen2.5-coder-1.5b-T0.2-s1: greedy 72/131 vote 75/131 coverage 84/131 pass@1 55.2% | dev vote 19/31 | 2.4 min
+2026-12-05T22:37:28+08:00 START qwen2.5-coder-1.5b-T0.4-s0 (GPU 0)
+2026-12-05T22:38:26+08:00 DONE rank30-r4-q15: rank30-r4-q15: greedy 69/131 vote 73/131 coverage 94/131 pass@1 34.6% | dev vote 18/31 | 3.9 min
+2026-12-05T22:38:26+08:00 START rank30-r4-q15-s1 (GPU 1)
+2026-12-05T22:40:12+08:00 DONE qwen2.5-coder-1.5b-T0.4-s0: qwen2.5-coder-1.5b-T0.4-s0: greedy 72/131 vote 74/131 coverage 92/131 pass@1 52.6% | dev vote 18/31 | 2.2 min
+2026-12-05T22:40:12+08:00 START qwen2.5-coder-1.5b-T0.4-s1 (GPU 0)
+2026-12-05T22:42:45+08:00 DONE qwen2.5-coder-1.5b-T0.4-s1: qwen2.5-coder-1.5b-T0.4-s1: greedy 72/131 vote 78/131 coverage 92/131 pass@1 52.9% | dev vote 20/31 | 2.0 min
+2026-12-05T22:42:45+08:00 START qwen2.5-coder-1.5b-T0.6-s0 (GPU 0)
+2026-12-05T22:42:57+08:00 DONE rank30-r4-q15-s1: rank30-r4-q15-s1: greedy 69/131 vote 79/131 coverage 98/131 pass@1 34.3% | dev vote 21/31 | 3.9 min
+2026-12-05T22:42:57+08:00 START rank30-r8-q15.train (GPU 1)
+2026-12-05T22:43:37+08:00 DONE rank30-r8-q15.train: r8: 30 steps in 0.6 min, last epoch loss 0.3395 -> /workspace/hf_cache/models/rank30/r8-q15-1.5b
+2026-12-05T22:43:37+08:00 START rank30-r8-q15 (GPU 1)
+2026-12-05T22:45:33+08:00 DONE qwen2.5-coder-1.5b-T0.6-s0: qwen2.5-coder-1.5b-T0.6-s0: greedy 72/131 vote 78/131 coverage 96/131 pass@1 51.4% | dev vote 19/31 | 2.3 min
+2026-12-05T22:45:33+08:00 START qwen2.5-coder-1.5b-T0.6-s1 (GPU 0)
+2026-12-05T22:47:48+08:00 DONE rank30-r8-q15: rank30-r8-q15: greedy 71/131 vote 79/131 coverage 97/131 pass@1 34.0% | dev vote 18/31 | 3.5 min
+2026-12-05T22:47:48+08:00 START rank30-r8-q15-s1 (GPU 1)
+2026-12-05T22:48:35+08:00 DONE qwen2.5-coder-1.5b-T0.6-s1: qwen2.5-coder-1.5b-T0.6-s1: greedy 72/131 vote 77/131 coverage 98/131 pass@1 51.3% | dev vote 20/31 | 2.5 min
+2026-12-05T22:48:35+08:00 START qwen2.5-coder-1.5b-T0.8-s0 (GPU 0)
+2026-12-05T22:51:31+08:00 DONE rank30-r8-q15-s1: rank30-r8-q15-s1: greedy 71/131 vote 78/131 coverage 101/131 pass@1 34.6% | dev vote 18/31 | 3.1 min
+2026-12-05T22:51:31+08:00 START rank30-r16-q15.train (GPU 1)
+2026-12-05T22:51:52+08:00 DONE qwen2.5-coder-1.5b-T0.8-s0: qwen2.5-coder-1.5b-T0.8-s0: greedy 72/131 vote 80/131 coverage 102/131 pass@1 47.1% | dev vote 19/31 | 2.7 min
+2026-12-05T22:51:52+08:00 START qwen2.5-coder-1.5b-T0.8-s1 (GPU 0)
+2026-12-05T22:52:11+08:00 DONE rank30-r16-q15.train: r16: 30 steps in 0.6 min, last epoch loss 0.2731 -> /workspace/hf_cache/models/rank30/r16-q15-1.5b
+2026-12-05T22:52:11+08:00 START rank30-r16-q15 (GPU 1)
+2026-12-05T22:55:14+08:00 DONE qwen2.5-coder-1.5b-T0.8-s1: qwen2.5-coder-1.5b-T0.8-s1: greedy 72/131 vote 75/131 coverage 95/131 pass@1 45.4% | dev vote 20/31 | 2.8 min
+2026-12-05T22:55:14+08:00 START qwen2.5-coder-1.5b-T1.0-s1 (GPU 0)
+2026-12-05T22:56:27+08:00 DONE rank30-r16-q15: rank30-r16-q15: greedy 79/131 vote 81/131 coverage 109/131 pass@1 38.8% | dev vote 19/31 | 3.6 min
+2026-12-05T22:56:27+08:00 START rank30-r16-q15-s1 (GPU 1)
+2026-12-05T22:58:56+08:00 DONE qwen2.5-coder-1.5b-T1.0-s1: qwen2.5-coder-1.5b-T1.0-s1: greedy 72/131 vote 75/131 coverage 91/131 pass@1 39.9% | dev vote 20/31 | 3.1 min
+2026-12-05T22:58:56+08:00 START qwen2.5-coder-1.5b-T1.2-s0 (GPU 0)
+2026-12-05T23:00:17+08:00 DONE rank30-r16-q15-s1: rank30-r16-q15-s1: greedy 79/131 vote 83/131 coverage 104/131 pass@1 40.6% | dev vote 18/31 | 3.2 min
+2026-12-05T23:00:17+08:00 START rank30-r32-q15.train (GPU 1)
+2026-12-05T23:00:58+08:00 DONE rank30-r32-q15.train: r32: 30 steps in 0.6 min, last epoch loss 0.2085 -> /workspace/hf_cache/models/rank30/r32-q15-1.5b
+2026-12-05T23:00:58+08:00 START rank30-r32-q15 (GPU 1)
+2026-12-05T23:04:33+08:00 DONE rank30-r32-q15: rank30-r32-q15: greedy 83/131 vote 85/131 coverage 107/131 pass@1 45.0% | dev vote 21/31 | 3.0 min
+2026-12-05T23:04:33+08:00 START rank30-r32-q15-s1 (GPU 1)
+2026-12-05T23:04:37+08:00 DONE qwen2.5-coder-1.5b-T1.2-s0: qwen2.5-coder-1.5b-T1.2-s0: greedy 72/131 vote 75/131 coverage 90/131 pass@1 27.0% | dev vote 20/31 | 5.0 min
+2026-12-05T23:04:37+08:00 START qwen2.5-coder-1.5b-T1.2-s1 (GPU 0)
+2026-12-05T23:07:48+08:00 DONE rank30-r32-q15-s1: rank30-r32-q15-s1: greedy 83/131 vote 87/131 coverage 103/131 pass@1 45.7% | dev vote 18/31 | 2.6 min
+2026-12-05T23:07:48+08:00 START rank30-r64-q15.train (GPU 1)
+2026-12-05T23:08:28+08:00 DONE rank30-r64-q15.train: r64: 30 steps in 0.6 min, last epoch loss 0.1430 -> /workspace/hf_cache/models/rank30/r64-q15-1.5b
+2026-12-05T23:08:28+08:00 START rank30-r64-q15 (GPU 1)
+2026-12-05T23:10:03+08:00 DONE qwen2.5-coder-1.5b-T1.2-s1: qwen2.5-coder-1.5b-T1.2-s1: greedy 72/131 vote 71/131 coverage 87/131 pass@1 24.9% | dev vote 17/31 | 4.7 min
+2026-12-05T23:10:03+08:00 START verltool-acecoder-grpo-1.5b-T0.2-s0 (GPU 0)
+2026-12-05T23:11:42+08:00 DONE rank30-r64-q15: rank30-r64-q15: greedy 90/131 vote 92/131 coverage 106/131 pass@1 51.1% | dev vote 18/31 | 2.7 min
+2026-12-05T23:11:42+08:00 START rank30-r64-q15-s1 (GPU 1)
+2026-12-05T23:13:05+08:00 DONE verltool-acecoder-grpo-1.5b-T0.2-s0: verltool-acecoder-grpo-1.5b-T0.2-s0: greedy 79/131 vote 81/131 coverage 92/131 pass@1 61.7% | dev vote 21/31 | 2.5 min
+2026-12-05T23:13:05+08:00 START verltool-acecoder-grpo-1.5b-T0.2-s1 (GPU 0)
+2026-12-05T23:15:13+08:00 DONE rank30-r64-q15-s1: rank30-r64-q15-s1: greedy 90/131 vote 94/131 coverage 108/131 pass@1 53.4% | dev vote 20/31 | 2.9 min
+2026-12-05T23:15:13+08:00 START rank30-r128-q15.train (GPU 1)
+2026-12-05T23:15:55+08:00 DONE rank30-r128-q15.train: r128: 30 steps in 0.6 min, last epoch loss 0.0951 -> /workspace/hf_cache/models/rank30/r128-q15-1.5b
+2026-12-05T23:15:55+08:00 START rank30-r128-q15 (GPU 1)
+2026-12-05T23:16:01+08:00 DONE verltool-acecoder-grpo-1.5b-T0.2-s1: verltool-acecoder-grpo-1.5b-T0.2-s1: greedy 79/131 vote 85/131 coverage 93/131 pass@1 63.3% | dev vote 21/31 | 2.5 min
+2026-12-05T23:16:01+08:00 START verltool-acecoder-grpo-1.5b-T0.4-s0 (GPU 0)
+2026-12-05T23:19:12+08:00 DONE rank30-r128-q15: rank30-r128-q15: greedy 93/131 vote 97/131 coverage 106/131 pass@1 60.6% | dev vote 18/31 | 2.7 min
+2026-12-05T23:19:12+08:00 START rank30-r128-q15-s1 (GPU 1)
+2026-12-05T23:19:21+08:00 DONE verltool-acecoder-grpo-1.5b-T0.4-s0: verltool-acecoder-grpo-1.5b-T0.4-s0: greedy 79/131 vote 84/131 coverage 96/131 pass@1 61.5% | dev vote 22/31 | 2.8 min
+2026-12-05T23:19:21+08:00 START verltool-acecoder-grpo-1.5b-T0.4-s1 (GPU 0)
+2026-12-05T23:22:43+08:00 DONE verltool-acecoder-grpo-1.5b-T0.4-s1: verltool-acecoder-grpo-1.5b-T0.4-s1: greedy 79/131 vote 86/131 coverage 98/131 pass@1 62.4% | dev vote 22/31 | 2.8 min
+2026-12-05T23:22:43+08:00 START verltool-acecoder-grpo-1.5b-T0.6-s0 (GPU 0)
+2026-12-05T23:22:46+08:00 DONE rank30-r128-q15-s1: rank30-r128-q15-s1: greedy 93/131 vote 96/131 coverage 107/131 pass@1 58.4% | dev vote 16/31 | 3.0 min
+2026-12-05T23:22:46+08:00 START rank30-r256-q15.train (GPU 1)
+2026-12-05T23:23:32+08:00 DONE rank30-r256-q15.train: r256: 30 steps in 0.7 min, last epoch loss 0.0873 -> /workspace/hf_cache/models/rank30/r256-q15-1.5b
+2026-12-05T23:23:32+08:00 START rank30-r256-q15 (GPU 1)
+2026-12-05T23:26:00+08:00 DONE verltool-acecoder-grpo-1.5b-T0.6-s0: verltool-acecoder-grpo-1.5b-T0.6-s0: greedy 79/131 vote 84/131 coverage 99/131 pass@1 59.8% | dev vote 21/31 | 2.7 min
+2026-12-05T23:26:00+08:00 START verltool-acecoder-grpo-1.5b-T0.6-s1 (GPU 0)
+2026-12-05T23:26:38+08:00 DONE rank30-r256-q15: rank30-r256-q15: greedy 91/131 vote 95/131 coverage 103/131 pass@1 58.9% | dev vote 16/31 | 2.6 min
+2026-12-05T23:26:38+08:00 START rank30-r256-q15-s1 (GPU 1)
+2026-12-05T23:29:08+08:00 DONE verltool-acecoder-grpo-1.5b-T0.6-s1: verltool-acecoder-grpo-1.5b-T0.6-s1: greedy 79/131 vote 85/131 coverage 98/131 pass@1 60.6% | dev vote 22/31 | 2.6 min
+2026-12-05T23:29:08+08:00 START verltool-acecoder-grpo-1.5b-T0.8-s0 (GPU 0)
+2026-12-05T23:29:31+08:00 DONE rank30-r256-q15-s1: rank30-r256-q15-s1: greedy 91/131 vote 96/131 coverage 107/131 pass@1 61.4% | dev vote 18/31 | 2.4 min
+2026-12-05T23:29:31+08:00 START rank30-r4-rs-q15.train (GPU 1)
+2026-12-05T23:30:11+08:00 DONE rank30-r4-rs-q15.train: r4-rs: 30 steps in 0.6 min, last epoch loss 0.3396 -> /workspace/hf_cache/models/rank30/r4-rs-q15-1.5b
+2026-12-05T23:30:11+08:00 START rank30-r4-rs-q15 (GPU 1)
+2026-12-05T23:32:30+08:00 DONE verltool-acecoder-grpo-1.5b-T0.8-s0: verltool-acecoder-grpo-1.5b-T0.8-s0: greedy 79/131 vote 87/131 coverage 106/131 pass@1 59.0% | dev vote 22/31 | 2.8 min
+2026-12-05T23:32:30+08:00 START verltool-acecoder-grpo-1.5b-T0.8-s1 (GPU 0)
+2026-12-05T23:34:11+08:00 DONE rank30-r4-rs-q15: rank30-r4-rs-q15: greedy 72/131 vote 78/131 coverage 98/131 pass@1 34.7% | dev vote 18/31 | 3.4 min
+2026-12-05T23:34:11+08:00 START rank30-r4-rs-q15-s1 (GPU 1)
+2026-12-05T23:35:53+08:00 DONE verltool-acecoder-grpo-1.5b-T0.8-s1: verltool-acecoder-grpo-1.5b-T0.8-s1: greedy 79/131 vote 85/131 coverage 101/131 pass@1 58.4% | dev vote 22/31 | 2.9 min
+2026-12-05T23:35:53+08:00 START verltool-acecoder-grpo-1.5b-T1.0-s1 (GPU 0)
+2026-12-05T23:38:56+08:00 DONE rank30-r4-rs-q15-s1: rank30-r4-rs-q15-s1: greedy 72/131 vote 82/131 coverage 106/131 pass@1 36.5% | dev vote 22/31 | 4.1 min
+2026-12-05T23:38:56+08:00 START rank30-r64-rs-q15.train (GPU 1)
+2026-12-05T23:39:37+08:00 DONE rank30-r64-rs-q15.train: r64-rs: 30 steps in 0.6 min, last epoch loss 0.2097 -> /workspace/hf_cache/models/rank30/r64-rs-q15-1.5b
+2026-12-05T23:39:37+08:00 START rank30-r64-rs-q15 (GPU 1)
+2026-12-05T23:39:55+08:00 DONE verltool-acecoder-grpo-1.5b-T1.0-s1: verltool-acecoder-grpo-1.5b-T1.0-s1: greedy 79/131 vote 85/131 coverage 103/131 pass@1 57.8% | dev vote 22/31 | 3.5 min
+2026-12-05T23:39:55+08:00 START verltool-acecoder-grpo-1.5b-T1.2-s0 (GPU 0)
+2026-12-05T23:42:46+08:00 DONE rank30-r64-rs-q15: rank30-r64-rs-q15: greedy 82/131 vote 88/131 coverage 109/131 pass@1 45.9% | dev vote 19/31 | 2.6 min
+2026-12-05T23:42:46+08:00 START rank30-r64-rs-q15-s1 (GPU 1)
+2026-12-05T23:44:29+08:00 DONE verltool-acecoder-grpo-1.5b-T1.2-s0: verltool-acecoder-grpo-1.5b-T1.2-s0: greedy 79/131 vote 85/131 coverage 100/131 pass@1 51.2% | dev vote 23/31 | 4.0 min
+2026-12-05T23:44:29+08:00 START verltool-acecoder-grpo-1.5b-T1.2-s1 (GPU 0)
+2026-12-05T23:46:01+08:00 DONE rank30-r64-rs-q15-s1: rank30-r64-rs-q15-s1: greedy 82/131 vote 87/131 coverage 103/131 pass@1 44.7% | dev vote 18/31 | 2.6 min
+2026-12-05T23:46:01+08:00 START rank30-r256-rs-q15.train (GPU 1)
+2026-12-05T23:46:47+08:00 DONE rank30-r256-rs-q15.train: r256-rs: 30 steps in 0.7 min, last epoch loss 0.1496 -> /workspace/hf_cache/models/rank30/r256-rs-q15-1.5b
+2026-12-05T23:46:47+08:00 START rank30-r256-rs-q15 (GPU 1)
+2026-12-05T23:49:02+08:00 DONE verltool-acecoder-grpo-1.5b-T1.2-s1: verltool-acecoder-grpo-1.5b-T1.2-s1: greedy 79/131 vote 85/131 coverage 103/131 pass@1 51.3% | dev vote 21/31 | 4.0 min
+2026-12-05T23:49:02+08:00 START yi-coder-1.5b-T0.2-s0 (GPU 0)
+2026-12-05T23:50:17+08:00 DONE rank30-r256-rs-q15: rank30-r256-rs-q15: greedy 86/131 vote 90/131 coverage 106/131 pass@1 52.8% | dev vote 19/31 | 2.9 min
+2026-12-05T23:50:17+08:00 START rank30-r256-rs-q15-s1 (GPU 1)
+2026-12-05T23:53:01+08:00 DONE yi-coder-1.5b-T0.2-s0: yi-coder-1.5b-T0.2-s0: greedy 74/131 vote 80/131 coverage 87/131 pass@1 57.1% | dev vote 21/31 | 3.5 min
+2026-12-05T23:53:01+08:00 START yi-coder-1.5b-T0.2-s1 (GPU 0)
+2026-12-05T23:54:02+08:00 DONE rank30-r256-rs-q15-s1: rank30-r256-rs-q15-s1: greedy 86/131 vote 92/131 coverage 107/131 pass@1 52.9% | dev vote 19/31 | 3.2 min
+2026-12-05T23:54:02+08:00 SMALL GPU 1 END
+2026-12-05T23:56:49+08:00 DONE yi-coder-1.5b-T0.2-s1: yi-coder-1.5b-T0.2-s1: greedy 74/131 vote 77/131 coverage 90/131 pass@1 56.4% | dev vote 20/31 | 3.2 min
+2026-12-05T23:56:49+08:00 START yi-coder-1.5b-T0.4-s0 (GPU 0)
+2026-12-06T00:00:46+08:00 DONE yi-coder-1.5b-T0.4-s0: yi-coder-1.5b-T0.4-s0: greedy 74/131 vote 81/131 coverage 91/131 pass@1 55.0% | dev vote 21/31 | 3.3 min
+2026-12-06T00:00:46+08:00 START yi-coder-1.5b-T0.4-s1 (GPU 0)
+2026-12-06T00:04:51+08:00 DONE yi-coder-1.5b-T0.4-s1: yi-coder-1.5b-T0.4-s1: greedy 74/131 vote 81/131 coverage 93/131 pass@1 55.9% | dev vote 20/31 | 3.5 min
+2026-12-06T00:04:51+08:00 START yi-coder-1.5b-T0.6-s0 (GPU 0)
+2026-12-06T00:09:00+08:00 DONE yi-coder-1.5b-T0.6-s0: yi-coder-1.5b-T0.6-s0: greedy 74/131 vote 84/131 coverage 94/131 pass@1 54.0% | dev vote 21/31 | 3.5 min
+2026-12-06T00:09:00+08:00 START yi-coder-1.5b-T0.6-s1 (GPU 0)
+2026-12-06T00:12:56+08:00 DONE yi-coder-1.5b-T0.6-s1: yi-coder-1.5b-T0.6-s1: greedy 74/131 vote 80/131 coverage 97/131 pass@1 51.7% | dev vote 21/31 | 3.3 min
+2026-12-06T00:12:56+08:00 START yi-coder-1.5b-T0.8-s0 (GPU 0)
+2026-12-06T00:17:27+08:00 DONE yi-coder-1.5b-T0.8-s0: yi-coder-1.5b-T0.8-s0: greedy 74/131 vote 84/131 coverage 100/131 pass@1 52.5% | dev vote 22/31 | 3.9 min
+2026-12-06T00:17:27+08:00 START yi-coder-1.5b-T0.8-s1 (GPU 0)
+2026-12-06T00:22:14+08:00 DONE yi-coder-1.5b-T0.8-s1: yi-coder-1.5b-T0.8-s1: greedy 74/131 vote 82/131 coverage 98/131 pass@1 51.6% | dev vote 21/31 | 4.1 min
+2026-12-06T00:22:14+08:00 START yi-coder-1.5b-T1.0-s1 (GPU 0)
+2026-12-06T00:28:00+08:00 DONE yi-coder-1.5b-T1.0-s1: yi-coder-1.5b-T1.0-s1: greedy 74/131 vote 84/131 coverage 102/131 pass@1 48.9% | dev vote 21/31 | 5.1 min
+2026-12-06T00:28:00+08:00 START yi-coder-1.5b-T1.2-s0 (GPU 0)
+2026-12-06T00:36:43+08:00 DONE yi-coder-1.5b-T1.2-s0: yi-coder-1.5b-T1.2-s0: greedy 74/131 vote 83/131 coverage 100/131 pass@1 44.1% | dev vote 22/31 | 8.0 min
+2026-12-06T00:36:43+08:00 START yi-coder-1.5b-T1.2-s1 (GPU 0)
+2026-12-06T00:46:15+08:00 DONE yi-coder-1.5b-T1.2-s1: yi-coder-1.5b-T1.2-s1: greedy 74/131 vote 81/131 coverage 103/131 pass@1 42.3% | dev vote 21/31 | 8.8 min
+2026-12-06T00:46:15+08:00 SMALL GPU 0 END
+2026-12-06T06:24:19+08:00 START pred-seed-s10 (GPU 0)
+2026-12-06T06:24:19+08:00 START pred-c7-s10 (GPU 1)
+2026-12-06T06:24:28+08:00 FAIL pred-seed-s10 (see outputs-30/pred-seed-s10.log)
+2026-12-06T06:24:28+08:00 START pred-seed-cot (GPU 0)
+2026-12-06T06:24:35+08:00 FAIL pred-c7-s10 (see outputs-30/pred-c7-s10.log)
+2026-12-06T06:24:35+08:00 START pred-c7-cot (GPU 1)
+2026-12-06T06:59:09+08:00 DONE pred-c7-cot: pred30 c7-cot: 423 calls, parsed 1843/2115, 34.5 min
+2026-12-06T06:59:09+08:00 NIGHT GPU 1 END
+2026-12-06T06:59:11+08:00 WORKER GPU 1 ready
+2026-12-06T06:59:11+08:00 START v24-full-run (GPU 1)
+2026-12-06T07:19:59+08:00 DONE pred-seed-cot: pred30 seed-cot: 423 calls, parsed 1605/2115, 55.4 min
+2026-12-06T07:19:59+08:00 START pred-q35 (GPU 0)
+2026-12-06T07:33:39+08:00 DONE pred-q35: pred30 q35: 423 calls, parsed 2051/2115, 13.5 min
+2026-12-06T07:33:39+08:00 START pred-glm4 (GPU 0)
+2026-12-06T07:46:15+08:00 DONE pred-glm4: pred30 glm4: 423 calls, parsed 2067/2115, 12.4 min
+2026-12-06T07:46:15+08:00 START pred-yi9 (GPU 0)
+2026-12-06T07:56:58+08:00 DONE v24-full-run: 2026-12-06 07:56:58 DONE 
+2026-12-06T07:56:58+08:00 START pred-c7-s10 (GPU 1)
+2026-12-06T08:03:49+08:00 DONE pred-yi9: pred30 yi9: 423 calls, parsed 2067/2115, 17.4 min
+2026-12-06T08:03:49+08:00 START pred-q35-cot (GPU 0)
+2026-12-06T08:11:01+08:00 DONE pred-c7-s10: pred30 c7-s10: 423 calls, parsed 4180/4230, 13.9 min
+2026-12-06T08:11:01+08:00 START pred-seed-s10 (GPU 1)
+2026-12-06T08:29:30+08:00 DONE pred-seed-s10: pred30 seed-s10: 423 calls, parsed 4128/4230, 18.3 min
+2026-12-06T08:29:30+08:00 START test-seed-cot (GPU 1)
+2026-12-06T09:33:29+08:00 DONE pred-q35-cot: pred30 q35-cot: 423 calls, parsed 1434/2115, 89.5 min
+2026-12-06T09:33:29+08:00 NIGHT GPU 0 END
+2026-12-06T09:33:42+08:00 WORKER GPU 0 ready
+2026-12-06T09:33:42+08:00 START test-c7-cot (GPU 0)

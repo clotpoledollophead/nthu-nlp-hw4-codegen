@@ -1,0 +1,25 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 3159.18it/s]
+  0/423 calls, 0.1 min
+  20/423 calls, 0.8 min
+  40/423 calls, 1.9 min
+  60/423 calls, 2.9 min
+  80/423 calls, 4.0 min
+  100/423 calls, 4.7 min
+  120/423 calls, 5.7 min
+  140/423 calls, 6.4 min
+  160/423 calls, 7.3 min
+  180/423 calls, 8.2 min
+  200/423 calls, 9.5 min
+  220/423 calls, 10.5 min
+  240/423 calls, 11.2 min
+  260/423 calls, 12.3 min
+  280/423 calls, 13.2 min
+  300/423 calls, 13.9 min
+  320/423 calls, 14.7 min
+  340/423 calls, 15.6 min
+  360/423 calls, 16.4 min
+  380/423 calls, 17.0 min
+  400/423 calls, 17.6 min
+  420/423 calls, 18.2 min
+pred30 seed-s10: 423 calls, parsed 4128/4230, 18.3 min

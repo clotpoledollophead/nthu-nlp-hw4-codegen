@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 21326.43it/s]
+nominal size 1.5B, counted 1,543,714,304 parameters
+reweight28even-hard-q15: /workspace/hf_cache/models/reweight28even/hard-q15-1.5b 1,543,714,304 params, eos [151645, 151643]
+reweight28even-hard-q15: greedy 97/131 vote 102/131 coverage 109/131 pass@1 63.3% | dev vote 21/31 | 6.0 min

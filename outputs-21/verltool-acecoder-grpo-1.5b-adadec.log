@@ -1,0 +1,7 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 18182.24it/s]
+verltool-acecoder-grpo-1.5b greedy  : 81/131 (dev 21/31) | paused at 0/6896 steps (0.0%), changed the token 0 times
+verltool-acecoder-grpo-1.5b tau=0.5 : 87/131 (dev 22/31) | paused at 861/6837 steps (12.6%), changed the token 75 times
+verltool-acecoder-grpo-1.5b tau=1   : 85/131 (dev 22/31) | paused at 278/6959 steps (4.0%), changed the token 51 times
+verltool-acecoder-grpo-1.5b tau=1.5 : 82/131 (dev 20/31) | paused at 150/7064 steps (2.1%), changed the token 36 times
+verltool-acecoder-grpo-1.5b: 17.8 min

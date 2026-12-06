@@ -104,3 +104,108 @@
 2026-12-04T07:42:46+08:00 DONE codeqwen1.5-7b: codeqwen1.5-7b: greedy 81/131 vote 88/131 coverage 106/131 pass@1 47.2% | dev vote 21/31 | 13.9 min
 2026-12-04T07:43:10+08:00 START ministral-3-8b (GPU 0, --vlm)
 2026-12-04T07:56:34+08:00 DONE ministral-3-8b: ministral-3-8b: greedy 75/131 vote 85/131 coverage 101/131 pass@1 48.8% | dev vote 23/31 | 12.4 min
+2026-12-04T15:04:58+08:00 START granite-4.0-1b (GPU 0)
+2026-12-04T15:08:44+08:00 START deepcoder-1.5b (GPU 1, no system, 0-shot, T=0.6, strip-think)
+2026-12-04T15:08:53+08:00 DONE granite-4.0-1b: granite-4.0-1b: greedy 67/131 vote 73/131 coverage 87/131 pass@1 38.9% | dev vote 19/31 | 3.2 min
+2026-12-04T17:55:08+08:00 DONE deepcoder-1.5b: deepcoder-1.5b: greedy 56/131 vote 75/131 coverage 84/131 pass@1 47.5% | dev vote 16/31 | 165.8 min
+2026-12-05T10:11:20+08:00 START bolt-e4b (GPU 0) --think-off --batch 4
+2026-12-05T10:11:20+08:00 START bolt-e4b-think (GPU 1) --top-p 0.95 --max-new 2048 --strip-think --batch 4
+2026-12-05T10:19:59+08:00 DONE bolt-e4b-think: bolt-e4b-think: greedy 0/131 vote 0/131 coverage 0/131 pass@1 0.0% | dev vote 0/31 | 8.3 min
+2026-12-05T10:20:14+08:00 DONE bolt-e4b: bolt-e4b: greedy 77/131 vote 82/131 coverage 96/131 pass@1 60.1% | dev vote 18/31 | 8.1 min
+2026-12-05T10:20:25+08:00 START verltool-acecoder-grpo-1.5b-beam8 (GPU 0)
+2026-12-05T10:24:49+08:00 DONE verltool-acecoder-grpo-1.5b-beam8: verltool-acecoder-grpo-1.5b-beam8: greedy 82/131 vote 83/131 coverage 100/131 pass@1 55.6% | dev vote 22/31 | 3.7 min
+2026-12-05T10:24:49+08:00 START qwen2.5-coder-1.5b-beam8 (GPU 0)
+2026-12-05T10:29:29+08:00 DONE qwen2.5-coder-1.5b-beam8: qwen2.5-coder-1.5b-beam8: greedy 77/131 vote 82/131 coverage 98/131 pass@1 39.5% | dev vote 19/31 | 4.0 min
+2026-12-05T10:29:29+08:00 START qwen-1.5b-coder-sft-v1-beam8 (GPU 0)
+2026-12-05T10:30:11+08:00 START bolt-e4b-think2 (GPU 1) --think-on --strip-think --think-marker <channel|> --keep-special --top-p 0.95 --max-new 2048 --batch 4
+2026-12-05T10:34:14+08:00 DONE qwen-1.5b-coder-sft-v1-beam8: qwen-1.5b-coder-sft-v1-beam8: greedy 71/131 vote 76/131 coverage 98/131 pass@1 38.3% | dev vote 19/31 | 4.1 min
+2026-12-05T10:34:14+08:00 START yi-coder-1.5b-beam8 (GPU 0)
+2026-12-05T10:34:15+08:00 FAIL yi-coder-1.5b-beam8 (see yi-coder-1.5b-beam8.log)
+2026-12-05T10:34:15+08:00 START opencoder-1.5b-beam8 (GPU 0)
+2026-12-05T10:34:16+08:00 FAIL opencoder-1.5b-beam8 (see opencoder-1.5b-beam8.log)
+2026-12-05T10:38:05+08:00 E50 BEAM END
+2026-12-05T10:38:11+08:00 START verltool-acecoder-grpo-1.5b-adadec (GPU 0)
+2026-12-05T10:39:29+08:00 START yi-coder-1.5b-beam8 (GPU 0, .venv5)
+2026-12-05T10:56:04+08:00 DONE verltool-acecoder-grpo-1.5b-adadec
+2026-12-05T10:56:04+08:00 START qwen2.5-coder-1.5b-adadec (GPU 0)
+2026-12-05T10:56:04+08:00 DONE yi-coder-1.5b-beam8: yi-coder-1.5b-beam8: greedy 81/131 vote 86/131 coverage 105/131 pass@1 50.0% | dev vote 21/31 | 16.0 min
+2026-12-05T10:56:04+08:00 START opencoder-1.5b-beam8 (GPU 0, .venv5)
+2026-12-05T11:13:23+08:00 DONE opencoder-1.5b-beam8: opencoder-1.5b-beam8: greedy 77/131 vote 82/131 coverage 101/131 pass@1 46.3% | dev vote 22/31 | 16.7 min
+2026-12-05T11:15:22+08:00 DONE qwen2.5-coder-1.5b-adadec
+2026-12-05T11:15:22+08:00 START qwen-1.5b-coder-sft-v1-adadec (GPU 0)
+2026-12-05T11:19:51+08:00 E50 BEAM2 END
+2026-12-05T11:26:37+08:00 DONE qwen-1.5b-coder-sft-v1-adadec
+2026-12-05T11:26:37+08:00 E51 ADADEC END
+2026-12-05T11:35:57+08:00 DONE bolt-e4b-think2: bolt-e4b-think2: greedy 75/131 vote 96/131 coverage 102/131 pass@1 54.2% | dev vote 20/31 | 65.1 min
+2026-12-05T12:33:40+08:00 DONE cotrain28-self-r1-grpo: cotrain28-self-r1-grpo: greedy 96/131 vote 102/131 coverage 115/131 pass@1 65.4% | dev vote 24/31 | 3.0 min
+2026-12-05T12:33:54+08:00 DONE cotrain28-co-r1-grpo: cotrain28-co-r1-grpo: greedy 96/131 vote 100/131 coverage 109/131 pass@1 59.1% | dev vote 19/31 | 3.0 min
+2026-12-05T12:39:30+08:00 DONE cotrain28-self-r1-yi: cotrain28-self-r1-yi: greedy 92/131 vote 95/131 coverage 111/131 pass@1 57.7% | dev vote 20/31 | 3.8 min
+2026-12-05T12:41:37+08:00 DONE cotrain28-co-r1-yi: cotrain28-co-r1-yi: greedy 96/131 vote 103/131 coverage 113/131 pass@1 57.9% | dev vote 23/31 | 5.3 min
+2026-12-05T12:44:51+08:00 DONE cotrain28-self-r1-oc: cotrain28-self-r1-oc: greedy 87/131 vote 92/131 coverage 101/131 pass@1 51.9% | dev vote 21/31 | 3.3 min
+2026-12-05T12:46:01+08:00 E53 self round 1 scored
+2026-12-05T12:46:50+08:00 DONE cotrain28-co-r1-oc: cotrain28-co-r1-oc: greedy 96/131 vote 97/131 coverage 110/131 pass@1 53.3% | dev vote 22/31 | 4.6 min
+2026-12-05T12:48:01+08:00 E53 co round 1 scored
+2026-12-05T12:51:19+08:00 DONE cotrain28-self-r2-grpo: cotrain28-self-r2-grpo: greedy 95/131 vote 99/131 coverage 111/131 pass@1 63.6% | dev vote 20/31 | 2.6 min
+2026-12-05T12:55:16+08:00 DONE cotrain28-co-r2-grpo: cotrain28-co-r2-grpo: greedy 101/131 vote 106/131 coverage 113/131 pass@1 60.8% | dev vote 22/31 | 4.4 min
+2026-12-05T12:58:05+08:00 DONE cotrain28-self-r2-yi: cotrain28-self-r2-yi: greedy 99/131 vote 104/131 coverage 113/131 pass@1 58.6% | dev vote 21/31 | 4.5 min
+2026-12-05T13:02:38+08:00 DONE cotrain28-co-r2-yi: cotrain28-co-r2-yi: greedy 102/131 vote 105/131 coverage 113/131 pass@1 58.7% | dev vote 21/31 | 4.8 min
+2026-12-05T13:04:13+08:00 DONE cotrain28-self-r2-oc: cotrain28-self-r2-oc: greedy 90/131 vote 93/131 coverage 103/131 pass@1 54.6% | dev vote 18/31 | 3.9 min
+2026-12-05T13:06:00+08:00 E53 self round 2 scored
+2026-12-05T13:06:00+08:00 E53 self END
+2026-12-05T13:09:18+08:00 DONE cotrain28-co-r2-oc: cotrain28-co-r2-oc: greedy 94/131 vote 99/131 coverage 113/131 pass@1 53.1% | dev vote 19/31 | 4.0 min
+2026-12-05T13:11:29+08:00 E53 co round 2 scored
+2026-12-05T13:11:29+08:00 E53 co END
+2026-12-05T13:12:02+08:00 START E56 grpo yi (GPU 1)
+2026-12-05T13:12:02+08:00 START E56 grpo qwen (GPU 0)
+2026-12-05T13:25:08+08:00 START E57 reweight (GPU 0)
+2026-12-05T13:32:16+08:00 START E57 reweight, balanced holdout (GPU 0)
+2026-12-05T13:40:42+08:00 DONE reweight28even-uniform-q15: reweight28even-uniform-q15: greedy 79/131 vote 90/131 coverage 108/131 pass@1 44.9% | dev vote 18/31 | 6.3 min
+2026-12-05T13:42:02+08:00 E52 SMALL3 END
+2026-12-05T13:49:42+08:00 E52 SMALL3 RERUN END
+2026-12-05T13:50:15+08:00 DONE reweight28even-uniform2-q15: reweight28even-uniform2-q15: greedy 99/131 vote 99/131 coverage 111/131 pass@1 67.8% | dev vote 20/31 | 6.3 min
+2026-12-05T13:57:26+08:00 DONE E56 grpo yi: EVAL epoch 8: dev: greedy 19/31 vote 21/31 cover 24/31 p@1 57.7% | holdout: greedy 12/20 vote 12/20 cover 16/20 p@1 55.6%
+2026-12-05T13:59:54+08:00 DONE reweight28even-type-q15: reweight28even-type-q15: greedy 97/131 vote 104/131 coverage 114/131 pass@1 65.0% | dev vote 20/31 | 6.5 min
+2026-12-05T14:09:04+08:00 DONE reweight28even-hard-q15: reweight28even-hard-q15: greedy 97/131 vote 102/131 coverage 109/131 pass@1 63.3% | dev vote 21/31 | 6.0 min
+2026-12-05T14:10:09+08:00 E57 END
+2026-12-05T14:11:34+08:00 DONE E56 grpo qwen: EVAL epoch 8: dev: greedy 20/31 vote 21/31 cover 21/31 p@1 62.7% | holdout: greedy 8/20 vote 8/20 cover 10/20 p@1 36.7%
+2026-12-05T14:11:34+08:00 START E56 grpo oc (GPU 0)
+2026-12-05T15:01:22+08:00 DONE E56 grpo oc: EVAL epoch 8: dev: greedy 20/31 vote 21/31 cover 23/31 p@1 57.0% | holdout: greedy 11/20 vote 12/20 cover 12/20 p@1 50.0%
+2026-12-05T15:04:52+08:00 E56 END
+2026-12-05T15:06:08+08:00 START E58 fusion
+2026-12-05T15:21:26+08:00 DONE E58 small:   fused answer alone                         87   dev 21
+2026-12-05T15:36:04+08:00 DONE E58 big:   fused answer alone                         99   dev 24
+2026-12-05T15:36:04+08:00 E58 END
+2026-12-05T15:36:15+08:00 START E59 multi-LoRA
+2026-12-05T15:40:09+08:00 DONE reweight28even-x-collection-q15: reweight28even-x-collection-q15: greedy 79/131 vote 84/131 coverage 102/131 pass@1 49.8% | dev vote 19/31 | 2.5 min
+2026-12-05T15:40:43+08:00 DONE reweight28even-x-string-q15: reweight28even-x-string-q15: greedy 73/131 vote 78/131 coverage 98/131 pass@1 51.3% | dev vote 19/31 | 3.1 min
+2026-12-05T15:44:54+08:00 DONE reweight28even-x-math-q15: reweight28even-x-math-q15: greedy 71/131 vote 82/131 coverage 98/131 pass@1 46.7% | dev vote 19/31 | 2.8 min
+2026-12-05T15:48:28+08:00 DONE reweight28even-x-merged-q15: reweight28even-x-merged-q15: greedy 79/131 vote 84/131 coverage 108/131 pass@1 50.5% | dev vote 20/31 | 2.8 min
+2026-12-05T15:49:59+08:00 E59 END
+2026-12-05T15:50:01+08:00 START E60 PEFT methods
+2026-12-05T15:54:33+08:00 DONE peft29-ia3-q15: peft29-ia3-q15: greedy 73/131 vote 83/131 coverage 104/131 pass@1 37.1% | dev vote 21/31 | 3.3 min
+2026-12-05T15:54:38+08:00 DONE peft29-lora-q15: peft29-lora-q15: greedy 79/131 vote 85/131 coverage 105/131 pass@1 41.1% | dev vote 18/31 | 3.3 min
+2026-12-05T15:58:49+08:00 DONE peft29-rslora-q15: peft29-rslora-q15: greedy 89/131 vote 92/131 coverage 102/131 pass@1 54.7% | dev vote 19/31 | 3.0 min
+2026-12-05T15:59:37+08:00 DONE peft29-dora-q15: peft29-dora-q15: greedy 79/131 vote 83/131 coverage 102/131 pass@1 38.9% | dev vote 18/31 | 3.2 min
+2026-12-05T16:02:37+08:00 DONE peft29-pissa-q15: peft29-pissa-q15: greedy 86/131 vote 92/131 coverage 104/131 pass@1 56.1% | dev vote 16/31 | 2.6 min
+2026-12-05T16:04:11+08:00 DONE peft29-loraplus-q15: peft29-loraplus-q15: greedy 88/131 vote 94/131 coverage 107/131 pass@1 57.6% | dev vote 19/31 | 3.3 min
+2026-12-05T16:06:37+08:00 DONE peft29-lora-plus-bitfit-q15: peft29-lora-plus-bitfit-q15: greedy 79/131 vote 85/131 coverage 104/131 pass@1 39.2% | dev vote 18/31 | 2.7 min
+2026-12-05T16:09:56+08:00 DONE peft29-loha-q15: peft29-loha-q15: greedy 78/131 vote 78/131 coverage 96/131 pass@1 38.3% | dev vote 19/31 | 4.1 min
+2026-12-05T16:10:01+08:00 FAIL E60 train adalora
+2026-12-05T16:12:31+08:00 DONE peft29-lokr-q15: peft29-lokr-q15: greedy 73/131 vote 70/131 coverage 98/131 pass@1 36.0% | dev vote 17/31 | 4.2 min
+2026-12-05T16:15:35+08:00 DONE peft29-vera-q15: peft29-vera-q15: greedy 77/131 vote 77/131 coverage 98/131 pass@1 38.4% | dev vote 19/31 | 4.1 min
+2026-12-05T16:16:51+08:00 DONE peft29-oft-q15: peft29-oft-q15: greedy 80/131 vote 85/131 coverage 105/131 pass@1 43.1% | dev vote 19/31 | 3.0 min
+2026-12-05T16:20:20+08:00 DONE peft29-bitfit-q15: peft29-bitfit-q15: greedy 75/131 vote 70/131 coverage 96/131 pass@1 36.6% | dev vote 18/31 | 3.6 min
+2026-12-05T16:20:50+08:00 DONE peft29-ia3-then-lora-q15: peft29-ia3-then-lora-q15: greedy 87/131 vote 92/131 coverage 107/131 pass@1 48.2% | dev vote 19/31 | 2.7 min
+2026-12-05T16:24:58+08:00 DONE peft29-lora-then-ia3-q15: peft29-lora-then-ia3-q15: greedy 88/131 vote 89/131 coverage 107/131 pass@1 48.3% | dev vote 18/31 | 3.3 min
+2026-12-05T16:29:07+08:00 E60 END
+2026-12-05T16:29:18+08:00 START E61/E62 waves + line-level
+2026-12-05T16:33:52+08:00 DONE wave29-aux1-gen3-q15: wave29-aux1-gen3-q15: greedy 86/131 vote 90/131 coverage 107/131 pass@1 49.2% | dev vote 17/31 | 2.7 min
+2026-12-05T16:34:45+08:00 DONE wave29-waves-q15: wave29-waves-q15: greedy 86/131 vote 88/131 coverage 107/131 pass@1 53.1% | dev vote 16/31 | 2.7 min
+2026-12-05T16:40:29+08:00 DONE wave29-mix3-q15: wave29-mix3-q15: greedy 97/131 vote 99/131 coverage 106/131 pass@1 62.1% | dev vote 20/31 | 2.5 min
+2026-12-05T16:40:38+08:00 DONE wave29-line3-q15: wave29-line3-q15: greedy 94/131 vote 102/131 coverage 111/131 pass@1 61.8% | dev vote 21/31 | 2.8 min
+2026-12-05T16:42:07+08:00 E61 END
+2026-12-05T16:42:31+08:00 START E63 full fine-tuning
+2026-12-05T16:46:21+08:00 DONE peft29-full-q15: peft29-full-q15: greedy 96/131 vote 100/131 coverage 110/131 pass@1 66.2% | dev vote 20/31 | 2.6 min
+2026-12-05T16:47:08+08:00 DONE peft29-full-lo-q15: peft29-full-lo-q15: greedy 84/131 vote 87/131 coverage 109/131 pass@1 42.0% | dev vote 21/31 | 3.2 min
+2026-12-05T16:50:54+08:00 DONE peft29-adalora-q15: peft29-adalora-q15: greedy 72/131 vote 78/131 coverage 100/131 pass@1 39.2% | dev vote 19/31 | 3.0 min
+2026-12-05T16:55:52+08:00 E63 END

@@ -1,0 +1,36 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 21160.27it/s]
+uniform: LoRA on 196 layers, 18,464,768 trainable parameters
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+uniform epoch 1: mean loss 0.4538
+uniform epoch 2: mean loss 0.2903
+uniform epoch 3: mean loss 0.2280
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.97s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.97s/it]
+uniform: trained 30 steps in 1.4 min -> /workspace/hf_cache/models/reweight28even/uniform-q15-1.5b
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 20063.33it/s]
+uniform2: LoRA on 196 layers, 18,464,768 trainable parameters
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+uniform2 epoch 1: mean loss 0.3837
+uniform2 epoch 2: mean loss 0.1723
+uniform2 epoch 3: mean loss 0.0692
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.09s/it]Writing model shards: 100%|██████████| 1/1 [00:02<00:00,  2.09s/it]
+uniform2: trained 60 steps in 2.7 min -> /workspace/hf_cache/models/reweight28even/uniform2-q15-1.5b
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 17509.72it/s]
+type: LoRA on 196 layers, 18,464,768 trainable parameters
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+type epoch 1: mean loss 0.4134
+type epoch 2: mean loss 0.1737
+type epoch 3: mean loss 0.0765
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.89s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.89s/it]
+type: trained 57 steps in 2.6 min -> /workspace/hf_cache/models/reweight28even/type-q15-1.5b
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 19783.62it/s]
+hard: LoRA on 196 layers, 18,464,768 trainable parameters
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+hard epoch 1: mean loss 0.3703
+hard epoch 2: mean loss 0.1623
+hard epoch 3: mean loss 0.0789
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.83s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.83s/it]
+hard: trained 57 steps in 2.5 min -> /workspace/hf_cache/models/reweight28even/hard-q15-1.5b

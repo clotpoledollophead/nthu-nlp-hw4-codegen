@@ -1,0 +1,11 @@
+E58 word-by-word fusion, group small (grpo + yi + oc), unit word, 131 tasks (dev 31)
+steps per answer 21.4; all models proposed the same piece in 71% of steps; chosen piece was each model's own: grpo 79%, yi 93%, oc 80%
+  fused answer alone                         87   dev 21
+  grpo greedy alone                          79   dev 19
+  yi greedy alone                            74   dev 20
+  oc greedy alone                            71   dev 20
+  group vote (no fusion)                     94   dev 24
+  group vote + fused answer first            93   dev 24
+  group vote + fused answer last             93   dev 24
+  fused right, every group greedy wrong       3   dev 0
+  fused right, no group candidate right       0   dev 0

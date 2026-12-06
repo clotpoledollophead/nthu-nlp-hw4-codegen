@@ -1,0 +1,160 @@
+{"task_id": "MBPP/607", "code": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n  s = match.start()\n  e = match.end()\n  return (match.re.pattern, s, e)"}
+{"task_id": "MBPP/607", "code": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n  s = match.start()\n  e = match.end()\n  return (match.re.pattern, s, e)"}
+{"task_id": "MBPP/607", "code": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n  s = match.start()\n  e = match.end()\n  return (match.re.pattern, s, e)"}
+{"task_id": "MBPP/739", "code": "import math\ndef find_Index(n):\n    x = math.sqrt(2 * math.pow(10,(n - 1)))\n    return round(x)"}
+{"task_id": "MBPP/739", "code": "import math\ndef find_Index(n):\n    x = math.sqrt(2 * math.pow(10,(n - 1)))\n    return round(x)"}
+{"task_id": "MBPP/739", "code": "import math\ndef find_Index(n):\n    x = math.sqrt(2 * math.pow(10,(n - 1)))\n    return round(x)"}
+{"task_id": "MBPP/798", "code": "def _sum(arr):\n    sum=0\n    for i in arr:\n        sum = sum + i\n    return(sum)"}
+{"task_id": "MBPP/608", "code": "def bell_Number(n):\n    bell = [[0 for i in range(n+1)] for j in range(n+1)]\n    bell[0][0] = 1\n    for i in range(1, n+1):\n        bell[i][0] = bell[i-1][i-1]\n        for j in range(1, i+1):\n            bell[i][j] = bell[i-1][j-1] + bell[i][j-1]\n    return bell[n][0]"}
+{"task_id": "MBPP/608", "code": "def bell_Number(n):\n    bell = [[0 for i in range(n+1)] for j in range(n+1)]\n    bell[0][0] = 1\n    for i in range(1, n+1):\n        bell[i][0] = bell[i-1][i-1]\n        for j in range(1, i+1):\n            bell[i][j] = bell[i-1][j-1] + bell[i][j-1]\n    return bell[n][0]"}
+{"task_id": "MBPP/608", "code": "def bell_Number(n):\n    bell = [[0 for i in range(n+1)] for j in range(n+1)]\n    bell[0][0] = 1\n    for i in range(1, n+1):\n        bell[i][0] = bell[i-1][i-1]\n        for j in range(1, i+1):\n            bell[i][j] = bell[i-1][j-1] + bell[i][j-1]\n    return bell[n][0]"}
+{"task_id": "MBPP/633", "code": "def pair_xor_Sum(arr,n) :\n    ans = 0\n    for i in range(0,n) :\n        for j in range(i + 1,n) :\n            ans = ans + (arr[i] ^ arr[j])\n    return ans"}
+{"task_id": "MBPP/731", "code": "import math\ndef lateralsurface_cone(r,h):\n  l = math.sqrt(r * r + h * h)\n  LSA = math.pi * r  * l\n  return LSA"}
+{"task_id": "MBPP/731", "code": "import math\ndef lateralsurface_cone(r,h):\n  l = math.sqrt(r * r + h * h)\n  LSA = math.pi * r  * l\n  return LSA"}
+{"task_id": "MBPP/731", "code": "import math\ndef lateralsurface_cone(r,h):\n  l = math.sqrt(r * r + h * h)\n  LSA = math.pi * r  * l\n  return LSA"}
+{"task_id": "MBPP/753", "code": "def min_k(test_list, K):\n  res = sorted(test_list, key = lambda x: x[1])[:K]\n  return (res)"}
+{"task_id": "MBPP/803", "code": "def is_perfect_square(n) :\n    i = 1\n    while (i * i<= n):\n        if ((n % i == 0) and (n / i == i)):\n            return True\n        i = i + 1\n    return False"}
+{"task_id": "MBPP/803", "code": "def is_perfect_square(n) :\n    i = 1\n    while (i * i<= n):\n        if ((n % i == 0) and (n / i == i)):\n            return True\n        i = i + 1\n    return False"}
+{"task_id": "MBPP/803", "code": "def is_perfect_square(n) :\n    i = 1\n    while (i * i<= n):\n        if ((n % i == 0) and (n / i == i)):\n            return True\n        i = i + 1\n    return False"}
+{"task_id": "MBPP/749", "code": "def sort_numeric_strings(nums_str):\n    result = [int(x) for x in nums_str]\n    result.sort()\n    return result"}
+{"task_id": "MBPP/749", "code": "def sort_numeric_strings(nums_str):\n    result = [int(x) for x in nums_str]\n    result.sort()\n    return result"}
+{"task_id": "MBPP/749", "code": "def sort_numeric_strings(nums_str):\n    result = [int(x) for x in nums_str]\n    result.sort()\n    return result"}
+{"task_id": "MBPP/746", "code": "import math\ndef sector_area(r,a):\n    if a > 360:\n        return None\n    return (math.pi*r**2) * (a/360)"}
+{"task_id": "MBPP/746", "code": "import math\ndef sector_area(r,a):\n    if a > 360:\n        return None\n    return (math.pi*r**2) * (a/360)"}
+{"task_id": "MBPP/746", "code": "import math\ndef sector_area(r,a):\n    if a > 360:\n        return None\n    return (math.pi*r**2) * (a/360)"}
+{"task_id": "MBPP/756", "code": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n                return True\n        else:\n                return False"}
+{"task_id": "MBPP/756", "code": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n                return True\n        else:\n                return False"}
+{"task_id": "MBPP/756", "code": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n                return True\n        else:\n                return False"}
+{"task_id": "MBPP/787", "code": "import re\ndef text_match_three(text):\n        patterns = 'ab{3}?'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/787", "code": "import re\ndef text_match_three(text):\n        patterns = 'ab{3}?'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/787", "code": "import re\ndef text_match_three(text):\n        patterns = 'ab{3}?'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/772", "code": "def remove_length(test_str, K):\n  temp = test_str.split()\n  res = [ele for ele in temp if len(ele) != K]\n  res = ' '.join(res)\n  return (res)"}
+{"task_id": "MBPP/772", "code": "def remove_length(test_str, K):\n  temp = test_str.split()\n  res = [ele for ele in temp if len(ele) != K]\n  res = ' '.join(res)\n  return (res)"}
+{"task_id": "MBPP/772", "code": "def remove_length(test_str, K):\n  temp = test_str.split()\n  res = [ele for ele in temp if len(ele) != K]\n  res = ' '.join(res)\n  return (res)"}
+{"task_id": "MBPP/625", "code": "def swap_List(newList):\n    size = len(newList)\n    temp = newList[0]\n    newList[0] = newList[size - 1]\n    newList[size - 1] = temp\n    return newList"}
+{"task_id": "MBPP/720", "code": "def add_dict_to_tuple(test_tup, test_dict):\n  test_tup = list(test_tup)\n  test_tup.append(test_dict)\n  test_tup = tuple(test_tup)\n  return (test_tup)"}
+{"task_id": "MBPP/805", "code": "def max_sum_list(lists):\n return max(lists, key=sum)"}
+{"task_id": "MBPP/796", "code": "def return_sum(dict):\n  sum = 0\n  for i in dict.values():\n    sum = sum + i\n  return sum"}
+{"task_id": "MBPP/794", "code": "import re\ndef text_starta_endb(text):\n        patterns = 'a.*?b$'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/794", "code": "import re\ndef text_starta_endb(text):\n        patterns = 'a.*?b$'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/794", "code": "import re\ndef text_starta_endb(text):\n        patterns = 'a.*?b$'\n        return re.search(patterns,  text)"}
+{"task_id": "MBPP/742", "code": "import math\ndef area_tetrahedron(side):\n  area = math.sqrt(3)*(side*side)\n  return area"}
+{"task_id": "MBPP/742", "code": "import math\ndef area_tetrahedron(side):\n  area = math.sqrt(3)*(side*side)\n  return area"}
+{"task_id": "MBPP/742", "code": "import math\ndef area_tetrahedron(side):\n  area = math.sqrt(3)*(side*side)\n  return area"}
+{"task_id": "MBPP/612", "code": "def merge(lst):\n    return [list(ele) for ele in list(zip(*lst))]"}
+{"task_id": "MBPP/643", "code": "import re\ndef text_match_wordz_middle(text):\n        return bool(re.search(r'\\Bz\\B',  text))"}
+{"task_id": "MBPP/643", "code": "import re\ndef text_match_wordz_middle(text):\n        return bool(re.search(r'\\Bz\\B',  text))"}
+{"task_id": "MBPP/643", "code": "import re\ndef text_match_wordz_middle(text):\n        return bool(re.search(r'\\Bz\\B',  text))"}
+{"task_id": "MBPP/775", "code": "def odd_position(nums):\n    return all(nums[i]%2==i%2 for i in range(len(nums)))"}
+{"task_id": "MBPP/725", "code": "import re\ndef extract_quotation(text1):\n  return (re.findall(r'\"(.*?)\"', text1))"}
+{"task_id": "MBPP/725", "code": "import re\ndef extract_quotation(text1):\n  return (re.findall(r'\"(.*?)\"', text1))"}
+{"task_id": "MBPP/725", "code": "import re\ndef extract_quotation(text1):\n  return (re.findall(r'\"(.*?)\"', text1))"}
+{"task_id": "MBPP/635", "code": "import heapq as hq\ndef heap_sort(iterable):\n    h = []\n    for value in iterable:\n        hq.heappush(h, value)\n    return [hq.heappop(h) for i in range(len(h))]"}
+{"task_id": "MBPP/610", "code": "def remove_kth_element(list1, L):\n    return  list1[:L-1] + list1[L:]"}
+{"task_id": "MBPP/638", "code": "import math\ndef wind_chill(v,t):\n windchill = 13.12 + 0.6215*t -  11.37*math.pow(v, 0.16) + 0.3965*t*math.pow(v, 0.16)\n return int(round(windchill, 0))"}
+{"task_id": "MBPP/638", "code": "import math\ndef wind_chill(v,t):\n windchill = 13.12 + 0.6215*t -  11.37*math.pow(v, 0.16) + 0.3965*t*math.pow(v, 0.16)\n return int(round(windchill, 0))"}
+{"task_id": "MBPP/638", "code": "import math\ndef wind_chill(v,t):\n windchill = 13.12 + 0.6215*t -  11.37*math.pow(v, 0.16) + 0.3965*t*math.pow(v, 0.16)\n return int(round(windchill, 0))"}
+{"task_id": "MBPP/752", "code": "def jacobsthal_num(n):\n    dp = [0] * (n + 1)\n    dp[0] = 0\n    dp[1] = 1\n    for i in range(2, n+1):\n        dp[i] = dp[i - 1] + 2 * dp[i - 2]\n    return dp[n]"}
+{"task_id": "MBPP/752", "code": "def jacobsthal_num(n):\n    dp = [0] * (n + 1)\n    dp[0] = 0\n    dp[1] = 1\n    for i in range(2, n+1):\n        dp[i] = dp[i - 1] + 2 * dp[i - 2]\n    return dp[n]"}
+{"task_id": "MBPP/752", "code": "def jacobsthal_num(n):\n    dp = [0] * (n + 1)\n    dp[0] = 0\n    dp[1] = 1\n    for i in range(2, n+1):\n        dp[i] = dp[i - 1] + 2 * dp[i - 2]\n    return dp[n]"}
+{"task_id": "MBPP/765", "code": "import math\ndef is_polite(n):\n    n = n + 1\n    return (int)(n+(math.log((n + math.log(n, 2)), 2)))"}
+{"task_id": "MBPP/765", "code": "import math\ndef is_polite(n):\n    n = n + 1\n    return (int)(n+(math.log((n + math.log(n, 2)), 2)))"}
+{"task_id": "MBPP/765", "code": "import math\ndef is_polite(n):\n    n = n + 1\n    return (int)(n+(math.log((n + math.log(n, 2)), 2)))"}
+{"task_id": "MBPP/632", "code": "def move_zero(num_list):\n    a = [0 for i in range(num_list.count(0))]\n    x = [i for i in num_list if i != 0]\n    return x + a"}
+{"task_id": "MBPP/797", "code": "def sum_odd(n):\n    terms = (n + 1)//2\n    sum1 = terms * terms\n    return sum1\ndef sum_in_range(l,r):\n    return sum_odd(r) - sum_odd(l - 1)"}
+{"task_id": "MBPP/797", "code": "def sum_odd(n):\n    terms = (n + 1)//2\n    sum1 = terms * terms\n    return sum1\ndef sum_in_range(l,r):\n    return sum_odd(r) - sum_odd(l - 1)"}
+{"task_id": "MBPP/797", "code": "def sum_odd(n):\n    terms = (n + 1)//2\n    sum1 = terms * terms\n    return sum1\ndef sum_in_range(l,r):\n    return sum_odd(r) - sum_odd(l - 1)"}
+{"task_id": "MBPP/791", "code": "def remove_nested(test_tup):\n  res = tuple()\n  for count, ele in enumerate(test_tup):\n    if not isinstance(ele, tuple):\n      res = res + (ele, )\n  return (res)"}
+{"task_id": "MBPP/628", "code": "def replace_spaces(string):\n  return string.replace(\" \", \"%20\")"}
+{"task_id": "MBPP/628", "code": "def replace_spaces(string):\n  return string.replace(\" \", \"%20\")"}
+{"task_id": "MBPP/628", "code": "def replace_spaces(string):\n  return string.replace(\" \", \"%20\")"}
+{"task_id": "MBPP/785", "code": "def tuple_str_int(test_str):\n  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n  return (res)"}
+{"task_id": "MBPP/785", "code": "def tuple_str_int(test_str):\n  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n  return (res)"}
+{"task_id": "MBPP/785", "code": "def tuple_str_int(test_str):\n  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n  return (res)"}
+{"task_id": "MBPP/748", "code": "import re\ndef capital_words_spaces(str1):\n  return re.sub(r\"(\\w)([A-Z])\", r\"\\1 \\2\", str1)"}
+{"task_id": "MBPP/748", "code": "import re\ndef capital_words_spaces(str1):\n  return re.sub(r\"(\\w)([A-Z])\", r\"\\1 \\2\", str1)"}
+{"task_id": "MBPP/748", "code": "import re\ndef capital_words_spaces(str1):\n  return re.sub(r\"(\\w)([A-Z])\", r\"\\1 \\2\", str1)"}
+{"task_id": "MBPP/766", "code": "def pair_wise(l1):\n    temp = []\n    for i in range(len(l1) - 1):\n        current_element, next_element = l1[i], l1[i + 1]\n        x = (current_element, next_element)\n        temp.append(x)\n    return temp"}
+{"task_id": "MBPP/734", "code": "def sum_Of_Subarray_Prod(arr):\n    ans = 0\n    res = 0\n    i = len(arr) - 1\n    while (i >= 0):\n        incr = arr[i]*(1 + res)\n        ans += incr\n        res = incr\n        i -= 1\n    return (ans)"}
+{"task_id": "MBPP/788", "code": "def new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])"}
+{"task_id": "MBPP/788", "code": "def new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])"}
+{"task_id": "MBPP/788", "code": "def new_tuple(test_list, test_str):\n  return tuple(test_list + [test_str])"}
+{"task_id": "MBPP/764", "code": "def number_ctr(str):\n      number_ctr= 0\n      for i in range(len(str)):\n          if str[i] >= '0' and str[i] <= '9': number_ctr += 1\n      return  number_ctr"}
+{"task_id": "MBPP/764", "code": "def number_ctr(str):\n      number_ctr= 0\n      for i in range(len(str)):\n          if str[i] >= '0' and str[i] <= '9': number_ctr += 1\n      return  number_ctr"}
+{"task_id": "MBPP/764", "code": "def number_ctr(str):\n      number_ctr= 0\n      for i in range(len(str)):\n          if str[i] >= '0' and str[i] <= '9': number_ctr += 1\n      return  number_ctr"}
+{"task_id": "MBPP/640", "code": "import re\ndef remove_parenthesis(items):\n for item in items:\n    return (re.sub(r\" ?\\([^)]+\\)\", \"\", item))"}
+{"task_id": "MBPP/640", "code": "import re\ndef remove_parenthesis(items):\n for item in items:\n    return (re.sub(r\" ?\\([^)]+\\)\", \"\", item))"}
+{"task_id": "MBPP/640", "code": "import re\ndef remove_parenthesis(items):\n for item in items:\n    return (re.sub(r\" ?\\([^)]+\\)\", \"\", item))"}
+{"task_id": "MBPP/754", "code": "def extract_index_list(l1, l2, l3):\n    result = []\n    for m, n, o in zip(l1, l2, l3):\n        if (m == n == o):\n            result.append(m)\n    return result"}
+{"task_id": "MBPP/627", "code": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1\n    if (start > end):\n        return end + 1\n    if (start != array[start]):\n        return start;\n    mid = int((start + end) / 2)\n    if (array[mid] == mid):\n        return find_First_Missing(array,mid+1,end)\n    return find_First_Missing(array,start,mid)"}
+{"task_id": "MBPP/721", "code": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n  for i in range(1, N):\n    dp[i][0] = dp[i - 1][0] + cost[i][0]\n  for j in range(1, N):\n    dp[0][j] = dp[0][j - 1] + cost[0][j]\n  for i in range(1, N):\n    for j in range(1, N):\n      dp[i][j] = max(dp[i - 1][j],\n                     dp[i][j - 1]) + cost[i][j]\n  return dp[N - 1][N - 1] / (2 * N - 1)"}
+{"task_id": "MBPP/722", "code": "def filter_data(students,h,w):\n    result = {k: s for k, s in students.items() if s[0] >=h and s[1] >=w}\n    return result"}
+{"task_id": "MBPP/618", "code": "def div_list(nums1,nums2):\n  result = map(lambda x, y: x / y, nums1, nums2)\n  return list(result)"}
+{"task_id": "MBPP/736", "code": "import bisect\ndef left_insertion(a, x):\n    i = bisect.bisect_left(a, x)\n    return i"}
+{"task_id": "MBPP/616", "code": "def tuple_modulo(test_tup1, test_tup2):\n  res = tuple(ele1 % ele2 for ele1, ele2 in zip(test_tup1, test_tup2))\n  return (res)"}
+{"task_id": "MBPP/804", "code": "def is_product_even(arr):\n    for i in range(len(arr)):\n        if (arr[i] & 1) == 0:\n            return True\n    return False"}
+{"task_id": "MBPP/741", "code": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n        if s[i] != s[0] :\n            return False\n    return True"}
+{"task_id": "MBPP/741", "code": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n        if s[i] != s[0] :\n            return False\n    return True"}
+{"task_id": "MBPP/741", "code": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n        if s[i] != s[0] :\n            return False\n    return True"}
+{"task_id": "MBPP/738", "code": "def geometric_sum(n):\n  if n < 0:\n    return 0\n  else:\n    return 1 / (pow(2, n)) + geometric_sum(n - 1)"}
+{"task_id": "MBPP/738", "code": "def geometric_sum(n):\n  if n < 0:\n    return 0\n  else:\n    return 1 / (pow(2, n)) + geometric_sum(n - 1)"}
+{"task_id": "MBPP/738", "code": "def geometric_sum(n):\n  if n < 0:\n    return 0\n  else:\n    return 1 / (pow(2, n)) + geometric_sum(n - 1)"}
+{"task_id": "MBPP/737", "code": "import re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\ndef check_str(string):\n    return re.search(regex, string)"}
+{"task_id": "MBPP/737", "code": "import re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\ndef check_str(string):\n    return re.search(regex, string)"}
+{"task_id": "MBPP/737", "code": "import re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\ndef check_str(string):\n    return re.search(regex, string)"}
+{"task_id": "MBPP/644", "code": "def reverse_Array_Upto_K(input, k):\n  return (input[k-1::-1] + input[k:])"}
+{"task_id": "MBPP/744", "code": "def check_none(test_tup):\n  res = any(map(lambda ele: ele is None, test_tup))\n  return res"}
+{"task_id": "MBPP/637", "code": "def noprofit_noloss(actual_cost,sale_amount):\n  if(sale_amount == actual_cost):\n    return True\n  else:\n    return False"}
+{"task_id": "MBPP/808", "code": "def check_K(test_tup, K):\n  res = False\n  for ele in test_tup:\n    if ele == K:\n      res = True\n      break\n  return res"}
+{"task_id": "MBPP/792", "code": "def count_list(input_list):\n    return len(input_list)"}
+{"task_id": "MBPP/604", "code": "def reverse_words(s):\n        return ' '.join(reversed(s.split()))"}
+{"task_id": "MBPP/604", "code": "def reverse_words(s):\n        return ' '.join(reversed(s.split()))"}
+{"task_id": "MBPP/604", "code": "def reverse_words(s):\n        return ' '.join(reversed(s.split()))"}
+{"task_id": "MBPP/751", "code": "def check_min_heap_helper(arr, i):\n    if 2 * i + 2 > len(arr):\n        return True\n    left_child = (arr[i] <= arr[2 * i + 1]) and check_min_heap_helper(arr, 2 * i + 1)\n    right_child = (2 * i + 2 == len(arr)) or (arr[i] <= arr[2 * i + 2]\n                                      and check_min_heap_helper(arr, 2 * i + 2))\n    return left_child and right_child\n\ndef check_min_heap(arr):\n  return check_min_heap_helper(arr, 0)"}
+{"task_id": "MBPP/619", "code": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n      res += ele\n  res += dig\n  return (res)"}
+{"task_id": "MBPP/619", "code": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n      res += ele\n  res += dig\n  return (res)"}
+{"task_id": "MBPP/619", "code": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n      res += ele\n  res += dig\n  return (res)"}
+{"task_id": "MBPP/723", "code": "from operator import eq\ndef count_same_pair(nums1, nums2):\n    result = sum(map(eq, nums1, nums2))\n    return result"}
+{"task_id": "MBPP/622", "code": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n    if arr1[i] <= arr2[j]:\n      m1 = m2\n      m2 = arr1[i]\n      i += 1\n    else:\n      m1 = m2\n      m2 = arr2[j]\n      j += 1\n  return (m1 + m2)/2"}
+{"task_id": "MBPP/617", "code": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n        return (d + b - 1) / b\n    if (d == 0):\n        return 0\n    if (d == a):\n        return 1\n    else:\n        return 2"}
+{"task_id": "MBPP/617", "code": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n        return (d + b - 1) / b\n    if (d == 0):\n        return 0\n    if (d == a):\n        return 1\n    else:\n        return 2"}
+{"task_id": "MBPP/617", "code": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n        return (d + b - 1) / b\n    if (d == 0):\n        return 0\n    if (d == a):\n        return 1\n    else:\n        return 2"}
+{"task_id": "MBPP/782", "code": "def odd_length_sum(arr):\n    Sum = 0\n    l = len(arr)\n    for i in range(l):\n        Sum += ((((i + 1) *(l - i) + 1) // 2) * arr[i])\n    return Sum"}
+{"task_id": "MBPP/782", "code": "def odd_length_sum(arr):\n    Sum = 0\n    l = len(arr)\n    for i in range(l):\n        Sum += ((((i + 1) *(l - i) + 1) // 2) * arr[i])\n    return Sum"}
+{"task_id": "MBPP/782", "code": "def odd_length_sum(arr):\n    Sum = 0\n    l = len(arr)\n    for i in range(l):\n        Sum += ((((i + 1) *(l - i) + 1) // 2) * arr[i])\n    return Sum"}
+{"task_id": "MBPP/603", "code": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n        first_ludic = ludics[index]\n        remove_index = index + first_ludic\n        while(remove_index < len(ludics)):\n            ludics.remove(ludics[remove_index])\n            remove_index = remove_index + first_ludic - 1\n        index += 1\n    return ludics"}
+{"task_id": "MBPP/603", "code": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n        first_ludic = ludics[index]\n        remove_index = index + first_ludic\n        while(remove_index < len(ludics)):\n            ludics.remove(ludics[remove_index])\n            remove_index = remove_index + first_ludic - 1\n        index += 1\n    return ludics"}
+{"task_id": "MBPP/603", "code": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n        first_ludic = ludics[index]\n        remove_index = index + first_ludic\n        while(remove_index < len(ludics)):\n            ludics.remove(ludics[remove_index])\n            remove_index = remove_index + first_ludic - 1\n        index += 1\n    return ludics"}
+{"task_id": "MBPP/641", "code": "def is_nonagonal(n):\n    return int(n * (7 * n - 5) / 2)"}
+{"task_id": "MBPP/641", "code": "def is_nonagonal(n):\n    return int(n * (7 * n - 5) / 2)"}
+{"task_id": "MBPP/641", "code": "def is_nonagonal(n):\n    return int(n * (7 * n - 5) / 2)"}
+{"task_id": "MBPP/750", "code": "def add_tuple(test_list, test_tup):\n  test_list += test_tup\n  return test_list"}
+{"task_id": "MBPP/777", "code": "def find_sum(arr):\n    arr.sort()\n    sum = arr[0]\n    for i in range(len(arr)-1):\n        if (arr[i] != arr[i+1]):\n            sum = sum + arr[i+1]\n    return sum"}
+{"task_id": "MBPP/758", "code": "def unique_sublists(list1):\n    result ={}\n    for l in  list1:\n        result.setdefault(tuple(l), list()).append(1)\n    for a, b in result.items():\n        result[a] = sum(b)\n    return result"}
+{"task_id": "MBPP/769", "code": "def Diff(li1,li2):\n    return list(set(li1)-set(li2)) + list(set(li2)-set(li1))"}
+{"task_id": "MBPP/773", "code": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n    s = match.start()\n    e = match.end()\n    return (text[s:e], s, e)"}
+{"task_id": "MBPP/773", "code": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n    s = match.start()\n    e = match.end()\n    return (text[s:e], s, e)"}
+{"task_id": "MBPP/773", "code": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n    s = match.start()\n    e = match.end()\n    return (text[s:e], s, e)"}
+{"task_id": "MBPP/747", "code": "def lcs_of_three(X, Y, Z):\n  m = len(X)\n  n = len(Y)\n  o = len(Z)\n  L = [[[0 for i in range(o+1)] for j in range(n+1)] for k in range(m+1)]\n  for i in range(m+1):\n      for j in range(n+1):\n          for k in range(o+1):\n              if (i == 0 or j == 0 or k == 0):\n                  L[i][j][k] = 0\n              elif (X[i-1] == Y[j-1] and X[i-1] == Z[k-1]):\n                  L[i][j][k] = L[i-1][j-1][k-1] + 1\n              else:\n                  L[i][j][k] = max(max(L[i-1][j][k], L[i][j-1][k]), L[i][j][k-1])\n  return L[m][n][o]"}
+{"task_id": "MBPP/747", "code": "def lcs_of_three(X, Y, Z):\n  m = len(X)\n  n = len(Y)\n  o = len(Z)\n  L = [[[0 for i in range(o+1)] for j in range(n+1)] for k in range(m+1)]\n  for i in range(m+1):\n      for j in range(n+1):\n          for k in range(o+1):\n              if (i == 0 or j == 0 or k == 0):\n                  L[i][j][k] = 0\n              elif (X[i-1] == Y[j-1] and X[i-1] == Z[k-1]):\n                  L[i][j][k] = L[i-1][j-1][k-1] + 1\n              else:\n                  L[i][j][k] = max(max(L[i-1][j][k], L[i][j-1][k]), L[i][j][k-1])\n  return L[m][n][o]"}
+{"task_id": "MBPP/747", "code": "def lcs_of_three(X, Y, Z):\n  m = len(X)\n  n = len(Y)\n  o = len(Z)\n  L = [[[0 for i in range(o+1)] for j in range(n+1)] for k in range(m+1)]\n  for i in range(m+1):\n      for j in range(n+1):\n          for k in range(o+1):\n              if (i == 0 or j == 0 or k == 0):\n                  L[i][j][k] = 0\n              elif (X[i-1] == Y[j-1] and X[i-1] == Z[k-1]):\n                  L[i][j][k] = L[i-1][j-1][k-1] + 1\n              else:\n                  L[i][j][k] = max(max(L[i-1][j][k], L[i][j-1][k]), L[i][j][k-1])\n  return L[m][n][o]"}
+{"task_id": "MBPP/770", "code": "def odd_num_sum(n) :\n    j = 0\n    sm = 0\n    for i in range(1,n + 1) :\n        j = (2*i-1)\n        sm = sm + (j*j*j*j)\n    return sm"}
+{"task_id": "MBPP/770", "code": "def odd_num_sum(n) :\n    j = 0\n    sm = 0\n    for i in range(1,n + 1) :\n        j = (2*i-1)\n        sm = sm + (j*j*j*j)\n    return sm"}
+{"task_id": "MBPP/770", "code": "def odd_num_sum(n) :\n    j = 0\n    sm = 0\n    for i in range(1,n + 1) :\n        j = (2*i-1)\n        sm = sm + (j*j*j*j)\n    return sm"}
+{"task_id": "MBPP/783", "code": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b-r)/df) + 120) % 360\n    elif mx == b:\n        h = (60 * ((r-g)/df) + 240) % 360\n    if mx == 0:\n        s = 0\n    else:\n        s = (df/mx)*100\n    v = mx*100\n    return h, s, v"}
+{"task_id": "MBPP/780", "code": "from itertools import combinations\ndef find_combinations(test_list):\n  res = [(b1 + a1, b2 + a2) for (a1, a2), (b1, b2) in combinations(test_list, 2)]\n  return (res)"}
+{"task_id": "MBPP/639", "code": "def sample_nam(sample_names):\n  sample_names=list(filter(lambda el:el[0].isupper() and el[1:].islower(),sample_names))\n  return len(''.join(sample_names))"}
+{"task_id": "MBPP/639", "code": "def sample_nam(sample_names):\n  sample_names=list(filter(lambda el:el[0].isupper() and el[1:].islower(),sample_names))\n  return len(''.join(sample_names))"}
+{"task_id": "MBPP/639", "code": "def sample_nam(sample_names):\n  sample_names=list(filter(lambda el:el[0].isupper() and el[1:].islower(),sample_names))\n  return len(''.join(sample_names))"}
+{"task_id": "MBPP/620", "code": "def largest_subset(a):\n    n = len(a)\n    dp = [0 for i in range(n)]\n    dp[n - 1] = 1;\n    for i in range(n - 2, -1, -1):\n        mxm = 0;\n        for j in range(i + 1, n):\n            if a[j] % a[i] == 0 or a[i] % a[j] == 0:\n                mxm = max(mxm, dp[j])\n        dp[i] = 1 + mxm\n    return max(dp)"}
+{"task_id": "MBPP/786", "code": "import bisect\ndef right_insertion(a, x):\n    return bisect.bisect_right(a, x)"}
+{"task_id": "MBPP/762", "code": "def check_monthnumber_number(monthnum3):\n  return monthnum3==4 or monthnum3==6 or monthnum3==9 or monthnum3==11"}
+{"task_id": "MBPP/762", "code": "def check_monthnumber_number(monthnum3):\n  return monthnum3==4 or monthnum3==6 or monthnum3==9 or monthnum3==11"}
+{"task_id": "MBPP/762", "code": "def check_monthnumber_number(monthnum3):\n  return monthnum3==4 or monthnum3==6 or monthnum3==9 or monthnum3==11"}
+{"task_id": "MBPP/760", "code": "def unique_Element(arr):\n    s = set(arr)\n    return len(s) == 1"}
+{"task_id": "MBPP/732", "code": "import re\ndef replace_specialchar(text):\n return (re.sub(\"[ ,.]\", \":\", text))"}
+{"task_id": "MBPP/732", "code": "import re\ndef replace_specialchar(text):\n return (re.sub(\"[ ,.]\", \":\", text))"}
+{"task_id": "MBPP/732", "code": "import re\ndef replace_specialchar(text):\n return (re.sub(\"[ ,.]\", \":\", text))"}
+{"task_id": "MBPP/624", "code": "def is_upper(string):\n  return (string.upper())"}
+{"task_id": "MBPP/624", "code": "def is_upper(string):\n  return (string.upper())"}
+{"task_id": "MBPP/624", "code": "def is_upper(string):\n  return (string.upper())"}

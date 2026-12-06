@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 15427.49it/s]
+nominal size 1.5B, counted 1,476,495,360 parameters
+cotrain28-self-r2-yi: /workspace/hf_cache/models/cotrain28/self-r2-yi-1.5b 1,476,495,360 params, eos [7, 2]
+cotrain28-self-r2-yi: greedy 99/131 vote 104/131 coverage 113/131 pass@1 58.6% | dev vote 21/31 | 4.5 min

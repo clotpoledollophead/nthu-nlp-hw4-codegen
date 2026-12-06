@@ -1,0 +1,9 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 21177.66it/s]
+uniform: LoRA on 196 layers, 18,464,768 trainable parameters
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+uniform epoch 1: mean loss 0.4274
+uniform epoch 2: mean loss 0.2973
+uniform epoch 3: mean loss 0.2214
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.91s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.91s/it]
+uniform: trained 30 steps in 1.4 min -> /workspace/hf_cache/models/reweight28/uniform-q15-1.5b

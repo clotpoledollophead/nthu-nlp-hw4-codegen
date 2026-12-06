@@ -1,0 +1,428 @@
+{"kind": "line", "task_id": "MBPP/607", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/607", "prefix": "import re\n", "line": "\n", "last": false}
+{"kind": "line", "task_id": "MBPP/607", "prefix": "import re\n\n", "line": "def find_literals(text, pattern):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/607", "prefix": "import re\n\ndef find_literals(text, pattern):\n", "line": "  match = re.search(pattern, text)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/607", "prefix": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n", "line": "  s = match.start()\n", "last": false}
+{"kind": "line", "task_id": "MBPP/607", "prefix": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n  s = match.start()\n", "line": "  e = match.end()\n", "last": false}
+{"kind": "line", "task_id": "MBPP/607", "prefix": "import re\n\ndef find_literals(text, pattern):\n  match = re.search(pattern, text)\n  s = match.start()\n  e = match.end()\n", "line": "  return (match.re.pattern, s, e)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/739", "prefix": "", "line": "import math\n", "last": false}
+{"kind": "line", "task_id": "MBPP/739", "prefix": "import math\n", "line": "def find_Index(n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/739", "prefix": "import math\ndef find_Index(n):\n", "line": "    x = math.sqrt(2 * math.pow(10,(n - 1)))\n", "last": false}
+{"kind": "line", "task_id": "MBPP/739", "prefix": "import math\ndef find_Index(n):\n    x = math.sqrt(2 * math.pow(10,(n - 1)))\n", "line": "    return round(x)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/798", "prefix": "", "line": "def _sum(arr):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/798", "prefix": "def _sum(arr):\n", "line": "    sum=0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/798", "prefix": "def _sum(arr):\n    sum=0\n", "line": "    for i in arr:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/798", "prefix": "def _sum(arr):\n    sum=0\n    for i in arr:\n", "line": "        sum = sum + i\n", "last": false}
+{"kind": "line", "task_id": "MBPP/798", "prefix": "def _sum(arr):\n    sum=0\n    for i in arr:\n        sum = sum + i\n", "line": "    return(sum)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/633", "prefix": "", "line": "def pair_xor_Sum(arr,n) :\n", "last": false}
+{"kind": "line", "task_id": "MBPP/633", "prefix": "def pair_xor_Sum(arr,n) :\n", "line": "    ans = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/633", "prefix": "def pair_xor_Sum(arr,n) :\n    ans = 0\n", "line": "    for i in range(0,n) :\n", "last": false}
+{"kind": "line", "task_id": "MBPP/633", "prefix": "def pair_xor_Sum(arr,n) :\n    ans = 0\n    for i in range(0,n) :\n", "line": "        for j in range(i + 1,n) :\n", "last": false}
+{"kind": "line", "task_id": "MBPP/633", "prefix": "def pair_xor_Sum(arr,n) :\n    ans = 0\n    for i in range(0,n) :\n        for j in range(i + 1,n) :\n", "line": "            ans = ans + (arr[i] ^ arr[j])\n", "last": false}
+{"kind": "line", "task_id": "MBPP/633", "prefix": "def pair_xor_Sum(arr,n) :\n    ans = 0\n    for i in range(0,n) :\n        for j in range(i + 1,n) :\n            ans = ans + (arr[i] ^ arr[j])\n", "line": "    return ans\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/731", "prefix": "", "line": "import math\n", "last": false}
+{"kind": "line", "task_id": "MBPP/731", "prefix": "import math\n", "line": "def lateralsurface_cone(r,h):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/731", "prefix": "import math\ndef lateralsurface_cone(r,h):\n", "line": "  l = math.sqrt(r * r + h * h)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/731", "prefix": "import math\ndef lateralsurface_cone(r,h):\n  l = math.sqrt(r * r + h * h)\n", "line": "  LSA = math.pi * r  * l\n", "last": false}
+{"kind": "line", "task_id": "MBPP/731", "prefix": "import math\ndef lateralsurface_cone(r,h):\n  l = math.sqrt(r * r + h * h)\n  LSA = math.pi * r  * l\n", "line": "  return LSA\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/753", "prefix": "", "line": "def min_k(test_list, K):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/753", "prefix": "def min_k(test_list, K):\n", "line": "  res = sorted(test_list, key = lambda x: x[1])[:K]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/753", "prefix": "def min_k(test_list, K):\n  res = sorted(test_list, key = lambda x: x[1])[:K]\n", "line": "  return (res)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/803", "prefix": "", "line": "def is_perfect_square(n) :\n", "last": false}
+{"kind": "line", "task_id": "MBPP/803", "prefix": "def is_perfect_square(n) :\n", "line": "    i = 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/803", "prefix": "def is_perfect_square(n) :\n    i = 1\n", "line": "    while (i * i<= n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/803", "prefix": "def is_perfect_square(n) :\n    i = 1\n    while (i * i<= n):\n", "line": "        if ((n % i == 0) and (n / i == i)):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/803", "prefix": "def is_perfect_square(n) :\n    i = 1\n    while (i * i<= n):\n        if ((n % i == 0) and (n / i == i)):\n", "line": "            return True\n", "last": false}
+{"kind": "line", "task_id": "MBPP/803", "prefix": "def is_perfect_square(n) :\n    i = 1\n    while (i * i<= n):\n        if ((n % i == 0) and (n / i == i)):\n            return True\n", "line": "        i = i + 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/803", "prefix": "def is_perfect_square(n) :\n    i = 1\n    while (i * i<= n):\n        if ((n % i == 0) and (n / i == i)):\n            return True\n        i = i + 1\n", "line": "    return False\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/749", "prefix": "", "line": "def sort_numeric_strings(nums_str):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/749", "prefix": "def sort_numeric_strings(nums_str):\n", "line": "    result = [int(x) for x in nums_str]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/749", "prefix": "def sort_numeric_strings(nums_str):\n    result = [int(x) for x in nums_str]\n", "line": "    result.sort()\n", "last": false}
+{"kind": "line", "task_id": "MBPP/749", "prefix": "def sort_numeric_strings(nums_str):\n    result = [int(x) for x in nums_str]\n    result.sort()\n", "line": "    return result\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/746", "prefix": "", "line": "import math\n", "last": false}
+{"kind": "line", "task_id": "MBPP/746", "prefix": "import math\n", "line": "def sector_area(r,a):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/746", "prefix": "import math\ndef sector_area(r,a):\n", "line": "    if a > 360:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/746", "prefix": "import math\ndef sector_area(r,a):\n    if a > 360:\n", "line": "        return None\n", "last": false}
+{"kind": "line", "task_id": "MBPP/746", "prefix": "import math\ndef sector_area(r,a):\n    if a > 360:\n        return None\n", "line": "    return (math.pi*r**2) * (a/360)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/756", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/756", "prefix": "import re\n", "line": "def text_match_zero_one(text):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/756", "prefix": "import re\ndef text_match_zero_one(text):\n", "line": "        patterns = 'ab+?'\n", "last": false}
+{"kind": "line", "task_id": "MBPP/756", "prefix": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n", "line": "        if re.search(patterns,  text):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/756", "prefix": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n", "line": "                return True\n", "last": false}
+{"kind": "line", "task_id": "MBPP/756", "prefix": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n                return True\n", "line": "        else:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/756", "prefix": "import re\ndef text_match_zero_one(text):\n        patterns = 'ab+?'\n        if re.search(patterns,  text):\n                return True\n        else:\n", "line": "                return False\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/787", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/787", "prefix": "import re\n", "line": "def text_match_three(text):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/787", "prefix": "import re\ndef text_match_three(text):\n", "line": "        patterns = 'ab{3}?'\n", "last": false}
+{"kind": "line", "task_id": "MBPP/787", "prefix": "import re\ndef text_match_three(text):\n        patterns = 'ab{3}?'\n", "line": "        return re.search(patterns,  text)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/772", "prefix": "", "line": "def remove_length(test_str, K):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/772", "prefix": "def remove_length(test_str, K):\n", "line": "  temp = test_str.split()\n", "last": false}
+{"kind": "line", "task_id": "MBPP/772", "prefix": "def remove_length(test_str, K):\n  temp = test_str.split()\n", "line": "  res = [ele for ele in temp if len(ele) != K]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/772", "prefix": "def remove_length(test_str, K):\n  temp = test_str.split()\n  res = [ele for ele in temp if len(ele) != K]\n", "line": "  res = ' '.join(res)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/772", "prefix": "def remove_length(test_str, K):\n  temp = test_str.split()\n  res = [ele for ele in temp if len(ele) != K]\n  res = ' '.join(res)\n", "line": "  return (res)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/625", "prefix": "", "line": "def swap_List(newList):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/625", "prefix": "def swap_List(newList):\n", "line": "    size = len(newList)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/625", "prefix": "def swap_List(newList):\n    size = len(newList)\n", "line": "    temp = newList[0]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/625", "prefix": "def swap_List(newList):\n    size = len(newList)\n    temp = newList[0]\n", "line": "    newList[0] = newList[size - 1]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/625", "prefix": "def swap_List(newList):\n    size = len(newList)\n    temp = newList[0]\n    newList[0] = newList[size - 1]\n", "line": "    newList[size - 1] = temp\n", "last": false}
+{"kind": "line", "task_id": "MBPP/625", "prefix": "def swap_List(newList):\n    size = len(newList)\n    temp = newList[0]\n    newList[0] = newList[size - 1]\n    newList[size - 1] = temp\n", "line": "    return newList\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/720", "prefix": "", "line": "def add_dict_to_tuple(test_tup, test_dict):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/720", "prefix": "def add_dict_to_tuple(test_tup, test_dict):\n", "line": "  test_tup = list(test_tup)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/720", "prefix": "def add_dict_to_tuple(test_tup, test_dict):\n  test_tup = list(test_tup)\n", "line": "  test_tup.append(test_dict)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/720", "prefix": "def add_dict_to_tuple(test_tup, test_dict):\n  test_tup = list(test_tup)\n  test_tup.append(test_dict)\n", "line": "  test_tup = tuple(test_tup)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/720", "prefix": "def add_dict_to_tuple(test_tup, test_dict):\n  test_tup = list(test_tup)\n  test_tup.append(test_dict)\n  test_tup = tuple(test_tup)\n", "line": "  return (test_tup)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/805", "prefix": "", "line": "def max_sum_list(lists):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/805", "prefix": "def max_sum_list(lists):\n", "line": " return max(lists, key=sum)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/796", "prefix": "", "line": "def return_sum(dict):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/796", "prefix": "def return_sum(dict):\n", "line": "  sum = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/796", "prefix": "def return_sum(dict):\n  sum = 0\n", "line": "  for i in dict.values():\n", "last": false}
+{"kind": "line", "task_id": "MBPP/796", "prefix": "def return_sum(dict):\n  sum = 0\n  for i in dict.values():\n", "line": "    sum = sum + i\n", "last": false}
+{"kind": "line", "task_id": "MBPP/796", "prefix": "def return_sum(dict):\n  sum = 0\n  for i in dict.values():\n    sum = sum + i\n", "line": "  return sum\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/794", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/794", "prefix": "import re\n", "line": "def text_starta_endb(text):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/794", "prefix": "import re\ndef text_starta_endb(text):\n", "line": "        patterns = 'a.*?b$'\n", "last": false}
+{"kind": "line", "task_id": "MBPP/794", "prefix": "import re\ndef text_starta_endb(text):\n        patterns = 'a.*?b$'\n", "line": "        return re.search(patterns,  text)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/742", "prefix": "", "line": "import math\n", "last": false}
+{"kind": "line", "task_id": "MBPP/742", "prefix": "import math\n", "line": "def area_tetrahedron(side):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/742", "prefix": "import math\ndef area_tetrahedron(side):\n", "line": "  area = math.sqrt(3)*(side*side)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/742", "prefix": "import math\ndef area_tetrahedron(side):\n  area = math.sqrt(3)*(side*side)\n", "line": "  return area\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/612", "prefix": "", "line": "def merge(lst):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/612", "prefix": "def merge(lst):\n", "line": "    return [list(ele) for ele in list(zip(*lst))]\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/643", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/643", "prefix": "import re\n", "line": "def text_match_wordz_middle(text):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/643", "prefix": "import re\ndef text_match_wordz_middle(text):\n", "line": "        return bool(re.search(r'\\Bz\\B',  text))\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/775", "prefix": "", "line": "def odd_position(nums):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/775", "prefix": "def odd_position(nums):\n", "line": "    return all(nums[i]%2==i%2 for i in range(len(nums)))\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/725", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/725", "prefix": "import re\n", "line": "def extract_quotation(text1):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/725", "prefix": "import re\ndef extract_quotation(text1):\n", "line": "  return (re.findall(r'\"(.*?)\"', text1))\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/635", "prefix": "", "line": "import heapq as hq\n", "last": false}
+{"kind": "line", "task_id": "MBPP/635", "prefix": "import heapq as hq\n", "line": "def heap_sort(iterable):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/635", "prefix": "import heapq as hq\ndef heap_sort(iterable):\n", "line": "    h = []\n", "last": false}
+{"kind": "line", "task_id": "MBPP/635", "prefix": "import heapq as hq\ndef heap_sort(iterable):\n    h = []\n", "line": "    for value in iterable:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/635", "prefix": "import heapq as hq\ndef heap_sort(iterable):\n    h = []\n    for value in iterable:\n", "line": "        hq.heappush(h, value)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/635", "prefix": "import heapq as hq\ndef heap_sort(iterable):\n    h = []\n    for value in iterable:\n        hq.heappush(h, value)\n", "line": "    return [hq.heappop(h) for i in range(len(h))]\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/610", "prefix": "", "line": "def remove_kth_element(list1, L):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/610", "prefix": "def remove_kth_element(list1, L):\n", "line": "    return  list1[:L-1] + list1[L:]\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/638", "prefix": "", "line": "import math\n", "last": false}
+{"kind": "line", "task_id": "MBPP/638", "prefix": "import math\n", "line": "def wind_chill(v,t):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/638", "prefix": "import math\ndef wind_chill(v,t):\n", "line": " windchill = 13.12 + 0.6215*t -  11.37*math.pow(v, 0.16) + 0.3965*t*math.pow(v, 0.16)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/638", "prefix": "import math\ndef wind_chill(v,t):\n windchill = 13.12 + 0.6215*t -  11.37*math.pow(v, 0.16) + 0.3965*t*math.pow(v, 0.16)\n", "line": " return int(round(windchill, 0))\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/752", "prefix": "", "line": "def jacobsthal_num(n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/752", "prefix": "def jacobsthal_num(n):\n", "line": "    dp = [0] * (n + 1)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/752", "prefix": "def jacobsthal_num(n):\n    dp = [0] * (n + 1)\n", "line": "    dp[0] = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/752", "prefix": "def jacobsthal_num(n):\n    dp = [0] * (n + 1)\n    dp[0] = 0\n", "line": "    dp[1] = 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/752", "prefix": "def jacobsthal_num(n):\n    dp = [0] * (n + 1)\n    dp[0] = 0\n    dp[1] = 1\n", "line": "    for i in range(2, n+1):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/752", "prefix": "def jacobsthal_num(n):\n    dp = [0] * (n + 1)\n    dp[0] = 0\n    dp[1] = 1\n    for i in range(2, n+1):\n", "line": "        dp[i] = dp[i - 1] + 2 * dp[i - 2]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/752", "prefix": "def jacobsthal_num(n):\n    dp = [0] * (n + 1)\n    dp[0] = 0\n    dp[1] = 1\n    for i in range(2, n+1):\n        dp[i] = dp[i - 1] + 2 * dp[i - 2]\n", "line": "    return dp[n]\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/765", "prefix": "", "line": "import math\n", "last": false}
+{"kind": "line", "task_id": "MBPP/765", "prefix": "import math\n", "line": "def is_polite(n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/765", "prefix": "import math\ndef is_polite(n):\n", "line": "    n = n + 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/765", "prefix": "import math\ndef is_polite(n):\n    n = n + 1\n", "line": "    return (int)(n+(math.log((n + math.log(n, 2)), 2)))\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/632", "prefix": "", "line": "def move_zero(num_list):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/632", "prefix": "def move_zero(num_list):\n", "line": "    a = [0 for i in range(num_list.count(0))]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/632", "prefix": "def move_zero(num_list):\n    a = [0 for i in range(num_list.count(0))]\n", "line": "    x = [i for i in num_list if i != 0]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/632", "prefix": "def move_zero(num_list):\n    a = [0 for i in range(num_list.count(0))]\n    x = [i for i in num_list if i != 0]\n", "line": "    return x + a\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/797", "prefix": "", "line": "def sum_odd(n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/797", "prefix": "def sum_odd(n):\n", "line": "    terms = (n + 1)//2\n", "last": false}
+{"kind": "line", "task_id": "MBPP/797", "prefix": "def sum_odd(n):\n    terms = (n + 1)//2\n", "line": "    sum1 = terms * terms\n", "last": false}
+{"kind": "line", "task_id": "MBPP/797", "prefix": "def sum_odd(n):\n    terms = (n + 1)//2\n    sum1 = terms * terms\n", "line": "    return sum1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/797", "prefix": "def sum_odd(n):\n    terms = (n + 1)//2\n    sum1 = terms * terms\n    return sum1\n", "line": "def sum_in_range(l,r):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/797", "prefix": "def sum_odd(n):\n    terms = (n + 1)//2\n    sum1 = terms * terms\n    return sum1\ndef sum_in_range(l,r):\n", "line": "    return sum_odd(r) - sum_odd(l - 1)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/791", "prefix": "", "line": "def remove_nested(test_tup):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/791", "prefix": "def remove_nested(test_tup):\n", "line": "  res = tuple()\n", "last": false}
+{"kind": "line", "task_id": "MBPP/791", "prefix": "def remove_nested(test_tup):\n  res = tuple()\n", "line": "  for count, ele in enumerate(test_tup):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/791", "prefix": "def remove_nested(test_tup):\n  res = tuple()\n  for count, ele in enumerate(test_tup):\n", "line": "    if not isinstance(ele, tuple):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/791", "prefix": "def remove_nested(test_tup):\n  res = tuple()\n  for count, ele in enumerate(test_tup):\n    if not isinstance(ele, tuple):\n", "line": "      res = res + (ele, )\n", "last": false}
+{"kind": "line", "task_id": "MBPP/791", "prefix": "def remove_nested(test_tup):\n  res = tuple()\n  for count, ele in enumerate(test_tup):\n    if not isinstance(ele, tuple):\n      res = res + (ele, )\n", "line": "  return (res)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/628", "prefix": "", "line": "def replace_spaces(string):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/628", "prefix": "def replace_spaces(string):\n", "line": "  return string.replace(\" \", \"%20\")\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/785", "prefix": "", "line": "def tuple_str_int(test_str):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/785", "prefix": "def tuple_str_int(test_str):\n", "line": "  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n", "last": false}
+{"kind": "line", "task_id": "MBPP/785", "prefix": "def tuple_str_int(test_str):\n  res = tuple(int(num) for num in test_str.replace('(', '').replace(')', '').replace('...', '').split(', '))\n", "line": "  return (res)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/748", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/748", "prefix": "import re\n", "line": "def capital_words_spaces(str1):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/748", "prefix": "import re\ndef capital_words_spaces(str1):\n", "line": "  return re.sub(r\"(\\w)([A-Z])\", r\"\\1 \\2\", str1)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/766", "prefix": "", "line": "def pair_wise(l1):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/766", "prefix": "def pair_wise(l1):\n", "line": "    temp = []\n", "last": false}
+{"kind": "line", "task_id": "MBPP/766", "prefix": "def pair_wise(l1):\n    temp = []\n", "line": "    for i in range(len(l1) - 1):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/766", "prefix": "def pair_wise(l1):\n    temp = []\n    for i in range(len(l1) - 1):\n", "line": "        current_element, next_element = l1[i], l1[i + 1]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/766", "prefix": "def pair_wise(l1):\n    temp = []\n    for i in range(len(l1) - 1):\n        current_element, next_element = l1[i], l1[i + 1]\n", "line": "        x = (current_element, next_element)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/766", "prefix": "def pair_wise(l1):\n    temp = []\n    for i in range(len(l1) - 1):\n        current_element, next_element = l1[i], l1[i + 1]\n        x = (current_element, next_element)\n", "line": "        temp.append(x)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/766", "prefix": "def pair_wise(l1):\n    temp = []\n    for i in range(len(l1) - 1):\n        current_element, next_element = l1[i], l1[i + 1]\n        x = (current_element, next_element)\n        temp.append(x)\n", "line": "    return temp\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "", "line": "def sum_Of_Subarray_Prod(arr):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "def sum_Of_Subarray_Prod(arr):\n", "line": "    ans = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "def sum_Of_Subarray_Prod(arr):\n    ans = 0\n", "line": "    res = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "def sum_Of_Subarray_Prod(arr):\n    ans = 0\n    res = 0\n", "line": "    i = len(arr) - 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "def sum_Of_Subarray_Prod(arr):\n    ans = 0\n    res = 0\n    i = len(arr) - 1\n", "line": "    while (i >= 0):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "def sum_Of_Subarray_Prod(arr):\n    ans = 0\n    res = 0\n    i = len(arr) - 1\n    while (i >= 0):\n", "line": "        incr = arr[i]*(1 + res)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "def sum_Of_Subarray_Prod(arr):\n    ans = 0\n    res = 0\n    i = len(arr) - 1\n    while (i >= 0):\n        incr = arr[i]*(1 + res)\n", "line": "        ans += incr\n", "last": false}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "def sum_Of_Subarray_Prod(arr):\n    ans = 0\n    res = 0\n    i = len(arr) - 1\n    while (i >= 0):\n        incr = arr[i]*(1 + res)\n        ans += incr\n", "line": "        res = incr\n", "last": false}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "def sum_Of_Subarray_Prod(arr):\n    ans = 0\n    res = 0\n    i = len(arr) - 1\n    while (i >= 0):\n        incr = arr[i]*(1 + res)\n        ans += incr\n        res = incr\n", "line": "        i -= 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/734", "prefix": "def sum_Of_Subarray_Prod(arr):\n    ans = 0\n    res = 0\n    i = len(arr) - 1\n    while (i >= 0):\n        incr = arr[i]*(1 + res)\n        ans += incr\n        res = incr\n        i -= 1\n", "line": "    return (ans)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/788", "prefix": "", "line": "def new_tuple(test_list, test_str):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/788", "prefix": "def new_tuple(test_list, test_str):\n", "line": "  return tuple(test_list + [test_str])\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/764", "prefix": "", "line": "def number_ctr(str):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/764", "prefix": "def number_ctr(str):\n", "line": "      number_ctr= 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/764", "prefix": "def number_ctr(str):\n      number_ctr= 0\n", "line": "      for i in range(len(str)):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/764", "prefix": "def number_ctr(str):\n      number_ctr= 0\n      for i in range(len(str)):\n", "line": "          if str[i] >= '0' and str[i] <= '9': number_ctr += 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/764", "prefix": "def number_ctr(str):\n      number_ctr= 0\n      for i in range(len(str)):\n          if str[i] >= '0' and str[i] <= '9': number_ctr += 1\n", "line": "      return  number_ctr\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/754", "prefix": "", "line": "def extract_index_list(l1, l2, l3):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/754", "prefix": "def extract_index_list(l1, l2, l3):\n", "line": "    result = []\n", "last": false}
+{"kind": "line", "task_id": "MBPP/754", "prefix": "def extract_index_list(l1, l2, l3):\n    result = []\n", "line": "    for m, n, o in zip(l1, l2, l3):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/754", "prefix": "def extract_index_list(l1, l2, l3):\n    result = []\n    for m, n, o in zip(l1, l2, l3):\n", "line": "        if (m == n == o):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/754", "prefix": "def extract_index_list(l1, l2, l3):\n    result = []\n    for m, n, o in zip(l1, l2, l3):\n        if (m == n == o):\n", "line": "            result.append(m)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/754", "prefix": "def extract_index_list(l1, l2, l3):\n    result = []\n    for m, n, o in zip(l1, l2, l3):\n        if (m == n == o):\n            result.append(m)\n", "line": "    return result\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "", "line": "def find_First_Missing(array,start=0,end=None):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n", "line": "    if end is None:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n", "line": "      end = len(array) - 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1\n", "line": "    if (start > end):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1\n    if (start > end):\n", "line": "        return end + 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1\n    if (start > end):\n        return end + 1\n", "line": "    if (start != array[start]):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1\n    if (start > end):\n        return end + 1\n    if (start != array[start]):\n", "line": "        return start;\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1\n    if (start > end):\n        return end + 1\n    if (start != array[start]):\n        return start;\n", "line": "    mid = int((start + end) / 2)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1\n    if (start > end):\n        return end + 1\n    if (start != array[start]):\n        return start;\n    mid = int((start + end) / 2)\n", "line": "    if (array[mid] == mid):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1\n    if (start > end):\n        return end + 1\n    if (start != array[start]):\n        return start;\n    mid = int((start + end) / 2)\n    if (array[mid] == mid):\n", "line": "        return find_First_Missing(array,mid+1,end)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/627", "prefix": "def find_First_Missing(array,start=0,end=None):\n    if end is None:\n      end = len(array) - 1\n    if (start > end):\n        return end + 1\n    if (start != array[start]):\n        return start;\n    mid = int((start + end) / 2)\n    if (array[mid] == mid):\n        return find_First_Missing(array,mid+1,end)\n", "line": "    return find_First_Missing(array,start,mid)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "", "line": "def maxAverageOfPath(cost):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n", "line": "  N = len(cost)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n", "line": "  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n", "line": "  dp[0][0] = cost[0][0]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n", "line": "  for i in range(1, N):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n  for i in range(1, N):\n", "line": "    dp[i][0] = dp[i - 1][0] + cost[i][0]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n  for i in range(1, N):\n    dp[i][0] = dp[i - 1][0] + cost[i][0]\n", "line": "  for j in range(1, N):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n  for i in range(1, N):\n    dp[i][0] = dp[i - 1][0] + cost[i][0]\n  for j in range(1, N):\n", "line": "    dp[0][j] = dp[0][j - 1] + cost[0][j]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n  for i in range(1, N):\n    dp[i][0] = dp[i - 1][0] + cost[i][0]\n  for j in range(1, N):\n    dp[0][j] = dp[0][j - 1] + cost[0][j]\n", "line": "  for i in range(1, N):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n  for i in range(1, N):\n    dp[i][0] = dp[i - 1][0] + cost[i][0]\n  for j in range(1, N):\n    dp[0][j] = dp[0][j - 1] + cost[0][j]\n  for i in range(1, N):\n", "line": "    for j in range(1, N):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n  for i in range(1, N):\n    dp[i][0] = dp[i - 1][0] + cost[i][0]\n  for j in range(1, N):\n    dp[0][j] = dp[0][j - 1] + cost[0][j]\n  for i in range(1, N):\n    for j in range(1, N):\n", "line": "      dp[i][j] = max(dp[i - 1][j],\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n  for i in range(1, N):\n    dp[i][0] = dp[i - 1][0] + cost[i][0]\n  for j in range(1, N):\n    dp[0][j] = dp[0][j - 1] + cost[0][j]\n  for i in range(1, N):\n    for j in range(1, N):\n      dp[i][j] = max(dp[i - 1][j],\n", "line": "                     dp[i][j - 1]) + cost[i][j]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/721", "prefix": "def maxAverageOfPath(cost):\n  N = len(cost)\n  dp = [[0 for i in range(N + 1)] for j in range(N + 1)]\n  dp[0][0] = cost[0][0]\n  for i in range(1, N):\n    dp[i][0] = dp[i - 1][0] + cost[i][0]\n  for j in range(1, N):\n    dp[0][j] = dp[0][j - 1] + cost[0][j]\n  for i in range(1, N):\n    for j in range(1, N):\n      dp[i][j] = max(dp[i - 1][j],\n                     dp[i][j - 1]) + cost[i][j]\n", "line": "  return dp[N - 1][N - 1] / (2 * N - 1)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/722", "prefix": "", "line": "def filter_data(students,h,w):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/722", "prefix": "def filter_data(students,h,w):\n", "line": "    result = {k: s for k, s in students.items() if s[0] >=h and s[1] >=w}\n", "last": false}
+{"kind": "line", "task_id": "MBPP/722", "prefix": "def filter_data(students,h,w):\n    result = {k: s for k, s in students.items() if s[0] >=h and s[1] >=w}\n", "line": "    return result\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/618", "prefix": "", "line": "def div_list(nums1,nums2):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/618", "prefix": "def div_list(nums1,nums2):\n", "line": "  result = map(lambda x, y: x / y, nums1, nums2)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/618", "prefix": "def div_list(nums1,nums2):\n  result = map(lambda x, y: x / y, nums1, nums2)\n", "line": "  return list(result)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/736", "prefix": "", "line": "import bisect\n", "last": false}
+{"kind": "line", "task_id": "MBPP/736", "prefix": "import bisect\n", "line": "def left_insertion(a, x):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/736", "prefix": "import bisect\ndef left_insertion(a, x):\n", "line": "    i = bisect.bisect_left(a, x)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/736", "prefix": "import bisect\ndef left_insertion(a, x):\n    i = bisect.bisect_left(a, x)\n", "line": "    return i\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/616", "prefix": "", "line": "def tuple_modulo(test_tup1, test_tup2):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/616", "prefix": "def tuple_modulo(test_tup1, test_tup2):\n", "line": "  res = tuple(ele1 % ele2 for ele1, ele2 in zip(test_tup1, test_tup2))\n", "last": false}
+{"kind": "line", "task_id": "MBPP/616", "prefix": "def tuple_modulo(test_tup1, test_tup2):\n  res = tuple(ele1 % ele2 for ele1, ele2 in zip(test_tup1, test_tup2))\n", "line": "  return (res)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/804", "prefix": "", "line": "def is_product_even(arr):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/804", "prefix": "def is_product_even(arr):\n", "line": "    for i in range(len(arr)):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/804", "prefix": "def is_product_even(arr):\n    for i in range(len(arr)):\n", "line": "        if (arr[i] & 1) == 0:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/804", "prefix": "def is_product_even(arr):\n    for i in range(len(arr)):\n        if (arr[i] & 1) == 0:\n", "line": "            return True\n", "last": false}
+{"kind": "line", "task_id": "MBPP/804", "prefix": "def is_product_even(arr):\n    for i in range(len(arr)):\n        if (arr[i] & 1) == 0:\n            return True\n", "line": "    return False\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/741", "prefix": "", "line": "def all_Characters_Same(s) :\n", "last": false}
+{"kind": "line", "task_id": "MBPP/741", "prefix": "def all_Characters_Same(s) :\n", "line": "    n = len(s)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/741", "prefix": "def all_Characters_Same(s) :\n    n = len(s)\n", "line": "    for i in range(1,n) :\n", "last": false}
+{"kind": "line", "task_id": "MBPP/741", "prefix": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n", "line": "        if s[i] != s[0] :\n", "last": false}
+{"kind": "line", "task_id": "MBPP/741", "prefix": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n        if s[i] != s[0] :\n", "line": "            return False\n", "last": false}
+{"kind": "line", "task_id": "MBPP/741", "prefix": "def all_Characters_Same(s) :\n    n = len(s)\n    for i in range(1,n) :\n        if s[i] != s[0] :\n            return False\n", "line": "    return True\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/738", "prefix": "", "line": "def geometric_sum(n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/738", "prefix": "def geometric_sum(n):\n", "line": "  if n < 0:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/738", "prefix": "def geometric_sum(n):\n  if n < 0:\n", "line": "    return 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/738", "prefix": "def geometric_sum(n):\n  if n < 0:\n    return 0\n", "line": "  else:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/738", "prefix": "def geometric_sum(n):\n  if n < 0:\n    return 0\n  else:\n", "line": "    return 1 / (pow(2, n)) + geometric_sum(n - 1)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/737", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/737", "prefix": "import re\n", "line": "regex = '^[aeiouAEIOU][A-Za-z0-9_]*'\n", "last": false}
+{"kind": "line", "task_id": "MBPP/737", "prefix": "import re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\n", "line": "def check_str(string):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/737", "prefix": "import re\nregex = '^[aeiouAEIOU][A-Za-z0-9_]*'\ndef check_str(string):\n", "line": "    return re.search(regex, string)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/644", "prefix": "", "line": "def reverse_Array_Upto_K(input, k):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/644", "prefix": "def reverse_Array_Upto_K(input, k):\n", "line": "  return (input[k-1::-1] + input[k:])\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/744", "prefix": "", "line": "def check_none(test_tup):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/744", "prefix": "def check_none(test_tup):\n", "line": "  res = any(map(lambda ele: ele is None, test_tup))\n", "last": false}
+{"kind": "line", "task_id": "MBPP/744", "prefix": "def check_none(test_tup):\n  res = any(map(lambda ele: ele is None, test_tup))\n", "line": "  return res\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/637", "prefix": "", "line": "def noprofit_noloss(actual_cost,sale_amount):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/637", "prefix": "def noprofit_noloss(actual_cost,sale_amount):\n", "line": "  if(sale_amount == actual_cost):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/637", "prefix": "def noprofit_noloss(actual_cost,sale_amount):\n  if(sale_amount == actual_cost):\n", "line": "    return True\n", "last": false}
+{"kind": "line", "task_id": "MBPP/637", "prefix": "def noprofit_noloss(actual_cost,sale_amount):\n  if(sale_amount == actual_cost):\n    return True\n", "line": "  else:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/637", "prefix": "def noprofit_noloss(actual_cost,sale_amount):\n  if(sale_amount == actual_cost):\n    return True\n  else:\n", "line": "    return False\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/808", "prefix": "", "line": "def check_K(test_tup, K):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/808", "prefix": "def check_K(test_tup, K):\n", "line": "  res = False\n", "last": false}
+{"kind": "line", "task_id": "MBPP/808", "prefix": "def check_K(test_tup, K):\n  res = False\n", "line": "  for ele in test_tup:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/808", "prefix": "def check_K(test_tup, K):\n  res = False\n  for ele in test_tup:\n", "line": "    if ele == K:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/808", "prefix": "def check_K(test_tup, K):\n  res = False\n  for ele in test_tup:\n    if ele == K:\n", "line": "      res = True\n", "last": false}
+{"kind": "line", "task_id": "MBPP/808", "prefix": "def check_K(test_tup, K):\n  res = False\n  for ele in test_tup:\n    if ele == K:\n      res = True\n", "line": "      break\n", "last": false}
+{"kind": "line", "task_id": "MBPP/808", "prefix": "def check_K(test_tup, K):\n  res = False\n  for ele in test_tup:\n    if ele == K:\n      res = True\n      break\n", "line": "  return res\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/792", "prefix": "", "line": "def count_list(input_list):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/792", "prefix": "def count_list(input_list):\n", "line": "    return len(input_list)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "", "line": "def check_min_heap_helper(arr, i):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "def check_min_heap_helper(arr, i):\n", "line": "    if 2 * i + 2 > len(arr):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "def check_min_heap_helper(arr, i):\n    if 2 * i + 2 > len(arr):\n", "line": "        return True\n", "last": false}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "def check_min_heap_helper(arr, i):\n    if 2 * i + 2 > len(arr):\n        return True\n", "line": "    left_child = (arr[i] <= arr[2 * i + 1]) and check_min_heap_helper(arr, 2 * i + 1)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "def check_min_heap_helper(arr, i):\n    if 2 * i + 2 > len(arr):\n        return True\n    left_child = (arr[i] <= arr[2 * i + 1]) and check_min_heap_helper(arr, 2 * i + 1)\n", "line": "    right_child = (2 * i + 2 == len(arr)) or (arr[i] <= arr[2 * i + 2]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "def check_min_heap_helper(arr, i):\n    if 2 * i + 2 > len(arr):\n        return True\n    left_child = (arr[i] <= arr[2 * i + 1]) and check_min_heap_helper(arr, 2 * i + 1)\n    right_child = (2 * i + 2 == len(arr)) or (arr[i] <= arr[2 * i + 2]\n", "line": "                                      and check_min_heap_helper(arr, 2 * i + 2))\n", "last": false}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "def check_min_heap_helper(arr, i):\n    if 2 * i + 2 > len(arr):\n        return True\n    left_child = (arr[i] <= arr[2 * i + 1]) and check_min_heap_helper(arr, 2 * i + 1)\n    right_child = (2 * i + 2 == len(arr)) or (arr[i] <= arr[2 * i + 2]\n                                      and check_min_heap_helper(arr, 2 * i + 2))\n", "line": "    return left_child and right_child\n", "last": false}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "def check_min_heap_helper(arr, i):\n    if 2 * i + 2 > len(arr):\n        return True\n    left_child = (arr[i] <= arr[2 * i + 1]) and check_min_heap_helper(arr, 2 * i + 1)\n    right_child = (2 * i + 2 == len(arr)) or (arr[i] <= arr[2 * i + 2]\n                                      and check_min_heap_helper(arr, 2 * i + 2))\n    return left_child and right_child\n", "line": "\n", "last": false}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "def check_min_heap_helper(arr, i):\n    if 2 * i + 2 > len(arr):\n        return True\n    left_child = (arr[i] <= arr[2 * i + 1]) and check_min_heap_helper(arr, 2 * i + 1)\n    right_child = (2 * i + 2 == len(arr)) or (arr[i] <= arr[2 * i + 2]\n                                      and check_min_heap_helper(arr, 2 * i + 2))\n    return left_child and right_child\n\n", "line": "def check_min_heap(arr):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/751", "prefix": "def check_min_heap_helper(arr, i):\n    if 2 * i + 2 > len(arr):\n        return True\n    left_child = (arr[i] <= arr[2 * i + 1]) and check_min_heap_helper(arr, 2 * i + 1)\n    right_child = (2 * i + 2 == len(arr)) or (arr[i] <= arr[2 * i + 2]\n                                      and check_min_heap_helper(arr, 2 * i + 2))\n    return left_child and right_child\n\ndef check_min_heap(arr):\n", "line": "  return check_min_heap_helper(arr, 0)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "", "line": "def move_num(test_str):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "def move_num(test_str):\n", "line": "  res = ''\n", "last": false}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "def move_num(test_str):\n  res = ''\n", "line": "  dig = ''\n", "last": false}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "def move_num(test_str):\n  res = ''\n  dig = ''\n", "line": "  for ele in test_str:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n", "line": "    if ele.isdigit():\n", "last": false}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n", "line": "      dig += ele\n", "last": false}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n", "line": "    else:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n", "line": "      res += ele\n", "last": false}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n      res += ele\n", "line": "  res += dig\n", "last": false}
+{"kind": "line", "task_id": "MBPP/619", "prefix": "def move_num(test_str):\n  res = ''\n  dig = ''\n  for ele in test_str:\n    if ele.isdigit():\n      dig += ele\n    else:\n      res += ele\n  res += dig\n", "line": "  return (res)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/723", "prefix": "", "line": "from operator import eq\n", "last": false}
+{"kind": "line", "task_id": "MBPP/723", "prefix": "from operator import eq\n", "line": "def count_same_pair(nums1, nums2):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/723", "prefix": "from operator import eq\ndef count_same_pair(nums1, nums2):\n", "line": "    result = sum(map(eq, nums1, nums2))\n", "last": false}
+{"kind": "line", "task_id": "MBPP/723", "prefix": "from operator import eq\ndef count_same_pair(nums1, nums2):\n    result = sum(map(eq, nums1, nums2))\n", "line": "    return result\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "", "line": "def get_median(arr1, arr2, n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n", "line": "  i = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n", "line": "  j = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n", "line": "  m1 = -1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n", "line": "  m2 = -1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n", "line": "  count = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n", "line": "  while count < n + 1:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n", "line": "    count += 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n", "line": "    if i == n:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n", "line": "      m1 = m2\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n", "line": "      m2 = arr2[0]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n", "line": "      break\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n", "line": "    elif j == n:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n", "line": "      m1 = m2\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n", "line": "      m2 = arr1[0]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n", "line": "      break\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n", "line": "    if arr1[i] <= arr2[j]:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n    if arr1[i] <= arr2[j]:\n", "line": "      m1 = m2\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n    if arr1[i] <= arr2[j]:\n      m1 = m2\n", "line": "      m2 = arr1[i]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n    if arr1[i] <= arr2[j]:\n      m1 = m2\n      m2 = arr1[i]\n", "line": "      i += 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n    if arr1[i] <= arr2[j]:\n      m1 = m2\n      m2 = arr1[i]\n      i += 1\n", "line": "    else:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n    if arr1[i] <= arr2[j]:\n      m1 = m2\n      m2 = arr1[i]\n      i += 1\n    else:\n", "line": "      m1 = m2\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n    if arr1[i] <= arr2[j]:\n      m1 = m2\n      m2 = arr1[i]\n      i += 1\n    else:\n      m1 = m2\n", "line": "      m2 = arr2[j]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n    if arr1[i] <= arr2[j]:\n      m1 = m2\n      m2 = arr1[i]\n      i += 1\n    else:\n      m1 = m2\n      m2 = arr2[j]\n", "line": "      j += 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/622", "prefix": "def get_median(arr1, arr2, n):\n  i = 0\n  j = 0\n  m1 = -1\n  m2 = -1\n  count = 0\n  while count < n + 1:\n    count += 1\n    if i == n:\n      m1 = m2\n      m2 = arr2[0]\n      break\n    elif j == n:\n      m1 = m2\n      m2 = arr1[0]\n      break\n    if arr1[i] <= arr2[j]:\n      m1 = m2\n      m2 = arr1[i]\n      i += 1\n    else:\n      m1 = m2\n      m2 = arr2[j]\n      j += 1\n", "line": "  return (m1 + m2)/2\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "", "line": "def min_Jumps(steps, d):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n", "line": "    (a, b) = steps\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n", "line": "    temp = a\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n", "line": "    a = min(a, b)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n", "line": "    b = max(temp, b)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n", "line": "    if (d >= b):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n", "line": "        return (d + b - 1) / b\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n        return (d + b - 1) / b\n", "line": "    if (d == 0):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n        return (d + b - 1) / b\n    if (d == 0):\n", "line": "        return 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n        return (d + b - 1) / b\n    if (d == 0):\n        return 0\n", "line": "    if (d == a):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n        return (d + b - 1) / b\n    if (d == 0):\n        return 0\n    if (d == a):\n", "line": "        return 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n        return (d + b - 1) / b\n    if (d == 0):\n        return 0\n    if (d == a):\n        return 1\n", "line": "    else:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/617", "prefix": "def min_Jumps(steps, d):\n    (a, b) = steps\n    temp = a\n    a = min(a, b)\n    b = max(temp, b)\n    if (d >= b):\n        return (d + b - 1) / b\n    if (d == 0):\n        return 0\n    if (d == a):\n        return 1\n    else:\n", "line": "        return 2\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/782", "prefix": "", "line": "def odd_length_sum(arr):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/782", "prefix": "def odd_length_sum(arr):\n", "line": "    Sum = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/782", "prefix": "def odd_length_sum(arr):\n    Sum = 0\n", "line": "    l = len(arr)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/782", "prefix": "def odd_length_sum(arr):\n    Sum = 0\n    l = len(arr)\n", "line": "    for i in range(l):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/782", "prefix": "def odd_length_sum(arr):\n    Sum = 0\n    l = len(arr)\n    for i in range(l):\n", "line": "        Sum += ((((i + 1) *(l - i) + 1) // 2) * arr[i])\n", "last": false}
+{"kind": "line", "task_id": "MBPP/782", "prefix": "def odd_length_sum(arr):\n    Sum = 0\n    l = len(arr)\n    for i in range(l):\n        Sum += ((((i + 1) *(l - i) + 1) // 2) * arr[i])\n", "line": "    return Sum\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "", "line": "def get_ludic(n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n", "line": "    ludics = []\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n", "line": "    for i in range(1, n + 1):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n", "line": "        ludics.append(i)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n", "line": "    index = 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n", "line": "    while(index != len(ludics)):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n", "line": "        first_ludic = ludics[index]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n        first_ludic = ludics[index]\n", "line": "        remove_index = index + first_ludic\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n        first_ludic = ludics[index]\n        remove_index = index + first_ludic\n", "line": "        while(remove_index < len(ludics)):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n        first_ludic = ludics[index]\n        remove_index = index + first_ludic\n        while(remove_index < len(ludics)):\n", "line": "            ludics.remove(ludics[remove_index])\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n        first_ludic = ludics[index]\n        remove_index = index + first_ludic\n        while(remove_index < len(ludics)):\n            ludics.remove(ludics[remove_index])\n", "line": "            remove_index = remove_index + first_ludic - 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n        first_ludic = ludics[index]\n        remove_index = index + first_ludic\n        while(remove_index < len(ludics)):\n            ludics.remove(ludics[remove_index])\n            remove_index = remove_index + first_ludic - 1\n", "line": "        index += 1\n", "last": false}
+{"kind": "line", "task_id": "MBPP/603", "prefix": "def get_ludic(n):\n    ludics = []\n    for i in range(1, n + 1):\n        ludics.append(i)\n    index = 1\n    while(index != len(ludics)):\n        first_ludic = ludics[index]\n        remove_index = index + first_ludic\n        while(remove_index < len(ludics)):\n            ludics.remove(ludics[remove_index])\n            remove_index = remove_index + first_ludic - 1\n        index += 1\n", "line": "    return ludics\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/641", "prefix": "", "line": "def is_nonagonal(n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/641", "prefix": "def is_nonagonal(n):\n", "line": "    return int(n * (7 * n - 5) / 2)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/750", "prefix": "", "line": "def add_tuple(test_list, test_tup):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/750", "prefix": "def add_tuple(test_list, test_tup):\n", "line": "  test_list += test_tup\n", "last": false}
+{"kind": "line", "task_id": "MBPP/750", "prefix": "def add_tuple(test_list, test_tup):\n  test_list += test_tup\n", "line": "  return test_list\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/777", "prefix": "", "line": "def find_sum(arr):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/777", "prefix": "def find_sum(arr):\n", "line": "    arr.sort()\n", "last": false}
+{"kind": "line", "task_id": "MBPP/777", "prefix": "def find_sum(arr):\n    arr.sort()\n", "line": "    sum = arr[0]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/777", "prefix": "def find_sum(arr):\n    arr.sort()\n    sum = arr[0]\n", "line": "    for i in range(len(arr)-1):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/777", "prefix": "def find_sum(arr):\n    arr.sort()\n    sum = arr[0]\n    for i in range(len(arr)-1):\n", "line": "        if (arr[i] != arr[i+1]):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/777", "prefix": "def find_sum(arr):\n    arr.sort()\n    sum = arr[0]\n    for i in range(len(arr)-1):\n        if (arr[i] != arr[i+1]):\n", "line": "            sum = sum + arr[i+1]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/777", "prefix": "def find_sum(arr):\n    arr.sort()\n    sum = arr[0]\n    for i in range(len(arr)-1):\n        if (arr[i] != arr[i+1]):\n            sum = sum + arr[i+1]\n", "line": "    return sum\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/758", "prefix": "", "line": "def unique_sublists(list1):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/758", "prefix": "def unique_sublists(list1):\n", "line": "    result ={}\n", "last": false}
+{"kind": "line", "task_id": "MBPP/758", "prefix": "def unique_sublists(list1):\n    result ={}\n", "line": "    for l in  list1:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/758", "prefix": "def unique_sublists(list1):\n    result ={}\n    for l in  list1:\n", "line": "        result.setdefault(tuple(l), list()).append(1)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/758", "prefix": "def unique_sublists(list1):\n    result ={}\n    for l in  list1:\n        result.setdefault(tuple(l), list()).append(1)\n", "line": "    for a, b in result.items():\n", "last": false}
+{"kind": "line", "task_id": "MBPP/758", "prefix": "def unique_sublists(list1):\n    result ={}\n    for l in  list1:\n        result.setdefault(tuple(l), list()).append(1)\n    for a, b in result.items():\n", "line": "        result[a] = sum(b)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/758", "prefix": "def unique_sublists(list1):\n    result ={}\n    for l in  list1:\n        result.setdefault(tuple(l), list()).append(1)\n    for a, b in result.items():\n        result[a] = sum(b)\n", "line": "    return result\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/769", "prefix": "", "line": "def Diff(li1,li2):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/769", "prefix": "def Diff(li1,li2):\n", "line": "    return list(set(li1)-set(li2)) + list(set(li2)-set(li1))\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/773", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/773", "prefix": "import re\n", "line": "def occurance_substring(text,pattern):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/773", "prefix": "import re\ndef occurance_substring(text,pattern):\n", "line": " for match in re.finditer(pattern, text):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/773", "prefix": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n", "line": "    s = match.start()\n", "last": false}
+{"kind": "line", "task_id": "MBPP/773", "prefix": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n    s = match.start()\n", "line": "    e = match.end()\n", "last": false}
+{"kind": "line", "task_id": "MBPP/773", "prefix": "import re\ndef occurance_substring(text,pattern):\n for match in re.finditer(pattern, text):\n    s = match.start()\n    e = match.end()\n", "line": "    return (text[s:e], s, e)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/770", "prefix": "", "line": "def odd_num_sum(n) :\n", "last": false}
+{"kind": "line", "task_id": "MBPP/770", "prefix": "def odd_num_sum(n) :\n", "line": "    j = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/770", "prefix": "def odd_num_sum(n) :\n    j = 0\n", "line": "    sm = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/770", "prefix": "def odd_num_sum(n) :\n    j = 0\n    sm = 0\n", "line": "    for i in range(1,n + 1) :\n", "last": false}
+{"kind": "line", "task_id": "MBPP/770", "prefix": "def odd_num_sum(n) :\n    j = 0\n    sm = 0\n    for i in range(1,n + 1) :\n", "line": "        j = (2*i-1)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/770", "prefix": "def odd_num_sum(n) :\n    j = 0\n    sm = 0\n    for i in range(1,n + 1) :\n        j = (2*i-1)\n", "line": "        sm = sm + (j*j*j*j)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/770", "prefix": "def odd_num_sum(n) :\n    j = 0\n    sm = 0\n    for i in range(1,n + 1) :\n        j = (2*i-1)\n        sm = sm + (j*j*j*j)\n", "line": "    return sm\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "", "line": "def rgb_to_hsv(r, g, b):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n", "line": "    r, g, b = r/255.0, g/255.0, b/255.0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n", "line": "    mx = max(r, g, b)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n", "line": "    mn = min(r, g, b)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n", "line": "    df = mx-mn\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n", "line": "    if mx == mn:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n", "line": "        h = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n", "line": "    elif mx == r:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n", "line": "        h = (60 * ((g-b)/df) + 360) % 360\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n", "line": "    elif mx == g:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n", "line": "        h = (60 * ((b-r)/df) + 120) % 360\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b-r)/df) + 120) % 360\n", "line": "    elif mx == b:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b-r)/df) + 120) % 360\n    elif mx == b:\n", "line": "        h = (60 * ((r-g)/df) + 240) % 360\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b-r)/df) + 120) % 360\n    elif mx == b:\n        h = (60 * ((r-g)/df) + 240) % 360\n", "line": "    if mx == 0:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b-r)/df) + 120) % 360\n    elif mx == b:\n        h = (60 * ((r-g)/df) + 240) % 360\n    if mx == 0:\n", "line": "        s = 0\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b-r)/df) + 120) % 360\n    elif mx == b:\n        h = (60 * ((r-g)/df) + 240) % 360\n    if mx == 0:\n        s = 0\n", "line": "    else:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b-r)/df) + 120) % 360\n    elif mx == b:\n        h = (60 * ((r-g)/df) + 240) % 360\n    if mx == 0:\n        s = 0\n    else:\n", "line": "        s = (df/mx)*100\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b-r)/df) + 120) % 360\n    elif mx == b:\n        h = (60 * ((r-g)/df) + 240) % 360\n    if mx == 0:\n        s = 0\n    else:\n        s = (df/mx)*100\n", "line": "    v = mx*100\n", "last": false}
+{"kind": "line", "task_id": "MBPP/783", "prefix": "def rgb_to_hsv(r, g, b):\n    r, g, b = r/255.0, g/255.0, b/255.0\n    mx = max(r, g, b)\n    mn = min(r, g, b)\n    df = mx-mn\n    if mx == mn:\n        h = 0\n    elif mx == r:\n        h = (60 * ((g-b)/df) + 360) % 360\n    elif mx == g:\n        h = (60 * ((b-r)/df) + 120) % 360\n    elif mx == b:\n        h = (60 * ((r-g)/df) + 240) % 360\n    if mx == 0:\n        s = 0\n    else:\n        s = (df/mx)*100\n    v = mx*100\n", "line": "    return h, s, v\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/780", "prefix": "", "line": "from itertools import combinations\n", "last": false}
+{"kind": "line", "task_id": "MBPP/780", "prefix": "from itertools import combinations\n", "line": "def find_combinations(test_list):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/780", "prefix": "from itertools import combinations\ndef find_combinations(test_list):\n", "line": "  res = [(b1 + a1, b2 + a2) for (a1, a2), (b1, b2) in combinations(test_list, 2)]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/780", "prefix": "from itertools import combinations\ndef find_combinations(test_list):\n  res = [(b1 + a1, b2 + a2) for (a1, a2), (b1, b2) in combinations(test_list, 2)]\n", "line": "  return (res)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/639", "prefix": "", "line": "def sample_nam(sample_names):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/639", "prefix": "def sample_nam(sample_names):\n", "line": "  sample_names=list(filter(lambda el:el[0].isupper() and el[1:].islower(),sample_names))\n", "last": false}
+{"kind": "line", "task_id": "MBPP/639", "prefix": "def sample_nam(sample_names):\n  sample_names=list(filter(lambda el:el[0].isupper() and el[1:].islower(),sample_names))\n", "line": "  return len(''.join(sample_names))\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "", "line": "def largest_subset(a):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n", "line": "    n = len(a)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n    n = len(a)\n", "line": "    dp = [0 for i in range(n)]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n    n = len(a)\n    dp = [0 for i in range(n)]\n", "line": "    dp[n - 1] = 1;\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n    n = len(a)\n    dp = [0 for i in range(n)]\n    dp[n - 1] = 1;\n", "line": "    for i in range(n - 2, -1, -1):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n    n = len(a)\n    dp = [0 for i in range(n)]\n    dp[n - 1] = 1;\n    for i in range(n - 2, -1, -1):\n", "line": "        mxm = 0;\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n    n = len(a)\n    dp = [0 for i in range(n)]\n    dp[n - 1] = 1;\n    for i in range(n - 2, -1, -1):\n        mxm = 0;\n", "line": "        for j in range(i + 1, n):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n    n = len(a)\n    dp = [0 for i in range(n)]\n    dp[n - 1] = 1;\n    for i in range(n - 2, -1, -1):\n        mxm = 0;\n        for j in range(i + 1, n):\n", "line": "            if a[j] % a[i] == 0 or a[i] % a[j] == 0:\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n    n = len(a)\n    dp = [0 for i in range(n)]\n    dp[n - 1] = 1;\n    for i in range(n - 2, -1, -1):\n        mxm = 0;\n        for j in range(i + 1, n):\n            if a[j] % a[i] == 0 or a[i] % a[j] == 0:\n", "line": "                mxm = max(mxm, dp[j])\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n    n = len(a)\n    dp = [0 for i in range(n)]\n    dp[n - 1] = 1;\n    for i in range(n - 2, -1, -1):\n        mxm = 0;\n        for j in range(i + 1, n):\n            if a[j] % a[i] == 0 or a[i] % a[j] == 0:\n                mxm = max(mxm, dp[j])\n", "line": "        dp[i] = 1 + mxm\n", "last": false}
+{"kind": "line", "task_id": "MBPP/620", "prefix": "def largest_subset(a):\n    n = len(a)\n    dp = [0 for i in range(n)]\n    dp[n - 1] = 1;\n    for i in range(n - 2, -1, -1):\n        mxm = 0;\n        for j in range(i + 1, n):\n            if a[j] % a[i] == 0 or a[i] % a[j] == 0:\n                mxm = max(mxm, dp[j])\n        dp[i] = 1 + mxm\n", "line": "    return max(dp)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/786", "prefix": "", "line": "import bisect\n", "last": false}
+{"kind": "line", "task_id": "MBPP/786", "prefix": "import bisect\n", "line": "def right_insertion(a, x):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/786", "prefix": "import bisect\ndef right_insertion(a, x):\n", "line": "    return bisect.bisect_right(a, x)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/762", "prefix": "", "line": "def check_monthnumber_number(monthnum3):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/762", "prefix": "def check_monthnumber_number(monthnum3):\n", "line": "  return monthnum3==4 or monthnum3==6 or monthnum3==9 or monthnum3==11\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/760", "prefix": "", "line": "def unique_Element(arr):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/760", "prefix": "def unique_Element(arr):\n", "line": "    s = set(arr)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/760", "prefix": "def unique_Element(arr):\n    s = set(arr)\n", "line": "    return len(s) == 1\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/732", "prefix": "", "line": "import re\n", "last": false}
+{"kind": "line", "task_id": "MBPP/732", "prefix": "import re\n", "line": "def replace_specialchar(text):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/732", "prefix": "import re\ndef replace_specialchar(text):\n", "line": " return (re.sub(\"[ ,.]\", \":\", text))\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/624", "prefix": "", "line": "def is_upper(string):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/624", "prefix": "def is_upper(string):\n", "line": "  return (string.upper())\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/606", "prefix": "", "line": "import math\n", "last": false}
+{"kind": "line", "task_id": "MBPP/606", "prefix": "import math\n", "line": "def radian_degree(degree):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/606", "prefix": "import math\ndef radian_degree(degree):\n", "line": " radian = degree*(math.pi/180)\n", "last": false}
+{"kind": "line", "task_id": "MBPP/606", "prefix": "import math\ndef radian_degree(degree):\n radian = degree*(math.pi/180)\n", "line": " return radian\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/615", "prefix": "", "line": "def average_tuple(nums):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/615", "prefix": "def average_tuple(nums):\n", "line": "    result = [sum(x) / len(x) for x in zip(*nums)]\n", "last": false}
+{"kind": "line", "task_id": "MBPP/615", "prefix": "def average_tuple(nums):\n    result = [sum(x) / len(x) for x in zip(*nums)]\n", "line": "    return result\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/740", "prefix": "", "line": "def tuple_to_dict(test_tup):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/740", "prefix": "def tuple_to_dict(test_tup):\n", "line": "  res = dict(test_tup[idx : idx + 2] for idx in range(0, len(test_tup), 2))\n", "last": false}
+{"kind": "line", "task_id": "MBPP/740", "prefix": "def tuple_to_dict(test_tup):\n  res = dict(test_tup[idx : idx + 2] for idx in range(0, len(test_tup), 2))\n", "line": "  return (res)\n```", "last": true}
+{"kind": "line", "task_id": "MBPP/809", "prefix": "", "line": "def check_smaller(test_tup1, test_tup2):\n", "last": false}
+{"kind": "line", "task_id": "MBPP/809", "prefix": "def check_smaller(test_tup1, test_tup2):\n", "line": "  return all(x > y for x, y in zip(test_tup1, test_tup2))\n```", "last": true}

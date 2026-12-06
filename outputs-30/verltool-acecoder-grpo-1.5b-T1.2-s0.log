@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 20849.74it/s]
+nominal size 1.5B, counted 1,543,714,304 parameters
+verltool-acecoder-grpo-1.5b-T1.2-s0: /workspace/hf_cache/models/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step 1,543,714,304 params, eos [151645, 151643]
+verltool-acecoder-grpo-1.5b-T1.2-s0: greedy 79/131 vote 85/131 coverage 100/131 pass@1 51.2% | dev vote 23/31 | 4.0 min

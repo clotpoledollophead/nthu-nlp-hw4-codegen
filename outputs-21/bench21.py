@@ -34,6 +34,11 @@ ap.add_argument("--system", default="base", help="system prompt variant, see SYS
 ap.add_argument("--n-shots", type=int, default=3, help="number of few-shot examples")
 ap.add_argument("--shot-seed", type=int, default=None,
                 help="draw all examples with this seed (default: the V3 examples, then extra ones from seed 1)")
+ap.add_argument("--beams", type=int, default=0,
+                help="E50: beam search with this many beams replaces greedy; the top beam is candidate 0, all beams are saved")
+ap.add_argument("--think-on", action="store_true", help="pass enable_thinking=True (Bolt E4B's template defaults to off)")
+ap.add_argument("--think-marker", default="</think>", help="text that ends the reasoning, for --strip-think")
+ap.add_argument("--keep-special", action="store_true", help="decode with special tokens (needed when the marker is one)")
 args = ap.parse_args()
 
 os.environ.setdefault("HW4_DATA_DIR", str(ROOT / "data"))
@@ -105,9 +110,9 @@ if args.strip_think:
 
     def _clean_after_think(raw, row):
         # keep only the final answer after the reasoning; an unfinished reasoning gives no answer
-        if "</think>" not in raw:
+        if args.think_marker not in raw:
             return ""
-        return _clean(raw.rsplit("</think>", 1)[1], row)
+        return _clean(raw.rsplit(args.think_marker, 1)[1], row)
 
     g["clean_code"] = _clean_after_think
     exec("pass", g)  # run_candidates looks clean_code up in g at call time
@@ -144,7 +149,7 @@ for t in ("<|im_end|>", "<|EOT|>", "<|endoftext|>", "<|end_of_text|>", "<|eot_id
 eos = list(dict.fromkeys(e for e in eos if e is not None))
 model.generation_config = GenerationConfig(do_sample=False, max_new_tokens=args.max_new, pad_token_id=tok.pad_token_id,
                                            eos_token_id=eos)
-kw = {"enable_thinking": False} if args.think_off else {}
+kw = {"enable_thinking": False} if args.think_off else ({"enable_thinking": True} if args.think_on else {})
 print(f"{args.tag}: {args.hub_id} {n_params:,} params, eos {eos}", flush=True)
 
 
@@ -153,9 +158,11 @@ def gen(batch, n=0):
     prompts = [tok.apply_chat_template(chat(r), tokenize=False, add_generation_prompt=True, **kw) for r in batch]
     enc = tok(prompts, padding=True, add_special_tokens=False, return_tensors="pt").to("cuda")
     extra = dict(do_sample=True, num_return_sequences=n, temperature=args.temperature, top_p=args.top_p, top_k=0) if n else {}
+    if not n and args.beams:
+        extra = dict(num_beams=args.beams, num_return_sequences=args.beams, early_stopping=True)
     out = model.generate(input_ids=enc.input_ids, attention_mask=enc.attention_mask, **extra)
-    texts = tok.batch_decode(out[:, enc.input_ids.shape[1]:], skip_special_tokens=True)
-    k = n or 1
+    texts = tok.batch_decode(out[:, enc.input_ids.shape[1]:], skip_special_tokens=not args.keep_special)
+    k = n or (args.beams or 1)
     return [texts[i * k:(i + 1) * k] for i in range(len(batch))]
 
 
@@ -167,8 +174,11 @@ with open(OUT / f"raw-21_{args.tag}.jsonl", "w") as log:
         b = rows[i:i + args.batch]
         gr = gen(b); sa = gen(b, 8)
         for r, x, y in zip(b, gr, sa):
-            raw[r["task_id"]] = x + y
-            log.write(json.dumps({"task_id": r["task_id"], "greedy": x, "samples": y}) + "\n")
+            raw[r["task_id"]] = x[:1] + y
+            rec = {"task_id": r["task_id"], "greedy": x[:1], "samples": y}
+            if args.beams:
+                rec["beams"] = x
+            log.write(json.dumps(rec) + "\n")
 gen_min = (time.time() - t0) / 60
 del model; gc.collect(); torch.cuda.empty_cache()
 

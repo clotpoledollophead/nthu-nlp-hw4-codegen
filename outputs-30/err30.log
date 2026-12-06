@@ -1,0 +1,45 @@
+E65 V21 error analysis
+
+Vote agreement (winning group / 18) | 131 labelled: right/n | 600 test: n | expected test errors
+  18/18  |  10/ 10 (100%) | 156 |   0.0
+  15-17  |  15/ 17 (88%) | 194 |  22.8
+  12-14  |  21/ 22 (95%) |  87 |   4.0
+  9-11   |  36/ 38 (95%) |  63 |   3.3
+  5-8    |  19/ 29 (66%) |  66 |  22.8
+  0-4    |   7/ 15 (47%) |  34 |  18.1
+  expected test accuracy if the 131 calibration holds: 0.882 (LB public 0.895)
+
+By keyword type: 131 right/n | test agreement bins (18/18 15-17 12-14 9-11 5-8 0-4)
+  string      22/ 29 |    50    49    25    14    10     9 | n=157
+  collection  54/ 63 |    60    85    29    23    26     9 | n=232
+  math        26/ 32 |    33    42    20    19    22    12 | n=148
+  other        6/  7 |    13    18    13     7     8     4 | n=63
+
+Test tasks with no runnable candidate: 2 ['MBPP/252', 'MBPP/363']
+
+131 misses (23): task, agreement, a correct candidate existed, type
+  MBPP/615   17/18  no   collection
+  MBPP/574   16/18  no   math
+  MBPP/749   12/18  no   string
+  MBPP/612   10/18  yes  collection
+  MBPP/631    9/18  yes  string
+  MBPP/580    7/18  no   collection
+  MBPP/590    7/18  no   other
+  MBPP/595    7/18  no   string
+  MBPP/610    7/18  yes  collection
+  MBPP/630    7/18  no   collection
+  MBPP/753    7/18  yes  collection
+  MBPP/626    6/18  no   math
+  MBPP/769    6/18  yes  collection
+  MBPP/603    5/18  no   math
+  MBPP/756    5/18  yes  string
+  MBPP/584    4/18  no   string
+  MBPP/622    4/18  yes  collection
+  MBPP/738    4/18  yes  math
+  MBPP/765    3/18  no   math
+  MBPP/773    3/18  no   string
+  MBPP/640    1/18  no   string
+  MBPP/780    1/18  yes  collection
+  MBPP/617    0/18  no   math
+
+Test tasks with agreement <= 8/18 (100): 252(0) 363(0) 159(1) 513(1) 714(1) 110(2) 126(2) 243(2) 31(2) 65(2) 661(2) 888(2) 907(2) 926(2) 949(2) 114(3) 198(3) 236(3) 245(3) 318(3) 348(3) 39(3) 417(3) 48(3) 76(3) 134(4) 155(4) 311(4) 490(4) 668(4) 709(4) 715(4) 776(4) 838(4) 103(5) 106(5) 125(5) 218(5) 299(5) 300(5) 439(5) 534(5) 609(5) 659(5) 9(5) 112(6) 147(6) 158(6) 160(6) 167(6) 179(6) 287(6) 307(6) 328(6) 339(6) 386(6) 391(6) 47(6) 679(6) 712(6) 81(6) 894(6) 951(6) 969(6) 219(7) 268(7) 278(7) 289(7) 301(7) 342(7) 429(7) 448(7) 547(7) 72(7) 829(7) 844(7) 874(7) 914(7) 177(8) 185(8) 239(8) 346(8) 376(8) 385(8) 462(8) 473(8) 510(8) 525(8) 529(8) 613(8) 648(8) 836(8) 851(8) 856(8) 857(8) 859(8) 878(8) 906(8) 944(8) 953(8)

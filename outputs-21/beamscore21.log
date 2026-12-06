@@ -1,0 +1,42 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+model                          variant                          all   dev
+verltool-acecoder-grpo-1.5b    greedy                        79/131 19/31
+verltool-acecoder-grpo-1.5b    beam top-1                    82/131 22/31
+verltool-acecoder-grpo-1.5b    vote over 8 beams             85/131 23/31
+verltool-acecoder-grpo-1.5b    greedy + 8 samples            92/131 23/31
+verltool-acecoder-grpo-1.5b    beam top-1 + 8 samples        83/131 22/31
+verltool-acecoder-grpo-1.5b    greedy + new samples          83/131 21/31
+verltool-acecoder-grpo-1.5b    beam top-1 + old samples      91/131 24/31
+verltool-acecoder-grpo-1.5b    greedy + 8 samples + beams    89/131 23/31
+qwen2.5-coder-1.5b             greedy                        72/131 19/31
+qwen2.5-coder-1.5b             beam top-1                    77/131 20/31
+qwen2.5-coder-1.5b             vote over 8 beams             80/131 19/31
+qwen2.5-coder-1.5b             greedy + 8 samples            74/131 19/31
+qwen2.5-coder-1.5b             beam top-1 + 8 samples        82/131 19/31
+qwen2.5-coder-1.5b             greedy + new samples          76/131 18/31
+qwen2.5-coder-1.5b             beam top-1 + old samples      77/131 19/31
+qwen2.5-coder-1.5b             greedy + 8 samples + beams    82/131 20/31
+qwen-1.5b-coder-sft-v1         greedy                        69/131 16/31
+qwen-1.5b-coder-sft-v1         beam top-1                    71/131 19/31
+qwen-1.5b-coder-sft-v1         vote over 8 beams             76/131 20/31
+qwen-1.5b-coder-sft-v1         greedy + 8 samples            74/131 18/31
+qwen-1.5b-coder-sft-v1         beam top-1 + 8 samples        76/131 19/31
+qwen-1.5b-coder-sft-v1         greedy + new samples          77/131 19/31
+qwen-1.5b-coder-sft-v1         beam top-1 + old samples      76/131 19/31
+qwen-1.5b-coder-sft-v1         greedy + 8 samples + beams    75/131 18/31
+yi-coder-1.5b                  greedy                        74/131 20/31
+yi-coder-1.5b                  beam top-1                    81/131 18/31
+yi-coder-1.5b                  vote over 8 beams             85/131 20/31
+yi-coder-1.5b                  greedy + 8 samples            81/131 22/31
+yi-coder-1.5b                  beam top-1 + 8 samples        86/131 21/31
+yi-coder-1.5b                  greedy + new samples          84/131 22/31
+yi-coder-1.5b                  beam top-1 + old samples      83/131 21/31
+yi-coder-1.5b                  greedy + 8 samples + beams    85/131 21/31
+opencoder-1.5b                 greedy                        71/131 20/31
+opencoder-1.5b                 beam top-1                    77/131 21/31
+opencoder-1.5b                 vote over 8 beams             79/131 20/31
+opencoder-1.5b                 greedy + 8 samples            79/131 21/31
+opencoder-1.5b                 beam top-1 + 8 samples        82/131 22/31
+opencoder-1.5b                 greedy + new samples          81/131 21/31
+opencoder-1.5b                 beam top-1 + old samples      80/131 20/31
+opencoder-1.5b                 greedy + 8 samples + beams    82/131 21/31

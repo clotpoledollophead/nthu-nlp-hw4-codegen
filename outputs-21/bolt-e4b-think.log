@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/2076 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 919/2076 [00:00<00:00, 9159.44it/s]Loading weights:  88%|████████▊ | 1835/2076 [00:00<00:00, 7140.84it/s]Loading weights: 100%|██████████| 2076/2076 [00:00<00:00, 7806.76it/s]
+nominal size 4.0B, counted 7,941,100,832 parameters
+bolt-e4b-think: /workspace/hf_cache/models/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 7,941,100,832 params, eos [1, 106, 50]
+bolt-e4b-think: greedy 0/131 vote 0/131 coverage 0/131 pass@1 0.0% | dev vote 0/31 | 8.3 min

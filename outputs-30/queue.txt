@@ -1,0 +1,2 @@
+test-seed-s10|python /home/S115065538/nthu-nlp-hw4-codegen/outputs-30/pred30.py seed-s10 $M/Seed-Coder-8B-Instruct --samples 9 --sample-seed 1 --batch 2 --split test
+test-c7-s10|python /home/S115065538/nthu-nlp-hw4-codegen/outputs-30/pred30.py c7-s10 Qwen/Qwen2.5-Coder-7B-Instruct --samples 9 --sample-seed 1 --batch 2 --split test

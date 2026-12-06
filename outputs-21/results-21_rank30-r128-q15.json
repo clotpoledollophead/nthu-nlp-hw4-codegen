@@ -1,0 +1,1996 @@
+{
+ "tag": "rank30-r128-q15",
+ "hub_id": "/workspace/hf_cache/models/rank30/r128-q15-1.5b",
+ "params": 1543714304,
+ "generation_min": 2.7,
+ "score": {
+  "dev": {
+   "greedy": 14,
+   "vote": 18,
+   "coverage": 22,
+   "pass_at_1": 0.4337,
+   "n": 31
+  },
+  "train": {
+   "greedy": 79,
+   "vote": 79,
+   "coverage": 84,
+   "pass_at_1": 0.66,
+   "n": 100
+  },
+  "all": {
+   "greedy": 93,
+   "vote": 97,
+   "coverage": 106,
+   "pass_at_1": 0.6064,
+   "n": 131
+  }
+ },
+ "per_task": {
+  "MBPP/555": {
+   "split": "dev",
+   "passed": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/556": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "winner": 2
+  },
+  "MBPP/558": {
+   "split": "dev",
+   "passed": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false
+   ],
+   "winner": 1
+  },
+  "MBPP/559": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/560": {
+   "split": "dev",
+   "passed": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/562": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/564": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/565": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/568": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/569": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/572": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/573": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/574": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 1
+  },
+  "MBPP/576": {
+   "split": "dev",
+   "passed": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "winner": 1
+  },
+  "MBPP/577": {
+   "split": "dev",
+   "passed": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/578": {
+   "split": "dev",
+   "passed": [
+    false,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "winner": 1
+  },
+  "MBPP/580": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/581": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 7
+  },
+  "MBPP/582": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/584": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/585": {
+   "split": "dev",
+   "passed": [
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/587": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/588": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/589": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/590": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 1
+  },
+  "MBPP/592": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/593": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/595": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 3
+  },
+  "MBPP/596": {
+   "split": "dev",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 2
+  },
+  "MBPP/597": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/598": {
+   "split": "dev",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/603": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/604": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/606": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/607": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/608": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 1
+  },
+  "MBPP/610": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/611": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/612": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/615": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/616": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/617": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/618": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/619": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/620": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/622": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/624": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/625": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/626": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/627": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/628": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/629": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/630": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/631": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/632": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/633": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/635": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/637": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/638": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/639": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/640": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 6
+  },
+  "MBPP/641": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/643": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/644": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/720": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/721": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/722": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/723": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/725": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/726": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/731": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/732": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/734": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/735": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/736": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/737": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/738": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/739": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/740": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/741": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/742": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/744": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/745": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/746": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/747": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "winner": 5
+  },
+  "MBPP/748": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/749": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/750": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/751": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/752": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/753": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/754": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/756": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/758": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 4
+  },
+  "MBPP/759": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/760": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/762": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/764": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/765": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 1
+  },
+  "MBPP/766": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/767": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/769": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/770": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/772": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/773": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "winner": 5
+  },
+  "MBPP/775": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/777": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/780": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/781": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/782": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/783": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/784": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/785": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/786": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/787": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/788": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/791": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/792": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/794": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/796": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/797": {
+   "split": "train",
+   "passed": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/798": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/799": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/800": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/801": {
+   "split": "train",
+   "passed": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/802": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "winner": 0
+  },
+  "MBPP/803": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/804": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/805": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/808": {
+   "split": "train",
+   "passed": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  },
+  "MBPP/809": {
+   "split": "train",
+   "passed": [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "winner": 0
+  }
+ }
+}

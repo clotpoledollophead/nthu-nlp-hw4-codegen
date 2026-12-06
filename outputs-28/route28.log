@@ -1,0 +1,11 @@
+131 tasks; the two models' own answers differ in correctness on 23 tasks (Seed right on 17, Coder-7B right on 6)
+Seed alone (own vote)                  102/131
+Coder-7B alone (own vote)               91/131
+V21 joint vote                         108/131
+oracle router (upper bound)            108/131
+confidence router (share)              102/131
+confidence router (margin)             102/131
+hybrid: vote if agree, else share      102/131
+learned router (text)                  102/131
+learned router (text + confidence)     101/131
+learned router (confidence only)       101/131

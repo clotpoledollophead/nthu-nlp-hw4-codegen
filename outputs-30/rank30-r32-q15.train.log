@@ -1,0 +1,11 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 16350.93it/s]
+r32: LoRA r 32, alpha 64, 36,929,536 trainable parameters, lr 0.0001
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+r32 epoch 1: mean loss 0.4504
+r32 epoch 2: mean loss 0.2778
+r32 epoch 3: mean loss 0.2085
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.81s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.81s/it]
+r32: 30 steps in 0.6 min, last epoch loss 0.2085 -> /workspace/hf_cache/models/rank30/r32-q15-1.5b

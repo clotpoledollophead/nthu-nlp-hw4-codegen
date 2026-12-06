@@ -1,0 +1,12 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+seed-coder-8b: 15981 answers to score in 131 tasks
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 16476.89it/s]
+  0/131 tasks, 0.3 min
+  20/131 tasks, 6.0 min
+  40/131 tasks, 12.0 min
+  60/131 tasks, 18.1 min
+  80/131 tasks, 24.7 min
+  100/131 tasks, 31.2 min
+  120/131 tasks, 37.3 min
+seed-coder-8b: done in 39.5 min

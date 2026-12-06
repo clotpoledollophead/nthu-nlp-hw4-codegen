@@ -1,0 +1,12 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+coder-7b: 15981 answers to score in 131 tasks
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 14815.15it/s]
+  0/131 tasks, 0.3 min
+  20/131 tasks, 4.6 min
+  40/131 tasks, 9.2 min
+  60/131 tasks, 13.8 min
+  80/131 tasks, 18.7 min
+  100/131 tasks, 23.5 min
+  120/131 tasks, 28.0 min
+coder-7b: done in 29.6 min

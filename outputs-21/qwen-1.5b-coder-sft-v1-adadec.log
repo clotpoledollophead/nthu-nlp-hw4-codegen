@@ -1,0 +1,7 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 16890.55it/s]
+qwen-1.5b-coder-sft-v1 greedy  : 69/131 (dev 17/31) | paused at 0/5594 steps (0.0%), changed the token 0 times
+qwen-1.5b-coder-sft-v1 tau=0.5 : 71/131 (dev 15/31) | paused at 1128/6214 steps (18.2%), changed the token 103 times
+qwen-1.5b-coder-sft-v1 tau=1   : 70/131 (dev 16/31) | paused at 540/5891 steps (9.2%), changed the token 80 times
+qwen-1.5b-coder-sft-v1 tau=1.5 : 71/131 (dev 17/31) | paused at 269/5949 steps (4.5%), changed the token 63 times
+qwen-1.5b-coder-sft-v1: 11.2 min

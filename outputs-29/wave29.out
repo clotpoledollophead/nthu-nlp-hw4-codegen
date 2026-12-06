@@ -1,0 +1,9 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+E61/E62 waves and line-level training, Qwen2.5-Coder-1.5B, 51 unseen tasks
+run                      greedy vote cover  dev  pass@1
+base                         28   29    36   19   34.8%
+gen only (E57 uniform)       26   29    37   18   34.1%
+aux1-gen3                    26   26    37   17   35.3%
+waves                        23   23    36   16   39.7%
+mix3                         26   28    31   20   40.7%
+line3                        26   31    35   21   42.9%

@@ -1,0 +1,139 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 20442.37it/s]
+grpo: /workspace/hf_cache/models/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step 1,543,714,304 params on cuda:0, eos [151643, 151645]
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 17225.55it/s]
+yi: /workspace/hf_cache/hub/models--01-ai--Yi-Coder-1.5B-Chat/snapshots/92fdd1b2f1539ac990e7f4a921db5601da2f0299 1,476,495,360 params on cuda:0, eos [2, 7]
+<unknown>:36: SyntaxWarning: invalid escape sequence '\p'
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 203/219 [00:00<00:00, 1948.91it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 2050.11it/s]
+oc: /workspace/hf_cache/hub/models--infly--OpenCoder-1.5B-Instruct/snapshots/6d857a7e2ea67aa49af9deb80bad1eb460246b9d 1,905,650,880 params on cuda:0, eos [96506, 96539]
+[1/131] MBPP/555 steps 24 agree 20 wins {'grpo': 21, 'yi': 24, 'oc': 20} | 0.1 min, eta 12 min
+[2/131] MBPP/556 steps 31 agree 25 wins {'grpo': 25, 'yi': 30, 'oc': 27} | 0.2 min, eta 14 min
+[3/131] MBPP/558 steps 15 agree 11 wins {'grpo': 13, 'yi': 13, 'oc': 12} | 0.3 min, eta 12 min
+[4/131] MBPP/559 steps 28 agree 22 wins {'grpo': 22, 'yi': 28, 'oc': 22} | 0.4 min, eta 13 min
+[5/131] MBPP/560 steps 12 agree 7 wins {'grpo': 8, 'yi': 12, 'oc': 7} | 0.5 min, eta 12 min
+[6/131] MBPP/562 steps 10 agree 7 wins {'grpo': 7, 'yi': 9, 'oc': 8} | 0.5 min, eta 11 min
+[7/131] MBPP/564 steps 28 agree 20 wins {'grpo': 22, 'yi': 26, 'oc': 22} | 0.6 min, eta 11 min
+[8/131] MBPP/565 steps 10 agree 7 wins {'grpo': 7, 'yi': 9, 'oc': 8} | 0.7 min, eta 10 min
+[9/131] MBPP/568 steps 10 agree 8 wins {'grpo': 8, 'yi': 10, 'oc': 8} | 0.7 min, eta 9 min
+[10/131] MBPP/569 steps 10 agree 8 wins {'grpo': 8, 'yi': 10, 'oc': 8} | 0.7 min, eta 9 min
+[11/131] MBPP/572 steps 19 agree 11 wins {'grpo': 13, 'yi': 17, 'oc': 14} | 0.8 min, eta 9 min
+[12/131] MBPP/573 steps 19 agree 14 wins {'grpo': 16, 'yi': 19, 'oc': 14} | 0.9 min, eta 9 min
+[13/131] MBPP/574 steps 17 agree 14 wins {'grpo': 15, 'yi': 16, 'oc': 14} | 1.0 min, eta 9 min
+[14/131] MBPP/576 steps 9 agree 7 wins {'grpo': 8, 'yi': 9, 'oc': 7} | 1.0 min, eta 8 min
+[15/131] MBPP/577 steps 23 agree 17 wins {'grpo': 18, 'yi': 23, 'oc': 20} | 1.1 min, eta 8 min
+[16/131] MBPP/578 steps 18 agree 15 wins {'grpo': 15, 'yi': 17, 'oc': 16} | 1.2 min, eta 8 min
+[17/131] MBPP/580 steps 22 agree 16 wins {'grpo': 17, 'yi': 21, 'oc': 18} | 1.3 min, eta 8 min
+[18/131] MBPP/581 steps 15 agree 4 wins {'grpo': 8, 'yi': 14, 'oc': 7} | 1.4 min, eta 9 min
+[19/131] MBPP/582 steps 8 agree 6 wins {'grpo': 7, 'yi': 8, 'oc': 6} | 1.4 min, eta 8 min
+[20/131] MBPP/584 steps 23 agree 16 wins {'grpo': 17, 'yi': 22, 'oc': 18} | 1.5 min, eta 8 min
+[21/131] MBPP/585 steps 14 agree 9 wins {'grpo': 11, 'yi': 14, 'oc': 9} | 1.6 min, eta 8 min
+[22/131] MBPP/587 steps 6 agree 4 wins {'grpo': 4, 'yi': 6, 'oc': 4} | 1.6 min, eta 8 min
+[23/131] MBPP/588 steps 8 agree 6 wins {'grpo': 6, 'yi': 8, 'oc': 6} | 1.6 min, eta 8 min
+[24/131] MBPP/589 steps 22 agree 15 wins {'grpo': 16, 'yi': 19, 'oc': 19} | 1.8 min, eta 8 min
+[25/131] MBPP/590 steps 20 agree 12 wins {'grpo': 15, 'yi': 18, 'oc': 13} | 1.9 min, eta 8 min
+[26/131] MBPP/592 steps 22 agree 13 wins {'grpo': 13, 'yi': 22, 'oc': 18} | 2.0 min, eta 8 min
+[27/131] MBPP/593 steps 15 agree 9 wins {'grpo': 12, 'yi': 13, 'oc': 11} | 2.0 min, eta 8 min
+[28/131] MBPP/595 steps 52 agree 38 wins {'grpo': 42, 'yi': 49, 'oc': 41} | 2.3 min, eta 8 min
+[29/131] MBPP/596 steps 8 agree 4 wins {'grpo': 6, 'yi': 7, 'oc': 4} | 2.3 min, eta 8 min
+[30/131] MBPP/597 steps 80 agree 70 wins {'grpo': 77, 'yi': 74, 'oc': 75} | 2.7 min, eta 9 min
+[31/131] MBPP/598 steps 19 agree 12 wins {'grpo': 13, 'yi': 17, 'oc': 13} | 2.7 min, eta 9 min
+[32/131] MBPP/603 steps 40 agree 30 wins {'grpo': 34, 'yi': 37, 'oc': 33} | 2.9 min, eta 9 min
+[33/131] MBPP/604 steps 12 agree 8 wins {'grpo': 8, 'yi': 12, 'oc': 9} | 3.0 min, eta 9 min
+[34/131] MBPP/606 steps 12 agree 8 wins {'grpo': 9, 'yi': 11, 'oc': 10} | 3.0 min, eta 9 min
+[35/131] MBPP/607 steps 24 agree 17 wins {'grpo': 19, 'yi': 22, 'oc': 19} | 3.1 min, eta 9 min
+[36/131] MBPP/608 steps 38 agree 30 wins {'grpo': 31, 'yi': 37, 'oc': 31} | 3.3 min, eta 9 min
+[37/131] MBPP/610 steps 8 agree 6 wins {'grpo': 6, 'yi': 8, 'oc': 6} | 3.3 min, eta 9 min
+[38/131] MBPP/611 steps 11 agree 8 wins {'grpo': 9, 'yi': 10, 'oc': 8} | 3.4 min, eta 8 min
+[39/131] MBPP/612 steps 10 agree 7 wins {'grpo': 8, 'yi': 9, 'oc': 7} | 3.5 min, eta 8 min
+[40/131] MBPP/615 steps 13 agree 10 wins {'grpo': 10, 'yi': 13, 'oc': 11} | 3.5 min, eta 8 min
+[41/131] MBPP/616 steps 15 agree 12 wins {'grpo': 12, 'yi': 15, 'oc': 12} | 3.6 min, eta 8 min
+[42/131] MBPP/617 steps 19 agree 12 wins {'grpo': 16, 'yi': 16, 'oc': 15} | 3.7 min, eta 8 min
+[43/131] MBPP/618 steps 16 agree 13 wins {'grpo': 15, 'yi': 15, 'oc': 14} | 3.7 min, eta 8 min
+[44/131] MBPP/619 steps 27 agree 22 wins {'grpo': 23, 'yi': 27, 'oc': 22} | 3.8 min, eta 8 min
+[45/131] MBPP/620 steps 25 agree 15 wins {'grpo': 17, 'yi': 22, 'oc': 18} | 4.0 min, eta 8 min
+[46/131] MBPP/622 steps 70 agree 45 wins {'grpo': 65, 'yi': 57, 'oc': 57} | 4.3 min, eta 8 min
+[47/131] MBPP/624 steps 9 agree 5 wins {'grpo': 6, 'yi': 7, 'oc': 7} | 4.4 min, eta 8 min
+[48/131] MBPP/625 steps 11 agree 9 wins {'grpo': 9, 'yi': 11, 'oc': 9} | 4.4 min, eta 8 min
+[49/131] MBPP/626 steps 14 agree 8 wins {'grpo': 12, 'yi': 10, 'oc': 11} | 4.5 min, eta 8 min
+[50/131] MBPP/627 steps 48 agree 31 wins {'grpo': 41, 'yi': 40, 'oc': 39} | 4.8 min, eta 8 min
+[51/131] MBPP/628 steps 8 agree 5 wins {'grpo': 6, 'yi': 8, 'oc': 5} | 4.8 min, eta 8 min
+[52/131] MBPP/629 steps 16 agree 12 wins {'grpo': 13, 'yi': 15, 'oc': 13} | 4.9 min, eta 7 min
+[53/131] MBPP/630 steps 17 agree 12 wins {'grpo': 13, 'yi': 16, 'oc': 15} | 4.9 min, eta 7 min
+[54/131] MBPP/631 steps 10 agree 7 wins {'grpo': 7, 'yi': 10, 'oc': 7} | 5.0 min, eta 7 min
+[55/131] MBPP/632 steps 13 agree 10 wins {'grpo': 10, 'yi': 13, 'oc': 11} | 5.0 min, eta 7 min
+[56/131] MBPP/633 steps 26 agree 17 wins {'grpo': 19, 'yi': 24, 'oc': 21} | 5.2 min, eta 7 min
+[57/131] MBPP/635 steps 21 agree 11 wins {'grpo': 12, 'yi': 20, 'oc': 15} | 5.3 min, eta 7 min
+[58/131] MBPP/637 steps 14 agree 10 wins {'grpo': 11, 'yi': 14, 'oc': 10} | 5.4 min, eta 7 min
+[59/131] MBPP/638 steps 14 agree 8 wins {'grpo': 12, 'yi': 12, 'oc': 9} | 5.4 min, eta 7 min
+[60/131] MBPP/639 steps 20 agree 15 wins {'grpo': 17, 'yi': 18, 'oc': 17} | 5.5 min, eta 7 min
+[61/131] MBPP/640 steps 26 agree 18 wins {'grpo': 22, 'yi': 22, 'oc': 21} | 5.6 min, eta 6 min
+[62/131] MBPP/641 steps 12 agree 5 wins {'grpo': 6, 'yi': 9, 'oc': 10} | 5.7 min, eta 6 min
+[63/131] MBPP/643 steps 9 agree 3 wins {'grpo': 6, 'yi': 7, 'oc': 5} | 5.8 min, eta 6 min
+[64/131] MBPP/644 steps 10 agree 8 wins {'grpo': 8, 'yi': 10, 'oc': 8} | 5.8 min, eta 6 min
+[65/131] MBPP/720 steps 9 agree 7 wins {'grpo': 7, 'yi': 9, 'oc': 7} | 5.9 min, eta 6 min
+[66/131] MBPP/721 steps 57 agree 41 wins {'grpo': 45, 'yi': 53, 'oc': 44} | 6.2 min, eta 6 min
+[67/131] MBPP/722 steps 25 agree 22 wins {'grpo': 22, 'yi': 24, 'oc': 23} | 6.3 min, eta 6 min
+[68/131] MBPP/723 steps 15 agree 12 wins {'grpo': 13, 'yi': 14, 'oc': 13} | 6.3 min, eta 6 min
+[69/131] MBPP/725 steps 9 agree 4 wins {'grpo': 7, 'yi': 6, 'oc': 6} | 6.4 min, eta 6 min
+[70/131] MBPP/726 steps 15 agree 11 wins {'grpo': 11, 'yi': 15, 'oc': 12} | 6.5 min, eta 6 min
+[71/131] MBPP/731 steps 13 agree 9 wins {'grpo': 12, 'yi': 11, 'oc': 9} | 6.5 min, eta 6 min
+[72/131] MBPP/732 steps 13 agree 9 wins {'grpo': 9, 'yi': 13, 'oc': 10} | 6.6 min, eta 5 min
+[73/131] MBPP/734 steps 31 agree 23 wins {'grpo': 24, 'yi': 30, 'oc': 25} | 6.7 min, eta 5 min
+[74/131] MBPP/735 steps 74 agree 46 wins {'grpo': 62, 'yi': 61, 'oc': 60} | 7.1 min, eta 5 min
+[75/131] MBPP/736 steps 37 agree 31 wins {'grpo': 31, 'yi': 37, 'oc': 32} | 7.2 min, eta 5 min
+[76/131] MBPP/737 steps 17 agree 11 wins {'grpo': 13, 'yi': 15, 'oc': 11} | 7.3 min, eta 5 min
+[77/131] MBPP/738 steps 21 agree 11 wins {'grpo': 14, 'yi': 20, 'oc': 14} | 7.4 min, eta 5 min
+[78/131] MBPP/739 steps 12 agree 9 wins {'grpo': 9, 'yi': 12, 'oc': 10} | 7.5 min, eta 5 min
+[79/131] MBPP/740 steps 10 agree 6 wins {'grpo': 7, 'yi': 9, 'oc': 7} | 7.5 min, eta 5 min
+[80/131] MBPP/741 steps 8 agree 6 wins {'grpo': 6, 'yi': 7, 'oc': 7} | 7.6 min, eta 5 min
+[81/131] MBPP/742 steps 14 agree 7 wins {'grpo': 10, 'yi': 10, 'oc': 10} | 7.7 min, eta 5 min
+[82/131] MBPP/744 steps 12 agree 9 wins {'grpo': 10, 'yi': 11, 'oc': 10} | 7.7 min, eta 5 min
+[83/131] MBPP/745 steps 30 agree 24 wins {'grpo': 27, 'yi': 27, 'oc': 26} | 7.8 min, eta 5 min
+[84/131] MBPP/746 steps 20 agree 13 wins {'grpo': 17, 'yi': 17, 'oc': 15} | 7.9 min, eta 4 min
+[85/131] MBPP/747 steps 76 agree 59 wins {'grpo': 62, 'yi': 74, 'oc': 61} | 8.3 min, eta 4 min
+[86/131] MBPP/748 steps 14 agree 8 wins {'grpo': 11, 'yi': 12, 'oc': 10} | 8.4 min, eta 4 min
+[87/131] MBPP/749 steps 11 agree 6 wins {'grpo': 7, 'yi': 10, 'oc': 7} | 8.4 min, eta 4 min
+[88/131] MBPP/750 steps 8 agree 6 wins {'grpo': 6, 'yi': 8, 'oc': 6} | 8.5 min, eta 4 min
+[89/131] MBPP/751 steps 55 agree 42 wins {'grpo': 44, 'yi': 50, 'oc': 47} | 8.7 min, eta 4 min
+[90/131] MBPP/752 steps 24 agree 15 wins {'grpo': 17, 'yi': 23, 'oc': 17} | 8.8 min, eta 4 min
+[91/131] MBPP/753 steps 11 agree 6 wins {'grpo': 7, 'yi': 10, 'oc': 7} | 8.9 min, eta 4 min
+[92/131] MBPP/754 steps 22 agree 16 wins {'grpo': 17, 'yi': 21, 'oc': 17} | 9.0 min, eta 4 min
+[93/131] MBPP/756 steps 17 agree 10 wins {'grpo': 11, 'yi': 17, 'oc': 12} | 9.1 min, eta 4 min
+[94/131] MBPP/758 steps 21 agree 15 wins {'grpo': 17, 'yi': 20, 'oc': 15} | 9.2 min, eta 4 min
+[95/131] MBPP/759 steps 18 agree 8 wins {'grpo': 8, 'yi': 17, 'oc': 14} | 9.3 min, eta 4 min
+[96/131] MBPP/760 steps 8 agree 7 wins {'grpo': 7, 'yi': 8, 'oc': 7} | 9.3 min, eta 3 min
+[97/131] MBPP/762 steps 34 agree 26 wins {'grpo': 27, 'yi': 33, 'oc': 28} | 9.5 min, eta 3 min
+[98/131] MBPP/764 steps 12 agree 8 wins {'grpo': 9, 'yi': 12, 'oc': 8} | 9.5 min, eta 3 min
+[99/131] MBPP/765 steps 84 agree 68 wins {'grpo': 73, 'yi': 79, 'oc': 72} | 9.9 min, eta 3 min
+[100/131] MBPP/766 steps 11 agree 8 wins {'grpo': 8, 'yi': 11, 'oc': 9} | 9.9 min, eta 3 min
+[101/131] MBPP/767 steps 50 agree 33 wins {'grpo': 34, 'yi': 49, 'oc': 39} | 10.2 min, eta 3 min
+[102/131] MBPP/769 steps 23 agree 20 wins {'grpo': 20, 'yi': 23, 'oc': 21} | 10.2 min, eta 3 min
+[103/131] MBPP/770 steps 19 agree 14 wins {'grpo': 16, 'yi': 17, 'oc': 16} | 10.3 min, eta 3 min
+[104/131] MBPP/772 steps 23 agree 17 wins {'grpo': 18, 'yi': 22, 'oc': 18} | 10.4 min, eta 3 min
+[105/131] MBPP/773 steps 25 agree 14 wins {'grpo': 17, 'yi': 23, 'oc': 16} | 10.6 min, eta 3 min
+[106/131] MBPP/775 steps 20 agree 15 wins {'grpo': 17, 'yi': 19, 'oc': 16} | 10.6 min, eta 3 min
+[107/131] MBPP/777 steps 14 agree 10 wins {'grpo': 12, 'yi': 13, 'oc': 10} | 10.7 min, eta 2 min
+[108/131] MBPP/780 steps 26 agree 17 wins {'grpo': 20, 'yi': 25, 'oc': 19} | 10.8 min, eta 2 min
+[109/131] MBPP/781 steps 29 agree 23 wins {'grpo': 23, 'yi': 29, 'oc': 26} | 10.9 min, eta 2 min
+[110/131] MBPP/782 steps 32 agree 22 wins {'grpo': 23, 'yi': 31, 'oc': 27} | 11.1 min, eta 2 min
+[111/131] MBPP/783 steps 91 agree 75 wins {'grpo': 76, 'yi': 90, 'oc': 81} | 11.5 min, eta 2 min
+[112/131] MBPP/784 steps 40 agree 32 wins {'grpo': 36, 'yi': 37, 'oc': 35} | 11.6 min, eta 2 min
+[113/131] MBPP/785 steps 8 agree 3 wins {'grpo': 3, 'yi': 7, 'oc': 4} | 11.7 min, eta 2 min
+[114/131] MBPP/786 steps 37 agree 31 wins {'grpo': 32, 'yi': 37, 'oc': 31} | 11.8 min, eta 2 min
+[115/131] MBPP/787 steps 17 agree 9 wins {'grpo': 11, 'yi': 16, 'oc': 11} | 11.9 min, eta 2 min
+[116/131] MBPP/788 steps 12 agree 8 wins {'grpo': 10, 'yi': 12, 'oc': 8} | 12.0 min, eta 2 min
+[117/131] MBPP/791 steps 17 agree 13 wins {'grpo': 15, 'yi': 16, 'oc': 13} | 12.1 min, eta 1 min
+[118/131] MBPP/792 steps 6 agree 3 wins {'grpo': 4, 'yi': 6, 'oc': 3} | 12.1 min, eta 1 min
+[119/131] MBPP/794 steps 17 agree 9 wins {'grpo': 13, 'yi': 15, 'oc': 10} | 12.2 min, eta 1 min
+[120/131] MBPP/796 steps 6 agree 4 wins {'grpo': 4, 'yi': 6, 'oc': 4} | 12.2 min, eta 1 min
+[121/131] MBPP/797 steps 18 agree 13 wins {'grpo': 16, 'yi': 17, 'oc': 13} | 12.3 min, eta 1 min
+[122/131] MBPP/798 steps 6 agree 4 wins {'grpo': 4, 'yi': 6, 'oc': 4} | 12.3 min, eta 1 min
+[123/131] MBPP/799 steps 13 agree 7 wins {'grpo': 7, 'yi': 13, 'oc': 10} | 12.4 min, eta 1 min
+[124/131] MBPP/800 steps 8 agree 6 wins {'grpo': 6, 'yi': 8, 'oc': 6} | 12.4 min, eta 1 min
+[125/131] MBPP/801 steps 12 agree 10 wins {'grpo': 10, 'yi': 12, 'oc': 11} | 12.5 min, eta 1 min
+[126/131] MBPP/802 steps 33 agree 21 wins {'grpo': 25, 'yi': 21, 'oc': 32} | 12.6 min, eta 1 min
+[127/131] MBPP/803 steps 21 agree 13 wins {'grpo': 17, 'yi': 18, 'oc': 16} | 12.7 min, eta 0 min
+[128/131] MBPP/804 steps 20 agree 18 wins {'grpo': 18, 'yi': 20, 'oc': 18} | 12.8 min, eta 0 min
+[129/131] MBPP/805 steps 9 agree 6 wins {'grpo': 7, 'yi': 8, 'oc': 6} | 12.8 min, eta 0 min
+[130/131] MBPP/808 steps 9 agree 7 wins {'grpo': 8, 'yi': 8, 'oc': 8} | 12.9 min, eta 0 min
+[131/131] MBPP/809 steps 15 agree 13 wins {'grpo': 13, 'yi': 15, 'oc': 13} | 12.9 min, eta 0 min
