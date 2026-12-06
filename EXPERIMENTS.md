@@ -85,7 +85,7 @@
 | E71 | 2026-12-05 | LoRA rank（r=1–256、rsLoRA） | Qwen2.5-Coder-1.5B | 51 題投票 25–28.5（未訓練 29） | — | 不採用 |
 | E72 | 2026-12-05 | ≤2B 模型的取樣溫度（T=0.2–1.2） | Qwen-1.5B、VerlTool-GRPO、Yi-1.5B | 投票最佳 T：0.6、1.0、0.8（78.7／90.1／84.6 /131） | — | 分析 |
 | E73 | 2026-12-06 | 更好的輸出預測（更多樣本、CoT、第三個預測模型） | Seed、7B；Qwen3.5-9B、GLM-4-9B、Yi-Coder-9B | 相對 V24 最好 +1.45（Yi-9B μ=3，task-se 1.18）；CoT、更多樣本 ≤ +0.4 | — | 不採用 |
-| V24 | 2026-12-06 | **Version 24**：V21 + Seed 權重 1.5 + 輸出預測 μ=2 + 執行錯誤修正 | Seed-Coder-8B + Coder-7B | 131 題期望值 102.8 → 105.8；dev 26/31；notebook 的 test 與 V21 不同 34/600 | 待提交 | 已準備 |
+| V24 | 2026-12-06 | **Version 24**：V21 + Seed 權重 1.5 + 輸出預測 μ=2 + 執行錯誤修正 | Seed-Coder-8B + Coder-7B | 131 題期望值 102.8 → 105.8；dev 26/31；notebook 的 test 與 V21 不同 34/600 | 0.8850 | 不採用（V21 0.8950） |
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = Version 21 的程式碼（public LB 0.8950，2026-12-03 換上；換之前的版本存於 `outputs-v21/official-before-v21.ipynb`）。報告 cell 仍待更新，草稿在 `outputs-v21/report_draft.md`。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。2026-12-05 修正 notebook 開頭說明：Seed-Coder 答案在前的離線投票為 108/131（原寫 105 是 Coder-7B 在前的順序）。
 
@@ -1221,7 +1221,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **檔案**：NLP_HW4_NTHU_115065538-24.ipynb（outputs-v24/make_v24.py 從 V23 產生）；離線版 outputs-v24/offline24.py → submission-24-offline.csv；完整執行 outputs-v24/run.sh
 - **設定**：候選與 V21 相同。Seed-Coder 每票 1.5；V23 的輸出預測加分 μ=2；18 個候選都無法執行的題目，用 E66 的執行錯誤回饋重寫（每模型 1 greedy + 8 樣本）。
-- **結果**：131 題期望值 102.8 → 105.8（E68）。完整 notebook（07:00–07:57，0.96 h，重用 V21 候選）：dev 26/31（V21 25），test 無空輸出，執行錯誤修正 2/2 題，與 V21 不同 34/600（離線版 36/600）。與離線 CSV 差 3 題（MBPP/125、219、714），來自預測取樣的批次差異。提交檔 outputs-v24/submission-24.csv。Public LB 待提交。
+- **結果**：131 題期望值 102.8 → 105.8（E68）。完整 notebook（07:00–07:57，0.96 h，重用 V21 候選）：dev 26/31（V21 25），test 無空輸出，執行錯誤修正 2/2 題，與 V21 不同 34/600（離線版 36/600）。與離線 CSV 差 3 題（MBPP/125、219、714），來自預測取樣的批次差異。提交檔 outputs-v24/submission-24.csv。**Public LB 0.8850**（V21 0.8950、V23 0.8800）。
+- **結論**：比 V23 多 1 題（Seed 權重、執行錯誤修正），但比 V21 少 2 題。V23、V24 共同的輸出預測加分在 public 上約 −2～−3 題，131 題的 +2～+3 題增益沒有反映在 LB；可能是 test 敘述較清楚、預測反而改掉對的答案，加上從多條規則挑選的偏差。維持 V21 為最終提交。
 - **報告**：完整報告在 outputs-v24/report.md，已放入正式 notebook 與 V24 notebook 的 Report cell。
 
 ---
