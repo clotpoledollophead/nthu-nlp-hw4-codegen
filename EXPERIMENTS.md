@@ -89,6 +89,7 @@
 | V24 | 2026-12-06 | **Version 24**：V21 + Seed 權重 1.5 + 輸出預測 μ=2 + 執行錯誤修正 | Seed-Coder-8B + Coder-7B | 131 題期望值 102.8 → 105.8；dev 26/31；notebook 的 test 與 V21 不同 34/600 | 0.8850 | 不採用（V21 0.8950） |
 | V25a | 2026-12-06 | V21 + 執行錯誤修正（不加輸出預測、不加權） | Seed-Coder-8B + Coder-7B | 與 V21 只差 2 題（MBPP/252、363） | 0.8950（= V21） | 建議作為最終提交之一 |
 | V25b | 2026-12-06 | V25a + Seed-Coder 每票 1.5（不加輸出預測） | Seed-Coder-8B + Coder-7B | 與 V25a 差 5 題（39、110、125、311、776）；131 題期望值 +0.93 | 0.8950（= V21） | 可作為最終提交之一 |
+| V26 | 2026-12-06 | V21 + test 風格的 few-shot 敘述（E74）+ 執行錯誤修正，一般投票 | Seed-Coder-8B + Coder-7B | dev 25/31（= V21）；與 V21 差 36 題、與 25a 差 34 題 | 待提交 | 重新生成 600 題候選 |
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = Version 21 的程式碼（public LB 0.8950，2026-12-03 換上；換之前的版本存於 `outputs-v21/official-before-v21.ipynb`）。報告 cell 仍待更新，草稿在 `outputs-v21/report_draft.md`。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。2026-12-05 修正 notebook 開頭說明：Seed-Coder 答案在前的離線投票為 108/131（原寫 105 是 Coder-7B 在前的順序）。
 
@@ -1237,6 +1238,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **結果**：131 題期望值 102.8 → 105.8（E68）。完整 notebook（07:00–07:57，0.96 h，重用 V21 候選）：dev 26/31（V21 25），test 無空輸出，執行錯誤修正 2/2 題，與 V21 不同 34/600（離線版 36/600）。與離線 CSV 差 3 題（MBPP/125、219、714），來自預測取樣的批次差異。提交檔 outputs-v24/submission-24.csv。**Public LB 0.8850**（V21 0.8950、V23 0.8800）。
 - **結論**：比 V23 多 1 題（Seed 權重、執行錯誤修正），但比 V21 少 2 題。V23、V24 共同的輸出預測加分在 public 上約 −2～−3 題，131 題的 +2～+3 題增益沒有反映在 LB；可能是 test 敘述較清楚、預測反而改掉對的答案，加上從多條規則挑選的偏差。維持 V21 為最終提交。
 - **報告**：完整報告在 outputs-v24/report.md，已放入正式 notebook 與 V24 notebook 的 Report cell。
+
+## V26：Version 26（V21 + test 風格的 few-shot 敘述 + 執行錯誤修正）
+
+- **檔案**：NLP_HW4_NTHU_115065538-26.ipynb（outputs-v26/make_v26.py 從 V24 產生）；執行 outputs-v26/run.sh（smoke：`run.sh smoke`）；輸出 outputs-v26/submission-26.csv、candidates-26.jsonl、raw-26_*、repairs-26.jsonl
+- **設定**：模型、取樣（各 1 greedy + 8 樣本，T=1.0）、system prompt、三個 few-shot 範例（MBPP/623、728、757）的程式碼都與 V21 相同；只把三個範例的敘述換成 E74 的 test 風格改寫（rewrites31.json，Seed-Coder 離線改寫，只用 train 資料）。保留 V24 的執行錯誤修正；不使用輸出預測（PRED_WEIGHT 0）與 Seed 權重（1.0）。
+- **結果**：完整執行 11:33–12:57（1.40 h，兩張 GPU，重新生成所有候選）。dev 25/31（= V21）；test 無空輸出；執行錯誤修正 2/2 題（MBPP/252、363）；投票改變第一個 greedy 答案 72/600。與 V21 不同 36/600、與 25a 不同 34/600（252、363 與 25a 相同）。
+- **結論**：131 題 test 風格評估集上 +2.75（E74，非成對），但 dev 沒有差異；34 題的差異需要 public LB 判斷。
 
 ---
 
