@@ -34,6 +34,9 @@ ap.add_argument("--system", default="base", help="system prompt variant, see SYS
 ap.add_argument("--n-shots", type=int, default=3, help="number of few-shot examples")
 ap.add_argument("--shot-seed", type=int, default=None,
                 help="draw all examples with this seed (default: the V3 examples, then extra ones from seed 1)")
+ap.add_argument("--rewrites", default=None, help="E74: JSON {task_id: description} replacing the description of tasks and shots")
+ap.add_argument("--orig-shots", action="store_true", help="E74: with --rewrites, keep the original few-shot descriptions")
+ap.add_argument("--shot-ids", default=None, help="E74: comma-separated train task ids used as the few-shot examples")
 ap.add_argument("--beams", type=int, default=0,
                 help="E50: beam search with this many beams replaces greedy; the top beam is candidate 0, all beams are saved")
 ap.add_argument("--think-on", action="store_true", help="pass enable_thinking=True (Bolt E4B's template defaults to off)")
@@ -85,11 +88,26 @@ if args.shot_seed is not None:
 else:  # the V3 examples first; extra examples are drawn from the remaining tasks with seed 1
     rest = [r for r in g["train_rows"] if r not in V3_SHOTS]
     SHOTS = (V3_SHOTS + random.Random(1).sample(rest, max(0, args.n_shots - 3)))[: args.n_shots]
+if args.shot_ids:
+    by_id = {r["task_id"]: r for r in g["train_rows"]}
+    SHOTS = [by_id[t] for t in args.shot_ids.split(",")]
+if args.rewrites:  # replace only the description; keep "Implement this Python function:" and the signature
+    _rw = json.loads(Path(args.rewrites).read_text())
+    _sep = "\n\nImplement this Python function:"
+
+    def _apply(r):
+        if r["task_id"] not in _rw or _sep not in r["prompt"]:
+            return r
+        return dict(r, prompt=_rw[r["task_id"]].strip() + _sep + r["prompt"].split(_sep, 1)[1])
+    if not args.orig_shots:
+        SHOTS = [_apply(s) for s in SHOTS]
 # Never score a task that is a few-shot example in this run or in V3 (so results stay comparable).
 shot_ids = {s["task_id"] for s in SHOTS} | {s["task_id"] for s in V3_SHOTS}
 print("system:", args.system, "| shots:", [s["task_id"] for s in SHOTS], flush=True)
 rows = [dict(r, split="dev") for r in g["dev_rows"]] + \
        [dict(r, split="train") for r in g["train_rows"] if r["task_id"] not in shot_ids]
+if args.rewrites:
+    rows = [_apply(r) for r in rows]
 if args.limit:
     rows = rows[: args.limit]
 

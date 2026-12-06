@@ -1,0 +1,17 @@
+E74 test-style (rewritten) descriptions, 131 tasks, 300 paired draws, 8 samples per model
+descriptions naming a return type (type rule active): 130/134
+single models (mean of 2 sets): greedy / vote / coverage / pass@1
+  A seed-coder-8b  107.0  107.0  117.5  72.7%
+  A coder-7b       100.0  104.0  113.5  70.9%
+  B seed-coder-8b  105.0  108.0  119.0  72.5%
+  B coder-7b        98.0  105.0  113.0  70.9%
+pool | rule                     mean vs plain task-se  +/- draws
+A | plain                    109.71    +0.00    0.00    0/0     (n=131)
+A | seed x1.5                109.46    -0.25    0.85   73/127   (n=131)
+A | type                     108.34    -1.37    1.00    0/284   (n=131)
+A | seed x1.5 + type         108.09    -1.62    1.31   11/243   (n=131)
+B | plain                    112.46    +0.00    0.00    0/0     (n=131)
+B | seed x1.5                112.37    -0.09    0.23   48/68    (n=131)
+B | type                     111.56    -0.91    0.90    0/272   (n=131)
+B | seed x1.5 + type         111.47    -1.00    0.93   12/237   (n=131)
+B (test-style shots) vs A (original shots), plain vote: +2.75
