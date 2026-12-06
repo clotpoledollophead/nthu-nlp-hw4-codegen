@@ -37,6 +37,11 @@ ap.add_argument("--shot-seed", type=int, default=None,
 ap.add_argument("--rewrites", default=None, help="E74: JSON {task_id: description} replacing the description of tasks and shots")
 ap.add_argument("--orig-shots", action="store_true", help="E74: with --rewrites, keep the original few-shot descriptions")
 ap.add_argument("--shot-ids", default=None, help="E74: comma-separated train task ids used as the few-shot examples")
+ap.add_argument("--scot", action="store_true",
+                help="E75: structured chain-of-thought (Li et al., TOSEM 2025): plan (input, output, numbered "
+                     "sequence/branch/loop steps) before the code; the 3 V21 examples get hand-written plans")
+ap.add_argument("--reason", default=None, choices=["scot", "plan", "cgo", "tdp", "mot", "tdpe", "tdpr"],
+                help="E75-E79: reasoning written before the code (system prompt + hand-written reasoning for the 3 examples)")
 ap.add_argument("--beams", type=int, default=0,
                 help="E50: beam search with this many beams replaces greedy; the top beam is candidate 0, all beams are saved")
 ap.add_argument("--think-on", action="store_true", help="pass enable_thinking=True (Bolt E4B's template defaults to off)")
@@ -81,6 +86,130 @@ SYSTEM_PROMPTS = {
             "Return exactly the type the task implies. When the description is ambiguous, choose its most "
             "literal and most common interpretation.",
 }
+SYSTEM_PROMPTS["scot"] = (
+    "First write a short structured plan: the input, the output, then numbered steps that use only sequence, "
+    "branch (if/else) and loop (for/while) structures. Then write the Python function in one ```python code block. "
+    "Define the requested function with its exact name. Include any required standard-library imports. "
+    "Follow all rules and edge cases. Do not include a docstring, test or explanation after the code.")
+# E75: hand-written SCoT plans for the three V21 few-shot examples (they describe the unchanged reference code).
+SCOT_PLANS = {
+    "MBPP/623": "Input: nums, a list of numbers; n, an integer\nOutput: a list with each number raised to the power n\n"
+                "1: result = empty list\n2: for each x in nums:\n3:     append x ** n to result\n4: return result",
+    "MBPP/728": "Input: lst1 and lst2, two lists of numbers with the same length\n"
+                "Output: a list whose i-th item is lst1[i] + lst2[i]\n"
+                "1: result = empty list\n2: for each index i of lst1:\n3:     append lst1[i] + lst2[i] to result\n"
+                "4: return result",
+    "MBPP/757": "Input: test_list, a list of strings\n"
+                "Output: an integer, the number of pairs (i, j) with i <= j where test_list[j] is test_list[i] reversed\n"
+                "1: count = 0\n2: for each index i:\n3:     for each index j from i to the end:\n"
+                "4:         if test_list[j] equals the reverse of test_list[i]:\n5:             count += 1\n"
+                "6: return count",
+}
+_TAIL = (" Then write the Python function in one ```python code block. Define the requested function with its exact "
+         "name. Include any required standard-library imports. Follow all rules and edge cases. "
+         "Do not include a docstring, test or explanation after the code.")
+# E76 self-planning (Jiang et al., TOSEM 2024): a few short numbered steps in plain language, then the code.
+SYSTEM_PROMPTS["plan"] = "First write a short plan: a few numbered steps in plain language." + _TAIL
+SHOT_REASONS = {"scot": SCOT_PLANS, "plan": {
+    "MBPP/623": "1. Raise every number in the list to the power n.\n2. Return the new list.",
+    "MBPP/728": "1. Add the items at the same position of the two lists.\n2. Return the list of sums.",
+    "MBPP/757": "1. For every string, look at it and every later string (including itself).\n"
+                "2. Count the pairs where the later string is the first string reversed.\n3. Return the count.",
+}}
+# E77 chain of grounded objectives (Yeo et al., ECOOP 2025): the goals the function must satisfy, not the steps.
+SYSTEM_PROMPTS["cgo"] = ("First list the objectives the function must satisfy: what it returns, its type and format, "
+                         "and how it handles special cases." + _TAIL)
+SHOT_REASONS["cgo"] = {
+    "MBPP/623": "Objectives:\n- Return a new list of the same length as nums.\n- Item i is nums[i] ** n.",
+    "MBPP/728": "Objectives:\n- Return a list (not a tuple) of the same length as the inputs.\n"
+                "- Item i is lst1[i] + lst2[i].",
+    "MBPP/757": "Objectives:\n- Return an integer count.\n- Count pairs (i, j) with i <= j where test_list[j] equals "
+                "test_list[i] reversed.\n- A string that is a palindrome counts as a pair with itself.",
+}
+# E78 test-driven prompting (cf. ClarifyGPT; IEEE Access 2026): write example calls with the results the description
+# implies, then code that satisfies them. The examples' calls come from their own training asserts.
+SYSTEM_PROMPTS["tdp"] = ("First write two or three example calls of the function with the exact results the description "
+                         "implies, as plain lines starting with Example: (no code block)." + _TAIL)
+SHOT_REASONS["tdp"] = {
+    "MBPP/623": "Example: nth_nums([1, 2, 3], 2) == [1, 4, 9]\nExample: nth_nums([10, 20], 3) == [1000, 8000]",
+    "MBPP/728": "Example: sum_list([10, 20, 30], [15, 25, 35]) == [25, 45, 65]\n"
+                "Example: sum_list([1, 2], [5, 6]) == [6, 8]",
+    "MBPP/757": "Example: count_reverse_pairs([\"best\", \"tseb\", \"for\"]) == 1\n"
+                "Example: count_reverse_pairs([\"geeks\", \"skeeg\", \"best\", \"tseb\"]) == 2",
+}
+# E81 test-driven with an edge case: as tdp, but one example must be an edge case (empty input, zero, negative,
+# single item, or the special case the description implies).
+SYSTEM_PROMPTS["tdpe"] = ("First write two or three example calls of the function with the exact results the description "
+                          "implies, as plain lines starting with Example: (no code block). At least one example must be "
+                          "an edge case, such as an empty input, zero, a negative number, a single item or a special "
+                          "case the description implies." + _TAIL)
+SHOT_REASONS["tdpe"] = {
+    "MBPP/623": "Example: nth_nums([1, 2, 3], 2) == [1, 4, 9]\nExample: nth_nums([10, 20], 3) == [1000, 8000]\n"
+                "Example: nth_nums([-2, 0], 3) == [-8, 0]",
+    "MBPP/728": "Example: sum_list([10, 20, 30], [15, 25, 35]) == [25, 45, 65]\n"
+                "Example: sum_list([1, 2], [5, 6]) == [6, 8]\nExample: sum_list([], []) == []",
+    "MBPP/757": "Example: count_reverse_pairs([\"best\", \"tseb\", \"for\"]) == 1\n"
+                "Example: count_reverse_pairs([\"geeks\", \"skeeg\", \"best\", \"tseb\"]) == 2\n"
+                "Example: count_reverse_pairs([\"aba\", \"xy\"]) == 1",
+}
+# E83 test-driven on the real calls: the user turn lists the task's own calls (inputs only, no expected results);
+# the model writes the result it expects for each call, then the code. The few-shot answers give the true results
+# of their own calls (reference solutions from train.jsonl).
+SYSTEM_PROMPTS["tdpr"] = ("The user lists the calls the function will receive. First, for each listed call, write one "
+                          "plain line Example: <call> == <the exact result the description implies> (no code block)."
+                          + _TAIL)
+
+
+def _calls(row):
+    """The task's calls as source text, e.g. ["f([1, 2], 3)"], from its assert lines (None if unreadable)."""
+    import ast as _ast
+    out = []
+    for test in row["test_list"]:
+        call = next((n for n in _ast.walk(_ast.parse(test)) if isinstance(n, _ast.Call)
+                     and isinstance(n.func, _ast.Name) and n.func.id == row["entry_point"]), None)
+        if call is None:
+            return None
+        out.append(_ast.unparse(call))
+    return out
+
+
+def _with_calls(row):
+    calls = _calls(row)
+    if not calls:
+        return row["prompt"]
+    return row["prompt"].rstrip("\n") + "\n\nThe function will be called like this:\n" + "\n".join(calls) + "\n"
+
+
+def _shot_results(row):
+    env = {}
+    exec(row["code"], env)
+    return "\n".join(f"Example: {c} == {eval(c, env)!r}" for c in _calls(row))
+
+
+# E79 modularization-of-thought (Pan & Zhang, arXiv 2503.12483): a reasoning tree with high-level (H), intermediate
+# (I) and detailed (D) nodes; each node is one sub-task, children refine their parent.
+SYSTEM_PROMPTS["mot"] = ("First write a short reasoning tree: high-level tasks (H1, H2, ...), each split into "
+                         "intermediate steps (I1.1, ...) and, where needed, detailed implementation steps (D1.1.1, ...)."
+                         + _TAIL)
+SHOT_REASONS["mot"] = {
+    "MBPP/623": "H1 [High-Level]: Raise every number to the power n\n"
+                "  I1.1 [Intermediate-Level]: Go through nums in order\n"
+                "    D1.1.1 [Detailed-Level]: Map each x to x ** n and collect the results in a list\n"
+                "H2 [High-Level]: Return the list",
+    "MBPP/728": "H1 [High-Level]: Add the two lists item by item\n"
+                "  I1.1 [Intermediate-Level]: Pair the items at the same index\n"
+                "    D1.1.1 [Detailed-Level]: For i in range(len(lst1)), compute lst1[i] + lst2[i]\n"
+                "H2 [High-Level]: Return the list of sums",
+    "MBPP/757": "H1 [High-Level]: Find the reverse pairs\n"
+                "  I1.1 [Intermediate-Level]: Compare every string with itself and every later string\n"
+                "    D1.1.1 [Detailed-Level]: Two loops, i over all indices and j from i to the end\n"
+                "  I1.2 [Intermediate-Level]: A pair matches when test_list[j] is test_list[i] reversed\n"
+                "H2 [High-Level]: Count the matching pairs and return the integer",
+}
+if args.scot:
+    args.reason = "scot"
+if args.reason:
+    args.system = args.reason
 SYSTEM_PROMPT = SYSTEM_PROMPTS[args.system]
 V3_SHOTS = random.Random(SEED).sample(g["train_rows"], 3)
 if args.shot_seed is not None:
@@ -115,9 +244,14 @@ if args.limit:
 def chat(row):
     m = [] if args.no_system else [{"role": "system", "content": SYSTEM_PROMPT}]
     for s in SHOTS:
-        m += [{"role": "user", "content": s["prompt"]},
-              {"role": "assistant", "content": "```python\n" + s["code"].expandtabs(4).strip() + "\n```"}]
-    m += [{"role": "user", "content": row["prompt"]}]
+        answer = "```python\n" + s["code"].expandtabs(4).strip() + "\n```"
+        if args.reason == "tdpr":
+            answer = _shot_results(s) + "\n\n" + answer
+        elif args.reason:
+            answer = SHOT_REASONS[args.reason][s["task_id"]] + "\n\n" + answer
+        prompt = _with_calls(s) if args.reason == "tdpr" else s["prompt"]
+        m += [{"role": "user", "content": prompt}, {"role": "assistant", "content": answer}]
+    m += [{"role": "user", "content": _with_calls(row) if args.reason == "tdpr" else row["prompt"]}]
     if args.no_system:  # put the instructions in the first user turn instead
         m[0] = dict(m[0], content=SYSTEM_PROMPT + "\n\n" + m[0]["content"])
     return m

@@ -89,7 +89,9 @@
 | V24 | 2026-12-06 | **Version 24**：V21 + Seed 權重 1.5 + 輸出預測 μ=2 + 執行錯誤修正 | Seed-Coder-8B + Coder-7B | 131 題期望值 102.8 → 105.8；dev 26/31；notebook 的 test 與 V21 不同 34/600 | 0.8850 | 不採用（V21 0.8950） |
 | V25a | 2026-12-06 | V21 + 執行錯誤修正（不加輸出預測、不加權） | Seed-Coder-8B + Coder-7B | 與 V21 只差 2 題（MBPP/252、363） | 0.8950（= V21） | 建議作為最終提交之一 |
 | V25b | 2026-12-06 | V25a + Seed-Coder 每票 1.5（不加輸出預測） | Seed-Coder-8B + Coder-7B | 與 V25a 差 5 題（39、110、125、311、776）；131 題期望值 +0.93 | 0.8950（= V21） | 可作為最終提交之一 |
-| V26 | 2026-12-06 | V21 + test 風格的 few-shot 敘述（E74）+ 執行錯誤修正，一般投票 | Seed-Coder-8B + Coder-7B | dev 25/31（= V21）；與 V21 差 36 題、與 25a 差 34 題 | 待提交 | 重新生成 600 題候選 |
+| V26 | 2026-12-06 | V21 + test 風格的 few-shot 敘述（E74）+ 執行錯誤修正，一般投票 | Seed-Coder-8B + Coder-7B | dev 25/31（= V21）；與 V21 差 36 題、與 25a 差 34 題 | 0.8650（25a −0.030） | 不採用；維持 25a／25b |
+| E75 | 2026-12-06 | Structured CoT（SCoT）候選，只加在低共識題 | Seed-Coder-8B + Coder-7B | 成對 300 次：V21 101.01；+SCoT 16（低共識）−0.79（task-se 0.68，172 次輸／47 次贏）；對照 +原 prompt 16 為 +0.19；SCoT 單獨 −2.15 | — | 不採用 |
+| E76 | 2026-12-06 | Self-planning 候選；混合：Seed 原 prompt + 7B self-planning | Seed-Coder-8B + Coder-7B | 7B 單獨投票 94.0 → 102.0；加在低共識題 +0.08（對照 +0.19）；**混合（7B 全部換成 plan）+1.58（task-se 1.62，212／50）；只在低共識題 +1.34（task-se 1.15，215／32）** | — | 混合可作為 V27 候選 |
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = Version 21 的程式碼（public LB 0.8950，2026-12-03 換上；換之前的版本存於 `outputs-v21/official-before-v21.ipynb`）。報告 cell 仍待更新，草稿在 `outputs-v21/report_draft.md`。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。2026-12-05 修正 notebook 開頭說明：Seed-Coder 答案在前的離線投票為 108/131（原寫 105 是 Coder-7B 在前的順序）。
 
@@ -1244,7 +1246,35 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **檔案**：NLP_HW4_NTHU_115065538-26.ipynb（outputs-v26/make_v26.py 從 V24 產生）；執行 outputs-v26/run.sh（smoke：`run.sh smoke`）；輸出 outputs-v26/submission-26.csv、candidates-26.jsonl、raw-26_*、repairs-26.jsonl
 - **設定**：模型、取樣（各 1 greedy + 8 樣本，T=1.0）、system prompt、三個 few-shot 範例（MBPP/623、728、757）的程式碼都與 V21 相同；只把三個範例的敘述換成 E74 的 test 風格改寫（rewrites31.json，Seed-Coder 離線改寫，只用 train 資料）。保留 V24 的執行錯誤修正；不使用輸出預測（PRED_WEIGHT 0）與 Seed 權重（1.0）。
 - **結果**：完整執行 11:33–12:57（1.40 h，兩張 GPU，重新生成所有候選）。dev 25/31（= V21）；test 無空輸出；執行錯誤修正 2/2 題（MBPP/252、363）；投票改變第一個 greedy 答案 72/600。與 V21 不同 36/600、與 25a 不同 34/600（252、363 與 25a 相同）。
-- **結論**：131 題 test 風格評估集上 +2.75（E74，非成對），但 dev 沒有差異；34 題的差異需要 public LB 判斷。
+- **Public LB 0.8650**（25a 0.8950，−0.030，約 public 上少對 6 題）。
+- **結論**：131 題 test 風格評估集上的 +2.75（E74）沒有反映在 LB，反而大幅下降。可能原因：(1) E74 的 A／B 是不同次生成、非成對比較，+2.75 在雜訊範圍內；(2) 評估集的敘述是 Seed-Coder 自己改寫的，與 few-shot 範例同一個「作者」，風格比真正的 test 更接近，高估了效果；(3) 改變 prompt 就重抽了全部 600 題的樣本，V21 的候選剛好在 public 上較好的部分也一起失去。結論：few-shot 敘述維持原始版本，最終提交仍為 25a／25b。
+
+## E75：Structured Chain-of-Thought（SCoT）候選
+
+- **來源**：Li et al., Structured Chain-of-Thought Prompting for Code Generation（TOSEM 2025，arXiv 2305.06599）：先寫 Input／Output 與只用 sequence／branch／loop 的編號步驟，再寫程式。
+- **檔案**：outputs-21/bench21.py 新增 `--scot`／`--reason`（system prompt + 三個 V21 範例的手寫 SCoT 計畫，程式碼不變）；outputs-32/run_e75.sh；分析 outputs-32/sel32.py → sel32_scot_low8.log。max_new_tokens 768。
+- **生成**：兩模型各 2 組 1 greedy + 8 樣本（T=1.0），131 題。Seed 每組 28 分鐘、7B 18 分鐘。
+- **單一模型（2 組平均）**：Seed greedy 90、投票 95.0、覆蓋 111（原 prompt 投票 102.3）；7B greedy 91、投票 97.5、覆蓋 109.5（原 prompt 94.0）。SCoT 讓 7B 變好、Seed 變差。整個候選池覆蓋：原 prompt 121、SCoT 116，只有 SCoT 有正解的題 1（MBPP/626）。
+- **成對比較**（300 次抽樣，V21 的 18 個候選永遠在前；低共識 = 最大輸出群 ≤ 8/18，平均每次 26.6 題）：
+
+| 規則 | 平均 | vs V21 | task-se | 贏／輸次數 |
+|---|---:|---:|---:|---:|
+| V21 | 101.01 | — | — | — |
+| 低共識題 + 原 prompt 樣本 16（對照） | 101.21 | +0.19 | 0.27 | 123／85 |
+| 低共識題 + SCoT 樣本 16 | 100.22 | −0.79 | 0.68 | 47／172 |
+| 低共識題 + SCoT 18（含 greedy） | 100.19 | −0.83 | 0.71 | 44／176 |
+| 全部題 + SCoT 16 | 100.72 | −0.29 | 1.46 | 94／139 |
+| 只用 SCoT 候選 | 98.86 | −2.15 | 2.73 | 28／237 |
+
+- **結論**：SCoT 候選加進投票反而變差（主要是 MBPP/752、753、572、777、801、802 被拉向錯誤答案），比單純多取原 prompt 樣本還差。SCoT 的計畫讓答案更一致地偏向同一種錯誤解讀，沒有帶來 PlanSearch 所說的多樣性。不採用。
+
+## E76：Self-planning 候選與混合 prompt
+
+- **來源**：Jiang et al., Self-planning Code Generation with Large Language Models（TOSEM 2024，arXiv 2303.06689）：先寫幾個簡短的編號步驟，再寫程式。
+- **設定**：`bench21.py --reason plan`（三個範例的手寫計畫）；其餘同 E75。sel32.py 新增兩個規則：「mix」= Seed 用原 prompt（greedy + 8）、7B 改用新風格（greedy + 8），每題 18 個候選；「mix low」= 只在低共識題這樣換。
+- **單一模型（2 組平均）**：Seed greedy 95、投票 98.0、覆蓋 112.5（原 102.3）；**7B greedy 96、投票 102.0、覆蓋 112.5（原 94.0，+8）**。候選池覆蓋：原 121、plan 118。
+- **成對比較**（300 次，V21 101.01）：低共識題加 plan 16 +0.08（task-se 0.53）；全部題加 −0.55；只用 plan −1.37。**混合（7B 全換成 plan）+1.58（task-se 1.62，贏 212／輸 50）；只在低共識題換 +1.34（task-se 1.15，215／32）**。同樣的混合用 SCoT：−0.41／−0.37。
+- **結論**：plan 讓 7B 明顯變好、Seed 變差，所以「每個模型用自己最好的 prompt」才有增益。增益約 1.2 個 task-se，在 131 題上不算顯著；而且 131 題是原始 MBPP 敘述，E74／V26 顯示離線增益不一定能轉移到 test。可作為 V27（重新生成 7B 的 600 題，Seed 重用 V21）。
 
 ---
 

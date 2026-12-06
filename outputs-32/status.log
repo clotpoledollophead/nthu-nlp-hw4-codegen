@@ -1,0 +1,35 @@
+2026-12-06T13:45:10+08:00 coder-7b-scot-s0: coder-7b-scot-s0: greedy 91/131 vote 97/131 coverage 111/131 pass@1 61.3% | dev vote 23/31 | 18.3 min
+2026-12-06T13:55:05+08:00 seed-coder-8b-scot-s0: seed-coder-8b-scot-s0: greedy 90/131 vote 94/131 coverage 111/131 pass@1 61.2% | dev vote 24/31 | 28.1 min
+2026-12-06T14:04:17+08:00 coder-7b-scot-s1: coder-7b-scot-s1: greedy 91/131 vote 98/131 coverage 108/131 pass@1 61.6% | dev vote 23/31 | 18.5 min
+2026-12-06T14:04:17+08:00 coder-7b END
+2026-12-06T14:15:51+08:00 coder-7b-plan-s0: coder-7b-plan-s0: greedy 96/131 vote 102/131 coverage 112/131 pass@1 62.6% | dev vote 25/31 | 10.8 min
+2026-12-06T14:23:57+08:00 seed-coder-8b-scot-s1: seed-coder-8b-scot-s1: greedy 90/131 vote 96/131 coverage 111/131 pass@1 61.9% | dev vote 25/31 | 28.2 min
+2026-12-06T14:23:57+08:00 seed-coder-8b END
+2026-12-06T14:26:58+08:00 coder-7b-plan-s1: coder-7b-plan-s1: greedy 96/131 vote 102/131 coverage 113/131 pass@1 62.9% | dev vote 24/31 | 10.5 min
+2026-12-06T14:37:49+08:00 coder-7b-cgo-s0: coder-7b-cgo-s0: greedy 96/131 vote 97/131 coverage 110/131 pass@1 61.2% | dev vote 23/31 | 10.3 min
+2026-12-06T14:42:26+08:00 seed-coder-8b-plan-s0: seed-coder-8b-plan-s0: greedy 95/131 vote 99/131 coverage 114/131 pass@1 66.3% | dev vote 23/31 | 17.3 min
+2026-12-06T14:48:19+08:00 coder-7b-cgo-s1: coder-7b-cgo-s1: greedy 96/131 vote 99/131 coverage 112/131 pass@1 60.3% | dev vote 25/31 | 9.9 min
+2026-12-06T15:00:16+08:00 seed-coder-8b-plan-s1: seed-coder-8b-plan-s1: greedy 95/131 vote 97/131 coverage 111/131 pass@1 63.9% | dev vote 23/31 | 17.1 min
+2026-12-06T15:00:43+08:00 coder-7b-tdp-s0: coder-7b-tdp-s0: greedy 94/131 vote 105/131 coverage 113/131 pass@1 63.9% | dev vote 24/31 | 11.8 min
+2026-12-06T15:13:28+08:00 coder-7b-tdp-s1: coder-7b-tdp-s1: greedy 94/131 vote 100/131 coverage 114/131 pass@1 61.9% | dev vote 23/31 | 12.2 min
+2026-12-06T15:13:28+08:00 coder-7b QUEUE END
+2026-12-06T15:20:51+08:00 seed-coder-8b-cgo-s0: seed-coder-8b-cgo-s0: greedy 95/131 vote 98/131 coverage 111/131 pass@1 63.0% | dev vote 23/31 | 19.9 min
+2026-12-06T15:33:11+08:00 coder-7b-mot-s0: coder-7b-mot-s0: greedy 94/131 vote 101/131 coverage 112/131 pass@1 61.5% | dev vote 23/31 | 18.7 min
+2026-12-06T15:40:03+08:00 seed-coder-8b-cgo-s1: seed-coder-8b-cgo-s1: greedy 95/131 vote 99/131 coverage 107/131 pass@1 60.3% | dev vote 24/31 | 18.5 min
+2026-12-06T15:52:11+08:00 coder-7b-mot-s1: coder-7b-mot-s1: greedy 94/131 vote 98/131 coverage 114/131 pass@1 60.1% | dev vote 22/31 | 18.4 min
+2026-12-06T15:52:11+08:00 coder-7b QUEUE END
+2026-12-06T16:03:44+08:00 seed-coder-8b-tdp-s0: seed-coder-8b-tdp-s0: greedy 96/131 vote 98/131 coverage 111/131 pass@1 62.9% | dev vote 22/31 | 23.0 min
+2026-12-06T16:24:37+08:00 seed-coder-8b-tdp-s1: seed-coder-8b-tdp-s1: greedy 96/131 vote 97/131 coverage 114/131 pass@1 64.4% | dev vote 22/31 | 20.2 min
+2026-12-06T16:24:37+08:00 seed-coder-8b QUEUE END
+2026-12-06T16:54:14+08:00 seed-coder-8b-mot-s0: seed-coder-8b-mot-s0: greedy 96/131 vote 99/131 coverage 111/131 pass@1 64.0% | dev vote 25/31 | 28.4 min
+2026-12-06T17:22:25+08:00 seed-coder-8b-mot-s1: seed-coder-8b-mot-s1: greedy 96/131 vote 100/131 coverage 112/131 pass@1 64.5% | dev vote 24/31 | 27.6 min
+2026-12-06T17:22:25+08:00 seed-coder-8b QUEUE END
+2026-12-06T17:50:06+08:00 coder-7b-tdpe-s0: coder-7b-tdpe-s0: greedy 94/131 vote 103/131 coverage 112/131 pass@1 60.5% | dev vote 23/31 | 16.9 min
+2026-12-06T18:07:57+08:00 coder-7b-tdpe-s1: coder-7b-tdpe-s1: greedy 94/131 vote 101/131 coverage 112/131 pass@1 62.5% | dev vote 22/31 | 17.2 min
+2026-12-06T18:07:57+08:00 coder-7b QUEUE END
+2026-12-06T18:22:57+08:00 coder-7b-tdp-s2: coder-7b-tdp-s2: greedy 94/131 vote 99/131 coverage 109/131 pass@1 61.5% | dev vote 24/31 | 13.9 min
+2026-12-06T18:31:34+08:00 coder-7b-tdpr-s0: coder-7b-tdpr-s0: greedy 99/131 vote 100/131 coverage 116/131 pass@1 63.5% | dev vote 24/31 | 23.6 min
+2026-12-06T18:38:15+08:00 coder-7b-tdp-s3: coder-7b-tdp-s3: greedy 94/131 vote 103/131 coverage 113/131 pass@1 61.8% | dev vote 24/31 | 14.6 min
+2026-12-06T18:38:15+08:00 coder-7b QUEUE END
+2026-12-06T18:54:30+08:00 coder-7b-tdpr-s1: coder-7b-tdpr-s1: greedy 99/131 vote 102/131 coverage 113/131 pass@1 65.7% | dev vote 25/31 | 22.2 min
+2026-12-06T18:54:30+08:00 coder-7b QUEUE END

@@ -1,0 +1,21 @@
+mot candidates (E75-E78), 131 tasks, 300 paired draws, low agreement = top group <= 8/18 (mean 26.6 tasks per draw)
+single models (mean of 2 SCoT sets): greedy / vote / coverage / pass@1   [V21 prompt: Seed 102.3 vote, 7B 94.0]
+  seed-coder-8b    96.0   99.5  111.5  64.3%
+  coder-7b         94.0   99.5  113.0  60.8%
+coverage (any correct candidate in the whole pool): original 121, SCoT 119, SCoT-only 0 []
+rule                mean  vs v21 task-se  +/- draws
+v21               101.01   +0.00    0.00    0/0   
++orig16 low       101.21   +0.19    0.27  123/85  
+    tasks: MBPP/572 -0.13, MBPP/753 -0.12, MBPP/735 +0.13
++scot16 low       100.78   -0.23    0.51   82/124 
+    tasks: MBPP/801 -0.28, MBPP/753 -0.22, MBPP/777 -0.14, MBPP/572 -0.13, MBPP/735 +0.13, MBPP/734 +0.25
++scot18 low       100.58   -0.43    0.61   68/142 
+    tasks: MBPP/753 -0.36, MBPP/801 -0.33, MBPP/777 -0.14, MBPP/572 -0.13, MBPP/735 +0.13, MBPP/734 +0.25
++scot16 all       100.68   -0.33    0.99   91/137 
+    tasks: MBPP/604 -0.50, MBPP/777 -0.37, MBPP/801 -0.28, MBPP/753 -0.25, MBPP/572 -0.13, MBPP/631 +0.11, MBPP/735 +0.13, MBPP/809 +0.18, MBPP/734 +0.28, MBPP/624 +0.52
+scot only         100.77   -0.24    2.01  112/135 
+    tasks: MBPP/753 -0.72, MBPP/802 -0.60, MBPP/604 -0.52, MBPP/592 -0.40, MBPP/777 -0.37, MBPP/801 -0.33, MBPP/644 -0.27, MBPP/747 -0.14, MBPP/622 -0.13, MBPP/735 +0.13, MBPP/580 +0.17, MBPP/734 +0.28, MBPP/809 +0.29, MBPP/624 +0.53, MBPP/631 +0.92, MBPP/756 +1.00
+mix: 7B scot      101.40   +0.38    1.32  145/101 
+    tasks: MBPP/802 -0.52, MBPP/753 -0.36, MBPP/777 -0.32, MBPP/592 -0.24, MBPP/809 -0.22, MBPP/801 -0.21, MBPP/622 -0.14, MBPP/735 +0.12, MBPP/604 +0.25, MBPP/734 +0.28, MBPP/572 +0.52, MBPP/624 +0.53, MBPP/756 +0.58
+mix: 7B scot low  100.91   -0.11    0.76  108/119 
+    tasks: MBPP/753 -0.28, MBPP/801 -0.21, MBPP/592 -0.19, MBPP/802 -0.15, MBPP/622 -0.14, MBPP/777 -0.13, MBPP/735 +0.12, MBPP/734 +0.25, MBPP/572 +0.51

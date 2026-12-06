@@ -1,0 +1,21 @@
+scot candidates (E75-E78), 131 tasks, 300 paired draws, low agreement = top group <= 8/18 (mean 26.6 tasks per draw)
+single models (mean of 2 SCoT sets): greedy / vote / coverage / pass@1   [V21 prompt: Seed 102.3 vote, 7B 94.0]
+  seed-coder-8b    90.0   95.0  111.0  61.5%
+  coder-7b         91.0   97.5  109.5  61.5%
+coverage (any correct candidate in the whole pool): original 121, SCoT 116, SCoT-only 1 ['MBPP/626']
+rule                mean  vs v21 task-se  +/- draws
+v21               101.01   +0.00    0.00    0/0   
++orig16 low       101.21   +0.19    0.27  123/85  
+    tasks: MBPP/572 -0.13, MBPP/753 -0.12, MBPP/735 +0.13
++scot16 low       100.22   -0.79    0.68   47/172 
+    tasks: MBPP/753 -0.47, MBPP/752 -0.20, MBPP/572 -0.16, MBPP/777 -0.14, MBPP/801 -0.14, MBPP/802 -0.14, MBPP/783 -0.13, MBPP/738 -0.11, MBPP/734 +0.25
++scot18 low       100.19   -0.83    0.71   44/176 
+    tasks: MBPP/753 -0.48, MBPP/801 -0.25, MBPP/752 -0.20, MBPP/572 -0.16, MBPP/777 -0.14, MBPP/802 -0.14, MBPP/738 -0.11, MBPP/735 +0.12, MBPP/734 +0.25
++scot16 all       100.72   -0.29    1.46   94/139 
+    tasks: MBPP/752 -0.78, MBPP/753 -0.63, MBPP/777 -0.37, MBPP/802 -0.27, MBPP/572 -0.16, MBPP/801 -0.14, MBPP/783 -0.13, MBPP/738 -0.11, MBPP/631 +0.18, MBPP/734 +0.27, MBPP/809 +0.29, MBPP/604 +0.34, MBPP/624 +0.42, MBPP/756 +0.57
+scot only          98.86   -2.15    2.73   28/237 
+    tasks: MBPP/752 -0.96, MBPP/783 -0.91, MBPP/596 -0.88, MBPP/802 -0.84, MBPP/753 -0.76, MBPP/638 -0.40, MBPP/627 -0.38, MBPP/777 -0.37, MBPP/622 -0.34, MBPP/801 -0.31, MBPP/572 -0.18, MBPP/738 -0.11, MBPP/734 +0.28, MBPP/809 +0.30, MBPP/580 +0.34, MBPP/788 +0.43, MBPP/604 +0.47, MBPP/624 +0.53, MBPP/631 +1.00, MBPP/756 +1.00
+mix: 7B scot      100.60   -0.41    2.00  103/134 
+    tasks: MBPP/752 -0.92, MBPP/802 -0.64, MBPP/622 -0.48, MBPP/753 -0.42, MBPP/809 -0.36, MBPP/777 -0.35, MBPP/596 -0.26, MBPP/721 -0.17, MBPP/631 +0.13, MBPP/734 +0.28, MBPP/604 +0.47, MBPP/624 +0.53, MBPP/572 +0.63, MBPP/756 +0.99
+mix: 7B scot low  100.65   -0.37    0.95   90/135 
+    tasks: MBPP/622 -0.46, MBPP/753 -0.34, MBPP/752 -0.20, MBPP/802 -0.19, MBPP/777 -0.14, MBPP/734 +0.25, MBPP/572 +0.62

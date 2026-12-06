@@ -1,0 +1,3 @@
+[NbConvertApp] Converting notebook /home/S115065538/nthu-nlp-hw4-codegen/NLP_HW4_NTHU_115065538-28.ipynb to notebook
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[NbConvertApp] Writing 109545 bytes to /home/S115065538/nthu-nlp-hw4-codegen/outputs-v28/NLP_HW4_NTHU_115065538-28-smoke.ipynb
