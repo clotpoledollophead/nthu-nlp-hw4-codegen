@@ -1,0 +1,23 @@
+# 1. diagnostic: V28's prompt on the test-style tasks
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdp-rwA 0 --reason tdp --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdp-rwA 1 --reason tdp --max-new 768 --batch 4
+# 2. more V21-prompt baseline samples
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwA 2
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwA 3
+# 3. other Coder-7B styles
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdpe-rwA 0 --reason tdpe --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdpe-rwA 1 --reason tdpe --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdpr-rwA 0 --reason tdpr --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdpr-rwA 1 --reason tdpr --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct cgo-rwA 0 --reason cgo --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct cgo-rwA 1 --reason cgo --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct mot-rwA 0 --reason mot --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct mot-rwA 1 --reason mot --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwA 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwA 5
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct tdp-rwA 0 --reason tdp --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct tdp-rwA 1 --reason tdp --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdp-rwA 2 --reason tdp --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdp-rwA 3 --reason tdp --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwA 6
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwA 7

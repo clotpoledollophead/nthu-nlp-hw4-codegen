@@ -92,6 +92,14 @@
 | V26 | 2026-12-06 | V21 + test 風格的 few-shot 敘述（E74）+ 執行錯誤修正，一般投票 | Seed-Coder-8B + Coder-7B | dev 25/31（= V21）；與 V21 差 36 題、與 25a 差 34 題 | 0.8650（25a −0.030） | 不採用；維持 25a／25b |
 | E75 | 2026-12-06 | Structured CoT（SCoT）候選，只加在低共識題 | Seed-Coder-8B + Coder-7B | 成對 300 次：V21 101.01；+SCoT 16（低共識）−0.79（task-se 0.68，172 次輸／47 次贏）；對照 +原 prompt 16 為 +0.19；SCoT 單獨 −2.15 | — | 不採用 |
 | E76 | 2026-12-06 | Self-planning 候選；混合：Seed 原 prompt + 7B self-planning | Seed-Coder-8B + Coder-7B | 7B 單獨投票 94.0 → 102.0；加在低共識題 +0.08（對照 +0.19）；**混合（7B 全部換成 plan）+1.58（task-se 1.62，212／50）；只在低共識題 +1.34（task-se 1.15，215／32）** | — | 混合可作為 V27 候選 |
+| E77 | 2026-12-06 | Chain of Grounded Objectives（CGO）候選／混合 | Seed-Coder-8B + Coder-7B | 7B 單獨投票 98.0、Seed 98.5；低共識題加入 −0.04；混合（7B 換 CGO）+2.40（task-se 1.48，262／12） | — | 不採用（TDP 較好） |
+| E78 | 2026-12-06 | 先寫呼叫範例（test-driven，TDP）候選／混合 | Seed-Coder-8B + Coder-7B | 7B 單獨投票 102.5、Seed 97.5；低共識題加入 +2.19（274／7）；**混合 +4.07（task-se 1.82，293／3）** | — | 作為 V28 |
+| E79 | 2026-12-06 | Modularization-of-Thought（MoT）候選／混合 | Seed-Coder-8B + Coder-7B | 7B 單獨投票 99.5、Seed 99.5；低共識題加入 −0.23；混合 +0.38（145／101） | — | 不採用 |
+| V27 | 2026-12-06 | **Version 27**：V21 + Coder-7B 用 self-planning（E76）+ 執行錯誤修正 | Seed-Coder-8B + Coder-7B | dev 26/31；與 V21 差 37 題、與 25a 差 35 題 | （未提交） | — |
+| V28 | 2026-12-06 | **Version 28**：V21 + Coder-7B 先寫呼叫範例（E78）+ 執行錯誤修正 | Seed-Coder-8B + Coder-7B | dev 25/31；與 V21 差 32 題、與 25a 差 30 題 | 0.8650（25a −0.030） | 不採用；維持 25a／25b |
+| E80 | 2026-12-06 | 現有候選池的組合（相對 V28） | Seed-Coder-8B + Coder-7B | 7B TDP 16 樣本 +0.52；兩模型各 16 +0.62；混合 TDP／plan／CGO −0.8～−1.8；加回 7B 原 prompt −2.15；Seed ×1.5 −0.26 | — | 不採用 |
+| E82 | 2026-12-06 | 用 7B 自己寫的 Example 當測試（CodeT 式） | Seed-Coder-8B + Coder-7B | 相對 V28：加分 +0.09～−0.08；只留通過最多的 −9.84；CodeT −3.88 | — | 不採用 |
+| E81／E83／E84 | 2026-12-06 | 7B TDP 再 2 組（s2–3）、TDP + 邊界例（tdpe）、TDP 用真實呼叫（tdpr）；成對比較 | Seed-Coder-8B + Coder-7B | 相對 V21：TDP s0–1 +4.40、s2–3 +4.12、tdpe +5.89（300／0）、tdpr +3.39 | — | V28 LB 下降後不採用 |
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = Version 21 的程式碼（public LB 0.8950，2026-12-03 換上；換之前的版本存於 `outputs-v21/official-before-v21.ipynb`）。報告 cell 仍待更新，草稿在 `outputs-v21/report_draft.md`。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。2026-12-05 修正 notebook 開頭說明：Seed-Coder 答案在前的離線投票為 108/131（原寫 105 是 Coder-7B 在前的順序）。
 
@@ -1275,6 +1283,49 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **單一模型（2 組平均）**：Seed greedy 95、投票 98.0、覆蓋 112.5（原 102.3）；**7B greedy 96、投票 102.0、覆蓋 112.5（原 94.0，+8）**。候選池覆蓋：原 121、plan 118。
 - **成對比較**（300 次，V21 101.01）：低共識題加 plan 16 +0.08（task-se 0.53）；全部題加 −0.55；只用 plan −1.37。**混合（7B 全換成 plan）+1.58（task-se 1.62，贏 212／輸 50）；只在低共識題換 +1.34（task-se 1.15，215／32）**。同樣的混合用 SCoT：−0.41／−0.37。
 - **結論**：plan 讓 7B 明顯變好、Seed 變差，所以「每個模型用自己最好的 prompt」才有增益。增益約 1.2 個 task-se，在 131 題上不算顯著；而且 131 題是原始 MBPP 敘述，E74／V26 顯示離線增益不一定能轉移到 test。可作為 V27（重新生成 7B 的 600 題，Seed 重用 V21）。
+
+## E77–E79：CGO、TDP、MoT 候選與混合 prompt
+
+- **來源**：CGO（Yeo et al., ECOOP 2025，arXiv 2501.13978）先列出函式要達成的目標；TDP 參考 test-driven 與 ClarifyGPT（Mu et al., FSE 2024，arXiv 2310.10996），先寫 2–3 行 `Example: f(...) == ...`（模型自己推出，不看 test）；MoT（Pan & Zhang, arXiv 2503.12483）先寫 H／I／D 三層推理樹。
+- **設定**：同 E75／E76（`bench21.py --reason cgo|tdp|mot`，兩模型各 2 組，max_new_tokens 768）；outputs-32/queue.sh、queue2.sh；分析 sel32.py → sel32_{cgo,tdp,mot}_low8.log。
+- **結果**（成對 300 次，V21 101.01）：
+
+| prompt | Seed 投票 | 7B 投票 | 低共識題加入 | 混合（7B 換） | 贏／輸 |
+|---|---:|---:|---:|---:|---:|
+| SCoT（E75） | 95.0 | 97.5 | −0.79 | −0.41 | 103／134 |
+| plan（E76） | 98.0 | 102.0 | +0.08 | +1.58 | 212／50 |
+| CGO | 98.5 | 98.0 | −0.04 | +2.40 | 262／12 |
+| TDP | 97.5 | 102.5 | +2.19 | +4.07 | 293／3 |
+| MoT | 99.5 | 99.5 | −0.23 | +0.38 | 145／101 |
+
+- **結論**：所有推理 prompt 都讓 7B 變好、Seed 變差；具體的呼叫範例（TDP）最好，抽象計畫（SCoT、MoT）最差。TDP 作為 V28。
+
+## V27：Version 27（V21 + Coder-7B self-planning + 執行錯誤修正）
+
+- **檔案**：NLP_HW4_NTHU_115065538-27.ipynb（outputs-v27/make_v27.py 從 V26 產生，few-shot 敘述回到 V21）；outputs-v27/run.sh；輸出 outputs-v27/submission-27.csv 等。
+- **設定**：Coder-7B 用 self-planning system prompt 與三個範例的手寫計畫（Claude 協助撰寫，程式碼註解已標註），max_new_tokens 768；Seed-Coder 維持 V21 prompt（本機重用 V21 的 Seed 候選，`HW4_REUSE_TAGS`）；tie-break 固定 Seed 在前。
+- **結果**：本機 15:52–16:49（GPU 1）。dev 26/31（7B 投票 26/31）；600 題都有答案，修正 2/2；與 V21 差 37 題、與 25a 差 35 題。Public LB：未提交。
+
+## V28：Version 28（V21 + Coder-7B 先寫呼叫範例 + 執行錯誤修正）
+
+- **檔案**：NLP_HW4_NTHU_115065538-28.ipynb（outputs-v28/make_v28.py 從 V27 產生）；outputs-v28/run.sh；輸出 outputs-v28/submission-28.csv 等。
+- **設定**：同 V27，但 Coder-7B 用 TDP prompt（E78）與三個範例的 Example 行（Claude 協助撰寫，已註解）。
+- **結果**：本機 17:07–18:07（GPU 1）。dev 25/31（7B 投票 24/31）；600 題都有答案，修正 1/1（MBPP/252）；與 V21 差 32 題、與 25a 差 30 題、與 V27 差 37 題。
+- **Public LB 0.8650**（25a 0.8950，−0.030，約 public 上少對 6 題）。
+- **結論**：131 題上成對 +4.07～+4.40（300 次中 293–295 次較好，換新的 2 組樣本仍 +4.12）的增益完全沒有轉移到 test，反而與 V26 同樣下降。改變的 32 題中約 10 題在 public，淨少對約 6 題，代表在 test 上 V28 與 V21 不同時多半是 V21 對。131 題的原始 MBPP 敘述與 test 的改寫敘述不同（E74），「先寫呼叫範例」讓 7B 依自己推出的（可能錯誤的）例子寫程式，在改寫過、較模糊的 test 敘述上更容易錯。最終提交維持 25a／25b。
+
+## E80、E82：候選池組合與自我測試
+
+- **檔案**：outputs-33/sel33.py → sel33.log；outputs-33/sel34.py → sel34.log（執行快取 selftest34.json 未進 git）。
+- **E80**（相對 V28，成對 300 次）：7B 改 16 個 TDP 樣本 +0.52（se 0.88）；兩模型各 16 +0.62（se 0.45）；7B 混合 TDP 與 plan／CGO −0.8～−1.1；再加 7B 原 prompt 8 個 −2.15；Seed ×1.5 −0.26；7B 在前 +0.09。
+- **E82**：把 7B TDP 答案中的 Example 行（每題平均 13.4 個不同的例子）當測試：加權 +0.09～−0.08；只留通過最多的 −9.84；CodeT 分數 −3.88。模型自己寫的期望結果常常是錯的（例如多數答案寫 difference(2) == 4，正解為 6）。不採用。
+
+## E81、E83、E84：更多 7B TDP 變體
+
+- **設定**：`bench21.py --reason tdpe`（system prompt 要求至少一個邊界例；三個範例各加一行邊界例，已用參考解驗證）；`--reason tdpr`（user turn 列出題目真正的呼叫，只有輸入；範例的期望結果由參考解算出）；TDP 再生成 s2、s3。outputs-32/queue3.sh；分析 outputs-33/sel35.py → sel35.log。
+- **單一模型投票**：TDP s2／s3 99／103；tdpe 103／101；tdpr 100／102（greedy 99，比 TDP 的 94 高）。
+- **成對比較**（Seed V21 prompt + 7B 該 prompt 的 greedy + 8 樣本，相對 V21 100.72）：plan +2.10；TDP s0–1 +4.40；s2–3 +4.12；s0–3 +4.26；7B 16 樣本 +4.39；**tdpe +5.89（300／0）**；tdpr +3.39。
+- **結論**：在 131 題上都很穩定，但 V28 的 LB 顯示這類增益不轉移到 test，因此不再據此提交新版本。
 
 ---
 

@@ -1,0 +1,9 @@
+Coder-7B prompt comparison, Seed-Coder on V21's prompt, 131 tasks, 300 paired draws
+orig (v21)          100.72  +0.00 se 0.00   0/0
+plan (v27)          102.82  +2.10 se 1.62 231/22
+tdp s0-1 (v28)      105.12  +4.40 se 1.84 295/1
+tdp s2-3            104.84  +4.12 se 1.71 289/4
+tdp s0-3            104.98  +4.26 se 1.75 290/5
+tdpe                106.61  +5.89 se 1.95 300/0
+tdpr                104.11  +3.39 se 1.64 288/4
+tdp s0-3, 7B 16     105.11  +4.39 se 2.05 297/0

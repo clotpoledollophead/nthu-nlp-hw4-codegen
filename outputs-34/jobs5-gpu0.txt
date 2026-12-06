@@ -1,0 +1,8 @@
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct sek-rwA 0 --reason sek --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct sek-rwA 1 --reason sek --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct sek 0 --reason sek --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct sek 1 --reason sek --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rar-rwA 0 --reason rar --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rar-rwA 1 --reason rar --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rar 0 --reason rar --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rar 1 --reason rar --max-new 768 --batch 4

@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: plan | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 14611.68it/s]
+nominal size 8.0B, counted 8,250,462,208 parameters
+seed-coder-8b-plan-rwA-s0: /workspace/hf_cache/models/Seed-Coder-8B-Instruct 8,250,462,208 params, eos [2]
+seed-coder-8b-plan-rwA-s0: greedy 104/131 vote 108/131 coverage 117/131 pass@1 71.6% | dev vote 26/31 | 14.3 min

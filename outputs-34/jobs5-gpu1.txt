@@ -1,0 +1,18 @@
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwA 2 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwA 3 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwA 4 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwA 5 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwA 6 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwA 7 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct sek-rwA 0 --reason sek --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct sek-rwA 1 --reason sek --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct sek 0 --reason sek --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct sek 1 --reason sek --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rar-rwA 0 --reason rar --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rar-rwA 1 --reason rar --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rar 0 --reason rar --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rar 1 --reason rar --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct sek-rwA 2 --reason sek --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct sek-rwA 3 --reason sek --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rar-rwA 2 --reason rar --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rar-rwA 3 --reason rar --max-new 768 --batch 4

@@ -1,0 +1,4 @@
+test-style tasks (E74 rewrites), Seed-Coder rwA 2 sets, 131 tasks, 300 paired draws
+7B v21 prompt    (2 sets)  108.42  +0.00 se 0.00   0/0
+7B plan          (2 sets)  108.25  -0.17 se 1.64 103/136
+7B tdp           (2 sets)  109.65  +1.22 se 0.93 202/31

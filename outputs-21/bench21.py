@@ -40,7 +40,7 @@ ap.add_argument("--shot-ids", default=None, help="E74: comma-separated train tas
 ap.add_argument("--scot", action="store_true",
                 help="E75: structured chain-of-thought (Li et al., TOSEM 2025): plan (input, output, numbered "
                      "sequence/branch/loop steps) before the code; the 3 V21 examples get hand-written plans")
-ap.add_argument("--reason", default=None, choices=["scot", "plan", "cgo", "tdp", "mot", "tdpe", "tdpr"],
+ap.add_argument("--reason", default=None, choices=["scot", "plan", "cgo", "tdp", "mot", "tdpe", "tdpr", "sek", "rar"],
                 help="E75-E79: reasoning written before the code (system prompt + hand-written reasoning for the 3 examples)")
 ap.add_argument("--beams", type=int, default=0,
                 help="E50: beam search with this many beams replaces greedy; the top beam is candidate 0, all beams are saved")
@@ -186,6 +186,30 @@ def _shot_results(row):
     return "\n".join(f"Example: {c} == {eval(c, env)!r}" for c in _calls(row))
 
 
+# E88 self-explained keywords (SEK; Fan, Chen, Liu, Findings of ACL 2025, arXiv 2410.15966), one-call version:
+# pick the key terms of the description and explain what each means for this function, then the code.
+SYSTEM_PROMPTS["sek"] = ("First list the two or three key terms of the description, each as a plain line '- term: what it "
+                         "means for this function' (no code block)." + _TAIL)
+SHOT_REASONS["sek"] = {
+    "MBPP/623": "- n-th power: each number multiplied by itself n times, x ** n.\n"
+                "- each number in a list: apply it to every item and return a new list in the same order.",
+    "MBPP/728": "- [a_1+b_1,...,a_n+b_n]: add the items at the same position.\n"
+                "- two lists: both have the same length, and the result has that length too.",
+    "MBPP/757": "- reverse strings: a string read backwards, e.g. \"best\" and \"tseb\".\n"
+                "- pairs: count each string together with every string at the same or a later position that equals "
+                "its reverse (a palindrome matches itself).",
+}
+# E89 rephrase and respond (RaR; Deng, Zhang, Chen, Gu, arXiv 2311.04205), one-step version: restate the task
+# precisely in your own words, then the code.
+SYSTEM_PROMPTS["rar"] = ("First restate the task precisely in your own words in one or two plain sentences starting with "
+                         "Task: (no code block), including what is returned." + _TAIL)
+SHOT_REASONS["rar"] = {
+    "MBPP/623": "Task: return a new list in which every number of nums is raised to the power n, in the same order.",
+    "MBPP/728": "Task: add the two lists item by item (first with first, second with second, ...) and return the list "
+                "of sums.",
+    "MBPP/757": "Task: return how many pairs (i, j) with i <= j have test_list[j] equal to test_list[i] reversed; a "
+                "palindrome counts as a pair with itself.",
+}
 # E79 modularization-of-thought (Pan & Zhang, arXiv 2503.12483): a reasoning tree with high-level (H), intermediate
 # (I) and detailed (D) nodes; each node is one sub-task, children refine their parent.
 SYSTEM_PROMPTS["mot"] = ("First write a short reasoning tree: high-level tasks (H1, H2, ...), each split into "
