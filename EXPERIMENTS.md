@@ -86,6 +86,8 @@
 | E72 | 2026-12-05 | ≤2B 模型的取樣溫度（T=0.2–1.2） | Qwen-1.5B、VerlTool-GRPO、Yi-1.5B | 投票最佳 T：0.6、1.0、0.8（78.7／90.1／84.6 /131） | — | 分析 |
 | E73 | 2026-12-06 | 更好的輸出預測（更多樣本、CoT、第三個預測模型） | Seed、7B；Qwen3.5-9B、GLM-4-9B、Yi-Coder-9B | 相對 V24 最好 +1.45（Yi-9B μ=3，task-se 1.18）；CoT、更多樣本 ≤ +0.4 | — | 不採用 |
 | V24 | 2026-12-06 | **Version 24**：V21 + Seed 權重 1.5 + 輸出預測 μ=2 + 執行錯誤修正 | Seed-Coder-8B + Coder-7B | 131 題期望值 102.8 → 105.8；dev 26/31；notebook 的 test 與 V21 不同 34/600 | 0.8850 | 不採用（V21 0.8950） |
+| V25a | 2026-12-06 | V21 + 執行錯誤修正（不加輸出預測、不加權） | Seed-Coder-8B + Coder-7B | 與 V21 只差 2 題（MBPP/252、363） | 0.8950（= V21） | 建議作為最終提交之一 |
+| V25b | 2026-12-06 | V25a + Seed-Coder 每票 1.5（不加輸出預測） | Seed-Coder-8B + Coder-7B | 與 V25a 差 5 題（39、110、125、311、776）；131 題期望值 +0.93 | 0.8950（= V21） | 可作為最終提交之一 |
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = Version 21 的程式碼（public LB 0.8950，2026-12-03 換上；換之前的版本存於 `outputs-v21/official-before-v21.ipynb`）。報告 cell 仍待更新，草稿在 `outputs-v21/report_draft.md`。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。2026-12-05 修正 notebook 開頭說明：Seed-Coder 答案在前的離線投票為 108/131（原寫 105 是 Coder-7B 在前的順序）。
 
