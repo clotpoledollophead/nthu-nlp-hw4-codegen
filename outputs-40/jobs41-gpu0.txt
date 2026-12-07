@@ -1,0 +1,24 @@
+# calibration: versions with known public scores (Coder-7B side)
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwD 0 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwD 1 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdp-rwD 0 --reason tdp --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdp-rwD 1 --reason tdp --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwDmix 0 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwDmix 1 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwD 2 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwD 3 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdp-rwD 2 --reason tdp --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdp-rwD 3 --reason tdp --max-new 768 --batch 4
+# recheck of the overnight prompts on this set
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct plan-rwD 0 --reason plan --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct plan-rwD 1 --reason plan --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct cgo-rwD 0 --reason cgo --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct cgo-rwD 1 --reason cgo --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rar-rwD 0 --reason rar --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rar-rwD 1 --reason rar --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdpr-rwD 0 --reason tdpr --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct tdpr-rwD 1 --reason tdpr --max-new 768 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwD 4 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwD 5 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwD 6 --batch 4
+coder-7b Qwen/Qwen2.5-Coder-7B-Instruct rwD 7 --batch 4

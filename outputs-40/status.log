@@ -1,0 +1,26 @@
+2026-12-07T10:21:54+08:00 seed-coder-8b-rwC-s0: seed-coder-8b-rwC-s0: /workspace/hf_cache/models/Seed-Coder-8B-Instruct 8,250,462,208 params, eos [2]
+2026-12-07T10:21:54+08:00 GPU 1 stopped
+2026-12-07T10:21:54+08:00 coder-7b-rwC-s0: coder-7b-rwC-s0: Qwen/Qwen2.5-Coder-7B-Instruct 7,615,616,512 params, eos [151645, 151643]
+2026-12-07T10:21:54+08:00 GPU 0 stopped
+2026-12-07T10:39:01+08:00 coder-7b-rwD-s0: coder-7b-rwD-s0: greedy 84/131 vote 91/131 coverage 109/131 pass@1 58.7% | dev vote 23/31 | 6.9 min
+2026-12-07T10:41:42+08:00 seed-coder-8b-rwD-s0: seed-coder-8b-rwD-s0: greedy 99/131 vote 106/131 coverage 116/131 pass@1 69.0% | dev vote 25/31 | 9.7 min
+2026-12-07T10:46:35+08:00 coder-7b-rwD-s1: coder-7b-rwD-s1: greedy 84/131 vote 91/131 coverage 112/131 pass@1 61.3% | dev vote 23/31 | 6.9 min
+2026-12-07T10:51:33+08:00 seed-coder-8b-rwD-s1: seed-coder-8b-rwD-s1: greedy 99/131 vote 100/131 coverage 112/131 pass@1 66.6% | dev vote 26/31 | 9.3 min
+2026-12-07T10:59:57+08:00 seed-coder-8b-T07p95-rwD-s0: seed-coder-8b-T07p95-rwD-s0: greedy 99/131 vote 103/131 coverage 113/131 pass@1 73.2% | dev vote 25/31 | 7.9 min
+2026-12-07T11:01:09+08:00 coder-7b-tdp-rwD-s0: coder-7b-tdp-rwD-s0: greedy 93/131 vote 104/131 coverage 114/131 pass@1 60.6% | dev vote 27/31 | 13.9 min
+2026-12-07T11:08:31+08:00 seed-coder-8b-T07p95-rwD-s1: seed-coder-8b-T07p95-rwD-s1: greedy 99/131 vote 102/131 coverage 112/131 pass@1 72.2% | dev vote 26/31 | 8.0 min
+2026-12-07T11:16:24+08:00 coder-7b-tdp-rwD-s1: coder-7b-tdp-rwD-s1: greedy 93/131 vote 106/131 coverage 114/131 pass@1 65.4% | dev vote 25/31 | 14.6 min
+2026-12-07T11:19:35+08:00 seed-coder-8b-rwDmix-s0: seed-coder-8b-rwDmix-s0: greedy 103/131 vote 107/131 coverage 114/131 pass@1 67.2% | dev vote 26/31 | 10.5 min
+2026-12-07T11:23:44+08:00 coder-7b-rwDmix-s0: coder-7b-rwDmix-s0: greedy 83/131 vote 94/131 coverage 111/131 pass@1 60.1% | dev vote 23/31 | 6.7 min
+2026-12-07T11:29:06+08:00 seed-coder-8b-rwDmix-s1: seed-coder-8b-rwDmix-s1: greedy 103/131 vote 103/131 coverage 113/131 pass@1 67.8% | dev vote 24/31 | 9.0 min
+2026-12-07T11:31:03+08:00 coder-7b-rwDmix-s1: coder-7b-rwDmix-s1: greedy 83/131 vote 95/131 coverage 110/131 pass@1 62.9% | dev vote 23/31 | 6.7 min
+2026-12-07T11:38:50+08:00 coder-7b-rwD-s2: coder-7b-rwD-s2: greedy 84/131 vote 93/131 coverage 110/131 pass@1 60.3% | dev vote 23/31 | 7.1 min
+2026-12-07T11:39:26+08:00 seed-coder-8b-rwD-s2: seed-coder-8b-rwD-s2: greedy 99/131 vote 103/131 coverage 115/131 pass@1 66.9% | dev vote 26/31 | 9.8 min
+2026-12-07T11:46:16+08:00 coder-7b-rwD-s3: coder-7b-rwD-s3: greedy 84/131 vote 90/131 coverage 108/131 pass@1 60.0% | dev vote 24/31 | 6.8 min
+2026-12-07T11:49:10+08:00 seed-coder-8b-rwD-s3: seed-coder-8b-rwD-s3: greedy 99/131 vote 99/131 coverage 113/131 pass@1 67.3% | dev vote 24/31 | 9.2 min
+2026-12-07T12:01:00+08:00 coder-7b-tdp-rwD-s2: coder-7b-tdp-rwD-s2: greedy 93/131 vote 104/131 coverage 115/131 pass@1 63.6% | dev vote 26/31 | 14.1 min
+2026-12-07T12:03:41+08:00 seed-coder-8b-rar-rwD-s0: seed-coder-8b-rar-rwD-s0: greedy 95/131 vote 100/131 coverage 112/131 pass@1 64.6% | dev vote 25/31 | 13.9 min
+2026-12-07T12:15:45+08:00 coder-7b-tdp-rwD-s3: coder-7b-tdp-rwD-s3: greedy 93/131 vote 102/131 coverage 111/131 pass@1 62.4% | dev vote 26/31 | 14.1 min
+2026-12-07T12:17:29+08:00 seed-coder-8b-rar-rwD-s1: seed-coder-8b-rar-rwD-s1: greedy 95/131 vote 98/131 coverage 112/131 pass@1 63.4% | dev vote 24/31 | 13.2 min
+2026-12-07T12:28:45+08:00 coder-7b-plan-rwD-s0: coder-7b-plan-rwD-s0: greedy 94/131 vote 103/131 coverage 112/131 pass@1 64.8% | dev vote 25/31 | 12.3 min
+2026-12-07T12:33:50+08:00 seed-coder-8b-cgo-rwD-s0: seed-coder-8b-cgo-rwD-s0: greedy 97/131 vote 105/131 coverage 110/131 pass@1 65.0% | dev vote 25/31 | 15.8 min

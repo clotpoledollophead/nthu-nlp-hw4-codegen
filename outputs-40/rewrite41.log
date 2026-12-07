@@ -1,0 +1,22 @@
+attempt 0: accepted 11, repeated qualifiers removed: []
+attempt 1: accepted 50, repeated qualifiers removed: []
+attempt 2: accepted 68, repeated qualifiers removed: []
+attempt 3: accepted 82, repeated qualifiers removed: []
+attempt 4: accepted 96, repeated qualifiers removed: []
+134 descriptions in 6.0 min; changed 56; fallback to original 38; words: original 17.4, rewrites 18.8, test 15.7
+- Write a python function to find the difference between the sum of cubes of the first n natural numbers and the sum of the first n natural numbers. 
+  -> Write a python function to find the difference between the sum of cubes of the first n natural numbers and the sum of the first n natural numbers.
+- Write a python function to count the number of pairs whose xor value is odd. 
+  -> Write a python function to count the number of pairs whose xor value is odd.
+- Write a python function to find the sum of the per-digit difference between two integers. 
+  -> Write a python function to find the sum of the per-digit difference between two integers.
+- Write a function to find the sum of the largest contiguous sublist in the given list. 
+  -> Write a function to find the sum of the largest contiguous sublist in the given list, returning 0 if the list is empty.
+- Write a function to find the union of the elements of two given tuples and output them in sorted order. 
+  -> Write a function to find the union of the elements of two given tuples and output them in sorted order.
+- Write a python function to find the length of the longest sublists. 
+  -> Write a python function to find the length of the longest sublists.
+- Write a python function which takes a list of integers and counts the number of possible unordered pairs where both elements are unequal. 
+  -> Write a python function which takes a list of integers and counts the number of possible unordered pairs where both elements are unequal.
+- Write a python function to split a string into characters. 
+  -> Write a python function to split a string into characters, returning a list of single-character strings.

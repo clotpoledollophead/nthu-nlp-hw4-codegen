@@ -1,0 +1,20 @@
+# calibration: versions with known public scores (Seed-Coder side)
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwC 0 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwC 1 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct T07p95-rwC 0 --temperature 0.7 --top-p 0.95 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct T07p95-rwC 1 --temperature 0.7 --top-p 0.95 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwCmix 0 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwCmix 1 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwC 2 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwC 3 --batch 4
+# recheck of the overnight prompts on this set
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rar-rwC 0 --reason rar --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rar-rwC 1 --reason rar --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct cgo-rwC 0 --reason cgo --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct cgo-rwC 1 --reason cgo --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct mot-rwC 0 --reason mot --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct mot-rwC 1 --reason mot --max-new 768 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwC 4 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwC 5 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwC 6 --batch 4
+seed-coder-8b /workspace/hf_cache/models/Seed-Coder-8B-Instruct rwC 7 --batch 4
