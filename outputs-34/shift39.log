@@ -1,0 +1,40 @@
+== orig descriptions: classifier AUC test vs offline (5-fold) 0.813
+  lambda 0.5: effective tasks 81/131, max weight 4.3
+    v25b (Seed x1.5)           plain  +0.86  reweighted  +1.26 (se 0.85)   public +0.0
+    v22 (Seed T0.7)            plain  -0.19  reweighted  -1.27 (se 1.95)   public -3.3
+    v27 (7B plan)              plain  +1.66  reweighted  +1.59 (se 2.25)
+    v28 (7B TDP)               plain  +4.09  reweighted  +2.98 (se 2.34)   public -3.9
+    v21, 16 samples each       plain  -0.01  reweighted  +0.02 (se 0.53)
+    v21, 24 samples each       plain  -0.22  reweighted  +0.06 (se 0.94)
+    v21, 32 samples each       plain  -0.31  reweighted  +0.27 (se 1.32)
+  lambda 1.0: effective tasks 39/131, max weight 11.8
+    v25b (Seed x1.5)           plain  +0.86  reweighted  +1.03 (se 1.03)   public +0.0
+    v22 (Seed T0.7)            plain  -0.19  reweighted  -3.05 (se 3.74)   public -3.3
+    v27 (7B plan)              plain  +1.66  reweighted  +1.87 (se 3.35)
+    v28 (7B TDP)               plain  +4.09  reweighted  +2.58 (se 3.64)   public -3.9
+    v21, 16 samples each       plain  -0.01  reweighted  +0.56 (se 0.89)
+    v21, 24 samples each       plain  -0.22  reweighted  +1.03 (se 1.54)
+    v21, 32 samples each       plain  -0.31  reweighted  +1.72 (se 2.29)
+  most test-like offline tasks: MBPP/565 0.96; MBPP/809 0.94; MBPP/764 0.93; MBPP/808 0.92; MBPP/801 0.90
+  least test-like: MBPP/626 0.02; MBPP/783 0.02; MBPP/780 0.02
+== rw descriptions: classifier AUC test vs offline (5-fold) 0.997
+  lambda 0.5: effective tasks 23/131, max weight 16.7
+    v25b (Seed x1.5)           plain  -0.48  reweighted  -0.20 (se 0.27)   public +0.0
+    v22 (Seed T0.7)            plain  +0.43  reweighted  +0.33 (se 0.40)   public -3.3
+    v26 (test-style shots)     plain  +2.43  reweighted  +1.25 (se 0.53)   public -3.9
+    v27 (7B plan)              plain  -0.32  reweighted  -0.20 (se 0.78)
+    v28 (7B TDP)               plain  +0.87  reweighted  +0.43 (se 0.43)   public -3.9
+    v21, 16 samples each       plain  +0.91  reweighted  +0.45 (se 0.21)
+    v21, 24 samples each       plain  +1.45  reweighted  +0.73 (se 0.33)
+    v21, 32 samples each       plain  +1.73  reweighted  +0.87 (se 0.41)
+  lambda 1.0: effective tasks 4/131, max weight 49.7
+    v25b (Seed x1.5)           plain  -0.48  reweighted  -0.01 (se 0.02)   public +0.0
+    v22 (Seed T0.7)            plain  +0.43  reweighted  +0.04 (se 0.04)   public -3.3
+    v26 (test-style shots)     plain  +2.43  reweighted  +0.12 (se 0.05)   public -3.9
+    v27 (7B plan)              plain  -0.32  reweighted  -0.02 (se 0.08)
+    v28 (7B TDP)               plain  +0.87  reweighted  +0.04 (se 0.05)   public -3.9
+    v21, 16 samples each       plain  +0.91  reweighted  +0.04 (se 0.02)
+    v21, 24 samples each       plain  +1.45  reweighted  +0.07 (se 0.03)
+    v21, 32 samples each       plain  +1.73  reweighted  +0.08 (se 0.04)
+  most test-like offline tasks: MBPP/744 0.96; MBPP/584 0.94; MBPP/725 0.91; MBPP/772 0.85; MBPP/726 0.83
+  least test-like: MBPP/555 0.02; MBPP/556 0.02; MBPP/559 0.02

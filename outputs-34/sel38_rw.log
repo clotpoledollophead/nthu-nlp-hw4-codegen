@@ -1,0 +1,11 @@
+test-style tasks, 131 tasks, 300 paired draws; sets: seed v21 8, 7b v21 8, seed v26 2, 7b v26 2, seed T0.7 2, 7b plan 4, 7b tdp 4
+version                       mean  vs v21    se      +/-  public (vs v21 x 131)
+v21                         108.74   +0.00  0.00   0/0    0.8950 (+0.0)
+v25b (Seed x1.5)            108.26   -0.48  0.55  40/144  0.8950 (+0.0)
+v22 (Seed T0.7)             109.17   +0.43  0.76 143/78   0.8700 (-3.3)
+v26 (test-style shots)      111.17   +2.43  1.04 259/15   0.8650 (-3.9)
+v27 (7B plan)               108.42   -0.32  1.46  89/139  —
+v28 (7B TDP)                109.61   +0.87  0.80 183/56   0.8650 (-3.9)
+v21, 16 samples each        109.65   +0.91  0.44 185/42   —
+v21, 24 samples each        110.19   +1.45  0.69 218/26   —
+v21, 32 samples each        110.47   +1.73  0.84 243/20   —

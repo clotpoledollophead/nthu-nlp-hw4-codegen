@@ -107,8 +107,8 @@ Answer:
 | 25a | v21 + 執行錯誤修正（不用輸出預測、不加權） | 25 | 只改 v21 一定錯的 2 題 | 0.8950 | 最終提交之一 |
 | 25b | 25a + Seed-Coder 權重 1.5 | — | 與 25a 差 5 題；131 題期望值 +0.93 | 0.8950 | 最終提交之一 |
 | 26 | v21 + test 風格的 few-shot 範例敘述 + 執行錯誤修正（兩個模型重新生成） | 25 | test 風格 131 題 109.7 → 112.5（非成對） | 0.8650 | 變差 |
-| 27 | v21 + Coder-7B 改用 self-planning prompt + 執行錯誤修正（只重新生成 7B） | 26/31 | 131 題成對 +1.58（300 次中 212 次較好、50 次較差）；test 風格 131 題 −0.17 | （未提交） | 不採用 |
-| 28 | v21 + Coder-7B 改用「先寫呼叫範例」prompt + 執行錯誤修正（只重新生成 7B） | 25/31 | 131 題成對 +4.07（300 次中 293 次較好、3 次較差）；test 風格 131 題 +1.22 | 0.8650 | 變差 |
+| 27 | v21 + Coder-7B 改用 self-planning prompt + 執行錯誤修正（只重新生成 7B） | 26/31 | 131 題成對 +1.58（300 次中 212 次較好、50 次較差）；test 風格 131 題 −0.56 | （未提交） | 不採用 |
+| 28 | v21 + Coder-7B 改用「先寫呼叫範例」prompt + 執行錯誤修正（只重新生成 7B） | 25/31 | 131 題成對 +4.07（300 次中 293 次較好、3 次較差）；test 風格 131 題 +0.82 | 0.8650 | 變差 |
 
 v21–v23 的 131 題數字是當時的單次估計。之後發現 7B 有 80 題的候選只有 2 個取樣（應為 8 個）。補齊後重新估計，期望值為 v21 102.8、v23 105.1、v24 105.8。
 
@@ -128,9 +128,9 @@ v21–v23 的 131 題數字是當時的單次估計。之後發現 7B 有 80 題
 
 **Version 26（public 0.8650，變差）**：把三個 few-shot 範例的敘述換成 test 風格（見第 4 題 (7)），兩個模型重新生成 600 題。與 25a 有 34 題答案不同，public 少約 6 題。
 
-**Version 27（self-planning，見第 2 題 B 與第 4 題 (10)）**：Seed-Coder 維持 v21 的 prompt；Coder-7B 先寫幾個編號的計畫步驟再寫程式（self-planning，Jiang et al., 2024）。在 131 題上，7B 單獨投票從 94.0 升到 102.0，但 Seed-Coder 用同樣的 prompt 會從 102.3 降到 98.0，所以只有 7B 換 prompt。兩個模型合併投票（成對比較 300 次）101.0 → 102.6。完整執行：dev 26/31，600 題都有答案（2 題修正後可執行），與 v21 的提交差 37 題、與 25a 差 35 題。v28 的結果出來後，我在 test 風格的 131 題上重測，self-planning 為 −0.17（300 次中 103 次較好、136 次較差），所以沒有提交。
+**Version 27（self-planning，見第 2 題 B 與第 4 題 (10)）**：Seed-Coder 維持 v21 的 prompt；Coder-7B 先寫幾個編號的計畫步驟再寫程式（self-planning，Jiang et al., 2024）。在 131 題上，7B 單獨投票從 94.0 升到 102.0，但 Seed-Coder 用同樣的 prompt 會從 102.3 降到 98.0，所以只有 7B 換 prompt。兩個模型合併投票（成對比較 300 次）101.0 → 102.6。完整執行：dev 26/31，600 題都有答案（2 題修正後可執行），與 v21 的提交差 37 題、與 25a 差 35 題。v28 的結果出來後，我在 test 風格的 131 題上重測，self-planning 為 −0.56（300 次中 75 次較好、152 次較差），所以沒有提交。
 
-**Version 28（先寫呼叫範例，public 0.8650，變差）**：與 v27 相同，但 Coder-7B 改成先寫 2–3 行 `Example: f(...) == ...`（模型自己推出的期望結果）再寫程式（test-driven，參考 Mu et al., 2024）。這是所有 prompt 中離線最好的：131 題成對 +4.07（300 次中 293 次較好），再生成 2 組新的取樣仍 +4.12。完整執行：dev 25/31，600 題都有答案，與 v21 差 32 題、與 25a 差 30 題。但 public 從 0.8950 降到 0.8650，與 v26 一樣少約 6 題。事後在 test 風格的 131 題上成對重測，增益從 +4.4 縮小到 +1.22（202／31），self-planning 則變成負的。原始 MBPP 敘述的 131 題明顯高估了 prompt 改動的效果；test 風格的評估集比較接近 public，但仍偏樂觀（見第 4 題 (10)）。
+**Version 28（先寫呼叫範例，public 0.8650，變差）**：與 v27 相同，但 Coder-7B 改成先寫 2–3 行 `Example: f(...) == ...`（模型自己推出的期望結果）再寫程式（test-driven，參考 Mu et al., 2024）。這是所有 prompt 中離線最好的：131 題成對 +4.07（300 次中 293 次較好），再生成 2 組新的取樣仍 +4.12。完整執行：dev 25/31，600 題都有答案，與 v21 差 32 題、與 25a 差 30 題。但 public 從 0.8950 降到 0.8650，與 v26 一樣少約 6 題。事後在 test 風格的 131 題上成對重測，增益從 +4.2 縮小到 +0.82（183／65），self-planning 則變成負的。原始 MBPP 敘述的 131 題明顯高估了 prompt 改動的效果；test 風格的評估集比較接近 public，但仍偏樂觀（見第 4 題 (10)）。
 
 **規則與資源**
 
@@ -192,8 +192,10 @@ Answer:
 | Structured CoT（Li et al., 2025） | Seed + 7B，131 題，成對 300 次 | 先寫 Input／Output 與 sequence／branch／loop 步驟（3 個手寫範例） | 7B 單獨 94.0 → 97.5、Seed 102.3 → 95.0；加入低共識題投票 −0.79；只讓 7B 用 −0.41 |
 | Self-planning（Jiang et al., 2024） | 同上 | 先寫幾個編號的計畫步驟 | 7B 單獨 94.0 → **102.0**、Seed 102.3 → 98.0；加入低共識題投票 +0.08；**只讓 7B 用 +1.58**（→ v27） |
 | CGO（Yeo et al., 2025） | 同上 | 先列出函式要達成的目標（條列） | 7B 單獨 94.0 → 98.0、Seed 102.3 → 98.5；加入低共識題投票 −0.04；只讓 7B 用 +2.40 |
-| 先寫呼叫範例（test-driven，參考 Mu et al., 2024） | 同上 | 先寫 2–3 行 `Example: f(...) == ...`（模型自己推出的期望結果，不看任何 test） | 7B 單獨 94.0 → **102.5**、Seed 102.3 → 97.5；加入低共識題投票 **+2.19**；**只讓 7B 用 +4.07**（300 次中 293 次較好、3 次較差，→ v28，public 0.8650）；test 風格 131 題只有 +1.22 |
+| 先寫呼叫範例（test-driven，參考 Mu et al., 2024） | 同上 | 先寫 2–3 行 `Example: f(...) == ...`（模型自己推出的期望結果，不看任何 test） | 7B 單獨 94.0 → **102.5**、Seed 102.3 → 97.5；加入低共識題投票 **+2.19**；**只讓 7B 用 +4.07**（300 次中 293 次較好、3 次較差，→ v28，public 0.8650）；test 風格 131 題只有 +0.82 |
 | MoT（Pan & Zhang, 2025） | 同上 | 先寫 H／I／D 三層的模組化推理樹 | 7B 單獨 94.0 → 99.5、Seed 102.3 → 99.5；加入低共識題投票 −0.23；只讓 7B 用 +0.38 |
+| SEK（Fan et al., 2025） | 同上 | 先列出 2–3 個關鍵詞並解釋它們對這個函式的意思 | 原始敘述：7B 單獨 94.0 → 95.5、Seed 102.3 → 100.0；只讓 7B 用 −0.46。test 風格：只讓 7B 用 +0.42、兩者都用 +1.25 |
+| Rephrase and Respond（Deng et al., 2023） | 同上 | 先用一兩句話精確重述題目（含回傳什麼） | 原始敘述：7B 單獨 94.0 → 101.5、Seed 102.3 → 101.5；只讓 7B 用 +1.30。test 風格：只讓 7B 用 +0.56、兩者都用 +2.23 |
 
 另外，test 的題目敘述是改寫過的（見第 4 題 (7)）。我用 Seed-Coder 把 train／dev 的敘述改寫成 test 的風格，再比較「原始範例」與「改寫成 test 風格的範例」：在 test 風格的 131 題上，兩個模型合併投票為 109.7 → **112.5**（+2.75，300 次抽樣平均）。但兩組來自不同的生成（非成對），用在 v26 上 public 反而從 0.8950 降到 0.8650。
 
@@ -602,10 +604,11 @@ test 的敘述是改寫過、比較明確的版本，而 train／dev 保留原�
 
 1. 在這個作業中，「選對模型」比「訓練模型」重要得多：換第二個模型帶來 +0.045，所有微調都沒有幫助。
 2. 「生成得出正確答案」與「選得到正確答案」是兩件事。所有候選合起來的覆蓋是 121/131，投票只選對約 103 題。
-3. 評估集太小時，要先量化雜訊，再相信差距；但更重要的是評估集要像 test。v23、v24、v26、v28 在 131 題上都有 +2～+4 題的增益（v28 甚至 300 次中 293 次較好），public 卻都下降。成對比較只能消除取樣雜訊，無法消除「離線題目敘述和 test 不同」造成的偏差。
+3. 評估集太小時，要先量化雜訊，再相信差距；但更重要的是評估集要像 test，而且要先驗證它能排出已知的 public 結果（第 (10) 點：我的兩個評估集都排錯）。v23、v24、v26、v28 在 131 題上都有 +2～+4 題的增益（v28 甚至 300 次中 293 次較好），public 卻都下降。成對比較只能消除取樣雜訊，無法消除「離線題目敘述和 test 不同」造成的偏差。
 4. public 約 200 題，0.89 左右的分數標準誤約 ±0.02（√(0.9×0.1/200)），所以 0.880–0.895 之間的版本在統計上無法區分；只有 v26、v28 的 −0.030 是明確的下降。
+5. 多數決要有效，投票者的錯誤必須夠獨立。Condorcet 陪審團定理說，獨立且正確率超過一半的投票者越多，多數決越可能正確；Ladha（1992）證明投票者的錯誤正相關時，這個增益會被大幅削弱。我的結果正好符合：換成另一個訓練資料不同的模型（Seed-Coder）帶來最大的 +0.045；同一個模型的更多取樣（每模型 16–48 個，E64、E91）、同一個模型的其他 prompt（E75–E79 加入低共識題 −0.8～+0.2）、再加第三個模型幾乎都沒有幫助，因為它們和原本的候選會犯同樣的錯。剩下的錯誤也集中在兩個模型都不確定的低共識題（約三分之二）。
 
-**(10) Prompt 結構的文獻與實驗（E75–E85）**
+**(10) Prompt 結構的文獻與實驗（E75–E92）**
 
 我查了「先規劃再寫程式」的相關論文，並在 131 題上以成對比較（300 次抽樣，V21 的 18 個候選固定，題目、範例程式碼與取樣設定都相同）測試。每種方式都用相同的 3 個 few-shot 範例，只是在參考解前加上手寫的推理。「低共識題」指最大輸出群 ≤ 8/18 的題目（約佔 test 錯誤的三分之二，見 (5)）。
 
@@ -620,14 +623,42 @@ test 的敘述是改寫過、比較明確的版本，而 train／dev 保留原�
 
 單獨投票是兩組取樣（各 1 greedy + 8 samples）的平均；成對比較的標準誤（以題目計）約 1.2–2.0 題，所以只有「先寫呼叫範例」的 +4.07（約 2.2 個標準誤、300 次中 293 次較好）是明確的改善。這些結論都來自同一份 131 題的離線集，v26 的經驗提醒我 public 不一定跟著變好，所以 v27、v28 都只換 Coder-7B 的 prompt，Seed-Coder 的答案與 v21 完全相同。
 
-**v28 的結果與 test 風格的重測**：v28 的 public 為 0.8650（v21 0.8950）。為了找原因，我讓 Coder-7B 用 self-planning 與「先寫呼叫範例」在 test 風格的 131 題（E74，把 train／dev 的敘述改寫成 test 的風格，題目與評分不變）上各生成 2 組，與 v21 prompt 在同一批題目上成對比較（Seed-Coder 都用 v21 prompt）：
+**v28 的結果與 test 風格的重測**：v28 的 public 為 0.8650（v21 0.8950）。為了找原因，我在 test 風格的 131 題（E74，把 train／dev 的敘述改寫成 test 的風格，題目與評分不變）上，讓兩個模型用每一種 prompt 各生成 2–4 組（v21 prompt 各 8 組），再加上兩篇針對「題目敘述不清楚」的論文：SEK（Fan et al., 2025，先列出並解釋關鍵詞）與 Rephrase and Respond（Deng et al., 2023，先重述題目）。每條規則只換一個或兩個模型的 prompt，與 v21 成對比較 300 次：
 
-| Coder-7B 的 prompt | 原始敘述 131 題 | test 風格 131 題 | Public |
-|---|---|---|---|
-| Self-planning（v27） | +2.10（231／22） | −0.17（103／136） | 未提交 |
-| 先寫呼叫範例（v28） | +4.40（295／1） | +1.22（202／31） | −0.030 |
+| Seed-Coder／Coder-7B 的 prompt | 原始敘述 131 題 | test 風格 131 題 | Public |
+|---|---:|---:|---:|
+| v21／self-planning（v27） | +1.86 | −0.56 | 未提交 |
+| v21／先寫呼叫範例（v28） | **+4.16** | +0.82 | **−0.030** |
+| v21／先寫呼叫範例 + 邊界例 | +5.84 | +1.03 | — |
+| v21／對真實呼叫寫期望結果 | +3.28 | +2.10 | — |
+| v21／CGO | +2.49 | +1.09 | — |
+| v21／SEK | −0.46 | +0.42 | — |
+| v21／RaR | +1.30 | +0.56 | — |
+| CGO／v21 | −1.94 | +1.37 | — |
+| MoT／v21 | −0.85 | +2.01 | — |
+| RaR／v21 | −1.53 | +1.67 | — |
+| CGO／CGO | +0.12 | +2.95 | — |
+| RaR／RaR | +0.35 | +2.23 | — |
+| SEK／SEK | −2.42 | +1.25 | — |
 
-（原始敘述的兩個數字來自另一次 300 次成對抽樣，所以與上表的 +1.58、+4.07 略有不同。）兩個 prompt 在 test 風格的題目上增益都大幅縮小，self-planning 甚至變成負的，方向與 public 一致，但 test 風格的評估集仍高估了 v28。public 改變的答案只有約 10 題，−0.030 本身也有雜訊，比較合理的解讀是：這些 prompt 在 test 上的真實效果接近 0。結論是：只在原始敘述上量到的 prompt 增益不能相信；之後的實驗都以 test 風格的評估集為準，最終提交維持 25a／25b。
+（單位是 131 題中多答對的題數；成對標準誤約 0.6–2.0 題。原始敘述的數字來自另一次 300 次抽樣，所以與上表略有不同。完整結果見 `EXPERIMENTS.md` 的 E85–E89。）
+
+我從這張表得到三個結論。第一，兩個評估集常常方向相反：Seed-Coder 換任何推理 prompt，在原始敘述上都變差，在 test 風格上卻多半變好；v28 的 prompt 在原始敘述上 +4.16，在 test 風格上只剩 +0.82。第二，test 風格的評估集比原始敘述更接近 public，但對 v28 仍樂觀約 5 題（public 的 −0.030 約等於 131 題中少 4 題），而表中沒有任何規則的增益大過這個差距；最大的 CGO／CGO +2.95 也只有各 2 組取樣。第三，SEK 與 RaR 這兩個專門處理敘述不清楚的方法，增益都在 2 個標準誤以內。test 風格的敘述是 Seed-Coder 自己改寫的，可能偏好「先重述再寫」的 prompt，所以它本身也有偏差。因此我沒有再提交新的 prompt 版本，最終提交維持 25a／25b。
+
+**兩個離線評估集能預測 public 嗎（E90–E91）**：最後我直接檢查兩個評估集能不能排出「已知 public 分數」的版本。每個版本都在兩個評估集上重建，與 v21 成對比較 300 次：
+
+| 版本 | 原始敘述 131 題 | test 風格 131 題 | Public（換算成 131 題） |
+|---|---:|---:|---:|
+| v25b（Seed 每票 1.5） | +0.86 | −0.48 | 0.8950（0） |
+| v22（Seed T=0.7） | −0.19 | +0.43 | 0.8700（−3.3） |
+| v26（test 風格範例） | — | **+2.43** | 0.8650（−3.9） |
+| v28（7B 先寫呼叫範例） | **+4.09** | +0.87 | 0.8650（−3.9） |
+| v21，每模型 16 個取樣 | −0.01 | +0.91 | — |
+| v21，每模型 32 個取樣 | −0.31 | +1.73 | — |
+
+兩個評估集都把 public 最差的版本排在最前面（原始敘述是 v28，test 風格是 v26），也都沒有看出 v22 的下降；同一個改動（例如取樣數）在兩個評估集上的方向也不一致。也就是說，我手上沒有任何離線評估能預測 public 的 0.01–0.03 差距，所以最後停止以離線增益選版本，最終提交選 public 最好、改動最少的 25a／25b。
+
+**重新加權（E92）**：統計上，評估集與目標分布不同（covariate shift）時，可以用「這筆資料像目標分布的程度」p_test(x)/p_eval(x) 加權（Shimodaira, 2000）。我訓練一個 logistic regression（字詞 1–2-gram 與長度特徵）區分 600 題 test 敘述與 131 題離線敘述，用 cross-fitting 估計每個離線題目的權重，再重算上表。原始敘述與 test 有一定差異（分類器 AUC 0.81）；加權後 v22 從 −0.19 變成 −1.27（權重開根號）到 −3.05（完整權重），與 public 的 −3.3 一致，但 v28 仍是 +2.6～+3.0，所以仍無法解釋 v28 的下降，而且有效題數降到 39–81 題，標準誤變大。更意外的是 test 風格的改寫：分類器幾乎能完全分開（AUC 0.997）。改寫平均 31 字、1.9 句，常加上「The function should return …」；真正的 test 敘述平均 15.7 字、1.0 句，只在原句中加一個短的限定（例如 preserving first-occurrence order）。原始敘述（17.4 字）反而比我的改寫更像 test，這解釋了為什麼 test 風格評估集也排錯。
 
 **參考文獻**
 
@@ -654,6 +685,10 @@ test 的敘述是改寫過、比較明確的版本，而 train／dev 保留原�
 - Yeo, Hwang, Ma (2025). Chain of Grounded Objectives: Bridging Process and Goal-oriented Prompting for Code Generation. ECOOP 2025. arXiv:2501.13978.
 - Mu et al. (2024). ClarifyGPT: A Framework for Enhancing LLM-Based Code Generation via Requirements Clarification. FSE 2024. arXiv:2310.10996.
 - Pan & Zhang (2025). Modularization is Better: Effective Code Generation with Modular Prompting（MoT）. arXiv:2503.12483.
+- Fan, Chen, Liu (2025). Self-Explained Keywords Empower Large Language Models for Code Generation（SEK）. Findings of ACL 2025. arXiv:2410.15966.
+- Deng, Zhang, Chen, Gu (2023). Rephrase and Respond: Let Large Language Models Ask Better Questions for Themselves. arXiv:2311.04205.
+- Shimodaira (2000). Improving predictive inference under covariate shift by weighting the log-likelihood function. Journal of Statistical Planning and Inference 90(2):227–244.
+- Ladha (1992). The Condorcet Jury Theorem, Free Speech, and Correlated Votes. American Journal of Political Science 36(3).
 - Gao et al. (2023). What Makes Good In-context Demonstrations for Code Intelligence Tasks with LLMs? arXiv:2304.07575.
 - T. Wang et al. (2025). On the Effect of Sampling Diversity in Scaling LLM Inference. arXiv:2502.11027.
 - Zhu et al. (2025). Uncertainty-Guided Chain-of-Thought for Code Generation with LLMs. arXiv:2503.15341.
@@ -665,7 +700,7 @@ Answer:
 本作業使用 Claude（Anthropic 的 Claude Code）協助以下工作：
 
 - **程式撰寫協助（code assistance）**：所有 notebook（version 1–28 與 `report_experiments/` 的 7 個 notebook），以及 `outputs-*` 資料夾中的離線腳本（benchmark、微調與強化學習訓練、投票與重排序模擬、錯誤分析）。使用到生成式 AI 的程式都在程式碼註解中標註。
-- **檢索相關論文（retrieve related papers）與實驗設計**：以網路搜尋查找並整理相關論文（列在第 4 題的參考文獻），提出實驗方向並依論文實作，例如 GRPO、pass@k 與 unlikeliness 獎勵、Self-Debugging、MPSC、SRank、CISC、DeepConf、AdaDec、Adaptive-Consistency、各種 PEFT 方法，以及 structured CoT、self-planning、CGO、test-driven 與 MoT 等 prompt 結構。v27 的 self-planning 範例計畫與 v28 的呼叫範例（3 個 few-shot 範例的推理文字）也是在 Claude 協助下撰寫的，並在程式碼註解中標註。
+- **檢索相關論文（retrieve related papers）與實驗設計**：以網路搜尋查找並整理相關論文（列在第 4 題的參考文獻），提出實驗方向並依論文實作，例如 GRPO、pass@k 與 unlikeliness 獎勵、Self-Debugging、MPSC、SRank、CISC、DeepConf、AdaDec、Adaptive-Consistency、各種 PEFT 方法，以及 structured CoT、self-planning、CGO、test-driven、MoT、SEK 與 Rephrase and Respond 等 prompt 結構，以及共變量偏移重新加權（Shimodaira）與 Condorcet 陪審團定理（Ladha）等統計文獻。v27 的 self-planning 範例計畫與 v28 的呼叫範例（3 個 few-shot 範例的推理文字）也是在 Claude 協助下撰寫的，並在程式碼註解中標註。
 - **執行與整理**：在本機兩張 GPU 上排程與監看實驗、下載模型、把結果整理到 `EXPERIMENTS.md`。
 - **報告**：協助撰寫本報告。報告中的數字都取自實際執行的紀錄檔。
 

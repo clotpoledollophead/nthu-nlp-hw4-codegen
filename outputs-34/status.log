@@ -64,3 +64,7 @@
 2026-12-07T05:06:57+08:00 seed-coder-8b-rar-s0: seed-coder-8b-rar-s0: greedy 99/131 vote 101/131 coverage 111/131 pass@1 66.2% | dev vote 24/31 | 14.3 min
 2026-12-07T05:21:06+08:00 seed-coder-8b-rar-s1: seed-coder-8b-rar-s1: greedy 99/131 vote 102/131 coverage 112/131 pass@1 65.2% | dev vote 26/31 | 13.2 min
 2026-12-07T05:21:06+08:00 GPU 0 QUEUE END
+2026-12-07T09:11:40+08:00 seed-coder-8b-T07p95-rwA-s1: seed-coder-8b-T07p95-rwA-s1: greedy 107/131 vote 108/131 coverage 115/131 pass@1 78.1% | dev vote 27/31 | 8.0 min
+2026-12-07T09:11:40+08:00 GPU 1 QUEUE END
+2026-12-07T09:13:23+08:00 seed-coder-8b-T07p95-rwA-s0: seed-coder-8b-T07p95-rwA-s0: greedy 107/131 vote 106/131 coverage 115/131 pass@1 77.8% | dev vote 27/31 | 9.4 min
+2026-12-07T09:13:23+08:00 GPU 0 QUEUE END
