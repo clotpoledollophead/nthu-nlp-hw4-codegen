@@ -1706,3 +1706,18 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **結果**：Dev <greedy → 投票>；Test <失敗題數、投票改變題數>；Public LB <分數>；Private LB <分數>
 - **結論**：<是否採用、原因>
 ```
+
+## E105c：E104 提交組合的三個取樣 seed 檢查（12-13 16:10）
+
+- **設定**：131 題離線，取樣 seed 2026／11／12，兩個模型的 greedy 先、樣本後投票（[combo2_46.py](outputs-46/combo2_46.py) 的評分方式）。
+- **結果**（131 題投票，三個 seed 與平均）：
+
+| 組合 | 2026 | 11 | 12 | 平均 | 對應 CSV |
+|---|---|---|---|---|---|
+| A 原始 VerlTool + 原始 Yi（對照） | 89 | 90 | 93 | 90.7 | submission-vgbase-yibase.csv |
+| B 原始 VerlTool + E104 Yi ep1 | 94 | 94 | 93 | 93.7 | submission-vgbase-yicot1.csv |
+| **C E101 VerlTool ep1 + E104 Yi ep2** | 95 | 95 | 94 | **94.7** | submission-vgcot1-yicot2.csv |
+| D 原始 VerlTool + E104 Yi ep2 | 90 | 92 | 91 | 91.0 | （無） |
+| E104 Yi ep2 單獨 | 93 | 95 | 92 | 93.3 | （無） |
+
+- **結論**：E104 的增益在三個 seed 都成立（C 比 A 多 +4.0，每個 seed 都 ≥ +1），是 ≤2B 路線第一個通過 seed 檢查的訓練結果。建議提交 C；Public LB 待填。注意 V21（7B+8B）的 131 題約 108、LB 0.8950，≤2B 預期仍較低。
