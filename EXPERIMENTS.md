@@ -1736,3 +1736,11 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：VerlTool（E119a）與 Yi（E119b）各訓練 2 epochs；每個 epoch 用取樣 seed 11／12 評估；再用 [v21student46.py](outputs-46/v21student46.py) 把學生加進 V21（權重 1／0.5／0.25／只破平手），V21 用 s1／s2 的答案（不是學生學過的 s0）。
 - **採用門檻**：每個 seed 都比 V21 高，且平均 ≥ +3（V22–V28 的 1–3 題離線增益都沒有反映在 LB）。
 - **結果**：待填。
+
+## E120：V21 在 test 上的取樣 seed 變異（排程中，queue52，兩張 GPU，今晚到明早）
+
+- **動機**：V21 在 131 題離線有 7（Seed-Coder）× 6（Coder-7B）組 seed，期望值 102.8（標準差 1.6，範圍 98–107）；但 test 只跑過一組（seed 2026），public 0.8950 可能是偏高的一次。多跑幾組 test seed：(1) 知道 V21 自己在 LB 上的變異，作為判斷「增益是否真實」的門檻；(2) 每組都是一個可提交的 CSV；(3) 同一組 seed 的離線分數與 LB 可以一起看，檢查離線分數在 V21 內部能不能預測 LB。
+- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--test`（600 test 題 + 131 離線題，test 不計分）；few-shot 範例維持 SEED 2026，只換取樣 seed。每組 seed：Seed-Coder-8B（batch 2）+ Coder-7B，各 1 greedy + 8 樣本、T=1.0；[sub46.py](outputs-46/sub46.py) 以 V21 的順序投票（用 V21 原始答案驗證：CSV 與 submission-21.csv 逐位元組相同，離線 103/131）；[v21seed46.py](outputs-46/v21seed46.py) 算離線投票。
+- **Seed（諧音梗／特殊意義）**：GPU 0（queue50 結束後）520（我愛你）、666（溜）、168（一路發）、9487（就是白癡）、5566；GPU 1（queue51 結束後）1314（一生一世）、888（發發發）、9527（華安）、42（生命、宇宙及萬事萬物的終極答案）、1337（leet）。
+- **輸出**：`outputs-46/submission-v21-seed<N>.csv`；status.log 每組記錄離線投票與「與 V21 不同幾題」。
+- **結果**：待填。

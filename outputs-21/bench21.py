@@ -24,6 +24,7 @@ ap.add_argument("--temperature", type=float, default=1.0)
 ap.add_argument("--top-p", type=float, default=1.0)
 ap.add_argument("--no-system", action="store_true")
 ap.add_argument("--strip-think", action="store_true")
+ap.add_argument("--test", action="store_true", help="E120: also generate the 600 test tasks (not scored; for a submission CSV)")
 ap.add_argument("--sample-seed", type=int, default=None, help="torch seed for sampling (default: SEED); few-shot examples unchanged")
 # E40 hard prompt search: system prompt wording and few-shot examples (inference only).
 ap.add_argument("--vlm", action="store_true",
@@ -261,6 +262,8 @@ rows = [dict(r, split="dev") for r in g["dev_rows"]] + \
        [dict(r, split="train") for r in g["train_rows"] if r["task_id"] not in shot_ids]
 if args.rewrites:
     rows = [_apply(r) for r in rows]
+if args.test:  # E120: test tasks first, then the 131 offline tasks (scored as before)
+    rows = [dict(q, split="test") for q in g["questions"]] + rows
 if args.limit:
     rows = rows[: args.limit]
 
@@ -360,7 +363,7 @@ del model; gc.collect(); torch.cuda.empty_cache()
 
 score = {s: {"greedy": 0, "vote": 0, "coverage": 0, "pass_at_1": 0.0, "n": 0} for s in ("dev", "train", "all")}
 per_task = {}
-for r in rows:
+for r in [r for r in rows if r["split"] != "test"]:
     inputs = g["assert_inputs"](r)
     codes, outs = g["run_candidates"](dict(r, inputs=inputs or []), raw[r["task_id"]]) if inputs else \
         ([g["clean_code"](a, r) for a in raw[r["task_id"]]], [[]] * 9)
