@@ -88,3 +88,9 @@
 2026-12-13T15:24:30+08:00 START E116 cotrain2-vg (GPU 0)
 2026-12-13T15:51:30+08:00 DONE E112 strong-passk: EVAL epoch 2: dev: greedy 19/31 vote 21/31 cover 26/31 p@1 61.3% | train: greedy 60/100 vote 66/100 cover 82/100 p@1 55.3%
 2026-12-13T15:51:30+08:00 START E114 strong-seed3 (GPU 1)
+2026-12-13T16:26:17+08:00 DONE E116 cotrain2-vg: EVAL epoch 2: dev: greedy 24/31 vote 24/31 cover 24/31 p@1 76.0% | train: greedy 65/100 vote 67/100 cover 72/100 p@1 63.9%
+2026-12-13T16:26:17+08:00 START SUB gen-vg-cotrain2r1 (GPU 0)
+2026-12-13T16:43:58+08:00 DONE E114 strong-seed3: EVAL epoch 2: dev: greedy 23/31 vote 23/31 cover 25/31 p@1 73.1% | train: greedy 57/100 vote 58/100 cover 61/100 p@1 57.2%
+2026-12-13T16:43:58+08:00 START E115 yi-strong (GPU 1)
+2026-12-13T16:49:18+08:00 DONE SUB gen-vg-cotrain2r1: wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-45/test-vg-cotrain2r1.jsonl
+2026-12-13T16:49:18+08:00 START E117 cotrain2-yi (GPU 0)
