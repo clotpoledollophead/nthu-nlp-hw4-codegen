@@ -1,0 +1,25 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+label tokens yes=9707 no=2135
+Loading weights:   0%|          | 0/512 [00:00<?, ?it/s]Loading weights:  85%|████████▍ | 434/512 [00:00<00:00, 4305.82it/s]Loading weights: 100%|██████████| 512/512 [00:00<00:00, 3888.57it/s]
+judge /workspace/hf_cache/models/codet5p-770m: 737,639,424 parameters (name < 2B), full fine-tuning
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+fold 0 epoch 1: 3886 examples, loss 0.7701, 3.0 min
+fold 0 epoch 2: 3886 examples, loss 0.4952, 6.1 min
+fold 0: held-out 9284 candidates, AUC 0.704
+Loading weights:   0%|          | 0/512 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 419/512 [00:00<00:00, 4130.28it/s]Loading weights: 100%|██████████| 512/512 [00:00<00:00, 3763.15it/s]
+fold 1 epoch 1: 3979 examples, loss 0.7833, 3.1 min
+fold 1 epoch 2: 3979 examples, loss 0.4848, 6.3 min
+fold 1: held-out 8153 candidates, AUC 0.718
+Loading weights:   0%|          | 0/512 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 445/512 [00:00<00:00, 4439.68it/s]Loading weights: 100%|██████████| 512/512 [00:00<00:00, 3948.06it/s]
+fold 2 epoch 1: 3896 examples, loss 0.7697, 3.3 min
+fold 2 epoch 2: 3896 examples, loss 0.4976, 6.6 min
+fold 2: held-out 7846 candidates, AUC 0.688
+Loading weights:   0%|          | 0/512 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 448/512 [00:00<00:00, 4474.08it/s]Loading weights: 100%|██████████| 512/512 [00:00<00:00, 3980.33it/s]
+fold 3 epoch 1: 3989 examples, loss 0.7707, 3.1 min
+fold 3 epoch 2: 3989 examples, loss 0.4852, 6.3 min
+fold 3: held-out 8151 candidates, AUC 0.718
+Loading weights:   0%|          | 0/512 [00:00<?, ?it/s]Loading weights:  86%|████████▋ | 442/512 [00:00<00:00, 4399.99it/s]Loading weights: 100%|██████████| 512/512 [00:00<00:00, 3943.98it/s]
+fold 4 epoch 1: 3994 examples, loss 0.7419, 3.4 min
+fold 4 epoch 2: 3994 examples, loss 0.4403, 6.8 min
+fold 4: held-out 8675 candidates, AUC 0.749
+saved /home/S115065538/nthu-nlp-hw4-codegen/outputs-46/judge_scores_770m-noout.json

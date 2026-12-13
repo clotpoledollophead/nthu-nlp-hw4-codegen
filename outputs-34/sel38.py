@@ -2,18 +2,27 @@
 E91: samples per model (8 / 16 / 24 / 32) with the V21 prompt.
 Rebuilds each version's candidates on the test-style tasks (rw) or the original tasks (orig) and compares it with V21
 over 300 paired draws (a model whose candidates are unchanged reuses the same draw).
-Usage: sel38.py rw|orig"""
+rwD (E93): test-like rewrites from outputs-40/rewrites41.json; the four tasks whose rewrite copied a wrong qualifier or
+mentions the reference solution are left out (127 tasks).
+Usage: sel38.py rw|orig|rwD"""
 # Generative AI usage: written with help from Claude (Anthropic).
 import random, statistics, sys
 from collections import Counter
 sys.path.insert(0, "/home/S115065538/nthu-nlp-hw4-codegen/outputs-30")
 import sel30 as S
 
-RW = sys.argv[1] == "rw"
+MODE = sys.argv[1]; RW = MODE in ("rw", "rwD")
+BAD_RWD = {"MBPP/574", "MBPP/796", "MBPP/782", "MBPP/787"}
 have = lambda tag: (S.O21 / f"results-21_{tag}.json").exists()
 sets = lambda m, name: [f"{m}-{name}-s{k}" for k in range(8) if have(f"{m}-{name}-s{k}")]
 SEED, C7 = ("seed-coder-8b", "coder-7b")
-if RW:
+if MODE == "rwD":
+    P = {"seed v21": sets(SEED, "rwD"), "7b v21": sets(C7, "rwD"), "seed v26": sets(SEED, "rwDmix"),
+         "7b v26": sets(C7, "rwDmix"), "seed T0.7": sets(SEED, "T07p95-rwD"), "7b plan": sets(C7, "plan-rwD"),
+         "7b tdp": sets(C7, "tdp-rwD"), "7b tdpr": sets(C7, "tdpr-rwD"), "7b rar": sets(C7, "rar-rwD"),
+         "7b cgo": sets(C7, "cgo-rwD"), "seed rar": sets(SEED, "rar-rwD"), "seed cgo": sets(SEED, "cgo-rwD"),
+         "seed mot": sets(SEED, "mot-rwD")}
+elif RW:
     P = {"seed v21": sets(SEED, "rwA"), "7b v21": sets(C7, "rwA"), "seed v26": sets(SEED, "rwB"),
          "7b v26": sets(C7, "rwB"), "seed T0.7": sets(SEED, "T07p95-rwA"), "7b plan": sets(C7, "plan-rwA"),
          "7b tdp": sets(C7, "tdp-rwA")}
@@ -25,7 +34,10 @@ print({k: len(v) for k, v in P.items()})
 # version: (Seed-Coder candidates, Coder-7B candidates, samples per model, Seed-Coder vote weight, public LB)
 V = {"v21": ("seed v21", "7b v21", 8, 1.0, 0.8950), "v25b (Seed x1.5)": ("seed v21", "7b v21", 8, 1.5, 0.8950),
      "v22 (Seed T0.7)": ("seed T0.7", "7b v21", 8, 1.0, 0.8700), "v26 (test-style shots)": ("seed v26", "7b v26", 8, 1.0, 0.8650),
-     "v27 (7B plan)": ("seed v21", "7b plan", 8, 1.0, None), "v28 (7B TDP)": ("seed v21", "7b tdp", 8, 1.0, 0.8650)}
+     "v27 (7B plan)": ("seed v21", "7b plan", 8, 1.0, None), "v28 (7B TDP)": ("seed v21", "7b tdp", 8, 1.0, 0.8650),
+     "7B TDP real calls": ("seed v21", "7b tdpr", 8, 1.0, None), "7B RaR": ("seed v21", "7b rar", 8, 1.0, None),
+     "7B CGO": ("seed v21", "7b cgo", 8, 1.0, None), "Seed RaR": ("seed rar", "7b v21", 8, 1.0, None),
+     "Seed CGO": ("seed cgo", "7b v21", 8, 1.0, None), "Seed MoT": ("seed mot", "7b v21", 8, 1.0, None)}
 for n in (16, 24, 32):
     V[f"v21, {n} samples each"] = ("seed v21", "7b v21", n, 1.0, None)
 V = {k: v for k, v in V.items() if v[0] in P and v[1] in P}
@@ -33,7 +45,8 @@ pairs = {(v[0], v[1]) for v in V.values()}
 pools = {}
 for sk, ck in pairs:
     pools[(sk, ck)] = S.build_pools(P[sk], P[ck])
-tasks = [t for t in pools[("seed v21", "7b v21")] if all(t in p for p in pools.values())]
+tasks = [t for t in pools[("seed v21", "7b v21")] if all(t in p for p in pools.values())
+         and not (MODE == "rwD" and t in BAD_RWD)]
 corr = {t: set().union(*(S.correct_outputs(p[t]) for p in pools.values())) for t in tasks}
 
 
@@ -65,7 +78,7 @@ for _ in range(300):
     for k in V:
         res[k].append(tot[k])
 B = "v21"
-L = [f"{'test-style' if RW else 'original'} tasks, {len(tasks)} tasks, 300 paired draws; sets: "
+L = [f"{ {'rw': 'test-style', 'rwD': 'test-like (E93)'}.get(MODE, 'original')} tasks, {len(tasks)} tasks, 300 paired draws; sets: "
      + ", ".join(f"{k} {len(v)}" for k, v in P.items())]
 L.append(f"{'version':26s} {'mean':>7s} {'vs v21':>7s} {'se':>5s} {'+/-':>8s}  public (vs v21 x 131)")
 for k, (sk, ck, n, w, lb) in V.items():

@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+unlabeled pool 731 tasks; eval dev 31, train 100
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 19172.47it/s]
+nominal size 1.5B, counted 1,562,179,072 parameters
+/workspace/hf_cache/models/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step: 1,562,179,072 parameters, 18,464,768 trainable (LoRA r=16)
+EVAL seed12: dev: greedy 19/31 vote 21/31 cover 25/31 p@1 62.4% | train: greedy 60/100 vote 65/100 cover 79/100 p@1 54.1%

@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 19574.82it/s]
+nominal size 2.0B, counted 2,516,756,480 parameters
+minicpm5-2b: /workspace/hf_cache/models/MiniCPM5-2B 2,516,756,480 params, eos [1, 130073]
+minicpm5-2b: greedy 79/131 vote 82/131 coverage 97/131 pass@1 48.5% | dev vote 16/31 | 18.7 min

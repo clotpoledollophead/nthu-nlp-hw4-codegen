@@ -1,0 +1,17 @@
+test-like (E93) tasks, 127 tasks, 300 paired draws; sets: seed v21 8, 7b v21 8, seed v26 2, 7b v26 2, seed T0.7 2, 7b plan 2, 7b tdp 4, 7b tdpr 2, 7b rar 2, 7b cgo 2, seed rar 2, seed cgo 2, seed mot 2
+version                       mean  vs v21    se      +/-  public (vs v21 x 131)
+v21                         100.76   +0.00  0.00   0/0    0.8950 (+0.0)
+v25b (Seed x1.5)            101.18   +0.41  0.51 133/63   0.8950 (+0.0)
+v22 (Seed T0.7)             100.13   -0.63  0.79  84/155  0.8700 (-3.3)
+v26 (test-style shots)      102.14   +1.38  1.59 196/68   0.8650 (-3.9)
+v27 (7B plan)               104.06   +3.30  1.55 279/6    —
+v28 (7B TDP)                106.54   +5.78  1.70 300/0    0.8650 (-3.9)
+7B TDP real calls           106.37   +5.61  1.98 298/0    —
+7B RaR                      103.24   +2.48  1.64 255/23   —
+7B CGO                      104.60   +3.84  1.84 289/6    —
+Seed RaR                     99.12   -1.64  1.21  49/212  —
+Seed CGO                     99.42   -1.34  1.45  43/205  —
+Seed MoT                    101.83   +1.07  1.50 179/66   —
+v21, 16 samples each        101.65   +0.89  0.53 178/63   —
+v21, 24 samples each        101.95   +1.18  0.77 190/56   —
+v21, 32 samples each        102.26   +1.50  0.97 205/40   —

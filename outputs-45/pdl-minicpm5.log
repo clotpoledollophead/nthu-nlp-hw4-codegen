@@ -1,0 +1,14 @@
+openbmb/MiniCPM5-2B@42433e90da: 11 files, 4.70 GB -> /workspace/hf_cache/models/MiniCPM5-2B
+got generation_config.json (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got config.json (0.0 MB)
+got .gitattributes (0.0 MB)
+got chat_template.jinja (0.0 MB)
+got model.safetensors.index.json (0.0 MB)
+got tokenizer_config.json (0.1 MB)
+got README-cn.md (0.1 MB)
+got README.md (0.1 MB)
+got tokenizer.json (9.4 MB)
+  2.70/4.70 GB  46.06 MB/s  elapsed 1 min, ~1 min left
+got model-00000-of-00001.safetensors (4800.4 MB) sha256 ok
+DONE openbmb/MiniCPM5-2B in 1.8 min, 4.70 GB

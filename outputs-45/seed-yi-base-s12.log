@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+unlabeled pool 731 tasks; eval dev 31, train 100
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 21708.01it/s]
+nominal size 1.5B, counted 1,491,486,720 parameters
+01-ai/Yi-Coder-1.5B-Chat: 1,491,486,720 parameters, 14,991,360 trainable (LoRA r=16)
+EVAL seed12: dev: greedy 20/31 vote 21/31 cover 23/31 p@1 51.2% | train: greedy 54/100 vote 63/100 cover 76/100 p@1 46.8%

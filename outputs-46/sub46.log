@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+wrote 600 rows to /home/S115065538/nthu-nlp-hw4-codegen/outputs-46/submission-vgbase-yicot1.csv; tasks with no runnable candidate: 1/600; files: outputs-45/partner-vg.jsonl, outputs-45/test-yi-cotrain1.jsonl
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+wrote 600 rows to /home/S115065538/nthu-nlp-hw4-codegen/outputs-46/submission-vgcot1-yicot2.csv; tasks with no runnable candidate: 2/600; files: outputs-45/test-vg-cotrain1.jsonl, outputs-45/test-yi-cotrain2.jsonl
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+wrote 600 rows to /home/S115065538/nthu-nlp-hw4-codegen/outputs-46/submission-vgbase-yibase.csv; tasks with no runnable candidate: 1/600; files: outputs-45/partner-vg.jsonl, outputs-45/partner-yi.jsonl

@@ -1,0 +1,3 @@
+Salesforce/codet5p-770m@3f7cc6e80a: 1 files, 1.37 GB -> /workspace/hf_cache/models/codet5p-770m
+got pytorch_model.bin (1407.0 MB) sha256 ok
+DONE Salesforce/codet5p-770m in 0.4 min, 1.37 GB

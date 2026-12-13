@@ -1,0 +1,7 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+unlabeled pool 731 tasks; eval dev 31, train 100
+Loading weights:   0%|          | 0/219 [00:00<?, ?it/s]Loading weights: 100%|██████████| 219/219 [00:00<00:00, 19746.18it/s]
+nominal size 1.5B, counted 1,491,486,720 parameters
+01-ai/Yi-Coder-1.5B-Chat: 1,491,486,720 parameters, 14,991,360 trainable (LoRA r=16)
+loaded adapter /home/S115065538/nthu-nlp-hw4-codegen/outputs-45/ttrl-cotrain-yi/adapter-epoch1 (168 modules)
+EVAL seed11: dev: greedy 19/31 vote 20/31 cover 24/31 p@1 60.2% | train: greedy 62/100 vote 68/100 cover 81/100 p@1 57.8%

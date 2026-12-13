@@ -1,0 +1,11 @@
+E95 disagreement note, set orig: 131 tasks, 25 flagged, 300 paired draws; flagged tasks with a correct answer among the 18 note answers: 16, in the whole original pool: 17; note answers correct: 109/450
+rule              mean  vs v21    se      +/-
+v21             102.65   +0.00  0.00   0/0   
++orig 8+8       102.87   +0.22  0.25 119/77  
+    tasks: MBPP/572 -0.12, MBPP/753 -0.11, MBPP/735 +0.10, MBPP/801 +0.10
++note 8+8       102.69   +0.04  0.61  93/85  
+    tasks: MBPP/801 -0.33, MBPP/572 -0.20, MBPP/788 -0.17, MBPP/735 +0.10, MBPP/753 +0.28, MBPP/734 +0.31
++note 9+9       102.86   +0.21  0.64 118/72  
+    tasks: MBPP/801 -0.33, MBPP/572 -0.20, MBPP/788 -0.17, MBPP/735 +0.10, MBPP/780 +0.19, MBPP/753 +0.28, MBPP/734 +0.31
+note only       103.61   +0.96  1.17 204/22  
+    tasks: MBPP/801 -0.33, MBPP/572 -0.20, MBPP/788 -0.17, MBPP/738 -0.11, MBPP/735 +0.10, MBPP/753 +0.28, MBPP/734 +0.31, MBPP/580 +1.00

@@ -1,0 +1,42 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+unlabeled pool 731 tasks; eval dev 31, train 100
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 20752.06it/s]
+nominal size 1.5B, counted 1,562,179,072 parameters
+/workspace/hf_cache/models/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step: 1,562,179,072 parameters, 18,464,768 trainable (LoRA r=16)
+EVAL epoch 0: dev: greedy 19/31 vote 22/31 cover 24/31 p@1 61.7% | train: greedy 60/100 vote 63/100 cover 76/100 p@1 55.7%
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+step 0 ep 1 {'step': 0, 'epoch': 1, 'reward': 0.625, 'majority': [4, 8, 8, 0], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.00523, 'grad_norm': 0.4824, 'tokens': 737} 0.1 min
+step 5 ep 1 {'step': 5, 'epoch': 1, 'reward': 0.5312, 'majority': [5, 6, 6, 0], 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.05633, 'grad_norm': 0.4098, 'tokens': 1538} 0.9 min
+step 10 ep 1 {'step': 10, 'epoch': 1, 'reward': 0.4688, 'majority': [5, 2, 8, 0], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.084, 'grad_norm': 0.5778, 'tokens': 612} 1.7 min
+step 15 ep 1 {'step': 15, 'epoch': 1, 'reward': 0.4375, 'majority': [3, 2, 8, 1], 'groups_with_signal': 3, 'n_groups': 4, 'loss': 0.08311, 'grad_norm': 0.4339, 'tokens': 1508} 2.6 min
+step 20 ep 1 {'step': 20, 'epoch': 1, 'reward': 0.4688, 'majority': [7, 2, 5, 1], 'groups_with_signal': 4, 'n_groups': 4, 'loss': -0.05544, 'grad_norm': 0.3475, 'tokens': 1305} 3.3 min
+step 25 ep 1 {'step': 25, 'epoch': 1, 'reward': 0.5938, 'majority': [6, 3, 3, 7], 'groups_with_signal': 4, 'n_groups': 4, 'loss': -0.00057, 'grad_norm': 0.3841, 'tokens': 1975} 4.2 min
+step 30 ep 1 {'step': 30, 'epoch': 1, 'reward': 0.9375, 'majority': [8, 8, 8, 6], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.03441, 'grad_norm': 0.7584, 'tokens': 521} 4.8 min
+step 35 ep 1 {'step': 35, 'epoch': 1, 'reward': 0.7812, 'majority': [5, 7, 5, 8], 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.03676, 'grad_norm': 0.5977, 'tokens': 1006} 5.6 min
+step 40 ep 1 {'step': 40, 'epoch': 1, 'reward': 0.4375, 'majority': [3, 0, 3, 8], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.05586, 'grad_norm': 0.6205, 'tokens': 727} 6.5 min
+step 45 ep 1 {'step': 45, 'epoch': 1, 'reward': 0.7812, 'majority': [7, 3, 8, 7], 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.01342, 'grad_norm': 0.5239, 'tokens': 954} 7.1 min
+step 50 ep 1 {'step': 50, 'epoch': 1, 'reward': 0.4375, 'majority': [4, 8, 0, 2], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.0033, 'grad_norm': 0.598, 'tokens': 703} 7.8 min
+step 55 ep 1 {'step': 55, 'epoch': 1, 'reward': 0.6875, 'majority': [0, 6, 8, 8], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.06758, 'grad_norm': 0.6031, 'tokens': 797} 8.5 min
+step 60 ep 1 {'step': 60, 'epoch': 1, 'reward': 0.8125, 'majority': [8, 8, 7, 3], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.15855, 'grad_norm': 0.5783, 'tokens': 997} 9.3 min
+step 65 ep 1 {'step': 65, 'epoch': 1, 'reward': 0.5938, 'majority': [8, 0, 8, 3], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.07368, 'grad_norm': 0.4729, 'tokens': 764} 9.9 min
+step 70 ep 1 {'step': 70, 'epoch': 1, 'reward': 0.625, 'majority': [7, 1, 4, 8], 'groups_with_signal': 3, 'n_groups': 4, 'loss': 0.00428, 'grad_norm': 0.3397, 'tokens': 2677} 10.7 min
+step 75 ep 1 {'step': 75, 'epoch': 1, 'reward': 0.75, 'majority': [8, 7, 1, 8], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.01925, 'grad_norm': 0.4626, 'tokens': 1353} 11.7 min
+step 80 ep 1 {'step': 80, 'epoch': 1, 'reward': 0.8125, 'majority': [8, 8, 5, 5], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.00279, 'grad_norm': 0.5716, 'tokens': 1243} 12.4 min
+step 85 ep 1 {'step': 85, 'epoch': 1, 'reward': 0.9375, 'majority': [8, 6, 8, 8], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.04353, 'grad_norm': 1.2198, 'tokens': 479} 13.2 min
+step 90 ep 1 {'step': 90, 'epoch': 1, 'reward': 0.5312, 'majority': [0, 2, 7, 8], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.01742, 'grad_norm': 0.3578, 'tokens': 1888} 14.2 min
+step 95 ep 1 {'step': 95, 'epoch': 1, 'reward': 0.6562, 'majority': [8, 1, 4, 8], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.02328, 'grad_norm': 0.465, 'tokens': 1252} 14.7 min
+step 100 ep 1 {'step': 100, 'epoch': 1, 'reward': 0.9062, 'majority': [7, 8, 6, 8], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.01871, 'grad_norm': 0.4103, 'tokens': 1896} 15.4 min
+step 105 ep 1 {'step': 105, 'epoch': 1, 'reward': 0.9062, 'majority': [8, 5, 8, 8], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.0163, 'grad_norm': 0.8966, 'tokens': 396} 16.1 min
+step 110 ep 1 {'step': 110, 'epoch': 1, 'reward': 0.8438, 'majority': [8, 7, 4, 8], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.00517, 'grad_norm': 0.6218, 'tokens': 983} 16.8 min
+step 115 ep 1 {'step': 115, 'epoch': 1, 'reward': 0.7188, 'majority': [8, 7, 8, 0], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.04564, 'grad_norm': 1.5426, 'tokens': 261} 17.4 min
+step 120 ep 1 {'step': 120, 'epoch': 1, 'reward': 0.6875, 'majority': [8, 0, 6, 8], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.11037, 'grad_norm': 1.4211, 'tokens': 218} 18.2 min
+step 125 ep 1 {'step': 125, 'epoch': 1, 'reward': 0.8125, 'majority': [2, 8, 8, 8], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.02387, 'grad_norm': 0.9287, 'tokens': 412} 18.8 min
+step 130 ep 1 {'step': 130, 'epoch': 1, 'reward': 0.5938, 'majority': [0, 3, 8, 8], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.0084, 'grad_norm': 3.3768, 'tokens': 177} 19.5 min
+step 135 ep 1 {'step': 135, 'epoch': 1, 'reward': 0.625, 'majority': [2, 3, 7, 8], 'groups_with_signal': 3, 'n_groups': 4, 'loss': -0.0117, 'grad_norm': 0.3258, 'tokens': 2819} 20.3 min
+step 140 ep 1 {'step': 140, 'epoch': 1, 'reward': 0.875, 'majority': [8, 5, 8, 7], 'groups_with_signal': 2, 'n_groups': 4, 'loss': -0.03509, 'grad_norm': 0.3334, 'tokens': 1786} 21.3 min
+step 145 ep 1 {'step': 145, 'epoch': 1, 'reward': 0.75, 'majority': [5, 8, 7, 4], 'groups_with_signal': 3, 'n_groups': 4, 'loss': 0.00047, 'grad_norm': 0.5184, 'tokens': 1729} 21.8 min
+step 150 ep 1 {'step': 150, 'epoch': 1, 'reward': 0.75, 'majority': [8, 8, 0, 8], 'groups_with_signal': 0, 'n_groups': 4} 22.5 min
+step 155 ep 1 {'step': 155, 'epoch': 1, 'reward': 0.7188, 'majority': [8, 7, 0, 8], 'groups_with_signal': 1, 'n_groups': 4, 'loss': 0.00573, 'grad_norm': 0.5948, 'tokens': 558} 23.3 min
+step 160 ep 1 {'step': 160, 'epoch': 1, 'reward': 0.9062, 'majority': [8, 8, 8, 5], 'groups_with_signal': 1, 'n_groups': 4, 'loss': -0.03198, 'grad_norm': 0.5767, 'tokens': 779} 24.0 min
+step 165 ep 1 {'step': 165, 'epoch': 1, 'reward': 0.75, 'majority': [8, 8, 0, 8], 'groups_with_signal': 0, 'n_groups': 4} 24.5 min
+step 170 ep 1 {'step': 170, 'epoch': 1, 'reward': 0.9688, 'majority': [8, 8, 7, 8], 'groups_with_signal': 1, 'n_groups': 4, 'loss': 0.01011, 'grad_norm': 1.0604, 'tokens': 403} 25.5 min

@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 12682.01it/s]
+coder-7b orig: 25 tasks in 4.9 min
+coder-7b rwA: 12 tasks in 3.4 min
+coder-7b rwD: 25 tasks in 4.9 min

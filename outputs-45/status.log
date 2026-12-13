@@ -1,0 +1,7 @@
+2026-12-12T10:32:02+08:00 START E96 ttrl vgrpo (GPU 0)
+2026-12-12T10:32:02+08:00 START E96 ttrl yi (GPU 1)
+2026-12-12T11:47:51+08:00 START E97 minicpm5-2b (GPU 0, next to E96)
+2026-12-12T12:07:12+08:00 DONE E97 minicpm5-2b: minicpm5-2b: greedy 79/131 vote 82/131 coverage 97/131 pass@1 48.5% | dev vote 16/31 | 18.7 min
+2026-12-12T12:10:35+08:00 DONE E96 ttrl vgrpo: EVAL epoch 3: dev: greedy 21/31 vote 21/31 cover 22/31 p@1 67.0% | train: greedy 63/100 vote 62/100 cover 66/100 p@1 61.7%
+2026-12-12T12:15:55+08:00 DONE E96 ttrl yi: EVAL epoch 3: dev: greedy 18/31 vote 19/31 cover 22/31 p@1 62.0% | train: greedy 62/100 vote 61/100 cover 65/100 p@1 59.4%
+2026-12-12T12:15:55+08:00 E96 END

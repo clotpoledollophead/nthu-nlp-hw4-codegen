@@ -1,0 +1,10 @@
+Salesforce/codet5p-770m@3f7cc6e80a: 8 files, 0.00 GB -> /workspace/hf_cache/models/codet5p-770m
+got added_tokens.json (0.0 MB)
+got config.json (0.0 MB)
+got .gitattributes (0.0 MB)
+got tokenizer_config.json (0.0 MB)
+got README.md (0.0 MB)
+got special_tokens_map.json (0.0 MB)
+got merges.txt (0.3 MB)
+got vocab.json (0.7 MB)
+DONE Salesforce/codet5p-770m in 0.1 min, 0.00 GB

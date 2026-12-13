@@ -1,0 +1,158 @@
+{
+ "MBPP/580": {
+  "call": "extract_even((4, 5, (7, 6, (2, 4)), 6, 8))",
+  "results": [
+   "[4, [6, [2, 4]], 6, 8]",
+   "[4, None, [None, 6, [2, 4]], 6, 8]"
+  ],
+  "top": [
+   4,
+   2
+  ],
+  "groups": 4,
+  "crashed": 10
+ },
+ "MBPP/584": {
+  "call": "find_adverbs('Clearly, he has no excuse for such behavior.')",
+  "results": [
+   "[['Clearly'], [[0, 7]]]",
+   "[['Clearly'], [0]]"
+  ],
+  "top": [
+   7,
+   3
+  ],
+  "groups": 8,
+  "crashed": 1
+ },
+ "MBPP/590": {
+  "call": "polar_rect(3, 4)",
+  "results": [
+   "[4, 3]",
+   "[-1.960930863, -2.270407486]"
+  ],
+  "top": [
+   4,
+   1
+  ],
+  "groups": 3,
+  "crashed": 12
+ },
+ "MBPP/603": {
+  "call": "get_ludic(10)",
+  "results": [
+   "[2, 3, 5, 7]",
+   "[2, 3, 5, 7, 9]"
+  ],
+  "top": [
+   6,
+   1
+  ],
+  "groups": 9,
+  "crashed": 4
+ },
+ "MBPP/622": {
+  "call": "get_median([1, 12, 15, 26, 38], [2, 13, 17, 30, 45], 5)",
+  "results": [
+   "16",
+   "17"
+  ],
+  "top": [
+   5,
+   5
+  ],
+  "groups": 7,
+  "crashed": 1
+ },
+ "MBPP/630": {
+  "call": "get_coordinates((3, 4))",
+  "results": [
+   "[[2, 3], [3, 3], [4, 3], [2, 4], [4, 4], [2, 5], [3, 5], [4, 5]]",
+   "[[2, 3], [2, 4], [2, 5], [3, 3], [3, 5], [4, 3], [4, 4], [4, 5]]"
+  ],
+  "top": [
+   5,
+   4
+  ],
+  "groups": 10,
+  "crashed": 0
+ },
+ "MBPP/640": {
+  "call": "remove_parenthesis(['python (chrome)'])",
+  "results": [
+   "'python (chrome)'",
+   "['python (chrome)']"
+  ],
+  "top": [
+   1,
+   1
+  ],
+  "groups": 2,
+  "crashed": 16
+ },
+ "MBPP/721": {
+  "call": "maxAverageOfPath([[1, 2, 3], [6, 5, 4], [7, 3, 9]])",
+  "results": [
+   "5.2",
+   "6.5"
+  ],
+  "top": [
+   8,
+   5
+  ],
+  "groups": 4,
+  "crashed": 3
+ },
+ "MBPP/734": {
+  "call": "sum_Of_Subarray_Prod([1, 2])",
+  "results": [
+   "5",
+   "6"
+  ],
+  "top": [
+   7,
+   7
+  ],
+  "groups": 5,
+  "crashed": 0
+ },
+ "MBPP/735": {
+  "call": "toggle_middle_bits(9)",
+  "results": [
+   "15",
+   "12"
+  ],
+  "top": [
+   8,
+   2
+  ],
+  "groups": 9,
+  "crashed": 1
+ },
+ "MBPP/780": {
+  "call": "find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)])",
+  "results": [
+   "[[[2, 4], [6, 7]], [[2, 4], [5, 1]], [[2, 4], [6, 10]], [[6, 7], [5, 1]], [[6, 7], [6, 10]], [[5, 1], [6, 10]]]",
+   "[[2, 4], [6, 7], [5, 1], [6, 10], [8, 11], [7, 5], [8, 14], [11, 8], [12, 17], [11, 11], [13, 12], [14, 21], [13, 15], [17, 18], [19, 22]]"
+  ],
+  "top": [
+   3,
+   1
+  ],
+  "groups": 8,
+  "crashed": 8
+ },
+ "MBPP/797": {
+  "call": "sum_in_range(2, 5)",
+  "results": [
+   "8",
+   "9"
+  ],
+  "top": [
+   3,
+   3
+  ],
+  "groups": 13,
+  "crashed": 1
+ }
+}

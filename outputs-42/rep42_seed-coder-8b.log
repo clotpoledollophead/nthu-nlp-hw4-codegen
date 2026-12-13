@@ -1,0 +1,9 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 13236.26it/s]
+seed-coder-8b orig: 7 sets, 131 tasks, 580 distinct crashing codes (42 s to execute)
+seed-coder-8b orig: repaired 580 codes in 9.3 min
+seed-coder-8b rwA: 8 sets, 131 tasks, 606 distinct crashing codes (46 s to execute)
+seed-coder-8b rwA: repaired 606 codes in 8.9 min
+seed-coder-8b rwD: 8 sets, 131 tasks, 697 distinct crashing codes (47 s to execute)
+seed-coder-8b rwD: repaired 697 codes in 10.3 min

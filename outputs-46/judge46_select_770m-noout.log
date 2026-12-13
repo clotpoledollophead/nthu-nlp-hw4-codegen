@@ -1,0 +1,7 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+judge 770m-noout: 42109 candidates, 14250 correct, overall held-out AUC 0.711
+
+vgrpo        (cover 100/131): vote=85  soft=83  judge=69  add0.5=86  add1=86  add2=86  add4=85  low3=85  low5=82
+yi           (cover 102/131): vote=82  soft=80  judge=52  add0.5=81  add1=81  add2=81  add4=79  low3=77  low5=75
+vgrpo+yi     (cover 110/131): vote=89  soft=89  judge=53  add0.5=89  add1=89  add2=89  add4=87  low3=86  low5=85
+vgrpo-ttrl3  (cover 88/131): vote=83  soft=84  judge=86  add0.5=83  add1=83  add2=83  add4=83  low3=83  low5=83

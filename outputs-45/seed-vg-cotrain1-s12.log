@@ -1,0 +1,7 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+unlabeled pool 731 tasks; eval dev 31, train 100
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 16748.17it/s]
+nominal size 1.5B, counted 1,562,179,072 parameters
+/workspace/hf_cache/models/acecoder-fsdp_agent-qwen_qwen2.5-coder-1.5b-instruct-grpo-69k-sys12-mtrl-d1fo-280-step: 1,562,179,072 parameters, 18,464,768 trainable (LoRA r=16)
+loaded adapter /home/S115065538/nthu-nlp-hw4-codegen/outputs-45/ttrl-cotrain-vg/adapter-epoch1 (196 modules)
+EVAL seed12: dev: greedy 23/31 vote 23/31 cover 24/31 p@1 73.1% | train: greedy 63/100 vote 64/100 cover 71/100 p@1 61.1%

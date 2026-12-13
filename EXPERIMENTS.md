@@ -106,6 +106,23 @@
 | E90 | 2026-12-07 | 兩個離線評估集能否排出已知 public 分數的版本順序（V21、V25b、V22、V26、V28） | Seed-Coder-8B + Coder-7B | 原始敘述：V28 +4.09 最高（public 最差）；test 風格：V26 +2.43 最高（public 最差）、V22 +0.43（public −3.3 題） | — | 兩者都無法預測 public |
 | E91 | 2026-12-07 | 每模型取樣數 8／16／24／32（V21 prompt） | Seed-Coder-8B + Coder-7B | 原始敘述 −0.01／−0.22／−0.31；test 風格 +0.91／+1.45／+1.73 | — | 方向不一致，不採用 |
 | E92 | 2026-12-07 | 共變量偏移重新加權（Shimodaira 2000）：用分類器估計每個離線題目像 test 的程度，加權後重算 E90 | 兩個離線評估集 | 原始敘述：分類器 AUC 0.81；加權後 V22 −0.19 → −1.27／−3.05（public −3.3），但 V28 仍 +2.98／+2.58（public −3.9）。test 風格：AUC 0.997（改寫平均 31 字、1.9 句，test 15.7 字、1.0 句），有效題數掉到 4–23 | — | 部分改善，仍無法預測 V28；test 風格的改寫一點也不像 test |
+| E93 | 2026-12-07 | 更像 test 的評估集（rwD：一句話、最多加一個短限定）與再次校準 | Seed-Coder-8B 改寫；Seed-Coder-8B + Coder-7B | 134 題改了 56 題，平均 18.8 字；4 題改寫錯（去掉後 127 題）。V28 +5.78（300／0，public −3.9）、V26 +1.38、V22 −0.63、V25b +0.41 | — | 第三個評估集也無法預測 public |
+| E94 | 2026-12-08 | 每個執行失敗的候選都請原模型修正一次（V24 只在全部失敗時修正） | Seed-Coder-8B + Coder-7B | 相對 V21：原始敘述 −0.47、test 風格 −0.36、rwD −0.88；主要是 MBPP/758（輸出無法記錄，被誤判為失敗） | — | 不採用 |
+| E95 | 2026-12-08 | 低共識題目把兩個最大群組的分歧（同一個呼叫的兩個結果）告訴模型，再重寫 | Seed-Coder-8B + Coder-7B | 加 8+8 個重寫答案：原始 +0.04、test 風格 +1.45、rwD +0.51；對照（多取 8+8 個原 prompt 樣本）+0.22／+0.52／+0.65 | — | 不比多取樣好，不採用 |
+| E96 | 2026-12-12 | **策略改為 ≤2B 並訓練**：Test-time RL（TTRL），600 test + 131 離線題，多數決輸出為獎勵，無標籤 | VerlTool-GRPO-1.5B、Yi-Coder-1.5B（LoRA） | 投票 VerlTool 85 → 86 → 83、Yi 82 → 80 /131；pass@1 +6～+10 pt，覆蓋 100 → 88、102 → 87 | — | 不採用（正確少數答案被壓掉） |
+| E97 | 2026-12-12 | MiniCPM5-2B 凍結 benchmark（名稱 2B） | MiniCPM5-2B | 投票 82/131、dev 16/31 | — | 不採用 |
+| E98 | 2026-12-12 | Encoder–decoder 判斷器（CodeT5+ 770M，5-fold）重新加權 ≤2B 投票 | VerlTool／Yi + CodeT5+ 770M | AUC 0.724；單一模型 add λ=2：85 → 88、82 → 86；VerlTool + Yi 89 → 89；只看判斷器 59–74 | — | 不採用（兩模型合併時無增益） |
+| E99 | 2026-12-12 | TTRL 加少數答案保護：強多數門檻（≥5/8）、少數答案部分獎勵 0.5、兩者合併 | VerlTool-GRPO-1.5B（LoRA） | 單獨 82–86；覆蓋 85–93；strong ep2 + Yi **92**（起點 89） | — | strong 可作候選 |
+| E100 | 2026-12-12 | 判斷器消融：CodeT5+ 220M；770M 不給執行結果 | CodeT5+ 220M／770M | AUC 220M 0.753、770M 0.724、無執行結果 0.711；兩模型合併時都沒有增益 | — | 不採用 |
+| E101 | 2026-12-12 | Co-training TTRL：VerlTool 訓練，Yi 的固定答案也投票（偽標籤） | VerlTool-GRPO-1.5B（LoRA）+ Yi-Coder-1.5B（推論） | ep1 單獨 **88**、覆蓋 96、+ Yi 91；dev pass@1 73.8%（ep2） | — | 候選 |
+| E102 | 2026-12-12 | TTRL 用 rank-1 LoRA、lr 2e-4（LoRA Without Regret） | VerlTool-GRPO-1.5B | 單獨 82、覆蓋 82–84；+ Yi 85–87 | — | 不採用（多樣性下降最快） |
+| E103 | 2026-12-12 | TTRL 依多數比例加權 advantage（RESTRAIN 式） | VerlTool-GRPO-1.5B | 單獨 86／85、覆蓋 90／91；+ Yi 89／87 | — | 不採用（與 E96 相近） |
+| E104 | 2026-12-12 | Co-training TTRL：Yi 訓練，VerlTool 的固定答案也投票 | Yi-Coder-1.5B（LoRA）+ VerlTool（推論） | **單獨 82 → 87 → 93**、覆蓋 102 → 98；+ VerlTool 94／95（單一種子） | — | **目前最好，種子檢查中** |
+| E105 | 2026-12-12 | 領先候選用兩個新取樣種子重新評估 | VerlTool、Yi | 兩模型 3 種子平均：未訓練 90.7、E99 91.0、E101 90.3 | — | E99／E101 的增益是雜訊 |
+| E106 | 2026-12-12 | TTRL：strong + co-training（17 票中 ≥ 9） | VerlTool + Yi（推論） | 單獨 87／87、+ Yi 90 | — | 不採用 |
+| E107 | 2026-12-12 | TTRL：strong + entropy 獎勵 0.01（Cui et al. 2025） | VerlTool-GRPO-1.5B | 85 → 81、覆蓋 92 → 85；entropy 0.144 → 0.042 | — | 不採用（係數太小） |
+| E108 | 2026-12-12 | TTRL：strong + KL β=0.04（GRPO） | VerlTool-GRPO-1.5B | ep1 86、覆蓋 100；ep2 83 | — | 不採用（方向可行） |
+| E109–E117 | 2026-12-13 | 隔夜佇列（未啟動，13:02 才開始）：forward KL／JS、低 lr、unlikeliness、pass@k、Self-Harmony、訓練種子、Yi strong、E104 種子檢查與第二輪 co-training | VerlTool、Yi | 執行中 | — | 執行中 |
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = Version 21 的程式碼（public LB 0.8950，2026-12-03 換上；換之前的版本存於 `outputs-v21/official-before-v21.ipynb`）。報告 cell 仍待更新，草稿在 `outputs-v21/report_draft.md`。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。2026-12-05 修正 notebook 開頭說明：Seed-Coder 答案在前的離線投票為 108/131（原寫 105 是 Coder-7B 在前的順序）。
 
@@ -1407,6 +1424,271 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **分析**：原始敘述與 test 有一定差異（AUC 0.81；像 test 的字詞如 using、given array、to return、maximum）。加權後 V22 的下降與 public 一致，但 V28 仍是正的，標準誤也變大（λ=1 時 2–4 題）。E74 的 test 風格改寫則幾乎完全能與 test 區分：改寫平均 31.0 字、1.86 句，常加「The function should return …」「…, returning …」；test 敘述平均 15.7 字、1.01 句，只在原句中加一個短的限定（例如 preserving first-occurrence order）。原始敘述（17.4 字、1.11 句）反而比改寫更像 test。
 - **結論**：重新加權只部分修正了排序，仍無法解釋 V28 的下降，不採用。E74 的改寫風格不像 test，這解釋了為什麼 test 風格評估集也排錯（E90）。若要再做評估集，應該要求改寫成「一句話、只加一個短的限定」。
+
+## E93：更像 test 的評估集（rwD）與再次校準
+
+- **檔案**：outputs-40/rewrite41.py → rewrites41.json、rewrites41_mixed.json（再加 V26 的三個 few-shot 敘述）；queue7.sh、jobs41-gpu*.txt；outputs-21 的標籤 *-rwD-s*、*-rwDmix-s*、*-T07p95-rwD-s*、*-{plan,tdp,tdpr,rar,cgo,mot}-rwD-s*（2026-12-07 10:31–14:55）；outputs-34/sel38.py rwD → sel38_rwD.log。
+- **設定**：Seed-Coder-8B（只推論）看原始敘述、參考答案與 assert（只用 train／dev），照 E92 的建議只在原句中加最多一個短限定，風格參考 30 個 test 敘述。第一版（rewrite40，標籤 rwC）把範例中的 ", preserving first-occurrence order" 複製到 32 題，已停掉。第二版改了 134 題中的 56 題，平均 18.8 字（原始 17.4、test 15.7）。仍有 4 題改壞（MBPP/574、796、782 加了「回傳小數字串」或提到 reference solution），分析時去掉，剩 127 題。兩個模型各 8 組（V21 prompt），另跑 V22、V26、V27、V28 與其他 prompt 各 2–4 組。
+- **結果**（相對 V21，300 次成對抽樣，括號為 public 換算成 131 題）：
+
+| 版本 | 原始敘述 | test 風格（E74） | rwD（E93） | public |
+|---|---:|---:|---:|---:|
+| V25b（Seed ×1.5） | +0.86 | −0.48 | +0.41 | 0 |
+| V22（Seed T=0.7） | −0.19 | +0.43 | −0.63 | −3.3 |
+| V26（test 風格範例） | — | +2.43 | +1.38 | −3.9 |
+| V27（7B plan） | +1.66 | −0.32 | +3.30 | 未提交 |
+| V28（7B TDP） | +4.09 | +0.87 | **+5.78**（300／0） | −3.9 |
+| 7B TDP + 真實呼叫 | | | +5.61 | — |
+| 7B CGO／RaR | | | +3.84／+2.48 | — |
+| Seed CGO／RaR／MoT | | | −1.34／−1.64／+1.07 | — |
+| 每模型 16／24／32 樣本 | −0.01／−0.22／−0.31 | +0.91／+1.45／+1.73 | +0.89／+1.18／+1.50 | — |
+
+- **結論**：rwD 只排對 V22（負的），仍把 public 最差的 V28 排在最高，而且在 300 次抽樣中全部勝過 V21。三個離線評估集（原始、test 風格、rwD）都高估 7B 的推理 prompt。我們推測差異不在敘述的寫法，而在題目本身：131 題離線題目來自 MBPP 的 train／dev，與 test 的題目分布或難度不同，模型可能也看過這些題目。結果仍是停止以離線增益選版本，維持 25a／25b。
+
+## E94：修正每一個執行失敗的候選
+
+- **檔案**：outputs-42/nbfuncs.py（從 V28 notebook 載入 prompt、sandbox 與修正函式）、rep42.py、run42.sh → repairs42_{model}_{set}.json（2026-12-07 14:18–15:18）；ana42.py → ana42_{orig,rwA,rwD}.log。
+- **設定**：每個評估集中，每個模型每個在題目輸入上執行失敗的不同程式碼，都用 notebook 的修正 prompt（V21 prompt + 失敗的程式 + 真實呼叫 + 第一個錯誤訊息）請同一個模型 greedy 修正一次。成對比較時，抽到的失敗候選在原位置換成修正後的版本。
+- **結果**：候選池中失敗的候選 1322／1498／1710 個（原始／test 風格／rwD），修正後能執行 922／951／1239 個，修正後正確 569／618／766 個。
+
+| 規則（相對 V21） | 原始敘述 | test 風格 | rwD |
+|---|---:|---:|---:|
+| 全部失敗才修正（接近 V24／25a） | −0.45 | +0.10 | −0.48 |
+| 修正所有失敗的候選 | −0.47（44／141） | −0.36 | −0.88（27／206） |
+| 只在低共識題目修正 | −0.50 | −0.36 | −0.88 |
+
+- **分析**：主要的損失來自 MBPP/758：答案回傳以 tuple 為 key 的 dict，sandbox 無法記錄輸出而判為失敗，但其實是對的；修正後的程式改了行為而變錯。其他題目上修正有增有減（MBPP/722 +0.14–+0.62、MBPP/580 −0.47–−0.54）。
+- **結論**：不採用。失敗的候選本來就不投票，修正它們幾乎只是多取樣；V25a 與 V21 public 相同也與此一致。
+
+## E95：把分歧告訴模型再重寫（disagreement-guided regeneration）
+
+- **檔案**：outputs-44/gen44.py（--prep → feedback44_{set}.json；生成 → raw-44_{model}-{set}.jsonl）、run44.sh（2026-12-08 09:18–09:31）；ana44.py → ana44_{orig,rwA,rwD}.log。
+- **設定**：每個模型第一組（greedy + 8 個樣本，共 18 個候選）中最大群組 ≤ 8 個、且至少有兩個群組的題目（原始 25 題、test 風格 12 題、rwD 24 題）。找出兩個最大群組第一個結果不同的呼叫，在 V21 prompt 的題目後加上：「之前的兩個答案在 `呼叫` 上不同：一個回傳 A，另一個回傳 B，最多只有一個是對的。請仔細讀敘述，判斷它要求哪個結果，再寫函式」（A／B 順序隨機，不說哪個群組較大；只用模型自己答案的輸出，不給期望值）。每個模型寫 1 greedy + 8 個 T=1.0 樣本。成對比較時，這些答案加在 V21 候選之後（V21 的候選贏平手）；對照組改加 8+8 個原 prompt 的樣本。
+- **結果**（相對 V21）：
+
+| 規則 | 原始敘述 | test 風格 | rwD |
+|---|---:|---:|---:|
+| 對照：多取 8+8 個原 prompt 樣本 | +0.22 | +0.52 | +0.65 |
+| 加 8+8 個重寫答案 | +0.04 | +1.45 | +0.51 |
+| 加 9+9 個（含 greedy） | +0.21 | +0.74 | +0.35 |
+| 只用 18 個重寫答案 | +0.96 | +0.63 | −0.86 |
+
+- **分析**：重寫答案的正確率 24%／18%／28%（這些都是難題），標記的題目中有正確重寫答案的題數與原候選池相近（16 vs 17、9 vs 8、17 vs 18），所以分歧提示沒有帶來新的正確答案。增益集中在少數題目，方向在三個評估集間不一致（例如 MBPP/580 在原始敘述 +1.00、在 test 風格 −0.46；MBPP/622 在 test 風格 +0.35、在 rwD −0.92）。
+- **結論**：不比單純多取樣好，不採用。模型通常無法從敘述判斷哪個結果是對的，這與 E46 一致（錯的題目多半是期望值無法從敘述推得）。
+
+## E96：Test-time RL（TTRL，以多數決輸出為獎勵）
+
+- **策略改變（2026-12-12，使用者決定）**：之後只用名稱 ≤ 2B 的模型，而且要訓練。在本機訓練，合併後的權重上傳成 Kaggle dataset，notebook 只做推論。
+- **依據**：[TTRL（Zuo et al. 2025，arXiv 2504.16084）](https://arxiv.org/abs/2504.16084)。E30–E63 只用 80 題訓練題，約 33 種設定都沒有讓投票變好，瓶頸是資料量；TTRL 不需要標準答案，可以用 600 題 test 的題目與輸入（約 7 倍題數）。
+- **檔案**：outputs-45/ttrl45.py（由 grpo28.py 修改）、run_ttrl45.sh；log outputs-45/ttrl-{vgrpo,yi}.log、status.log；adapter outputs-45/ttrl-{vgrpo,yi}/adapter-epoch{1,2,3}
+- **設定**：
+  - 未標記題庫 731 題：600 題 test（題目給的輸入）+ 131 題離線題（dev 31 + 非範例 train 100，輸入取自 assert）。131 題的 assert **只用來評分 checkpoint，不當獎勵**，所以這 131 題與 test 一樣是「訓練過但沒有答案」的題目。
+  - 每題取 8 個樣本（T=1.0），在沙箱執行；最大的相同輸出群組是偽標籤。獎勵 = 輸出與多數相同為 1，否則 0（執行失敗為 0）；多數 < 2 票的題目不更新。
+  - GRPO（組內標準化）、每批一次 on-policy 更新、token 平均 loss、無 KL；自寫 LoRA r16、α32、所有 attention 與 MLP 投影層；AdamW lr 2e-5；每步 4 題；3 epochs（每 epoch 183 步）；V3 prompt 與 3 個範例；最長 384 tokens。
+  - 評估：131 題，每題 1 greedy + 8 樣本投票，每個 epoch 一次。
+- **規則**：VerlTool AceCoder-GRPO-1.5B 與 Yi-Coder-1.5B-Chat 都是名稱 1.5B（含 LoRA 1.56B／1.49B），有梯度，< 2B；只用作業提供的資料，沒有外部資料、沒有標準答案。test 的輸入是作業給的，屬於無標籤的轉導式訓練（使用者已同意）。
+- **執行**：本機，tmux `hw4-e96`，2026-12-12 10:32–12:16（VerlTool 98 分、Yi 104 分）；GPU 0 VerlTool-GRPO、GPU 1 Yi-Coder。
+- **結果（131 題，1 greedy + 8 樣本；投票 = dev + train）**：
+
+| 模型 | Epoch | 投票 /131 | 覆蓋 /131 | Dev 投票 | Dev pass@1 | Train pass@1 |
+|---|---:|---:|---:|---:|---:|---:|
+| VerlTool-GRPO | 0 | **85** | **100** | 22 | 61.7% | 55.7% |
+| VerlTool-GRPO | 1 | 84 | 93 | 21 | 65.6% | 60.3% |
+| VerlTool-GRPO | 2 | **86** | 91 | 22 | **67.4%** | **61.9%** |
+| VerlTool-GRPO | 3 | 83 | 88 | 21 | 67.0% | 61.7% |
+| Yi-Coder | 0 | **82** | **102** | **22** | 52.0% | 49.4% |
+| Yi-Coder | 1 | 80 | 96 | 20 | 59.1% | 55.6% |
+| Yi-Coder | 2 | 82 | 94 | 19 | 62.4% | 58.6% |
+| Yi-Coder | 3 | 80 | 87 | 19 | 62.0% | **59.4%** |
+
+- epoch 0 的 VerlTool 投票 85 比 E35 的 92 低，是取樣雜訊（E50：同一模型換一組樣本差 9 題）；比較都以同一次執行的 epoch 0 為準。
+- **分析**：與 E30、E56 相同的現象，而且更明顯：每個答案的正確率上升（pass@1 +6～+10 個百分點），但覆蓋一路下降（100 → 88、102 → 87），投票持平（±3 題，雜訊內）。多數決獎勵把少數的正確答案也壓掉了，符合文獻說的「正確答案滅絕」（[Correct-Answer Extinction Window，arXiv 2605.19444](https://arxiv.org/abs/2605.19444)）：起始正確率 30–70% 的題目最容易發生，而這正是我們低共識的題目。
+- **結論**：不採用。若再試 TTRL，要加上保護少數答案的機制（只在強多數時更新、翻轉率加權、少數樣本保留，TTRL-Guard）。
+
+## E97：MiniCPM5-2B（凍結 benchmark）
+
+- **依據**：線上搜尋 2026 年的 ≤2B 模型。[openbmb/MiniCPM5-2B](https://huggingface.co/openbmb/MiniCPM5-2B)（Llama 架構，名稱 2B、實際 2.52B，依使用者的規則以名稱判斷，可訓練）；社群量測 bf16 HumanEval 86.6%、MBPP 50.6%（3-shot）。
+- **檔案**：outputs-45/run_minicpm5.sh（bench21.py `--think-off`）；log outputs-45/minicpm5-2b.log；答案 outputs-21/raw-21_minicpm5-2b.jsonl。用 tools/pdl.py 下載（4.7 GB，1.8 分鐘，SHA-256 驗證）。
+- **設定**：與 E29 相同的 131 題、V3 prompt 與 3 個範例、1 greedy + 8 樣本（T=1.0），關閉 thinking。
+- **執行**：本機 GPU 0（與 E96 同時），2026-12-12 11:48–12:07（18.7 分）。
+- **結果（131 題）**：greedy 79、投票 **82**、覆蓋 97、pass@1 48.5%、dev 投票 16/31。
+- **結論**：與 VerlTool-GRPO（同日 85、E35 92）和 Yi（82）相當或較差，dev 明顯較低。HumanEval 高分沒有反映在 MBPP 風格的題目上。不採用（thinking 版未測，E49 顯示 thinking 慢約 8 倍）。
+
+## E98：Encoder–decoder 判斷器（CodeT5+ 770M）重新加權投票
+
+- **依據**：使用者要求試 encoder–decoder 當判斷器。文獻（[Beyond Majority Vote，arXiv 2611.36766](https://arxiv.org/pdf/2611.36766)）指出：模型其實取樣得到正確答案、卻輸給常見錯誤時，學習式判斷器可以補救；E44（大模型互審）與 E69（信心）在這裡沒有成功。
+- **檔案**：outputs-46/judge46.py（build／cv／select）、run_judge46.sh；資料 outputs-46/judge_data.jsonl；log judge46_cv.log、judge46_select.log；分數 judge_scores_770m.json
+- **設定**：
+  - 判斷器：[Salesforce/codet5p-770m](https://huggingface.co/Salesforce/codet5p-770m)（encoder–decoder，737,639,424 參數，名稱 770M）。原始權重只有 pytorch_model.bin，以 `torch.load(weights_only=True)` 轉成 safetensors；tokenizer_config 在 transformers 5 會報錯，改用 vocab.json + merges.txt 直接建 RoBERTa byte-level BPE（驗證 32,100 個 token、pad 0／bos 1／eos 2、程式碼 round-trip 一致）。
+  - 輸入：題目敘述 + 候選程式 + 候選在題目輸入上的結果（`f(args) -> 輸出` 或 error）；seq2seq 目標 "yes"（通過全部 assert）／"no"；分數 = 第一個 decoder 步驟的 P(yes)。
+  - 資料：E29–E72、E96 的 ≤2B 候選（不含 DeepCoder），每題去重後執行與標註：131 題共 42,109 個不重複候選，14,250 個正確；9 題沒有任何正確候選。
+  - 訓練：依題目 5-fold 交叉驗證，打分的判斷器沒看過該題。每題最多 20 正 + 20 負；全參數微調，AdamW lr 5e-5、batch 8、2 epochs、gradient checkpointing、bf16 autocast。
+  - 選擇規則（固定候選池：VerlTool、Yi、兩者合併的 E96 epoch 0，以及 VerlTool TTRL epoch 3）：一般投票、軟投票（每票 × 判斷分數）、只看判斷器、投票 + λ × 群組平均分數（λ 0.5–4）、只在最大群 < 3／5 票時由判斷器決定。
+- **規則**：生成模型 1–2 個 ≤2B + 判斷器 770M，總數 ≤ 3；判斷器有梯度，名稱 < 2B；只用作業資料。
+- **執行**：本機 GPU 0，tmux `hw4-e98`，2026-12-12 13:03–13:55（每 fold 約 10 分）。前三次啟動失敗：tokenizer 設定（兩次）、batch 16 記憶體不足。
+- **結果**：
+  - 判斷器在沒看過的題目上的 AUC：各 fold 0.741／0.770／0.768／0.667／0.734，整體 **0.724**（select 的 log 原本印出 0.276，是公式寫成 1 − AUC 的錯誤，已修正並重算）。
+  - 選擇規則（131 題答對數；add λ = 投票 + λ × 群組平均分數）：
+
+| 候選池（覆蓋） | 一般投票 | 軟投票 | 只看判斷器 | add 0.5 | add 1 | add 2 | add 4 | 低共識 <3 | 低共識 <5 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| VerlTool（100） | 85 | 83 | 74 | 87 | 87 | **88** | 86 | 85 | 81 |
+| Yi（102） | 82 | 78 | 68 | 85 | 85 | **86** | 84 | 80 | 80 |
+| VerlTool + Yi（110） | **89** | 76 | 59 | **89** | **89** | **89** | 88 | 86 | 85 |
+| VerlTool TTRL epoch 3（88） | 83 | 86 | **87** | 83 | 83 | 83 | 84 | 83 | 83 |
+
+- **分析**：
+  - 判斷器有學到東西（AUC 0.72），但不足以取代投票：只看判斷器比投票差 11–30 題。
+  - 判斷器只當決勝（add λ ≤ 2：只在票數相同或差 1–2 票時改變結果）時，單一模型 +3～+4 題（85 → 88、82 → 86）。但 λ 是在同樣 131 題上挑的，屬於樂觀估計；單一池的投票雜訊約 ±3 題（E50），所以只能說「可能有小幅幫助」。
+  - 兩個模型合併時（89，已是 ≤2B 最好的投票），判斷器沒有幫助：兩模型的票數差距較大，決勝的機會少。
+  - TTRL epoch 3 的池子相反：只看判斷器 87 > 投票 83。TTRL 讓答案變相似、票數不再能分辨對錯時，判斷器比較有用；但覆蓋已降到 88，上限較低。
+- **結論**：單一模型時可以小幅幫助，兩模型合併時無效。「VerlTool + Yi 投票」（89/131）仍是最好的 ≤2B 系統；判斷器佔用第三個模型名額卻沒有增益，暫不採用。等 E100 的消融結果再決定。
+
+## E99：TTRL 加上少數答案保護
+
+- **依據**：E96 覆蓋一路下降；[TTRL-Guard（arXiv 2605.19444）](https://arxiv.org/abs/2605.19444) 的兩個想法的簡化版：只在可靠的多數時更新、保留少數答案的梯度訊號。
+- **檔案**：outputs-45/ttrl45.py（新增 `--minority-reward`）；outputs-46/queue46.sh；log outputs-45/ttrl-{strong,minority,strong-minority}.log
+- **設定**：與 E96 相同（VerlTool-GRPO-1.5B、731 題、LoRA r16、lr 2e-5），但只訓練 2 epochs。三個變體：
+  - strong：`--min-agree 5`（8 個樣本中多數 ≥ 5 才更新）
+  - minority：`--minority-reward 0.5`（能執行但與多數不同的答案得 0.5，執行失敗得 0）
+  - strong-minority：兩者合併
+- **規則**：同 E96。
+- **執行**：本機 GPU 1，tmux `hw4-q46`，2026-12-12 13:26–16:06（strong 約 50 分、minority 約 70 分、strong-minority 約 50 分）。
+- **結果（131 題；「+ Yi」= 加上凍結 Yi 的 9 個答案一起投票，outputs-46/combo46.py）**：
+
+| 變體 | Epoch | 投票 | 覆蓋 | Dev pass@1 | + Yi 投票 | + Yi 覆蓋 |
+|---|---:|---:|---:|---:|---:|---:|
+| 起點（= E96 epoch 0） | 0 | 85 | 100 | 61.7% | 89 | 110 |
+| E96 原始 TTRL | 2 | 86 | 91 | 67.4% | 87 | 107 |
+| strong | 1 | 84 | 92 | 69.2% | – | – |
+| strong | 2 | 86 | 92 | 69.5% | **92** | 109 |
+| minority | 1 | 85 | 92 | 71.7% | 87 | 110 |
+| minority | 2 | 85 | 85 | 68.1% | – | – |
+| strong-minority | 1 | 85 | 93 | 68.5% | 88 | 110 |
+| strong-minority | 2 | 82 | 86 | 67.4% | – | – |
+
+- **分析**：
+  - 三個變體都沒有阻止覆蓋下降（100 → 85–93）；單一模型投票都在 82–86（雜訊內）。
+  - **部分獎勵（minority）反而覆蓋最低**（epoch 2：85）：給能執行的錯誤答案 0.5，等於也獎勵錯誤答案，而且組內標準化後多數與少數的差距仍然存在。
+  - **強多數門檻（strong）最穩**：覆蓋停在 92，與另一個模型合併時 **92/131（起點 89，+3）**，是目前最好的 ≤2B 組合。但 epoch 是在同樣 131 題上挑的，+3 也在雜訊範圍內（E50：±3）。
+- **結論**：strong（只在 ≥5/8 一致時更新）可作為候選；minority 不採用。
+
+## E100：判斷器的消融（模型大小、是否看執行結果）
+
+- **檔案**：outputs-46/judge46.py（新增 `--no-outputs`）、queue46.sh；log judge46_{cv,select}_{220m,770m-noout}.log
+- **設定**：與 E98 相同的資料、5-fold、訓練設定，兩個變體：
+  - 220m：[Salesforce/codet5p-220m](https://huggingface.co/Salesforce/codet5p-220m)（E15、E18 用過的同一個模型）
+  - 770m-noout：CodeT5+ 770M，但輸入只有題目與程式，不給執行結果
+- **執行**：本機 GPU 0，13:55–14:55（220m 約 18 分、770m-noout 約 42 分）。
+- **結果（AUC：沒看過的題目；選擇：131 題）**：
+
+| 判斷器 | AUC | VerlTool 投票 → add λ=1 | Yi 82 → add λ=1 | VerlTool+Yi 89 → add λ=1 | 只看判斷器（VerlTool+Yi） |
+|---|---:|---:|---:|---:|---:|
+| 770M + 執行結果（E98） | 0.724 | 85 → 87 | 82 → 85 | 89 → 89 | 59 |
+| **220M + 執行結果** | **0.753** | 85 → 87 | 82 → 83 | 89 → 88 | 64 |
+| 770M 不給執行結果 | 0.711 | 85 → 86 | 82 → 81 | 89 → 89 | 53 |
+
+- **分析**：小模型（220M）的 AUC 反而最高，模型大小不是瓶頸（訓練資料只有 131 題）。執行結果有幫助（770M：0.724 vs 0.711），但差距小，判斷器主要還是在讀程式本身。三個判斷器在兩模型合併時都沒有增益。
+- **結論**：encoder–decoder 判斷器在這個資料量下無法超過兩模型投票，整條路線不採用；可寫進報告作為比較（Q4）。
+
+## E101–E104：TTRL 的偽標籤改良（文獻依據）
+
+- **依據**：E96 的問題是偽標籤（多數決）錯誤與多樣性下降。
+  - [On the Reliability of Majority-Vote Pseudo-Labels in TTRL（arXiv 2611.09872）](https://arxiv.org/pdf/2611.09872)：多數決錯誤有兩個來源，一是 policy 自己最常見的答案就是錯的（population-majority bias），二是有限樣本的雜訊。加入另一個模型的票可以同時處理兩者：不同家族的模型錯法不同（co-training，Blum & Mitchell 1998）；E98 中 VerlTool + Yi 合併投票 89 > 單獨 85／82，代表合併的偽標籤較準。搜尋沒有找到直接用兩個模型的票當 TTRL 標籤的論文，這是我們的組合。
+  - [RESTRAIN（arXiv 2510.02172）](https://arxiv.org/html/2510.02172v1)：多數決脆弱的題目降低權重。
+  - LoRA Without Regret（Thinking Machines，2025）：RL 的每個 episode 資訊很少，rank 1 的 LoRA 就足夠，學習率約為全參數的 10 倍。
+- **檔案**：outputs-45/ttrl45.py（新增 `--partner`、`--partner-weight`、`--share-weight`、`--gen-only`；預設值與 E96／E99 相同，已在 4 題上 smoke test）；outputs-46/queue47.sh（tmux `hw4-q47`）；夥伴答案 outputs-45/partner-{yi,vg}.jsonl；log outputs-45/ttrl-{cotrain-vg,share,rank1,cotrain-yi}.log
+- **設定**（其餘同 E96，2 epochs）：
+  - **E101 co-training（VerlTool 訓練、Yi 投票）**：先用未訓練的 Yi 對 731 題各寫 1 greedy + 8 樣本（固定），偽標籤 = VerlTool 自己的 8 個樣本 + Yi 的 9 個答案的多數；只獎勵 VerlTool 自己的答案。
+  - **E102 rank-1 LoRA**：r=1、lr 2e-4（E96 為 r16、2e-5），其餘同 E96。
+  - **E103 RESTRAIN 式加權**：每題的 advantage 乘上多數的比例（多數票 / 8）。
+  - **E104 co-training（Yi 訓練、VerlTool 投票）**：E101 的對稱版本。
+- **規則**：訓練的模型都是名稱 1.5B（< 2B）；夥伴模型只推論，加上訓練的模型共 2 個；只用作業資料、沒有標籤。
+- **執行**：本機。GPU 0 在 E100 結束後（約 15:10）：產生 Yi 答案 → E101 → E103；GPU 1 在 E99 結束後（約 16:30）：E102 → 產生 VerlTool 答案 → E104。
+- **結果（目前；131 題）**：
+
+| 實驗 | Epoch | 投票 | 覆蓋 | Dev pass@1 | + Yi 投票 | + Yi 覆蓋 |
+|---|---:|---:|---:|---:|---:|---:|
+| 起點 | 0 | 85 | 100 | 61.7% | 89 | 110 |
+| **E101 co-training** | 1 | **88** | **96** | 72.8% | **91** | 108 |
+| E101 co-training | 2 | 86 | 93 | **73.8%** | 88 | 108 |
+| E102 rank-1 | 1 | 82 | 82 | 64.5% | 87 | 109 |
+| E102 rank-1 | 2 | 82 | 84 | 62.4% | 85 | 108 |
+| E103 依多數比例加權 | 1 | 86 | 90 | 69.5% | 89 | 106 |
+| E103 依多數比例加權 | 2 | 85 | 91 | 69.2% | 87 | 106 |
+| **E104 co-training（Yi 訓練、VerlTool 投票）** | 1 | 87 | 102 | 64.5% | 見下 | |
+| **E104 co-training（Yi 訓練、VerlTool 投票）** | 2 | **93** | 98 | 70.6% | 見下 | |
+
+  - Yi 答案產生（731 題）：GPU 0，14:56–15:34。E101：15:34–16:40。E103：16:40–17:43。E102：GPU 1，16:07–17:02。VerlTool 答案產生：17:02–17:21。E104：17:21 開始。
+  - E103（RESTRAIN 式加權）與 E96 相近：覆蓋 90–91、+ Yi 87–89，沒有超過起點的 89。
+  - E101 是所有 TTRL 中單一模型投票（88）、覆蓋（96）與 dev pass@1（73.8%）最好的；+ Yi 為 91（E99 strong 為 92）。但注意：「+ Yi」評估用的 Yi 答案與訓練時投票的 Yi 答案是同一個模型（不同取樣），所以有一部分是 Yi 的訊號重複計算。
+  - rank-1 LoRA 讓覆蓋掉最多（100 → 82），與 LoRA Without Regret「RL 只需要 rank 1」的說法在這裡不符：rank 1、lr 2e-4 太快收斂到多數答案。
+  - **E104（Yi 用 VerlTool 的票訓練）是所有 ≤2B 單一模型中最好的：82 → 87 → 93**，覆蓋幾乎不降（102 → 102 → 98），dev pass@1 52.0% → 70.6%。較弱的模型用較強模型參與投票的偽標籤，效果遠大於反過來（E101：85 → 88）。沒有用任何答案或 assert。
+  - E104 與 VerlTool 的組合（單一取樣種子；左 = VerlTool 答案在前）：未訓練 VerlTool + E104 ep1 **94**、E101 ep1 + E104 ep2 **95**、E99 strong ep2 + E104 ep2 93、未訓練 VerlTool + E104 ep2 90。需要 E105b 的種子檢查。
+- **結論**：E101–E103 不採用（E105 證明 E101 的領先是雜訊）。E104 是目前唯一明顯的進步，正在做種子檢查並產生 test 答案（queue50）。
+
+## E105：領先候選的取樣種子檢查
+
+- **目的**：E99 strong + Yi（92）與 E101 co-training（88、+ Yi 91）只比起點多 2–3 題，且 epoch 是在同樣 131 題上挑的；E50 顯示換一組樣本投票可差到 9 題。提交前先用兩個新的取樣種子（11、12）重新評估，看領先是否還在。
+- **檔案**：outputs-45/ttrl45.py（新增 `--load-adapter`、`--eval-only`、`--sample-seed`）；outputs-46/queue48.sh；答案 outputs-45/seed-{vg-base,yi-base,vg-strong2,vg-cotrain1}/eval-seed{11,12}.jsonl
+- **設定**：每個模型 × 2 個種子各重新取 1 greedy + 8 樣本（greedy 不變）；之後用 combo46.py 算單獨與「+ Yi（同種子）」的投票。
+- **執行**：本機 GPU 0，tmux `hw4-q48`，2026-12-12 17:57–18:45。合併分數由 outputs-46/combo2_46.py 計算。
+- **結果（131 題；兩模型 = VerlTool 答案在前，加上同一種子的 Yi 答案）**：
+
+| 組合 | 種子 2026 | 種子 11 | 種子 12 | 平均 |
+|---|---:|---:|---:|---:|
+| 未訓練 VerlTool + 未訓練 Yi | 89 | 90 | 93 | **90.7** |
+| E99 strong ep2 + 未訓練 Yi | 92 | 91 | 90 | **91.0** |
+| E101 co-training ep1 + 未訓練 Yi | 91 | 90 | 90 | **90.3** |
+| 未訓練 VerlTool 單獨 | 85 | 86 | 86 | 85.7 |
+| E99 strong ep2 單獨 | 86 | 86 | 86 | 86.0 |
+| E101 ep1 單獨 | 88 | 89 | 87 | 88.0 |
+| 未訓練 Yi 單獨 | 82 | 87 | 84 | 84.3 |
+
+- **結論**：**E99、E101 與 Yi 合併時的 +2～+3 是取樣雜訊**：三個種子平均與未訓練的兩模型相同（約 91）。E101 單獨仍比未訓練 VerlTool 高約 2 題（88.0 vs 85.7），但合併後消失。之後每個「進步」都要用至少 3 個種子確認。
+
+## E106–E108：TTRL 的多樣性保護，以 strong（E99）為基礎
+
+- **依據**：
+  - E106 strong + co-training：E99 strong（+ Yi 92）與 E101（單獨 88）是兩個最好的設定，合併。夥伴的 9 票加上自己的 8 票共 17 票，門檻改為 ≥ 9（過半，對應 strong 的 5/8）。
+  - E107 entropy 獎勵：[Cui et al. 2025，The Entropy Mechanism of RL for Reasoning LMs（arXiv 2505.22617）](https://arxiv.org/abs/2505.22617) 指出 RL 的效能與 policy entropy 的下降互相交換，entropy 崩潰是主要瓶頸；最直接的處理是在 loss 加 entropy 獎勵。係數 0.01（smoke test 時每個 token 的 entropy 約 0.15 nats）。
+  - E108 KL 懲罰：GRPO 原論文（Shao et al. 2024，DeepSeekMath）用 KL（k3 估計，β=0.04）讓 policy 不離起點太遠；E96 和 TTRL 原論文都沒有 KL。參考模型 = 關掉 LoRA 的同一個模型，不需要第二份權重。
+- **檔案**：outputs-45/ttrl45.py（新增 `--entropy-coef`、`--kl-coef`，預設 0；4 題 smoke test 通過）；outputs-46/queue48.sh；log outputs-45/ttrl-{strong-cotrain,strong-entropy,strong-kl}.log
+- **設定**：VerlTool-GRPO-1.5B，其餘同 E96，2 epochs。
+- **規則**：同 E96／E101。
+- **執行**：E106 GPU 0 18:45–19:43；E108 GPU 0 19:43–20:38；E107 GPU 1 19:01–19:52。
+- **結果（131 題，種子 2026）**：
+
+| 實驗 | Epoch | 單獨 | 覆蓋 | Dev pass@1 | + 未訓練 Yi |
+|---|---:|---:|---:|---:|---:|
+| 起點 | 0 | 85 | 100 | 61.7% | 89 |
+| E106 strong + co-training | 1 | 87 | 97 | 69.5% | 90 |
+| E106 strong + co-training | 2 | 87 | 92 | 67.0% | 90 |
+| E107 strong + entropy 0.01 | 1 | 85 | 92 | 70.6% | 89 |
+| E107 strong + entropy 0.01 | 2 | 81 | 85 | 69.2% | 85 |
+| E108 strong + KL 0.04 | 1 | 86 | **100** | 70.2% | 91 |
+| E108 strong + KL 0.04 | 2 | 83 | 94 | 64.9% | 88 |
+
+- **分析**：entropy 係數 0.01 太小：每個 token 的 entropy 仍從 0.144 降到 0.042，覆蓋照樣下降。KL（reverse k3）讓 epoch 1 的覆蓋完全保住（100），但 epoch 2 開始下降，KL 值很小（約 1.5e-4）。E106 與 E101 相同，沒有額外增益。
+- **結論**：都不採用；KL 的方向可行，正在測 DPH-RL 的 forward KL／JS（E109）。
+
+## E109–E117：佇列 49／50（2026-12-13）
+
+- **事故**：使用者要求排到隔天 08:00 的佇列，在 2026-12-12 晚上**沒有被啟動**（啟動前對話就結束了），兩張 GPU 從 12-12 20:37 閒置到 12-13 13:02。13:02 啟動 queue49；13:14 依 E105 的結論停掉 queue49 的 GPU 0 線，改由 queue50 接手（優先處理 E104）。
+- **檔案**：outputs-45/ttrl45.py（新增 `--seed`、`--kl-type`、`--objective`、`--beta-rank`、`--k`、`--harmony`；全部在 4 題 smoke test 通過，JS 在與其他工作共用 GPU 時記憶體不足，改用 `--micro 2`）；outputs-46/queue49.sh、queue50.sh、sub46.py（由答案檔產生 600 題的 submission CSV，投票方式與 notebook 相同）
+- **GPU 1（queue49）**，都以 strong（≥ 5/8）為基礎、VerlTool、2 epochs：
+  - E109b：KL 改 JS 散度（[DPH-RL，ICLR 2026，arXiv 2509.07430](https://arxiv.org/abs/2509.07430)：mass-covering 的 forward KL／JS 同時提升 pass@1 與 pass@k）
+  - E110：lr 1e-5、3 epochs（[Diversity collapse as overtraining，arXiv 2606.15455](https://arxiv.org/pdf/2606.15455)）
+  - E112：pass@k advantage（Chen et al. 2025，arXiv 2508.10751），以偽標籤為正確
+  - E114：strong 換訓練種子 3（訓練的穩定性）
+  - E115：Yi 用 strong 設定
+- **GPU 0（queue50）**：
+  - E105b：E104 的 epoch 1、2 各用種子 11、12 重新評估
+  - SUB：E104 Yi ep1／ep2、E101 VerlTool ep1 在 731 題的答案；三個 submission CSV：未訓練 VerlTool + E104 Yi ep1、E101 ep1 + E104 Yi ep2、未訓練兩模型（對照）
+  - E116：第二輪 co-training（Blum & Mitchell 1998）：VerlTool 用 E104 Yi ep2 的票訓練
+  - E117：Yi（從頭）用 E116 VerlTool ep1 的票訓練
+  - E109a：forward KL（DPH-RL）；E111：unlikeliness 獎勵（He, Fried & Welleck, EMNLP 2025）；E113：Self-Harmony 式偽標籤（[arXiv 2511.01191](https://arxiv.org/abs/2511.01191v1)；第二個 view 是同一 policy 的 zero-shot prompt，只投票不訓練）；E114：訓練種子 2
+- **結果**：執行中。
 
 ---
 

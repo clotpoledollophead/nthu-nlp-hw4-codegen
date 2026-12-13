@@ -1,0 +1,9 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 13819.45it/s]
+coder-7b orig: 6 sets, 131 tasks, 645 distinct crashing codes (32 s to execute)
+coder-7b orig: repaired 645 codes in 6.6 min
+coder-7b rwA: 8 sets, 131 tasks, 731 distinct crashing codes (37 s to execute)
+coder-7b rwA: repaired 731 codes in 7.9 min
+coder-7b rwD: 8 sets, 131 tasks, 860 distinct crashing codes (40 s to execute)
+coder-7b rwD: repaired 860 codes in 8.6 min

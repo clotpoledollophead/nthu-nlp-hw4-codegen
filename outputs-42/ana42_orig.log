@@ -1,0 +1,9 @@
+E94 repair every crasher, set orig: 131 tasks, 300 paired draws; pool: 1322 crashing candidates, 1321 with a repair, 922 run after repair, 569 correct after repair
+rule                          mean  vs v21    se      +/-
+v21                         102.84   +0.00  0.00   0/0   
+repair if nothing runs      102.39   -0.45  0.45   0/135 
+    tasks: MBPP/758 -0.45
+repair all crashers         102.37   -0.47  0.55  44/141 
+    tasks: MBPP/758 -0.45, MBPP/572 -0.17, MBPP/777 -0.14, MBPP/753 +0.18
+repair on low agreement     102.34   -0.50  0.54  38/144 
+    tasks: MBPP/758 -0.45, MBPP/572 -0.17, MBPP/777 -0.14, MBPP/753 +0.16

@@ -1,0 +1,327 @@
+{
+ "MBPP/572": {
+  "call": "two_unique_nums([1, 2, 3, 2, 3, 4, 5])",
+  "results": [
+   "[1, 2, 3, 4, 5]",
+   "[1, 4, 5]"
+  ],
+  "top": [
+   4,
+   3
+  ],
+  "groups": 2,
+  "crashed": 11
+ },
+ "MBPP/576": {
+  "call": "is_Sub_Array([1, 4, 3, 5], [1, 2])",
+  "results": [
+   "True",
+   "False"
+  ],
+  "top": [
+   8,
+   3
+  ],
+  "groups": 4,
+  "crashed": 5
+ },
+ "MBPP/580": {
+  "call": "extract_even((4, 5, (7, 6, (2, 4)), 6, 8))",
+  "results": [
+   "[[7, 6, [2, 4]], 4, [[2, 4], 6, [2, 4]], 6, 8]",
+   "[4, 6, 8]"
+  ],
+  "top": [
+   7,
+   1
+  ],
+  "groups": 3,
+  "crashed": 9
+ },
+ "MBPP/581": {
+  "call": "surface_Area(3, 4)",
+  "results": [
+   "33",
+   "39"
+  ],
+  "top": [
+   7,
+   1
+  ],
+  "groups": 12,
+  "crashed": 0
+ },
+ "MBPP/584": {
+  "call": "find_adverbs('Clearly, he has no excuse for such behavior.')",
+  "results": [
+   "[['Clearly'], [[0, 7]]]",
+   "[['Clearly', 0]]"
+  ],
+  "top": [
+   5,
+   3
+  ],
+  "groups": 10,
+  "crashed": 1
+ },
+ "MBPP/590": {
+  "call": "polar_rect(3, 4)",
+  "results": [
+   "[5, 0.927295218]",
+   "[-1.960930863, -2.270407486]"
+  ],
+  "top": [
+   7,
+   4
+  ],
+  "groups": 3,
+  "crashed": 3
+ },
+ "MBPP/592": {
+  "call": "sum_Of_product(3)",
+  "results": [
+   "15",
+   "12"
+  ],
+  "top": [
+   8,
+   2
+  ],
+  "groups": 10,
+  "crashed": 0
+ },
+ "MBPP/595": {
+  "call": "min_Swaps('111', '000')",
+  "results": [
+   "-1",
+   "1"
+  ],
+  "top": [
+   7,
+   6
+  ],
+  "groups": 5,
+  "crashed": 2
+ },
+ "MBPP/596": {
+  "call": "tuple_size(('A', 1, 'B', 2, 'C', 3))",
+  "results": [
+   "48",
+   "114"
+  ],
+  "top": [
+   8,
+   4
+  ],
+  "groups": 5,
+  "crashed": 1
+ },
+ "MBPP/603": {
+  "call": "get_ludic(10)",
+  "results": [
+   "[2, 3, 5, 7]",
+   "[2, 3, 5, 7, 9]"
+  ],
+  "top": [
+   5,
+   1
+  ],
+  "groups": 10,
+  "crashed": 4
+ },
+ "MBPP/622": {
+  "call": "get_median([1, 12, 15, 26, 38], [2, 13, 17, 30, 45], 5)",
+  "results": [
+   "12",
+   "16"
+  ],
+  "top": [
+   8,
+   4
+  ],
+  "groups": 6,
+  "crashed": 0
+ },
+ "MBPP/626": {
+  "call": "triangle_area(-1)",
+  "results": [
+   "0.4330127019",
+   "0.5"
+  ],
+  "top": [
+   7,
+   5
+  ],
+  "groups": 8,
+  "crashed": 0
+ },
+ "MBPP/630": {
+  "call": "get_coordinates((3, 4))",
+  "results": [
+   "[[4, 4], [2, 4], [3, 5], [3, 3]]",
+   "[[2, 3], [2, 4], [2, 5], [3, 3], [3, 5], [4, 3], [4, 4], [4, 5]]"
+  ],
+  "top": [
+   6,
+   3
+  ],
+  "groups": 9,
+  "crashed": 0
+ },
+ "MBPP/640": {
+  "call": "remove_parenthesis(['python (chrome)'])",
+  "results": [
+   "'python (chrome)'",
+   "['python ']"
+  ],
+  "top": [
+   1,
+   1
+  ],
+  "groups": 2,
+  "crashed": 16
+ },
+ "MBPP/734": {
+  "call": "sum_Of_Subarray_Prod([1, 2])",
+  "results": [
+   "6",
+   "5"
+  ],
+  "top": [
+   5,
+   4
+  ],
+  "groups": 9,
+  "crashed": 2
+ },
+ "MBPP/735": {
+  "call": "toggle_middle_bits(9)",
+  "results": [
+   "15",
+   "-11"
+  ],
+  "top": [
+   5,
+   2
+  ],
+  "groups": 10,
+  "crashed": 2
+ },
+ "MBPP/738": {
+  "call": "geometric_sum(7)",
+  "results": [
+   "1.9921875",
+   "0.9921875"
+  ],
+  "top": [
+   6,
+   5
+  ],
+  "groups": 6,
+  "crashed": 0
+ },
+ "MBPP/739": {
+  "call": "find_Index(2)",
+  "results": [
+   "5",
+   "4"
+  ],
+  "top": [
+   7,
+   1
+  ],
+  "groups": 11,
+  "crashed": 1
+ },
+ "MBPP/752": {
+  "call": "jacobsthal_num(5)",
+  "results": [
+   "29",
+   "11"
+  ],
+  "top": [
+   7,
+   6
+  ],
+  "groups": 5,
+  "crashed": 2
+ },
+ "MBPP/753": {
+  "call": "min_k([('tanmay', 14), ('Amer', 11), ('Ayesha', 9), ('SKD', 16)], 1)",
+  "results": [
+   "[['Amer', 11]]",
+   "[['Ayesha', 9]]"
+  ],
+  "top": [
+   8,
+   7
+  ],
+  "groups": 2,
+  "crashed": 3
+ },
+ "MBPP/765": {
+  "call": "is_polite(7)",
+  "results": [
+   "64",
+   "False"
+  ],
+  "top": [
+   3,
+   2
+  ],
+  "groups": 8,
+  "crashed": 6
+ },
+ "MBPP/773": {
+  "call": "occurance_substring('python programming, python language', 'python')",
+  "results": [
+   "[[0, 'python'], [20, 'python']]",
+   "[0, 20]"
+  ],
+  "top": [
+   7,
+   1
+  ],
+  "groups": 8,
+  "crashed": 4
+ },
+ "MBPP/780": {
+  "call": "find_combinations([(2, 4), (6, 7), (5, 1), (6, 10)])",
+  "results": [
+   "[[6, 13], [6, 6], [6, 16], [13, 6], [13, 16], [6, 16]]",
+   "[[8, 11], [7, 5], [8, 14], [11, 8], [12, 17], [11, 11]]"
+  ],
+  "top": [
+   1,
+   1
+  ],
+  "groups": 10,
+  "crashed": 8
+ },
+ "MBPP/788": {
+  "call": "new_tuple(['WEB', 'is'], 'best')",
+  "results": [
+   "['best', 'WEB', 'is']",
+   "['WEB', 'is', 'b', 'e', 's', 't']"
+  ],
+  "top": [
+   4,
+   3
+  ],
+  "groups": 10,
+  "crashed": 1
+ },
+ "MBPP/801": {
+  "call": "test_three_equal(1, 1, 1)",
+  "results": [
+   "3",
+   "True"
+  ],
+  "top": [
+   6,
+   3
+  ],
+  "groups": 8,
+  "crashed": 1
+ }
+}

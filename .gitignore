@@ -4,3 +4,6 @@ __pycache__/
 data/
 .venv/
 .venv5/
+*.safetensors
+*.bin
+*.pt

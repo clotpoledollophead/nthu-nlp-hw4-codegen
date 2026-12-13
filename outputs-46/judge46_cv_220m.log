@@ -1,0 +1,25 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+label tokens yes=9707 no=2135
+Loading weights:   0%|          | 0/257 [00:00<?, ?it/s]Loading weights:  72%|███████▏  | 186/257 [00:00<00:00, 1831.72it/s]Loading weights: 100%|██████████| 257/257 [00:00<00:00, 1634.19it/s]
+judge /home/S115065538/.cache/huggingface/hub/models--Salesforce--codet5p-220m/snapshots/4c54f98fbb8ea3a54fda40ef98119a872c2f5aae: 222,882,048 parameters (name < 2B), full fine-tuning
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+fold 0 epoch 1: 3886 examples, loss 0.5807, 1.5 min
+fold 0 epoch 2: 3886 examples, loss 0.2169, 3.0 min
+fold 0: held-out 9284 candidates, AUC 0.770
+Loading weights:   0%|          | 0/257 [00:00<?, ?it/s]Loading weights: 100%|██████████| 257/257 [00:00<00:00, 5868.91it/s]
+fold 1 epoch 1: 3979 examples, loss 0.5828, 1.5 min
+fold 1 epoch 2: 3979 examples, loss 0.1827, 3.1 min
+fold 1: held-out 8153 candidates, AUC 0.815
+Loading weights:   0%|          | 0/257 [00:00<?, ?it/s]Loading weights: 100%|██████████| 257/257 [00:00<00:00, 6205.77it/s]
+fold 2 epoch 1: 3896 examples, loss 0.6107, 1.6 min
+fold 2 epoch 2: 3896 examples, loss 0.2324, 3.3 min
+fold 2: held-out 7846 candidates, AUC 0.750
+Loading weights:   0%|          | 0/257 [00:00<?, ?it/s]Loading weights: 100%|██████████| 257/257 [00:00<00:00, 6127.60it/s]
+fold 3 epoch 1: 3989 examples, loss 0.5858, 1.6 min
+fold 3 epoch 2: 3989 examples, loss 0.2343, 3.8 min
+fold 3: held-out 8151 candidates, AUC 0.693
+Loading weights:   0%|          | 0/257 [00:00<?, ?it/s]Loading weights: 100%|██████████| 257/257 [00:00<00:00, 4905.55it/s]
+fold 4 epoch 1: 3994 examples, loss 0.6032, 1.9 min
+fold 4 epoch 2: 3994 examples, loss 0.2320, 3.6 min
+fold 4: held-out 8675 candidates, AUC 0.783
+saved /home/S115065538/nthu-nlp-hw4-codegen/outputs-46/judge_scores_220m.json
