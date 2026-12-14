@@ -33,6 +33,8 @@ ap.add_argument("--cd-beta", type=float, default=0.5); ap.add_argument("--cd-alp
 ap.add_argument("--prompt-format", default="plain", choices=["plain", "repeat2", "repeat3", "re2", "docstring"],
                 help="E127-E129: how each problem (shots and task) is shown: prompt repetition (Leviathan et al. 2025), "
                      "re-reading (RE2, Xu et al. EMNLP 2024), or the description as the function's docstring")
+ap.add_argument("--top-nsigma", type=float, default=0.0,
+                help="E132: top-n-sigma sampling (Tang et al., ACL 2025): keep tokens with logit >= max - n * std")
 ap.add_argument("--test", action="store_true", help="E120: also generate the 600 test tasks (not scored; for a submission CSV)")
 ap.add_argument("--sample-seed", type=int, default=None, help="torch seed for sampling (default: SEED); few-shot examples unchanged")
 # E40 hard prompt search: system prompt wording and few-shot examples (inference only).
@@ -384,6 +386,23 @@ if args.template_kw:
 print(f"{args.tag}: {args.hub_id} {n_params:,} params, eos {eos}", flush=True)
 
 
+class TopNSigma:
+    """E132: top-n-sigma (Tang et al., ACL 2025, arXiv 2411.07641). Temperature-invariant: scaling the logits scales
+    the max and the std alike, so the kept set is the same at any temperature."""
+
+    def __init__(self, n):
+        self.n = n
+
+    def __call__(self, input_ids, scores):
+        x = scores.float()
+        finite = torch.isfinite(x)
+        cnt = finite.sum(-1, keepdim=True).clamp(min=1)
+        mean = torch.where(finite, x, 0.0).sum(-1, keepdim=True) / cnt
+        var = torch.where(finite, (x - mean) ** 2, 0.0).sum(-1, keepdim=True) / cnt
+        thr = x.masked_fill(~finite, float("-inf")).max(-1, keepdim=True).values - self.n * var.sqrt()
+        return scores.masked_fill(x < thr, float("-inf"))
+
+
 class ContrastiveDecoding:
     """E126: contrastive decoding (Li et al., ACL 2023), in the O'Brien & Lewis (2023) form:
     score = (1 + beta) * log p_expert - beta * log p_amateur, only over tokens with p_expert >= alpha * max p_expert.
@@ -426,6 +445,9 @@ def gen(batch, n=0):
     extra = dict(do_sample=True, num_return_sequences=n, temperature=args.temperature, top_p=args.top_p, top_k=0) if n else {}
     if n and args.min_p:
         extra["min_p"] = args.min_p
+    if n and args.top_nsigma:
+        from transformers import LogitsProcessorList
+        extra.setdefault("logits_processor", LogitsProcessorList()).append(TopNSigma(args.top_nsigma))
     if args.cd_amateur:
         from transformers import LogitsProcessorList
         extra["logits_processor"] = LogitsProcessorList([ContrastiveDecoding(amateur, tok.pad_token_id, args.cd_beta, args.cd_alpha)])

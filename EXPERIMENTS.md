@@ -1818,3 +1818,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - 原始與 rwD 各 2 組 seed、兩個模型；比較 funcs（只分治）與 funcon（分治 + 共識），只換 7B、只換 Seed、兩個都換。模型權重不變。
 - **採用門檻**：同 E125。
 - **結果**：待填。
+
+## E132：調整 min-p（溫度、門檻）與 top-nσ（12-14 晚，queue58）
+
+- **動機**：E125 只試了 min_p 0.1 在 T=1.0／1.5。min-p 論文（Nguyen et al., ICLR 2025）的重點是高溫時仍保持正確（只留機率 ≥ min_p × 最大機率的 token），樣本更多樣、對投票有利，增益多在 T ≥ 1.5。E125 中 7B min-p T=1.5 是最好的單一改動（+1.5／+1.0），溫度往上、門檻上下都還沒試。另加 **top-nσ**（Tang et al., ACL 2025, [arXiv 2411.07641](https://arxiv.org/abs/2411.07641)）：只留 logit ≥ 最大值 − n·標準差 的 token；截斷集合不隨溫度改變，論文建議 n=1.0。
+- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--top-nsigma`（TopNSigma logits processor，只用在取樣）。
+  - Coder-7B：min_p／T = 0.1／2.0、0.2／2.0、0.2／3.0、0.05／1.5、0.2／1.5；top-nσ n=1.0、T=1.0／1.5。
+  - Seed-Coder-8B：min_p／T = 0.05／1.0、0.2／1.0、0.2／1.5；top-nσ n=1.0、T=1.0。
+  - 原始與 rwD 各 2 組 seed；[score58.sh](outputs-47/score58.sh) 與 V21 及 E125 的設定一起比較（只換 7B、只換 Seed、兩個都換的幾個組合）。
+- **之後**：最好的組合用 10 組新 seed 確認（同 E121 的做法），通過才考慮做 notebook。
+- **結果**：待填。
