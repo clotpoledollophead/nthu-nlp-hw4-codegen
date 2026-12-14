@@ -1763,4 +1763,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - **E124 Mify-Coder-2.5B**（論文 arXiv 2512.23747 自報 MBPP 91%）：HF 上只有 README、沒有權重，放棄。
 - **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--template-kw`、`--shot-think`、`--prefill`，`--think-marker` 可列多個（K2 有時用 `</ifm|think>` 結束 think_faster）。V21 protocol（同一 prompt 與 3 個範例、1 greedy + 8 樣本、T=1.0），131 題，每種設定 2 組取樣 seed；9B 模型 batch 1（batch 2–8 全部 OOM）。[e122score47.py](outputs-47/e122score47.py) 與 V21 s1／s2 成對：新模型單獨、取代 Coder-7B（與 Seed-Coder 搭檔）、取代 Seed-Coder（與 7B 搭檔）、V21 第三票（權重 1／0.5／0.25）。
 - **採用門檻**：兩個 seed 都比 V21 高，平均 ≥ +3；之後再用 E120 的 10 組 V21 seed 確認，最後還要算 Kaggle T4 的時間是否可行（推理模式很慢）。
-- **結果**：待填。
+- **結果（部分）**（131 題，V21 s1／s2 = 101.5）：
+  - K2 不推理：單獨 89／83（平均 86）；與 Seed-Coder 搭檔 100.5、與 7B 搭檔 100.0；V21 第三票 101.5–102.0。不採用。
+  - OxCoder-9B：單獨 92／92（≈ Coder-7B）；**取代 7B（Seed+Ox）102.0（+0.5）**；取代 Seed（Ox+7B）99.0；V21 第三票權重 1／0.5／0.25 都是 103.0（+1.5，104／102）。未達 +3 門檻，不採用。
+  - K2 低推理量、中推理量：執行中。
