@@ -1,0 +1,9 @@
+AVG k2-low-s0 V21 [101, 102] 101.5
+AVG k2-low-s0 new alone [88, 87] 87.5
+AVG k2-low-s0 Seed+new [101, 102] 101.5
+AVG k2-low-s0 new+Seed [100, 101] 100.5
+AVG k2-low-s0 new+7B [99, 97] 98.0
+AVG k2-low-s0 V21+new w1 [104, 102] 103.0
+AVG k2-low-s0 V21+new w0.5 [104, 102] 103.0
+AVG k2-low-s0 V21+new w0.25 [103, 102] 102.5
+AVG k2-low-s0 new+V21 w1 (new first) [102, 100] 101.0

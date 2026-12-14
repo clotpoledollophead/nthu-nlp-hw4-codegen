@@ -1,0 +1,188 @@
+2026-12-14T10:21:06+08:00 DONE download IFM/K2-Horizon-7B
+2026-12-14T10:21:07+08:00 DONE download InfosysEnterprise/Mify-Coder-2.5B
+2026-12-14T10:32:13+08:00 DONE download OrionLLM/OxCoder-9B
+2026-12-14T10:34:51+08:00 START k2-nothink-s0 (GPU 0)
+2026-12-14T10:34:51+08:00 START ox-s0 (GPU 1)
+2026-12-14T10:35:46+08:00 FAIL k2-nothink-s0
+2026-12-14T10:35:46+08:00 START k2-nothink-s1 (GPU 0)
+2026-12-14T10:36:07+08:00 FAIL ox-s0
+2026-12-14T10:36:07+08:00 START ox-s1 (GPU 1)
+2026-12-14T10:37:10+08:00 FAIL k2-nothink-s1
+2026-12-14T10:37:10+08:00 START score k2-nothink-s0
+2026-12-14T10:37:26+08:00 FAIL score k2-nothink-s0
+2026-12-14T10:37:26+08:00 START k2-low-s0 (GPU 0)
+2026-12-14T10:37:37+08:00 FAIL ox-s1
+2026-12-14T10:37:37+08:00 START score ox-s0
+2026-12-14T10:37:55+08:00 FAIL score ox-s0
+2026-12-14T10:37:55+08:00 START k2-med-s0 (GPU 1)
+2026-12-14T10:38:18+08:00 FAIL k2-low-s0
+2026-12-14T10:38:18+08:00 START k2-low-s1 (GPU 0)
+2026-12-14T10:38:33+08:00 START k2-nothink-s0 (GPU 0)
+2026-12-14T10:38:38+08:00 FAIL k2-med-s0
+2026-12-14T10:38:38+08:00 START k2-med-s1 (GPU 1)
+2026-12-14T10:39:22+08:00 FAIL k2-med-s1
+2026-12-14T10:39:22+08:00 START score k2-med-s0
+2026-12-14T10:39:46+08:00 RESTART queue54 with batch 1 (all earlier jobs OOM at batch 2-8)
+2026-12-14T10:39:47+08:00 START k2-nothink-s0 (GPU 0)
+2026-12-14T10:39:47+08:00 START ox-s0 (GPU 1)
+2026-12-14T10:54:14+08:00 DONE k2-nothink-s0: k2-nothink-s0: greedy 80/131 vote 89/131 coverage 100/131 pass@1 40.5% | dev vote 22/31 | 13.7 min
+2026-12-14T10:54:14+08:00 START k2-nothink-s1 (GPU 0)
+2026-12-14T10:55:41+08:00 DONE ox-s0: ox-s0: greedy 90/131 vote 92/131 coverage 105/131 pass@1 57.7% | dev vote 22/31 | 15.3 min
+2026-12-14T10:55:41+08:00 START ox-s1 (GPU 1)
+2026-12-14T11:08:53+08:00 DONE k2-nothink-s1: k2-nothink-s1: greedy 80/131 vote 83/131 coverage 97/131 pass@1 38.9% | dev vote 22/31 | 13.9 min
+2026-12-14T11:08:53+08:00 START score k2-nothink-s0
+2026-12-14T11:11:25+08:00 DONE ox-s1: ox-s1: greedy 90/131 vote 92/131 coverage 103/131 pass@1 59.5% | dev vote 22/31 | 15.1 min
+2026-12-14T11:11:25+08:00 START score ox-s0
+2026-12-14T11:14:48+08:00 DONE score k2-nothink-s0: AVG k2-nothink-s0 V21 [101, 102] 101.5;AVG k2-nothink-s0 new alone [89, 83] 86.0;AVG k2-nothink-s0 Seed+new [102, 99] 100.5;AVG k2-nothink-s0 new+Seed [102, 98] 100.0;AVG k2-nothink-s0 new+7B [102, 98] 100.0;AVG k2-nothink-s0 V21+new w1 [102, 101] 101.5;AVG k2-nothink-s0 V21+new w0.5 [103, 101] 102.0;AVG k2-nothink-s0 V21+new w0.25 [102, 101] 101.5;AVG k2-nothink-s0 new+V21 w1 (new first) [101, 100] 100.5;
+2026-12-14T11:14:48+08:00 START k2-low-s0 (GPU 0)
+2026-12-14T11:16:48+08:00 DONE score ox-s0: AVG ox-s0 V21 [101, 102] 101.5;AVG ox-s0 new alone [92, 92] 92.0;AVG ox-s0 Seed+new [102, 102] 102.0;AVG ox-s0 new+Seed [101, 99] 100.0;AVG ox-s0 new+7B [99, 99] 99.0;AVG ox-s0 V21+new w1 [104, 102] 103.0;AVG ox-s0 V21+new w0.5 [104, 102] 103.0;AVG ox-s0 V21+new w0.25 [104, 102] 103.0;AVG ox-s0 new+V21 w1 (new first) [103, 101] 102.0;
+2026-12-14T11:16:48+08:00 START k2-med-s0 (GPU 1)
+2026-12-14T11:32:05+08:00 DONE k2-low-s0: k2-low-s0: greedy 83/131 vote 88/131 coverage 100/131 pass@1 41.5% | dev vote 22/31 | 16.5 min
+2026-12-14T11:32:05+08:00 START k2-low-s1 (GPU 0)
+2026-12-14T11:33:23+08:00 FAIL k2-med-s0
+2026-12-14T11:33:23+08:00 START k2-med-s1 (GPU 1)
+2026-12-14T11:38:08+08:00 FAIL k2-med-s1
+2026-12-14T11:38:08+08:00 START score k2-med-s0
+2026-12-14T11:38:27+08:00 FAIL score k2-med-s0
+2026-12-14T11:38:27+08:00 Q54 GPU1 END
+2026-12-14T11:53:19+08:00 DONE k2-low-s1: k2-low-s1: greedy 83/131 vote 87/131 coverage 102/131 pass@1 39.8% | dev vote 22/31 | 20.2 min
+2026-12-14T11:53:19+08:00 START score k2-low-s0
+2026-12-14T11:58:45+08:00 DONE score k2-low-s0: AVG k2-low-s0 V21 [101, 102] 101.5;AVG k2-low-s0 new alone [88, 87] 87.5;AVG k2-low-s0 Seed+new [101, 102] 101.5;AVG k2-low-s0 new+Seed [100, 101] 100.5;AVG k2-low-s0 new+7B [99, 97] 98.0;AVG k2-low-s0 V21+new w1 [104, 102] 103.0;AVG k2-low-s0 V21+new w0.5 [104, 102] 103.0;AVG k2-low-s0 V21+new w0.25 [103, 102] 102.5;AVG k2-low-s0 new+V21 w1 (new first) [102, 100] 101.0;
+2026-12-14T11:58:45+08:00 Q54 GPU0 END
+2026-12-14T12:15:14+08:00 START c7-minp10-orig-s0 (GPU 0)
+2026-12-14T12:15:14+08:00 START sc-minp10-orig-s0 (GPU 1)
+2026-12-14T12:22:08+08:00 DONE c7-minp10-orig-s0: c7-minp10-orig-s0: greedy 86/131 vote 93/131 coverage 109/131 pass@1 64.7% | dev vote 23/31 | 6.3 min
+2026-12-14T12:22:08+08:00 START c7-minp15-orig-s0 (GPU 0)
+2026-12-14T12:24:12+08:00 DONE sc-minp10-orig-s0: sc-minp10-orig-s0: greedy 100/131 vote 102/131 coverage 113/131 pass@1 71.8% | dev vote 25/31 | 8.3 min
+2026-12-14T12:24:12+08:00 START sc-minp15-orig-s0 (GPU 1)
+2026-12-14T12:29:49+08:00 DONE c7-minp15-orig-s0: c7-minp15-orig-s0: greedy 86/131 vote 98/131 coverage 113/131 pass@1 61.9% | dev vote 24/31 | 7.0 min
+2026-12-14T12:29:49+08:00 START c7-cd-orig-s0 (GPU 0)
+2026-12-14T12:34:13+08:00 DONE sc-minp15-orig-s0: sc-minp15-orig-s0: greedy 100/131 vote 102/131 coverage 115/131 pass@1 67.3% | dev vote 25/31 | 9.4 min
+2026-12-14T12:34:13+08:00 START sc-minp10-rwD-s0 (GPU 1)
+2026-12-14T12:38:15+08:00 DONE c7-cd-orig-s0: c7-cd-orig-s0: greedy 83/131 vote 90/131 coverage 106/131 pass@1 62.8% | dev vote 23/31 | 7.8 min
+2026-12-14T12:38:15+08:00 START c7-minp10-rwD-s0 (GPU 0)
+2026-12-14T12:43:22+08:00 DONE sc-minp10-rwD-s0: sc-minp10-rwD-s0: greedy 99/131 vote 102/131 coverage 114/131 pass@1 72.8% | dev vote 24/31 | 8.6 min
+2026-12-14T12:43:22+08:00 START sc-minp15-rwD-s0 (GPU 1)
+2026-12-14T12:45:24+08:00 DONE c7-minp10-rwD-s0: c7-minp10-rwD-s0: greedy 85/131 vote 90/131 coverage 111/131 pass@1 63.7% | dev vote 24/31 | 6.6 min
+2026-12-14T12:45:24+08:00 START c7-minp15-rwD-s0 (GPU 0)
+2026-12-14T12:52:59+08:00 DONE c7-minp15-rwD-s0: c7-minp15-rwD-s0: greedy 85/131 vote 95/131 coverage 112/131 pass@1 63.0% | dev vote 23/31 | 6.9 min
+2026-12-14T12:52:59+08:00 START c7-cd-rwD-s0 (GPU 0)
+2026-12-14T12:53:21+08:00 DONE sc-minp15-rwD-s0: sc-minp15-rwD-s0: greedy 99/131 vote 103/131 coverage 113/131 pass@1 65.7% | dev vote 26/31 | 9.4 min
+2026-12-14T12:53:21+08:00 START sc-minp10-orig-s1 (GPU 1)
+2026-12-14T13:01:09+08:00 DONE c7-cd-rwD-s0: c7-cd-rwD-s0: greedy 78/131 vote 86/131 coverage 105/131 pass@1 61.5% | dev vote 21/31 | 7.5 min
+2026-12-14T13:01:09+08:00 START c7-minp10-orig-s1 (GPU 0)
+2026-12-14T13:02:24+08:00 DONE sc-minp10-orig-s1: sc-minp10-orig-s1: greedy 100/131 vote 101/131 coverage 115/131 pass@1 72.6% | dev vote 24/31 | 8.5 min
+2026-12-14T13:02:24+08:00 START sc-minp15-orig-s1 (GPU 1)
+2026-12-14T13:08:10+08:00 DONE c7-minp10-orig-s1: c7-minp10-orig-s1: greedy 86/131 vote 92/131 coverage 106/131 pass@1 63.7% | dev vote 24/31 | 6.4 min
+2026-12-14T13:08:10+08:00 START c7-minp15-orig-s1 (GPU 0)
+2026-12-14T13:12:33+08:00 DONE sc-minp15-orig-s1: sc-minp15-orig-s1: greedy 100/131 vote 101/131 coverage 114/131 pass@1 67.3% | dev vote 24/31 | 9.6 min
+2026-12-14T13:12:33+08:00 START sc-minp10-rwD-s1 (GPU 1)
+2026-12-14T13:15:45+08:00 DONE c7-minp15-orig-s1: c7-minp15-orig-s1: greedy 86/131 vote 96/131 coverage 110/131 pass@1 60.4% | dev vote 24/31 | 6.9 min
+2026-12-14T13:15:45+08:00 START c7-cd-orig-s1 (GPU 0)
+2026-12-14T13:21:49+08:00 DONE sc-minp10-rwD-s1: sc-minp10-rwD-s1: greedy 99/131 vote 103/131 coverage 115/131 pass@1 73.0% | dev vote 25/31 | 8.7 min
+2026-12-14T13:21:49+08:00 START sc-minp15-rwD-s1 (GPU 1)
+2026-12-14T13:24:14+08:00 DONE c7-cd-orig-s1: c7-cd-orig-s1: greedy 83/131 vote 92/131 coverage 109/131 pass@1 64.5% | dev vote 22/31 | 7.8 min
+2026-12-14T13:24:14+08:00 START c7-minp10-rwD-s1 (GPU 0)
+2026-12-14T13:31:30+08:00 DONE c7-minp10-rwD-s1: c7-minp10-rwD-s1: greedy 85/131 vote 95/131 coverage 109/131 pass@1 63.7% | dev vote 23/31 | 6.6 min
+2026-12-14T13:31:30+08:00 START c7-minp15-rwD-s1 (GPU 0)
+2026-12-14T13:31:43+08:00 DONE sc-minp15-rwD-s1: sc-minp15-rwD-s1: greedy 99/131 vote 103/131 coverage 113/131 pass@1 66.5% | dev vote 24/31 | 9.3 min
+2026-12-14T13:31:43+08:00 Q55 sc END
+2026-12-14T13:39:07+08:00 DONE c7-minp15-rwD-s1: c7-minp15-rwD-s1: greedy 85/131 vote 94/131 coverage 114/131 pass@1 60.4% | dev vote 24/31 | 6.7 min
+2026-12-14T13:39:07+08:00 START c7-cd-rwD-s1 (GPU 0)
+2026-12-14T13:46:48+08:00 DONE c7-cd-rwD-s1: c7-cd-rwD-s1: greedy 78/131 vote 87/131 coverage 103/131 pass@1 60.9% | dev vote 21/31 | 6.8 min
+2026-12-14T13:46:48+08:00 Q55 c7 END
+2026-12-14T13:47:20+08:00 START c7-repeat2-orig-s0 (GPU 0)
+2026-12-14T13:47:43+08:00 START E125 score
+2026-12-14T13:55:56+08:00 DONE E125 score: AVG orig V21 [103, 101] 102.0;AVG orig c7:c7-minp10-{set}-s{k} [103, 100] 101.5;AVG orig c7:c7-minp15-{set}-s{k} [106, 101] 103.5;AVG orig c7:c7-cd-{set}-s{k} [102, 99] 100.5;AVG orig sc:sc-minp10-{set}-s{k} [104, 102] 103.0;AVG orig sc:sc-minp15-{set}-s{k} [104, 101] 102.5;AVG orig both:sc-minp10-{set}-s{k},c7-minp10-{set}-s{k} [103, 102] 102.5;AVG orig both:sc-minp15-{set}-s{k},c7-minp15-{set}-s{k} [103, 103] 103.0;AVG orig both:sc-minp10-{set}-s{k},c7-cd-{set}-s{k} [102, 102] 102.0;AVG rwD V21 [104, 101] 102.5;AVG rwD c7:c7-minp10-{set}-s{k} [105, 101] 103.0;AVG rwD c7:c7-minp15-{set}-s{k} [105, 102] 103.5;AVG rwD c7:c7-cd-{set}-s{k} [104, 99] 101.5;AVG rwD sc:sc-minp10-{set}-s{k} [102, 104] 103.0;AVG rwD sc:sc-minp15-{set}-s{k} [102, 101] 101.5;AVG rwD both:sc-minp10-{set}-s{k},c7-minp10-{set}-s{k} [103, 107] 105.0;AVG rwD both:sc-minp15-{set}-s{k},c7-minp15-{set}-s{k} [104, 104] 104
+2026-12-14T13:56:09+08:00 DONE c7-repeat2-orig-s0: c7-repeat2-orig-s0: greedy 90/131 vote 96/131 coverage 113/131 pass@1 64.0% | dev vote 24/31 | 8.0 min
+2026-12-14T13:56:09+08:00 START c7-repeat2-rwD-s0 (GPU 0)
+2026-12-14T13:56:20+08:00 START sc-repeat2-orig-s0 (GPU 1)
+2026-12-14T14:05:48+08:00 DONE c7-repeat2-rwD-s0: c7-repeat2-rwD-s0: greedy 88/131 vote 96/131 coverage 109/131 pass@1 62.7% | dev vote 24/31 | 9.0 min
+2026-12-14T14:05:48+08:00 START c7-repeat2-orig-s1 (GPU 0)
+2026-12-14T14:07:37+08:00 DONE sc-repeat2-orig-s0: sc-repeat2-orig-s0: greedy 101/131 vote 102/131 coverage 112/131 pass@1 69.0% | dev vote 24/31 | 10.7 min
+2026-12-14T14:07:37+08:00 START sc-repeat2-rwD-s0 (GPU 1)
+2026-12-14T14:15:24+08:00 DONE c7-repeat2-orig-s1: c7-repeat2-orig-s1: greedy 90/131 vote 98/131 coverage 110/131 pass@1 62.8% | dev vote 23/31 | 8.9 min
+2026-12-14T14:15:24+08:00 START c7-repeat2-rwD-s1 (GPU 0)
+2026-12-14T14:19:42+08:00 DONE sc-repeat2-rwD-s0: sc-repeat2-rwD-s0: greedy 101/131 vote 104/131 coverage 115/131 pass@1 69.8% | dev vote 26/31 | 11.5 min
+2026-12-14T14:19:42+08:00 START sc-repeat2-orig-s1 (GPU 1)
+2026-12-14T14:25:06+08:00 DONE c7-repeat2-rwD-s1: c7-repeat2-rwD-s1: greedy 88/131 vote 94/131 coverage 109/131 pass@1 62.3% | dev vote 24/31 | 9.0 min
+2026-12-14T14:25:06+08:00 START c7-docstring-orig-s0 (GPU 0)
+2026-12-14T14:31:13+08:00 DONE sc-repeat2-orig-s1: sc-repeat2-orig-s1: greedy 101/131 vote 103/131 coverage 114/131 pass@1 70.8% | dev vote 24/31 | 11.0 min
+2026-12-14T14:31:13+08:00 START sc-repeat2-rwD-s1 (GPU 1)
+2026-12-14T14:32:36+08:00 DONE c7-docstring-orig-s0: c7-docstring-orig-s0: greedy 93/131 vote 100/131 coverage 114/131 pass@1 64.7% | dev vote 25/31 | 6.8 min
+2026-12-14T14:32:36+08:00 START c7-docstring-rwD-s0 (GPU 0)
+2026-12-14T14:39:52+08:00 DONE c7-docstring-rwD-s0: c7-docstring-rwD-s0: greedy 89/131 vote 97/131 coverage 113/131 pass@1 63.0% | dev vote 23/31 | 6.6 min
+2026-12-14T14:39:52+08:00 START c7-docstring-orig-s1 (GPU 0)
+2026-12-14T14:42:54+08:00 DONE sc-repeat2-rwD-s1: sc-repeat2-rwD-s1: greedy 101/131 vote 105/131 coverage 114/131 pass@1 70.2% | dev vote 26/31 | 11.1 min
+2026-12-14T14:42:54+08:00 START sc-docstring-orig-s0 (GPU 1)
+2026-12-14T14:47:49+08:00 DONE c7-docstring-orig-s1: c7-docstring-orig-s1: greedy 93/131 vote 97/131 coverage 109/131 pass@1 62.6% | dev vote 24/31 | 7.3 min
+2026-12-14T14:47:49+08:00 START c7-docstring-rwD-s1 (GPU 0)
+2026-12-14T14:52:51+08:00 DONE sc-docstring-orig-s0: sc-docstring-orig-s0: greedy 98/131 vote 100/131 coverage 112/131 pass@1 66.8% | dev vote 23/31 | 9.4 min
+2026-12-14T14:52:51+08:00 START sc-docstring-rwD-s0 (GPU 1)
+2026-12-14T14:55:18+08:00 DONE c7-docstring-rwD-s1: c7-docstring-rwD-s1: greedy 89/131 vote 98/131 coverage 111/131 pass@1 64.4% | dev vote 25/31 | 6.8 min
+2026-12-14T14:55:18+08:00 START c7-re2-orig-s0 (GPU 0)
+2026-12-14T15:02:54+08:00 DONE sc-docstring-rwD-s0: sc-docstring-rwD-s0: greedy 99/131 vote 104/131 coverage 114/131 pass@1 68.6% | dev vote 26/31 | 9.5 min
+2026-12-14T15:02:54+08:00 START sc-docstring-orig-s1 (GPU 1)
+2026-12-14T15:05:17+08:00 DONE c7-re2-orig-s0: c7-re2-orig-s0: greedy 89/131 vote 93/131 coverage 108/131 pass@1 63.3% | dev vote 24/31 | 9.3 min
+2026-12-14T15:05:17+08:00 START c7-re2-rwD-s0 (GPU 0)
+2026-12-14T15:13:00+08:00 DONE sc-docstring-orig-s1: sc-docstring-orig-s1: greedy 98/131 vote 104/131 coverage 114/131 pass@1 67.8% | dev vote 24/31 | 9.5 min
+2026-12-14T15:13:00+08:00 START sc-docstring-rwD-s1 (GPU 1)
+2026-12-14T15:14:54+08:00 DONE c7-re2-rwD-s0: c7-re2-rwD-s0: greedy 89/131 vote 93/131 coverage 108/131 pass@1 61.8% | dev vote 24/31 | 9.0 min
+2026-12-14T15:14:54+08:00 START c7-re2-orig-s1 (GPU 0)
+2026-12-14T15:23:20+08:00 DONE sc-docstring-rwD-s1: sc-docstring-rwD-s1: greedy 99/131 vote 102/131 coverage 112/131 pass@1 66.2% | dev vote 23/31 | 9.8 min
+2026-12-14T15:23:20+08:00 START sc-repeat3-orig-s0 (GPU 1)
+2026-12-14T15:24:45+08:00 DONE c7-re2-orig-s1: c7-re2-orig-s1: greedy 89/131 vote 95/131 coverage 110/131 pass@1 63.6% | dev vote 24/31 | 9.2 min
+2026-12-14T15:24:45+08:00 START c7-re2-rwD-s1 (GPU 0)
+2026-12-14T15:34:55+08:00 DONE c7-re2-rwD-s1: c7-re2-rwD-s1: greedy 89/131 vote 95/131 coverage 109/131 pass@1 64.0% | dev vote 25/31 | 9.5 min
+2026-12-14T15:34:55+08:00 START c7-repeat3-orig-s0 (GPU 0)
+2026-12-14T15:35:21+08:00 FAIL c7-repeat3-orig-s0
+2026-12-14T15:35:21+08:00 START c7-repeat3-rwD-s0 (GPU 0)
+2026-12-14T15:35:49+08:00 FAIL c7-repeat3-rwD-s0
+2026-12-14T15:35:49+08:00 START c7-repeat3-orig-s1 (GPU 0)
+2026-12-14T15:36:16+08:00 FAIL c7-repeat3-orig-s1
+2026-12-14T15:36:16+08:00 START c7-repeat3-rwD-s1 (GPU 0)
+2026-12-14T15:36:18+08:00 DONE sc-repeat3-orig-s0: sc-repeat3-orig-s0: greedy 100/131 vote 100/131 coverage 113/131 pass@1 69.2% | dev vote 23/31 | 12.4 min
+2026-12-14T15:36:18+08:00 START sc-repeat3-rwD-s0 (GPU 1)
+2026-12-14T15:36:44+08:00 FAIL c7-repeat3-rwD-s1
+2026-12-14T15:36:44+08:00 START sc-re2-orig-s0 (GPU 0)
+2026-12-14T15:49:51+08:00 DONE sc-repeat3-rwD-s0: sc-repeat3-rwD-s0: greedy 100/131 vote 102/131 coverage 113/131 pass@1 67.8% | dev vote 24/31 | 13.0 min
+2026-12-14T15:49:51+08:00 START sc-repeat3-orig-s1 (GPU 1)
+2026-12-14T15:50:50+08:00 DONE sc-re2-orig-s0: sc-re2-orig-s0: greedy 98/131 vote 100/131 coverage 111/131 pass@1 68.7% | dev vote 23/31 | 13.4 min
+2026-12-14T15:50:50+08:00 START sc-re2-rwD-s0 (GPU 0)
+2026-12-14T16:03:15+08:00 DONE sc-repeat3-orig-s1: sc-repeat3-orig-s1: greedy 100/131 vote 99/131 coverage 111/131 pass@1 70.2% | dev vote 22/31 | 12.8 min
+2026-12-14T16:03:15+08:00 START sc-repeat3-rwD-s1 (GPU 1)
+2026-12-14T16:05:10+08:00 DONE sc-re2-rwD-s0: sc-re2-rwD-s0: greedy 99/131 vote 102/131 coverage 114/131 pass@1 69.1% | dev vote 24/31 | 13.6 min
+2026-12-14T16:05:10+08:00 START sc-re2-orig-s1 (GPU 0)
+2026-12-14T16:16:53+08:00 DONE sc-repeat3-rwD-s1: sc-repeat3-rwD-s1: greedy 100/131 vote 102/131 coverage 113/131 pass@1 69.2% | dev vote 24/31 | 13.1 min
+2026-12-14T16:16:53+08:00 Q56 GPU1 END
+2026-12-14T16:17:37+08:00 START sc-funcs-orig-s0 (GPU 1)
+2026-12-14T16:19:04+08:00 DONE sc-re2-orig-s1: sc-re2-orig-s1: greedy 98/131 vote 98/131 coverage 114/131 pass@1 69.6% | dev vote 23/31 | 13.2 min
+2026-12-14T16:19:04+08:00 START sc-re2-rwD-s1 (GPU 0)
+2026-12-14T16:32:17+08:00 START c7r2c-s1314 (GPU 1)
+2026-12-14T16:32:53+08:00 DONE sc-re2-rwD-s1: sc-re2-rwD-s1: greedy 99/131 vote 104/131 coverage 113/131 pass@1 68.5% | dev vote 25/31 | 13.1 min
+2026-12-14T16:32:53+08:00 Q56 GPU0 END
+2026-12-14T16:33:17+08:00 START c7r2c-s520 (GPU 0)
+2026-12-14T16:33:37+08:00 START E127 score
+2026-12-14T16:34:39+08:00 FAIL E127 score
+2026-12-14T16:40:22+08:00 DONE c7r2c-s1314: c7r2c-s1314: greedy 90/131 vote 95/131 coverage 110/131 pass@1 63.8% | dev vote 23/31 | 7.5 min
+2026-12-14T16:40:22+08:00 START scr2c-s1314 (GPU 1)
+2026-12-14T16:43:35+08:00 DONE c7r2c-s520: c7r2c-s520: greedy 90/131 vote 96/131 coverage 114/131 pass@1 63.8% | dev vote 22/31 | 9.6 min
+2026-12-14T16:43:35+08:00 START scr2c-s520 (GPU 0)
+2026-12-14T16:51:56+08:00 DONE scr2c-s1314: scr2c-s1314: greedy 101/131 vote 103/131 coverage 113/131 pass@1 68.7% | dev vote 24/31 | 11.0 min
+2026-12-14T16:51:56+08:00 START scdsc-s1314 (GPU 1)
+2026-12-14T16:57:16+08:00 DONE scr2c-s520: scr2c-s520: greedy 101/131 vote 104/131 coverage 112/131 pass@1 69.4% | dev vote 24/31 | 13.0 min
+2026-12-14T16:57:16+08:00 START scdsc-s520 (GPU 0)
+2026-12-14T17:01:51+08:00 DONE scdsc-s1314: scdsc-s1314: greedy 98/131 vote 103/131 coverage 116/131 pass@1 66.2% | dev vote 25/31 | 9.3 min
+2026-12-14T17:01:51+08:00 START c7r2c-s888 (GPU 1)
+2026-12-14T17:09:30+08:00 DONE scdsc-s520: scdsc-s520: greedy 98/131 vote 102/131 coverage 112/131 pass@1 66.0% | dev vote 23/31 | 11.5 min
+2026-12-14T17:09:30+08:00 START c7r2c-s666 (GPU 0)
+2026-12-14T17:09:51+08:00 DONE c7r2c-s888: c7r2c-s888: greedy 90/131 vote 96/131 coverage 110/131 pass@1 63.8% | dev vote 24/31 | 7.4 min
+2026-12-14T17:09:51+08:00 START scr2c-s888 (GPU 1)
+2026-12-14T17:19:07+08:00 DONE c7r2c-s666: c7r2c-s666: greedy 90/131 vote 97/131 coverage 111/131 pass@1 62.3% | dev vote 23/31 | 8.9 min
+2026-12-14T17:19:07+08:00 START scr2c-s666 (GPU 0)
+2026-12-14T17:21:17+08:00 DONE scr2c-s888: scr2c-s888: greedy 101/131 vote 103/131 coverage 114/131 pass@1 69.5% | dev vote 24/31 | 10.9 min
+2026-12-14T17:21:17+08:00 START scdsc-s888 (GPU 1)
+2026-12-14T17:31:36+08:00 DONE scdsc-s888: scdsc-s888: greedy 98/131 vote 104/131 coverage 110/131 pass@1 67.3% | dev vote 24/31 | 9.7 min
+2026-12-14T17:31:36+08:00 START c7r2c-s9527 (GPU 1)
+2026-12-14T17:32:36+08:00 DONE scr2c-s666: scr2c-s666: greedy 101/131 vote 104/131 coverage 112/131 pass@1 70.3% | dev vote 24/31 | 12.7 min
+2026-12-14T17:32:36+08:00 START scdsc-s666 (GPU 0)

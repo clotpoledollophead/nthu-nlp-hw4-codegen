@@ -1,0 +1,9 @@
+AVG k2-nothink-s0 V21 [101, 102] 101.5
+AVG k2-nothink-s0 new alone [89, 83] 86.0
+AVG k2-nothink-s0 Seed+new [102, 99] 100.5
+AVG k2-nothink-s0 new+Seed [102, 98] 100.0
+AVG k2-nothink-s0 new+7B [102, 98] 100.0
+AVG k2-nothink-s0 V21+new w1 [102, 101] 101.5
+AVG k2-nothink-s0 V21+new w0.5 [103, 101] 102.0
+AVG k2-nothink-s0 V21+new w0.25 [102, 101] 101.5
+AVG k2-nothink-s0 new+V21 w1 (new first) [101, 100] 100.5
