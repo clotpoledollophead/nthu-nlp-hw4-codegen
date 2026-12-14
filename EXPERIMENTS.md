@@ -1766,4 +1766,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **結果（部分）**（131 題，V21 s1／s2 = 101.5）：
   - K2 不推理：單獨 89／83（平均 86）；與 Seed-Coder 搭檔 100.5、與 7B 搭檔 100.0；V21 第三票 101.5–102.0。不採用。
   - OxCoder-9B：單獨 92／92（≈ Coder-7B）；**取代 7B（Seed+Ox）102.0（+0.5）**；取代 Seed（Ox+7B）99.0；V21 第三票權重 1／0.5／0.25 都是 103.0（+1.5，104／102）。未達 +3 門檻，不採用。
-  - K2 低推理量、中推理量：執行中。
+  - K2 低推理量（2 seed，每組約 20 分鐘）：單獨 88／87；取代 7B 101.5（+0）；V21 第三票權重 1／0.5 為 103.0（+1.5）、0.25 為 102.5。與 OxCoder 相同幅度，未達門檻，不採用。
+  - K2 中推理量：batch 1（9 個序列、最多 8192 tokens）仍 OOM；低推理量比不推理只多 1.5，且在 Kaggle T4 上時間不可行，放棄。
+- **結論**：兩個新模型當第三票都約 +1.5（在 V21 的 ±1.7 內），當搭檔都不比 Coder-7B 好。換模型這條路沒有找到新的改進。
+
+## E125–E126：V21 兩個模型的解碼方法（12-14，queue55）
+
+- **E125 min-p 取樣**（Nguyen et al., *Turning Up the Heat: Min-p Sampling*, ICLR 2025）：保留機率 ≥ 0.1 × 最大機率的 token，讓高溫取樣仍保持品質。T=1.0 與 T=1.5（V21 為 T=1.0、不截斷；E67 的溫度、V22 的 top-p 都試過，min-p 沒有）。兩個模型都跑。
+- **E126 Contrastive decoding**（Li et al., ACL 2023；O'Brien & Lewis 2023）：Coder-7B 為 expert、Qwen2.5-Coder-0.5B-Instruct 為 amateur，分數 = 1.5·log p_7B − 0.5·log p_0.5B，只在 p_7B ≥ 0.1·max 的 token 中選（β 0.5、α 0.1）；greedy 與取樣都用。amateur 會是第 3 個模型（上限 3 個）。Seed-Coder 沒有小模型可配，只做 7B。
+- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--min-p`、`--cd-amateur`、`--cd-beta`、`--cd-alpha`（amateur 自己的 KV cache，首次只算最後位置的 logits）。原始敘述與 rwD（E93 的 test 風格評估集，與 LB 最一致）各 2 組 seed；[e125score47.py](outputs-47/e125score47.py) 與 V21 同一評估集的既有結果比較：只換 7B、只換 Seed、兩個都換。
+- **採用門檻**：原始與 rwD 都 ≥ +3、每個 seed 都比 V21 高；再用 E120 的 V21 seed 確認。
+- **結果**：待填。

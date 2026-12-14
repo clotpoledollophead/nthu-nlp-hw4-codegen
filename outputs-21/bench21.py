@@ -27,6 +27,9 @@ ap.add_argument("--strip-think", action="store_true")
 ap.add_argument("--template-kw", default=None, help="E122: JSON of extra chat-template arguments, e.g. reasoning_effort")
 ap.add_argument("--shot-think", default=None, help="E122: give few-shot answers this empty think field, e.g. think_faster (K2-Horizon template needs one)")
 ap.add_argument("--prefill", default="", help="E122: text appended after the generation prompt (e.g. close the think block)")
+ap.add_argument("--min-p", type=float, default=0.0, help="E125: min-p sampling (Nguyen et al., ICLR 2025)")
+ap.add_argument("--cd-amateur", default=None, help="E126: contrastive decoding amateur model (Li et al. 2023; O'Brien & Lewis 2023)")
+ap.add_argument("--cd-beta", type=float, default=0.5); ap.add_argument("--cd-alpha", type=float, default=0.1)
 ap.add_argument("--test", action="store_true", help="E120: also generate the 600 test tasks (not scored; for a submission CSV)")
 ap.add_argument("--sample-seed", type=int, default=None, help="torch seed for sampling (default: SEED); few-shot examples unchanged")
 # E40 hard prompt search: system prompt wording and few-shot examples (inference only).
@@ -340,11 +343,51 @@ if args.template_kw:
 print(f"{args.tag}: {args.hub_id} {n_params:,} params, eos {eos}", flush=True)
 
 
+class ContrastiveDecoding:
+    """E126: contrastive decoding (Li et al., ACL 2023), in the O'Brien & Lewis (2023) form:
+    score = (1 + beta) * log p_expert - beta * log p_amateur, only over tokens with p_expert >= alpha * max p_expert.
+    The amateur keeps its own KV cache; one instance per generate call (left padding, pad tokens masked)."""
+
+    def __init__(self, am, pad_id, beta, alpha):
+        self.am, self.pad, self.beta, self.logalpha = am, pad_id, beta, __import__("math").log(alpha)
+        self.past, self.mask = None, None
+
+    def __call__(self, input_ids, scores):
+        if self.past is None:
+            self.mask = (input_ids != self.pad).long()
+            pos = (self.mask.cumsum(-1) - 1).clamp(min=0)
+            out = self.am(input_ids=input_ids, attention_mask=self.mask, position_ids=pos, use_cache=True, logits_to_keep=1)
+        else:
+            self.mask = torch.cat([self.mask, torch.ones_like(input_ids[:, -1:])], dim=1)
+            pos = (self.mask.sum(-1, keepdim=True) - 1)
+            out = self.am(input_ids=input_ids[:, -1:], attention_mask=self.mask, position_ids=pos,
+                          past_key_values=self.past, use_cache=True)
+        self.past = out.past_key_values
+        a = out.logits[:, -1, :].float().log_softmax(-1)
+        e = scores.float().log_softmax(-1)
+        if a.shape[1] < e.shape[1]:  # expert vocab padded past the tokenizer; those tokens are never plausible
+            a = torch.cat([a, a.new_full((a.shape[0], e.shape[1] - a.shape[1]), 0.0)], dim=1)
+        cd = (1 + self.beta) * e - self.beta * a[:, : e.shape[1]]
+        cd = cd.masked_fill(e < e.max(-1, keepdim=True).values + self.logalpha, float("-inf"))
+        return cd.to(scores.dtype)
+
+
+amateur = None
+if args.cd_amateur:
+    amateur = AutoModelForCausalLM.from_pretrained(args.cd_amateur, **{dtype_kw: torch.bfloat16}).to("cuda").eval()
+    assert nominal_size_b(args.cd_amateur) <= 10
+
+
 @torch.inference_mode()
 def gen(batch, n=0):
     prompts = [tok.apply_chat_template(chat(r), tokenize=False, add_generation_prompt=True, **kw) + args.prefill for r in batch]
     enc = tok(prompts, padding=True, add_special_tokens=False, return_tensors="pt").to("cuda")
     extra = dict(do_sample=True, num_return_sequences=n, temperature=args.temperature, top_p=args.top_p, top_k=0) if n else {}
+    if n and args.min_p:
+        extra["min_p"] = args.min_p
+    if args.cd_amateur:
+        from transformers import LogitsProcessorList
+        extra["logits_processor"] = LogitsProcessorList([ContrastiveDecoding(amateur, tok.pad_token_id, args.cd_beta, args.cd_alpha)])
     if not n and args.beams:
         extra = dict(num_beams=args.beams, num_return_sequences=args.beams, early_stopping=True)
     out = model.generate(input_ids=enc.input_ids, attention_mask=enc.attention_mask, **extra)
