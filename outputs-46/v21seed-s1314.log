@@ -1,0 +1,2 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+wrote 600 rows to /home/S115065538/nthu-nlp-hw4-codegen/outputs-46/submission-v21-seed1314.csv; tasks with no runnable candidate: 3/600; files: outputs-21/raw-21_v21t-sc-s1314.jsonl, outputs-21/raw-21_v21t-c7-s1314.jsonl
