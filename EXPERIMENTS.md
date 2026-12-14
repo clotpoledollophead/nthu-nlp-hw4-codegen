@@ -1800,7 +1800,24 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - **E129 Docstring 格式**：把敘述放進函式簽名下的 docstring，改成補完函式（"Complete this Python function."）；docstring／註解有助程式模型（Mishra et al. 2023, Prompting with Pseudo-Code Instructions, [arXiv 2305.11790](https://arxiv.org/abs/2305.11790)）。
 - **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--prompt-format {plain,repeat2,repeat3,re2,docstring}`，範例與題目都用同一格式；system prompt、範例、取樣（1 greedy + 8、T=1.0）不變；模型權重不變。原始敘述與 rwD 各 2 組 seed、兩個模型；[score56.sh](outputs-47/score56.sh) 用 e125score47.py 比較（只換 7B、只換 Seed、兩個都換）。
 - **採用門檻**：同 E125（原始與 rwD 都 ≥ +3、每個 seed 都比 V21 高），再用更多 seed 確認。注意 V26／V28 的經驗：prompt 改變在離線上的增益最容易不轉移到 LB。
-- **結果**：待填。
+- **結果**（131 題，2 組 seed）：
+  - **單一模型 greedy（沒有取樣雜訊）**：Coder-7B 原本 84（原始）／84（rwD）→ docstring **93／89**、repeat2 90／88、RE2 89／89；Seed-Coder 100／99 → repeat2 101／101、docstring 98／99、RE2 98、repeat3 100／100。7B 的 greedy 在三種格式都大幅變好，Seed 幾乎不變。
+  - 單一模型投票（平均）：7B 原始 94.5／rwD 91.0 → docstring 98.5／97.5、repeat2 97.0／95.0、RE2 94.0／94.0；Seed 102.0／103.0 → repeat2 102.5／104.5、docstring 102.0／103.0。
+  - **兩模型投票**（V21 原始 102.0、rwD 102.5）：
+
+| 組合 | 原始 | rwD |
+|---|---|---|
+| 只換 7B：docstring | 103.0（103／103） | 104.0（105／103） |
+| 只換 7B：repeat2 | 104.0（107／101） | 104.5（106／103） |
+| 只換 7B：RE2 | 101.5 | 104.0 |
+| 只換 Seed：repeat2 | 103.0 | 104.0 |
+| **只換 Seed：docstring** | **105.0（105／105）** | **105.0（105／105）** |
+| **兩個都 repeat2** | **105.0（105／105）** | **106.0（105／107）** |
+| 兩個都 docstring | 103.5 | 105.0 |
+| Seed repeat2 + 7B docstring | 102.5 | 106.5 |
+
+  - 7B repeat3：OOM（prompt 太長，batch 8），未完成。
+- **結論（暫定）**：「兩個都 repeat2」是第一個通過門檻的設定（原始 +3.0、rwD +3.5，4 組 seed 都比 V21 高）；「只換 Seed 為 docstring」差一點（+3.0／+2.5）。這是從 8 種組合中挑出的，E119 的例子顯示 2 組 seed 的 +3 可能是挑選偏差，所以用 10 組新 seed 確認（E133）。
 
 ## E130：逐個輸入投票（「把輸入一行一行切開」）（12-14，離線，不用 GPU）
 
@@ -1827,4 +1844,10 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - Seed-Coder-8B：min_p／T = 0.05／1.0、0.2／1.0、0.2／1.5；top-nσ n=1.0、T=1.0。
   - 原始與 rwD 各 2 組 seed；[score58.sh](outputs-47/score58.sh) 與 V21 及 E125 的設定一起比較（只換 7B、只換 Seed、兩個都換的幾個組合）。
 - **之後**：最好的組合用 10 組新 seed 確認（同 E121 的做法），通過才考慮做 notebook。
+- **結果**：待填。
+
+## E133：prompt repetition 的 10 組 seed 確認（12-14，queue59，優先於 E131／E132）
+
+- **設定**：原始敘述，取樣 seed 用 E120 的 10 個數字，與 E120 同 seed 的 V21 一對一比較（[e133score47.py](outputs-47/e133score47.py)）。每組 seed 跑三個：Coder-7B repeat2、Seed-Coder repeat2、Seed-Coder docstring。比較：A 兩個都 repeat2；B Seed docstring + 7B 原 prompt；C Seed docstring + 7B repeat2；D／E 只換其中一個為 repeat2。
+- **採用門檻**：平均 ≥ +2（10 組平均的雜訊約 ±0.6）且勝多於負；通過的話做 notebook（V29），並先算 Kaggle 時間（repeat2 的 prompt 約長一倍，只影響 prefill）。
 - **結果**：待填。
