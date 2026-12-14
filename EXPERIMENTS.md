@@ -1859,3 +1859,16 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - `outputs-47/submission-29b.csv`：Seed-Coder docstring + Coder-7B repeat2（E133 的 C）。
 - **注意**：是否值得提交看 E133 的 10 組 seed 結果；目前 2/10 組：A +1.5、C +1.0。
 - **結果**：待填。
+
+## E135：多 prompt 混合投票（12-14，離線，不用 GPU）
+
+- **來源**：QualityFlow（[arXiv 2501.17167](https://arxiv.org/pdf/2501.17167)）：不同 prompt 解出的題目不同、部分重疊；多樣 prompt 的集成勝過同一 prompt 重複（[arXiv 2604.02450](https://arxiv.org/pdf/2604.02450)）。
+- **設定**：[e135mix47.py](outputs-47/e135mix47.py) 用 E127–E129 已有的答案組合每個模型的候選（不重新生成）：mix4 = V21 greedy + 四種格式（V21、repeat2、docstring、RE2）各 2 個樣本；mix4g = 同上但 greedy 用該模型最好的格式（7B docstring、Seed repeat2）；mixrd = 最好格式的 greedy + repeat2 4 個 + docstring 4 個；union = 四種格式全部 32 個樣本；union3 = 不含 V21 的三種。兩個模型同樣混合。
+- **結果**（V21 原始 102.0、rwD 102.5；兩個都 repeat2 為 105.0／106.0）：mix4 102.0／104.5；mix4g 103.0／105.0；mixrd 103.0／107.0；union 103.0／107.5；union3 102.5／107.0；Seed mix4g + 7B repeat2 103.5／106.0；Seed repeat2 + 7B mix4g 104.0／106.0。
+- **結論**：混合在 rwD 上最高到 +5，但原始敘述只有 +0～+1，兩個評估集不一致（V28 也是 rwD 高、LB 低）。都不比「兩個都 repeat2」穩定，不採用。
+
+## E136：USCD 式選擇性自我對比解碼（排程中，queue61，E132 之後）
+
+- **來源**：USCD（Wang et al. 2024, [arXiv 2409.05923](https://arxiv.org/abs/2409.05923)）：用拿掉範例的「lame prompt」得到同一模型的雜訊分布，只在標準 prompt 不確定時扣掉；只做推論，論文在 HumanEval／MBPP 等平均 pass@1 +16.59%（舊模型）。
+- **設定**：[bench21.py](outputs-21/bench21.py) `--uscd`（SelfContrast：同一模型在只有題目、沒有 system prompt 與範例的 prompt 上另有 KV cache；最大機率 < 0.5 時用 1.5·log p − 0.5·log p_lame，只在 p ≥ 0.1·p_max 的 token 中選）。E126 的 0.5B amateur 讓 7B 變差；這裡 amateur 是同一個模型。原始與 rwD 各 2 組 seed，兩個模型。
+- **結果**：待填。

@@ -35,6 +35,10 @@ ap.add_argument("--prompt-format", default="plain", choices=["plain", "repeat2",
                      "re-reading (RE2, Xu et al. EMNLP 2024), or the description as the function's docstring")
 ap.add_argument("--top-nsigma", type=float, default=0.0,
                 help="E132: top-n-sigma sampling (Tang et al., ACL 2025): keep tokens with logit >= max - n * std")
+ap.add_argument("--uscd", action="store_true",
+                help="E136: USCD-style selective self-contrast (Wang et al. 2024, arXiv 2409.05923): the same model on a "
+                     "'lame' prompt (no system prompt, no few-shot examples) is contrasted only at uncertain steps")
+ap.add_argument("--uscd-tau", type=float, default=0.5, help="contrast only when the top token's probability < tau")
 ap.add_argument("--test", action="store_true", help="E120: also generate the 600 test tasks (not scored; for a submission CSV)")
 ap.add_argument("--sample-seed", type=int, default=None, help="torch seed for sampling (default: SEED); few-shot examples unchanged")
 # E40 hard prompt search: system prompt wording and few-shot examples (inference only).
@@ -403,6 +407,35 @@ class TopNSigma:
         return scores.masked_fill(x < thr, float("-inf"))
 
 
+class SelfContrast:
+    """E136: the expert is the model on the full prompt, the amateur the same model on a lame prompt (task only).
+    At steps where the expert's top probability is below tau: score = (1 + beta) log p - beta log p_lame over the
+    tokens with p >= alpha * p_max (as in contrastive decoding); other steps are left unchanged."""
+
+    def __init__(self, m, lame_ids, lame_mask, beta, alpha, tau):
+        self.m, self.ids, self.mask0, self.beta, self.tau = m, lame_ids, lame_mask, beta, tau
+        self.logalpha = __import__("math").log(alpha)
+        self.past, self.mask = None, None
+
+    def __call__(self, input_ids, scores):
+        if self.past is None:
+            self.mask = self.mask0
+            pos = (self.mask.cumsum(-1) - 1).clamp(min=0)
+            out = self.m(input_ids=self.ids, attention_mask=self.mask, position_ids=pos, use_cache=True, logits_to_keep=1)
+        else:
+            self.mask = torch.cat([self.mask, torch.ones_like(input_ids[:, -1:])], dim=1)
+            pos = self.mask.sum(-1, keepdim=True) - 1
+            out = self.m(input_ids=input_ids[:, -1:], attention_mask=self.mask, position_ids=pos,
+                         past_key_values=self.past, use_cache=True)
+        self.past = out.past_key_values
+        e = scores.float().log_softmax(-1)
+        a = out.logits[:, -1, : e.shape[1]].float().log_softmax(-1)
+        emax = e.max(-1, keepdim=True).values
+        cd = ((1 + self.beta) * e - self.beta * a).masked_fill(e < emax + self.logalpha, float("-inf"))
+        uncertain = emax.exp() < self.tau
+        return torch.where(uncertain, cd, e).to(scores.dtype)
+
+
 class ContrastiveDecoding:
     """E126: contrastive decoding (Li et al., ACL 2023), in the O'Brien & Lewis (2023) form:
     score = (1 + beta) * log p_expert - beta * log p_amateur, only over tokens with p_expert >= alpha * max p_expert.
@@ -448,6 +481,15 @@ def gen(batch, n=0):
     if n and args.top_nsigma:
         from transformers import LogitsProcessorList
         extra.setdefault("logits_processor", LogitsProcessorList()).append(TopNSigma(args.top_nsigma))
+    if args.uscd:
+        from transformers import LogitsProcessorList
+        lame = [tok.apply_chat_template([{"role": "user", "content": fmt(r["prompt"])}], tokenize=False,
+                                        add_generation_prompt=True, **kw) for r in batch]
+        le = tok(lame, padding=True, add_special_tokens=False, return_tensors="pt").to("cuda")
+        rep = max(n, 1) if n else (args.beams or 1)
+        extra.setdefault("logits_processor", LogitsProcessorList()).append(SelfContrast(
+            model, le.input_ids.repeat_interleave(rep, 0), le.attention_mask.repeat_interleave(rep, 0),
+            args.cd_beta, args.cd_alpha, args.uscd_tau))
     if args.cd_amateur:
         from transformers import LogitsProcessorList
         extra["logits_processor"] = LogitsProcessorList([ContrastiveDecoding(amateur, tok.pad_token_id, args.cd_beta, args.cd_alpha)])
