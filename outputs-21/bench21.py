@@ -244,6 +244,25 @@ if args.scot:
     args.reason = "scot"
 if args.reason:
     args.system = args.reason
+# E131 (FunCoder divide step, Chen et al., NeurIPS 2024, arXiv 2405.20092): the solution as small helper functions,
+# each with a one-line docstring, plus the requested function. The three shots are rewritten by hand in that style
+# (same behaviour as the reference solutions).
+SYSTEM_PROMPTS["funcs"] = (
+    "Return only concise Python source. Split the solution into small helper functions, each with a one-line "
+    "docstring saying what it returns, defined above the requested function, which keeps its exact name and "
+    "signature and calls them. Include any required standard-library imports. Follow all rules and edge cases. "
+    "Do not include tests or explanation."
+)
+SHOT_CODE = {"funcs": {
+    "MBPP/623": "def power(x, n):\n    %(q)sReturn x raised to the power n.%(q)s\n    return x ** n\n\n\n"
+                "def nth_nums(nums, n):\n    return [power(x, n) for x in nums]",
+    "MBPP/728": "def add_pair(a, b):\n    %(q)sReturn the sum of two items.%(q)s\n    return a + b\n\n\n"
+                "def sum_list(lst1, lst2):\n    return [add_pair(lst1[i], lst2[i]) for i in range(len(lst1))]",
+    "MBPP/757": "def is_reverse(a, b):\n    %(q)sReturn True if string b is string a reversed.%(q)s\n    return b == a[::-1]\n\n\n"
+                "def count_reverse_pairs(test_list):\n    return sum(1 for i in range(len(test_list)) "
+                "for j in range(i, len(test_list)) if is_reverse(test_list[i], test_list[j]))",
+}}
+SHOT_CODE = {k: {t: c % {"q": '"' * 3} for t, c in v.items()} for k, v in SHOT_CODE.items()}
 SYSTEM_PROMPT = SYSTEM_PROMPTS[args.system]
 V3_SHOTS = random.Random(SEED).sample(g["train_rows"], 3)
 if args.shot_seed is not None:
@@ -299,7 +318,7 @@ def fmt(p):
 def chat(row):
     m = [] if args.no_system else [{"role": "system", "content": SYSTEM_PROMPT}]
     for s in SHOTS:
-        answer = "```python\n" + s["code"].expandtabs(4).strip() + "\n```"
+        answer = "```python\n" + SHOT_CODE.get(args.system, {}).get(s["task_id"], s["code"].expandtabs(4).strip()) + "\n```"
         if args.reason == "tdpr":
             answer = _shot_results(s) + "\n\n" + answer
         elif args.reason:
