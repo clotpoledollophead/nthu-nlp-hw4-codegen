@@ -24,6 +24,9 @@ ap.add_argument("--temperature", type=float, default=1.0)
 ap.add_argument("--top-p", type=float, default=1.0)
 ap.add_argument("--no-system", action="store_true")
 ap.add_argument("--strip-think", action="store_true")
+ap.add_argument("--template-kw", default=None, help="E122: JSON of extra chat-template arguments, e.g. reasoning_effort")
+ap.add_argument("--shot-think", default=None, help="E122: give few-shot answers this empty think field, e.g. think_faster (K2-Horizon template needs one)")
+ap.add_argument("--prefill", default="", help="E122: text appended after the generation prompt (e.g. close the think block)")
 ap.add_argument("--test", action="store_true", help="E120: also generate the 600 test tasks (not scored; for a submission CSV)")
 ap.add_argument("--sample-seed", type=int, default=None, help="torch seed for sampling (default: SEED); few-shot examples unchanged")
 # E40 hard prompt search: system prompt wording and few-shot examples (inference only).
@@ -277,7 +280,7 @@ def chat(row):
         elif args.reason:
             answer = SHOT_REASONS[args.reason][s["task_id"]] + "\n\n" + answer
         prompt = _with_calls(s) if args.reason == "tdpr" else s["prompt"]
-        m += [{"role": "user", "content": prompt}, {"role": "assistant", "content": answer}]
+        m += [{"role": "user", "content": prompt}, {"role": "assistant", "content": answer, **({args.shot_think: ""} if args.shot_think else {})}]
     m += [{"role": "user", "content": _with_calls(row) if args.reason == "tdpr" else row["prompt"]}]
     if args.no_system:  # put the instructions in the first user turn instead
         m[0] = dict(m[0], content=SYSTEM_PROMPT + "\n\n" + m[0]["content"])
@@ -289,9 +292,12 @@ if args.strip_think:
 
     def _clean_after_think(raw, row):
         # keep only the final answer after the reasoning; an unfinished reasoning gives no answer
-        if args.think_marker not in raw:
+        # E122: --think-marker may list several markers separated by ';;' (the last one found ends the reasoning)
+        hits = [(raw.rfind(m), m) for m in args.think_marker.split(";;") if m in raw]
+        if not hits:
             return ""
-        return _clean(raw.rsplit(args.think_marker, 1)[1], row)
+        pos, m = max(hits)
+        return _clean(raw[pos + len(m):], row)
 
     g["clean_code"] = _clean_after_think
     exec("pass", g)  # run_candidates looks clean_code up in g at call time
@@ -329,12 +335,14 @@ eos = list(dict.fromkeys(e for e in eos if e is not None))
 model.generation_config = GenerationConfig(do_sample=False, max_new_tokens=args.max_new, pad_token_id=tok.pad_token_id,
                                            eos_token_id=eos)
 kw = {"enable_thinking": False} if args.think_off else ({"enable_thinking": True} if args.think_on else {})
+if args.template_kw:
+    kw.update(json.loads(args.template_kw))
 print(f"{args.tag}: {args.hub_id} {n_params:,} params, eos {eos}", flush=True)
 
 
 @torch.inference_mode()
 def gen(batch, n=0):
-    prompts = [tok.apply_chat_template(chat(r), tokenize=False, add_generation_prompt=True, **kw) for r in batch]
+    prompts = [tok.apply_chat_template(chat(r), tokenize=False, add_generation_prompt=True, **kw) + args.prefill for r in batch]
     enc = tok(prompts, padding=True, add_special_tokens=False, return_tensors="pt").to("cuda")
     extra = dict(do_sample=True, num_return_sequences=n, temperature=args.temperature, top_p=args.top_p, top_k=0) if n else {}
     if not n and args.beams:

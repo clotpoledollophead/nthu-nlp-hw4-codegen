@@ -1754,3 +1754,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：學生多跑 8 組取樣 seed（13–20），與 E120 的 10 組新 V21 seed 一對一配對（兩邊都是新的 seed），[e121score46.py](outputs-46/e121score46.py)。
 - **結果**（10 組平均，相對 V21 102.7）：權重 1：103.0（+0.3，6 勝 4 負）；0.5：103.4（+0.7，5 勝 2 負）；0.25：103.7（+1.0，5 勝 2 負）。
 - **結論**：E119 的 +3 是挑選偏差加雜訊，在新 seed 上縮到 +0.3～+1.0，低於 V21 自己的標準差 1.7，也不滿足「每個 seed 都比 V21 高」。不採用。≤2B 學生加進 V21 的方向（E43、E118、E119、E121）到此結束。
+
+## E122–E124：新的 ≤10B 純推論模型當 V21 的搭檔或第三票（12-14，queue54）
+
+- **動機**：V21 歷來最大的進步來自換模型（V3 → V21，+0.045）；E37／E39／E41 試過的搭檔都比 Coder-7B 差。搜尋 12 月前後新釋出、名稱 ≤10B、未試過的模型：
+  - **E122 K2-Horizon-7B**（[IFM/K2-Horizon-7B](https://huggingface.co/IFM/K2-Horizon-7B)，2026-09，完全公開的推理模型，LiveCodeBench v6 72.7；實際 9.0B 參數、名稱 7B）。三種模式：不推理（在生成提示後補上空的 think 區塊）、低推理量（think_faster，最多 4096 tokens）、中推理量（think_fast，最多 8192 tokens）。chat template 要求每個助理訊息都有 think 欄位，few-shot 範例給空的 think。
+  - **E123 OxCoder-9B**（[OrionLLM/OxCoder-9B](https://huggingface.co/OrionLLM/OxCoder-9B)，2026-09，Qwen3.5-9B 的程式微調；V3 用過 Qwen3.5-9B，LB 0.8500），關閉 thinking。
+  - **E124 Mify-Coder-2.5B**（論文 arXiv 2512.23747 自報 MBPP 91%）：HF 上只有 README、沒有權重，放棄。
+- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--template-kw`、`--shot-think`、`--prefill`，`--think-marker` 可列多個（K2 有時用 `</ifm|think>` 結束 think_faster）。V21 protocol（同一 prompt 與 3 個範例、1 greedy + 8 樣本、T=1.0），131 題，每種設定 2 組取樣 seed；9B 模型 batch 1（batch 2–8 全部 OOM）。[e122score47.py](outputs-47/e122score47.py) 與 V21 s1／s2 成對：新模型單獨、取代 Coder-7B（與 Seed-Coder 搭檔）、取代 Seed-Coder（與 7B 搭檔）、V21 第三票（權重 1／0.5／0.25）。
+- **採用門檻**：兩個 seed 都比 V21 高，平均 ≥ +3；之後再用 E120 的 10 組 V21 seed 確認，最後還要算 Kaggle T4 的時間是否可行（推理模式很慢）。
+- **結果**：待填。
