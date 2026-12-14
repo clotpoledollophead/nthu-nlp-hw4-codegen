@@ -1851,3 +1851,11 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：原始敘述，取樣 seed 用 E120 的 10 個數字，與 E120 同 seed 的 V21 一對一比較（[e133score47.py](outputs-47/e133score47.py)）。每組 seed 跑三個：Coder-7B repeat2、Seed-Coder repeat2、Seed-Coder docstring。比較：A 兩個都 repeat2；B Seed docstring + 7B 原 prompt；C Seed docstring + 7B repeat2；D／E 只換其中一個為 repeat2。
 - **採用門檻**：平均 ≥ +2（10 組平均的雜訊約 ±0.6）且勝多於負；通過的話做 notebook（V29），並先算 Kaggle 時間（repeat2 的 prompt 約長一倍，只影響 prefill）。
 - **結果**：待填。
+
+## E134：prompt 格式候選的 test 答案與提交檔（12-14，queue60，在 E133 之後、E131／E132 之前）
+
+- **設定**：`bench21.py --test`（600 test + 131 離線題，SEED 2026 取樣、範例不變），三個：Coder-7B repeat2、Seed-Coder repeat2、Seed-Coder docstring。CSV 用 [sub46.py](outputs-46/sub46.py)（V21 的投票；用 V21 原答案可逐位元組重現 submission-21.csv）。
+  - `outputs-47/submission-29a.csv`：兩個模型都 repeat2（E133 的 A）。
+  - `outputs-47/submission-29b.csv`：Seed-Coder docstring + Coder-7B repeat2（E133 的 C）。
+- **注意**：是否值得提交看 E133 的 10 組 seed 結果；目前 2/10 組：A +1.5、C +1.0。
+- **結果**：待填。
