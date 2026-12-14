@@ -1775,5 +1775,6 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **E125 min-p 取樣**（Nguyen et al., *Turning Up the Heat: Min-p Sampling*, ICLR 2025）：保留機率 ≥ 0.1 × 最大機率的 token，讓高溫取樣仍保持品質。T=1.0 與 T=1.5（V21 為 T=1.0、不截斷；E67 的溫度、V22 的 top-p 都試過，min-p 沒有）。兩個模型都跑。
 - **E126 Contrastive decoding**（Li et al., ACL 2023；O'Brien & Lewis 2023）：Coder-7B 為 expert、Qwen2.5-Coder-0.5B-Instruct 為 amateur，分數 = 1.5·log p_7B − 0.5·log p_0.5B，只在 p_7B ≥ 0.1·max 的 token 中選（β 0.5、α 0.1）；greedy 與取樣都用。amateur 會是第 3 個模型（上限 3 個）。Seed-Coder 沒有小模型可配，只做 7B。
 - **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--min-p`、`--cd-amateur`、`--cd-beta`、`--cd-alpha`（amateur 自己的 KV cache，首次只算最後位置的 logits）。原始敘述與 rwD（E93 的 test 風格評估集，與 LB 最一致）各 2 組 seed；[e125score47.py](outputs-47/e125score47.py) 與 V21 同一評估集的既有結果比較：只換 7B、只換 Seed、兩個都換。
+- **規則**：使用者確認 2B 以上的模型不能做任何修改（含權重合併），只能用原權重推論；min-p 與 contrastive decoding 只改解碼、不改權重，合法。模型合併不做。
 - **採用門檻**：原始與 rwD 都 ≥ +3、每個 seed 都比 V21 高；再用 E120 的 V21 seed 確認。
 - **結果**：待填。
