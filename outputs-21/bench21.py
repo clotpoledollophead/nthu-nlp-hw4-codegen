@@ -30,6 +30,9 @@ ap.add_argument("--prefill", default="", help="E122: text appended after the gen
 ap.add_argument("--min-p", type=float, default=0.0, help="E125: min-p sampling (Nguyen et al., ICLR 2025)")
 ap.add_argument("--cd-amateur", default=None, help="E126: contrastive decoding amateur model (Li et al. 2023; O'Brien & Lewis 2023)")
 ap.add_argument("--cd-beta", type=float, default=0.5); ap.add_argument("--cd-alpha", type=float, default=0.1)
+ap.add_argument("--prompt-format", default="plain", choices=["plain", "repeat2", "repeat3", "re2", "docstring"],
+                help="E127-E129: how each problem (shots and task) is shown: prompt repetition (Leviathan et al. 2025), "
+                     "re-reading (RE2, Xu et al. EMNLP 2024), or the description as the function's docstring")
 ap.add_argument("--test", action="store_true", help="E120: also generate the 600 test tasks (not scored; for a submission CSV)")
 ap.add_argument("--sample-seed", type=int, default=None, help="torch seed for sampling (default: SEED); few-shot examples unchanged")
 # E40 hard prompt search: system prompt wording and few-shot examples (inference only).
@@ -274,6 +277,25 @@ if args.limit:
     rows = rows[: args.limit]
 
 
+_SIG = "\n\nImplement this Python function:\n"
+_TQ = '"' * 3
+
+
+def fmt(p):
+    """E127-E129: the problem text in the chosen format (only the user turns change)."""
+    if args.prompt_format == "repeat2":
+        return p + "\n\n" + p
+    if args.prompt_format == "repeat3":
+        return p + "\n\n" + p + "\n\n" + p
+    if args.prompt_format == "re2":
+        return p + "\n\nRead the question again: " + p
+    if args.prompt_format == "docstring" and _SIG in p:
+        desc, sig = p.split(_SIG, 1)
+        desc = desc.strip().replace(_TQ, "'" * 3)
+        return "Complete this Python function.\n```python\n" + sig.rstrip() + "\n    " + _TQ + desc + _TQ + "\n```"
+    return p
+
+
 def chat(row):
     m = [] if args.no_system else [{"role": "system", "content": SYSTEM_PROMPT}]
     for s in SHOTS:
@@ -283,8 +305,8 @@ def chat(row):
         elif args.reason:
             answer = SHOT_REASONS[args.reason][s["task_id"]] + "\n\n" + answer
         prompt = _with_calls(s) if args.reason == "tdpr" else s["prompt"]
-        m += [{"role": "user", "content": prompt}, {"role": "assistant", "content": answer, **({args.shot_think: ""} if args.shot_think else {})}]
-    m += [{"role": "user", "content": _with_calls(row) if args.reason == "tdpr" else row["prompt"]}]
+        m += [{"role": "user", "content": fmt(prompt)}, {"role": "assistant", "content": answer, **({args.shot_think: ""} if args.shot_think else {})}]
+    m += [{"role": "user", "content": fmt(_with_calls(row) if args.reason == "tdpr" else row["prompt"])}]
     if args.no_system:  # put the instructions in the first user turn instead
         m[0] = dict(m[0], content=SYSTEM_PROMPT + "\n\n" + m[0]["content"])
     return m

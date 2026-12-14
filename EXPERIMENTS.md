@@ -1778,3 +1778,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **規則**：使用者確認 2B 以上的模型不能做任何修改（含權重合併），只能用原權重推論；min-p 與 contrastive decoding 只改解碼、不改權重，合法。模型合併不做。
 - **採用門檻**：原始與 rwD 都 ≥ +3、每個 seed 都比 V21 高；再用 E120 的 V21 seed 確認。
 - **結果**：待填。
+
+## E127–E129：改變題目呈現給 V21 模型的方式（12-14，queue56）
+
+- **動機**：使用者問能否改變題目輸入模型的方式。已試過（都沒有在 LB 上變好）：加呼叫參數（V5，0.8450）、SCoT／plan／CGO／TDP／MoT／SEK／RaR 等推理式 prompt（E75–E89、V27／V28）、test 風格範例（V26）、BM25／Jaccard 檢索範例（E02）、system prompt 與範例數（E40）、Coder-Reviewer 重排（E42）。搜尋程式生成的 prompt 研究後，挑出三個沒試過、不增加輸出長度、只改輸入的方法：
+  - **E127 Prompt repetition**（Leviathan, Kalman & Matias 2025, [arXiv 2512.14982](https://arxiv.org/abs/2512.14982)）：同一個題目重複 2 次（repeat2）或 3 次（repeat3）。decoder-only 模型第二份可以看到完整的第一份，近似雙向理解；論文在不推理的模型上多數基準提升、沒有變差。
+  - **E128 Re-reading（RE2）**（Xu et al., EMNLP 2024, [arXiv 2309.06275](https://arxiv.org/abs/2309.06275)）：題目後加「Read the question again: 」再重複一次。
+  - **E129 Docstring 格式**：把敘述放進函式簽名下的 docstring，改成補完函式（"Complete this Python function."）；docstring／註解有助程式模型（Mishra et al. 2023, Prompting with Pseudo-Code Instructions, [arXiv 2305.11790](https://arxiv.org/abs/2305.11790)）。
+- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--prompt-format {plain,repeat2,repeat3,re2,docstring}`，範例與題目都用同一格式；system prompt、範例、取樣（1 greedy + 8、T=1.0）不變；模型權重不變。原始敘述與 rwD 各 2 組 seed、兩個模型；[score56.sh](outputs-47/score56.sh) 用 e125score47.py 比較（只換 7B、只換 Seed、兩個都換）。
+- **採用門檻**：同 E125（原始與 rwD 都 ≥ +3、每個 seed 都比 V21 高），再用更多 seed 確認。注意 V26／V28 的經驗：prompt 改變在離線上的增益最容易不轉移到 LB。
+- **結果**：待填。
