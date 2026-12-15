@@ -1959,3 +1959,11 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：[deb146.py](outputs-47/deb146.py)：Seed-Coder、Coder-7B、OxCoder-9B 各自用 44f 規則投票取得自己的答案；三者（至少兩個可執行）不一致的題目，每個模型看到自己的程式（A）與另外兩個（B、C）以及所有呼叫上的輸出（不給期望值），重讀敘述後寫最終函式；1 greedy + 4 樣本（T=1.0）。seed 42／520／666 的離線 131 題，加上 test（V21 原 test 答案 + E145 OxCoder test）。OxCoder 而非 K2：K2 推理模式在 Kaggle 上時間不可行。
 - **評分**：[e146score47.py](outputs-47/e146score47.py)：44f、44f+ox、辯論答案加入投票池（權重 1／2）、分歧題只用辯論答案投票。
 - **結果**：待填。
+
+## E147：Granite-4.1-8B（12-15，queue66，E146 之後）
+
+- **來源**：[ibm-granite/granite-4.1-8b](https://huggingface.co/ibm-granite/granite-4.1-8b)（2026-04，dense 8B instruct，名稱 8B，只做推論）。下載到 /workspace/hf_cache/models/granite-4.1-8b（17G）。model card：MBPP pass@1 **87.30**、MBPP+ 73.81、HumanEval 85.37（已在下載的 README 確認是 8B 欄）。舊的 Granite 8B Code（V10）很弱，4.1 沒試過。
+- **設定**：V21 protocol（同 prompt 與範例、1 greedy + 8、T=1.0），batch 2；seed 42／520／666 的離線 131 題（與 E120 同 seed 的 V21 配對）。chat template 已在 CPU 上確認（system／user／assistant 角色正常，EOS `<|end_of_text|>`）。
+- **評分**：[e147score47.py](outputs-47/e147score47.py)：單獨；取代 7B（Seed+gr）或取代 Seed（gr+7B）；第三個模型（V21+gr）；以上各自有無 44f 規則。與 V21、44f 比較。
+- **之後**：若比 44f 好 ≥ +2，再跑 10 組 seed 與 test。
+- **結果**：待填。
