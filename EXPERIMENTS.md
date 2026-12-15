@@ -1894,7 +1894,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **設定**：原始敘述、E120 的 10 個 seed 數字，與同 seed 的 V21、E133 一對一比較（[e137score47.py](outputs-47/e137score47.py)）。每組 seed 跑三個：7B min-p 0.1 T1.5、7B repeat2 + min-p 0.1 T1.5、Seed min-p 0.1 T1.0。比較：F 兩個都 min-p（E132 最好）；G 只換 7B 為 min-p；H Seed min-p + 7B repeat2 min-p；I Seed 原 prompt + 7B repeat2 min-p；J Seed docstring + 7B repeat2 min-p；K Seed min-p + 7B repeat2；以及 E133 的 C、E。
 - **採用門檻**：同 E133（平均 ≥ +2 且勝多於負）。通過的組合再產生 test 答案與 CSV。
-- **結果**：待填。
+- **結果**（10 組 seed，V21 102.7）：F 兩個都 min-p 103.3（+0.6，6 勝 2 負）；G 只換 7B min-p 102.4（−0.3）；H Seed min-p + 7B repeat2 min-p 104.4（+1.7，8 勝 1 負）；I +0.7；J +0.9；K +1.2；C +1.3；E +1.4。
+- **結論**：E132 的 +2.5 是 2 組 seed 的運氣，10 組只剩 +0.6。最好的 H 含 repeat2，而 repeat2 在 LB 已輸（29b 0.8700）。都未達 +2，不採用。min-p 這條線停止。
 
 ## E138：規則式除錯與退化輸出過濾（12-15，CPU，不重新生成）
 
