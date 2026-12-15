@@ -1895,3 +1895,24 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：原始敘述、E120 的 10 個 seed 數字，與同 seed 的 V21、E133 一對一比較（[e137score47.py](outputs-47/e137score47.py)）。每組 seed 跑三個：7B min-p 0.1 T1.5、7B repeat2 + min-p 0.1 T1.5、Seed min-p 0.1 T1.0。比較：F 兩個都 min-p（E132 最好）；G 只換 7B 為 min-p；H Seed min-p + 7B repeat2 min-p；I Seed 原 prompt + 7B repeat2 min-p；J Seed docstring + 7B repeat2 min-p；K Seed min-p + 7B repeat2；以及 E133 的 C、E。
 - **採用門檻**：同 E133（平均 ≥ +2 且勝多於負）。通過的組合再產生 test 答案與 CSV。
 - **結果**：待填。
+
+## E138：規則式除錯與退化輸出過濾（12-15，CPU，不重新生成）
+
+- **設定**：[e138rules47.py](outputs-47/e138rules47.py)，用 E120 的 10 組 V21 候選（含 test 600 題）。
+  - fix（code scorer 式自動修正）：失敗的候選若缺 import（re、math、itertools、collections 等）就補上；函式名稱只差大小寫／底線就加別名；再執行一次。
+  - const／ident／both（退化輸出過濾）：在 ≥3 個不同輸入上輸出全部相同（如 `[0,0,0]`、全 False、全 None），或輸出等於第一個參數，票數權重 0.1（其他候選都失敗時仍可勝出）。
+- **E139 失敗原因**（seed 42，test）：284/600 題至少有一個候選失敗，只有 1 題全部失敗。TypeError 263、ValueError 79、NameError 72、KeyError（函式名稱）70、SyntaxError 69、IndexError 41、AttributeError 39、IndentationError 33、逾時 21。可規則修正的只有部分 NameError 與 KeyError。
+- **fix 結果**：seed 42 修正 67 個失敗候選、60 個變得可執行，但 test 答案改變 0 題：修好的候選大多投給原本就勝出的答案。
+- **過濾結果**：完成的 seed 中 both 每組都比 V21 高 1–2 題，test 只改 8–13 題。10 組結果見 `outputs-47/score-e138.log`。
+
+## E140：其他規則式選擇（12-15，CPU）
+
+- **設定**：[e140rules47.py](outputs-47/e140rules47.py)。type：敘述有 check／whether（或函式名 is_）時偏好布林輸出，有 count／number of 時偏好整數；soft：部分輸入一致也給分；tbsoft／tbshort：平手時用部分一致或最短程式決定。
+- **結果**（前 4 組 seed）：type −1～0；soft、tbsoft 0；tbshort −1～0。沒有幫助。
+
+## E141：除錯器迴圈修正後再投票（排程中，queue63，E137 之後）
+
+- **動機**：使用者提議：投票前先用規則式除錯器檢查，不通過就把答案與除錯訊息回饋給模型修改，直到通過再投票。E66／E94 只回饋執行錯誤（E94 修正所有失敗候選 −0.47）；這次加入「退化輸出」回饋。
+- **設定**：[rep141.py](outputs-47/rep141.py)：除錯器 = 執行失敗（訊息同 E94）或退化輸出（訊息列出每個呼叫與相同的結果，請模型對照敘述修改；若確定正確可原樣回傳）。最多 2 輪，同一模型 greedy。seed 42、520、666，離線 131 題與 test 600 題。
+- **比較**（[e141score47.py](outputs-47/e141score47.py)）：V21；filter（E138 both）；rep-degen（只修退化候選，修不好的權重 0.1）；rep-all（也修執行失敗的候選）。
+- **結果**：待填。
