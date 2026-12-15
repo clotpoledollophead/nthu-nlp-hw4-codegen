@@ -1922,7 +1922,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：[sub142.py](outputs-47/sub142.py) = sub46.py 加上 E138 的 both 過濾（權重 0.1）。用 V21 的原始答案（outputs-v21/raw-21_{seed-coder-8b,coder-7b}_test.jsonl）；`FILTER=0` 時與 submission-21.csv 逐位元組相同（已驗證）。
 - **CSV**：`outputs-47/submission-42f.csv`，與 V21 只差 8 題。
 - **人工檢查這 8 題**（依敘述）：MBPP/20（Woodall 數，383、32212254719、159 為真）與 MBPP/651（tuple 子集）42f 對、V21 錯；MBPP/475 V21 回傳的 dict 與輸入相同（dict 比較不看順序），42f 回傳排序後的 (key, value) 列表，較可能正確；MBPP/138、110、534、159、944 兩者都錯。V21 原本對的題目一題都沒有被改掉。預期 +2～+3 題（全部 600 題），public 約占三分之一。
-- **Public LB**：待填。
+- **Public LB 0.8950**，與 V21 相同。8 個改動在 public 上淨 0：可能都落在 private（約三分之二的題目），或 public 上一增一減。V21 原本對的題目沒有被改動，預期 private 上 ≥ V21；最終提交可選 42f（或 V21 + 42f 兩個都選）。
 
 ## E143：退化輸出過濾的延伸（12-15，CPU）
 
