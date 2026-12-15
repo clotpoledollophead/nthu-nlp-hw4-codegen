@@ -1903,12 +1903,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - const／ident／both（退化輸出過濾）：在 ≥3 個不同輸入上輸出全部相同（如 `[0,0,0]`、全 False、全 None），或輸出等於第一個參數，票數權重 0.1（其他候選都失敗時仍可勝出）。
 - **E139 失敗原因**（seed 42，test）：284/600 題至少有一個候選失敗，只有 1 題全部失敗。TypeError 263、ValueError 79、NameError 72、KeyError（函式名稱）70、SyntaxError 69、IndexError 41、AttributeError 39、IndentationError 33、逾時 21。可規則修正的只有部分 NameError 與 KeyError。
 - **fix 結果**：seed 42 修正 67 個失敗候選、60 個變得可執行，但 test 答案改變 0 題：修好的候選大多投給原本就勝出的答案。
-- **過濾結果**：完成的 seed 中 both 每組都比 V21 高 1–2 題，test 只改 8–13 題。10 組結果見 `outputs-47/score-e138.log`。
+- **過濾結果（10 組 seed）**：const／both／fix+const 都是平均 104.1，**+1.4，10 勝 0 負**（每組 +1～+2），test 只改 5–13 題。fix 單獨 +0.0（1 勝 1 負）。是目前唯一 10 組 seed 全勝的改動。
 
 ## E140：其他規則式選擇（12-15，CPU）
 
 - **設定**：[e140rules47.py](outputs-47/e140rules47.py)。type：敘述有 check／whether（或函式名 is_）時偏好布林輸出，有 count／number of 時偏好整數；soft：部分輸入一致也給分；tbsoft／tbshort：平手時用部分一致或最短程式決定。
-- **結果**（前 4 組 seed）：type −1～0；soft、tbsoft 0；tbshort −1～0。沒有幫助。
+- **結果**（10 組 seed）：type −0.4（0 勝 4 負）；soft −0.2；tbsoft −0.1；tbshort −0.3（2 勝 4 負）。都沒有幫助，不採用。
 
 ## E141：除錯器迴圈修正後再投票（排程中，queue63，E137 之後）
 
@@ -1916,3 +1916,10 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：[rep141.py](outputs-47/rep141.py)：除錯器 = 執行失敗（訊息同 E94）或退化輸出（訊息列出每個呼叫與相同的結果，請模型對照敘述修改；若確定正確可原樣回傳）。最多 2 輪，同一模型 greedy。seed 42、520、666，離線 131 題與 test 600 題。
 - **比較**（[e141score47.py](outputs-47/e141score47.py)）：V21；filter（E138 both）；rep-degen（只修退化候選，修不好的權重 0.1）；rep-all（也修執行失敗的候選）。
 - **結果**：待填。
+
+## E142：V21 + 退化輸出過濾的提交檔（12-15）
+
+- **設定**：[sub142.py](outputs-47/sub142.py) = sub46.py 加上 E138 的 both 過濾（權重 0.1）。用 V21 的原始答案（outputs-v21/raw-21_{seed-coder-8b,coder-7b}_test.jsonl）；`FILTER=0` 時與 submission-21.csv 逐位元組相同（已驗證）。
+- **CSV**：`outputs-47/submission-42f.csv`，與 V21 只差 8 題。
+- **人工檢查這 8 題**（依敘述）：MBPP/20（Woodall 數，383、32212254719、159 為真）與 MBPP/651（tuple 子集）42f 對、V21 錯；MBPP/475 V21 回傳的 dict 與輸入相同（dict 比較不看順序），42f 回傳排序後的 (key, value) 列表，較可能正確；MBPP/138、110、534、159、944 兩者都錯。V21 原本對的題目一題都沒有被改掉。預期 +2～+3 題（全部 600 題），public 約占三分之一。
+- **Public LB**：待填。

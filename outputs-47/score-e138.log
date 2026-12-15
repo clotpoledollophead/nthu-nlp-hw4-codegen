@@ -1,0 +1,50 @@
+<unknown>:3: SyntaxWarning: invalid escape sequence '\('
+<unknown>:2: SyntaxWarning: invalid decimal literal
+<unknown>:4: SyntaxWarning: invalid escape sequence '\d'
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+520 {'None': 101, 'const': 102, 'both': 102, 'fix': 102, 'fix+const': 103} test changed {'const': 7, 'both': 8, 'fix': 1, 'fix+const': 8}
+<unknown>:2: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+666 {'None': 102, 'const': 103, 'both': 103, 'fix': 102, 'fix+const': 103} test changed {'const': 11, 'both': 13, 'fix': 1, 'fix+const': 12}
+<unknown>:3: SyntaxWarning: invalid decimal literal
+168 {'None': 106, 'const': 107, 'both': 107, 'fix': 106, 'fix+const': 107} test changed {'const': 7, 'both': 8, 'fix': 0, 'fix+const': 7}
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+9487 {'None': 103, 'const': 105, 'both': 105, 'fix': 103, 'fix+const': 105} test changed {'const': 7, 'both': 8, 'fix': 0, 'fix+const': 7}
+<unknown>:5: SyntaxWarning: invalid escape sequence '\D'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\s'
+5566 {'None': 100, 'const': 101, 'both': 101, 'fix': 100, 'fix+const': 101} test changed {'const': 7, 'both': 9, 'fix': 0, 'fix+const': 7}
+<unknown>:3: SyntaxWarning: invalid escape sequence '\('
+<unknown>:4: SyntaxWarning: invalid escape sequence '\A'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+1314 {'None': 104, 'const': 105, 'both': 105, 'fix': 104, 'fix+const': 105} test changed {'const': 7, 'both': 9, 'fix': 2, 'fix+const': 9}
+<unknown>:3: SyntaxWarning: invalid escape sequence '\B'
+888 {'None': 102, 'const': 104, 'both': 104, 'fix': 101, 'fix+const': 103} test changed {'const': 7, 'both': 10, 'fix': 0, 'fix+const': 7}
+<unknown>:5: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+9527 {'None': 101, 'const': 103, 'both': 103, 'fix': 101, 'fix+const': 103} test changed {'const': 9, 'both': 11, 'fix': 1, 'fix+const': 9}
+<unknown>:3: SyntaxWarning: invalid escape sequence '\('
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:5: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\+'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:4: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:6: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:8: SyntaxWarning: invalid escape sequence '\S'
+<unknown>:3: SyntaxWarning: invalid decimal literal
+42 {'None': 104, 'const': 105, 'both': 105, 'fix': 104, 'fix+const': 105} test changed {'const': 5, 'both': 7, 'fix': 0, 'fix+const': 5}
+<unknown>:3: SyntaxWarning: invalid escape sequence '\{'
+<unknown>:4: SyntaxWarning: invalid decimal literal
+<unknown>:2: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\.'
+<unknown>:2: SyntaxWarning: invalid escape sequence '\s'
+1337 {'None': 104, 'const': 106, 'both': 106, 'fix': 104, 'fix+const': 106} test changed {'const': 7, 'both': 8, 'fix': 2, 'fix+const': 8}
+AVG None [101, 102, 106, 103, 100, 104, 102, 101, 104, 104] 102.7 vs V21 +0.00 wins 0 losses 0 test changed None
+AVG const [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [7, 11, 7, 7, 7, 7, 7, 9, 5, 7]
+AVG both [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [8, 13, 8, 8, 9, 9, 10, 11, 7, 8]
+AVG fix [102, 102, 106, 103, 100, 104, 101, 101, 104, 104] 102.7 vs V21 +0.00 wins 1 losses 1 test changed [1, 1, 0, 0, 0, 2, 0, 1, 0, 2]
+AVG fix+const [103, 103, 107, 105, 101, 105, 103, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [8, 12, 7, 7, 7, 9, 7, 9, 5, 8]

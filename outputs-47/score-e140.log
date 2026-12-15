@@ -1,0 +1,16 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+520 {'None': 101, 'type': 100, 'soft': 101, 'tbsoft': 101, 'tbshort': 101} test changed {'type': 0, 'soft': 13, 'tbsoft': 3, 'tbshort': 9}
+666 {'None': 102, 'type': 102, 'soft': 102, 'tbsoft': 102, 'tbshort': 102} test changed {'type': 0, 'soft': 12, 'tbsoft': 2, 'tbshort': 7}
+168 {'None': 106, 'type': 106, 'soft': 106, 'tbsoft': 106, 'tbshort': 105} test changed {'type': 1, 'soft': 9, 'tbsoft': 7, 'tbshort': 11}
+9487 {'None': 103, 'type': 103, 'soft': 103, 'tbsoft': 103, 'tbshort': 103} test changed {'type': 0, 'soft': 15, 'tbsoft': 6, 'tbshort': 9}
+5566 {'None': 100, 'type': 99, 'soft': 100, 'tbsoft': 100, 'tbshort': 99} test changed {'type': 0, 'soft': 9, 'tbsoft': 3, 'tbshort': 9}
+1314 {'None': 104, 'type': 103, 'soft': 103, 'tbsoft': 103, 'tbshort': 102} test changed {'type': 1, 'soft': 11, 'tbsoft': 5, 'tbshort': 9}
+888 {'None': 102, 'type': 102, 'soft': 102, 'tbsoft': 102, 'tbshort': 103} test changed {'type': 0, 'soft': 16, 'tbsoft': 7, 'tbshort': 12}
+9527 {'None': 101, 'type': 101, 'soft': 100, 'tbsoft': 101, 'tbshort': 102} test changed {'type': 0, 'soft': 14, 'tbsoft': 8, 'tbshort': 13}
+42 {'None': 104, 'type': 103, 'soft': 104, 'tbsoft': 104, 'tbshort': 104} test changed {'type': 0, 'soft': 11, 'tbsoft': 6, 'tbshort': 8}
+1337 {'None': 104, 'type': 104, 'soft': 104, 'tbsoft': 104, 'tbshort': 103} test changed {'type': 0, 'soft': 13, 'tbsoft': 9, 'tbshort': 12}
+AVG None [101, 102, 106, 103, 100, 104, 102, 101, 104, 104] 102.7 vs V21 +0.00 wins 0 losses 0 test changed None
+AVG type [100, 102, 106, 103, 99, 103, 102, 101, 103, 104] 102.3 vs V21 -0.40 wins 0 losses 4 test changed [0, 0, 1, 0, 0, 1, 0, 0, 0, 0]
+AVG soft [101, 102, 106, 103, 100, 103, 102, 100, 104, 104] 102.5 vs V21 -0.20 wins 0 losses 2 test changed [13, 12, 9, 15, 9, 11, 16, 14, 11, 13]
+AVG tbsoft [101, 102, 106, 103, 100, 103, 102, 101, 104, 104] 102.6 vs V21 -0.10 wins 0 losses 1 test changed [3, 2, 7, 6, 3, 5, 7, 8, 6, 9]
+AVG tbshort [101, 102, 105, 103, 99, 102, 103, 102, 104, 103] 102.4 vs V21 -0.30 wins 2 losses 4 test changed [9, 7, 11, 9, 9, 9, 12, 13, 8, 12]

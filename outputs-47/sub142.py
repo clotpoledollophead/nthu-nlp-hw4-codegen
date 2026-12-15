@@ -1,0 +1,56 @@
+"""Build a submission.csv for the 600 test tasks from saved answer files (gen-only format: greedy + samples per task).
+
+Same voting as the notebook: greedy answers first (in file order), then samples; candidates are grouped by their
+canonical outputs on the task's inputs; the largest group wins, ties go to the earlier candidate; a task whose
+candidates all fail gets [].
+Usage: python sub142.py OUT.csv FILE1.jsonl [FILE2.jsonl ...]   (env FILTER=0 turns the E138 filter off)
+E142: E138 degenerate-output filter: candidates whose outputs are identical over >=3 distinct inputs, or equal
+the first argument on every input, get vote weight 0.1.
+"""
+# Generative AI usage: written with help from Claude (Anthropic).
+import csv, json, os, sys
+from pathlib import Path
+
+ROOT = Path("/home/S115065538/nthu-nlp-hw4-codegen")
+os.environ.setdefault("HW4_DATA_DIR", str(ROOT / "data")); os.environ.setdefault("HW4_OUTPUT_DIR", "/tmp")
+nb = json.loads((ROOT / "NLP_HW4_NTHU_115065538-3.ipynb").read_text()); src = lambda i: "".join(nb["cells"][i]["source"])
+g = {}; exec(src(3), g); exec(src(9), g); exec(src(10), g)
+
+import ast
+from collections import Counter
+FILTER = os.environ.get("FILTER", "1") == "1"
+def key(v): return json.dumps(g["canonical"](v), sort_keys=True, default=repr)
+def degen(q, vals):
+    if not vals or len(vals) < 3 or len(set(q["inputs"])) < 3: return False
+    if len({key(v) for v in vals}) == 1: return True
+    try: firsts = [ast.literal_eval(i)[0] for i in q["inputs"]]
+    except Exception: return False
+    return all(key(v) == key(f) for v, f in zip(vals, firsts))
+def wvote(outs, ws):
+    c, first = Counter(), {}
+    for i, (v, w) in enumerate(zip(outs, ws)):
+        if v:
+            k = json.dumps(g["canonical"](v), sort_keys=True); c[k] += w; first.setdefault(k, i)
+    if not c: return 0
+    b = max(c, key=lambda k: (c[k], -first[k])); return first[b]
+out_path, files = Path(sys.argv[1]), sys.argv[2:]
+raws = []
+for f in files:
+    raws.append({json.loads(l)["task_id"]: json.loads(l) for l in open(f)})
+questions = g["questions"]  # already in sample_submission order
+failed, rows = 0, []
+for q in questions:
+    tid = q["task_id"]
+    missing = [f for f, r in zip(files, raws) if tid not in r]
+    if missing:
+        raise SystemExit(f"{tid} missing from {missing}")
+    texts = [t for r in raws for t in r[tid]["greedy"]] + [t for r in raws for t in r[tid]["samples"]]
+    codes, outs = g["run_candidates"](q, texts)
+    w = wvote(outs, [0.1 if FILTER and degen(q, o) else 1 for o in outs])
+    values = outs[w] if outs[w] else []
+    failed += not values
+    rows.append((tid, json.dumps(values, ensure_ascii=True, allow_nan=False)))
+with open(out_path, "w", encoding="utf-8", newline="") as fh:
+    wr = csv.writer(fh); wr.writerow(("task_id", "outputs")); wr.writerows(rows)
+print(f"wrote {len(rows)} rows to {out_path}; tasks with no runnable candidate: {failed}/{len(rows)}; "
+      f"files: {', '.join(Path(f).parent.name + '/' + Path(f).name for f in files)}", flush=True)
