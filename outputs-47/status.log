@@ -186,3 +186,219 @@
 2026-12-14T17:31:36+08:00 START c7r2c-s9527 (GPU 1)
 2026-12-14T17:32:36+08:00 DONE scr2c-s666: scr2c-s666: greedy 101/131 vote 104/131 coverage 112/131 pass@1 70.3% | dev vote 24/31 | 12.7 min
 2026-12-14T17:32:36+08:00 START scdsc-s666 (GPU 0)
+2026-12-14T17:39:42+08:00 DONE c7r2c-s9527: c7r2c-s9527: greedy 90/131 vote 95/131 coverage 112/131 pass@1 63.4% | dev vote 22/31 | 7.5 min
+2026-12-14T17:39:42+08:00 START scr2c-s9527 (GPU 1)
+2026-12-14T17:44:08+08:00 DONE scdsc-s666: scdsc-s666: greedy 98/131 vote 100/131 coverage 112/131 pass@1 66.2% | dev vote 23/31 | 10.9 min
+2026-12-14T17:44:08+08:00 START c7r2c-s168 (GPU 0)
+2026-12-14T17:51:25+08:00 DONE scr2c-s9527: scr2c-s9527: greedy 101/131 vote 101/131 coverage 115/131 pass@1 69.0% | dev vote 24/31 | 11.2 min
+2026-12-14T17:51:25+08:00 START scdsc-s9527 (GPU 1)
+2026-12-14T17:53:33+08:00 DONE c7r2c-s168: c7r2c-s168: greedy 90/131 vote 98/131 coverage 109/131 pass@1 63.7% | dev vote 23/31 | 8.7 min
+2026-12-14T17:53:33+08:00 START scr2c-s168 (GPU 0)
+2026-12-14T18:01:48+08:00 DONE scdsc-s9527: scdsc-s9527: greedy 98/131 vote 102/131 coverage 114/131 pass@1 66.4% | dev vote 23/31 | 9.7 min
+2026-12-14T18:01:48+08:00 START c7r2c-s42 (GPU 1)
+2026-12-14T18:06:51+08:00 DONE scr2c-s168: scr2c-s168: greedy 101/131 vote 101/131 coverage 114/131 pass@1 68.5% | dev vote 25/31 | 12.7 min
+2026-12-14T18:06:51+08:00 START scdsc-s168 (GPU 0)
+2026-12-14T18:09:40+08:00 DONE c7r2c-s42: c7r2c-s42: greedy 90/131 vote 97/131 coverage 113/131 pass@1 62.8% | dev vote 23/31 | 7.3 min
+2026-12-14T18:09:40+08:00 START scr2c-s42 (GPU 1)
+2026-12-14T18:18:33+08:00 DONE scdsc-s168: scdsc-s168: greedy 98/131 vote 103/131 coverage 116/131 pass@1 67.6% | dev vote 24/31 | 11.0 min
+2026-12-14T18:18:33+08:00 START c7r2c-s9487 (GPU 0)
+2026-12-14T18:21:23+08:00 DONE scr2c-s42: scr2c-s42: greedy 101/131 vote 101/131 coverage 111/131 pass@1 69.9% | dev vote 24/31 | 11.2 min
+2026-12-14T18:21:23+08:00 START scdsc-s42 (GPU 1)
+2026-12-14T18:28:05+08:00 DONE c7r2c-s9487: c7r2c-s9487: greedy 90/131 vote 97/131 coverage 106/131 pass@1 62.0% | dev vote 24/31 | 8.9 min
+2026-12-14T18:28:05+08:00 START scr2c-s9487 (GPU 0)
+2026-12-14T18:31:19+08:00 DONE scdsc-s42: scdsc-s42: greedy 98/131 vote 97/131 coverage 112/131 pass@1 66.9% | dev vote 22/31 | 9.3 min
+2026-12-14T18:31:19+08:00 START c7r2c-s1337 (GPU 1)
+2026-12-14T18:39:30+08:00 DONE c7r2c-s1337: c7r2c-s1337: greedy 90/131 vote 100/131 coverage 112/131 pass@1 62.2% | dev vote 24/31 | 7.6 min
+2026-12-14T18:39:30+08:00 START scr2c-s1337 (GPU 1)
+2026-12-14T18:41:43+08:00 DONE scr2c-s9487: scr2c-s9487: greedy 101/131 vote 104/131 coverage 115/131 pass@1 69.9% | dev vote 24/31 | 13.0 min
+2026-12-14T18:41:43+08:00 START scdsc-s9487 (GPU 0)
+2026-12-14T18:50:40+08:00 DONE scr2c-s1337: scr2c-s1337: greedy 101/131 vote 102/131 coverage 113/131 pass@1 69.5% | dev vote 24/31 | 10.6 min
+2026-12-14T18:50:40+08:00 START scdsc-s1337 (GPU 1)
+2026-12-14T18:53:20+08:00 DONE scdsc-s9487: scdsc-s9487: greedy 98/131 vote 101/131 coverage 114/131 pass@1 67.6% | dev vote 23/31 | 10.9 min
+2026-12-14T18:53:20+08:00 START c7r2c-s5566 (GPU 0)
+2026-12-14T19:00:20+08:00 DONE scdsc-s1337: scdsc-s1337: greedy 98/131 vote 103/131 coverage 112/131 pass@1 66.8% | dev vote 24/31 | 9.1 min
+2026-12-14T19:00:20+08:00 Q59 GPU1 END
+2026-12-14T19:00:40+08:00 START t29-sc-repeat2 (GPU 1)
+2026-12-14T19:02:24+08:00 DONE c7r2c-s5566: c7r2c-s5566: greedy 90/131 vote 98/131 coverage 109/131 pass@1 62.8% | dev vote 24/31 | 8.4 min
+2026-12-14T19:02:24+08:00 START scr2c-s5566 (GPU 0)
+2026-12-14T19:16:11+08:00 DONE scr2c-s5566: scr2c-s5566: greedy 101/131 vote 101/131 coverage 113/131 pass@1 67.9% | dev vote 24/31 | 13.1 min
+2026-12-14T19:16:11+08:00 START scdsc-s5566 (GPU 0)
+2026-12-14T19:27:36+08:00 DONE scdsc-s5566: scdsc-s5566: greedy 98/131 vote 101/131 coverage 112/131 pass@1 68.3% | dev vote 23/31 | 10.8 min
+2026-12-14T19:27:36+08:00 Q59 GPU0 END
+2026-12-14T19:27:39+08:00 START E133 score
+2026-12-14T19:27:41+08:00 START t29-c7-repeat2 (GPU 0)
+2026-12-14T19:42:57+08:00 DONE E133 score: AVG V21 [101, 102, 106, 103, 100, 104, 102, 101, 104, 104] 102.7 vs V21 +0.00 wins 0 ties 10 losses 0;AVG A both x2 [105, 103, 104, 104, 103, 103, 103, 102, 103, 105] 103.5 vs V21 +0.80 wins 7 ties 0 losses 3;AVG B Seed docstring [100, 103, 103, 100, 100, 104, 104, 103, 103, 102] 102.2 vs V21 -0.50 wins 3 ties 2 losses 5;AVG C Seed docstring + 7B x2 [103, 105, 105, 104, 103, 104, 104, 104, 104, 104] 104.0 vs V21 +1.30 wins 6 ties 3 losses 1;AVG D Seed x2 + 7B V21 [104, 101, 102, 103, 102, 103, 104, 104, 102, 100] 102.5 vs V21 -0.20 wins 4 ties 1 losses 5;AVG E Seed V21 + 7B x2 [102, 106, 105, 106, 105, 104, 101, 102, 106, 104] 104.1 vs V21 +1.40 wins 6 ties 2 losses 2;
+2026-12-14T20:05:02+08:00 DONE t29-sc-repeat2: t29-sc-repeat2: greedy 101/131 vote 100/131 coverage 113/131 pass@1 68.3% | dev vote 24/31 | 63.8 min
+2026-12-14T20:05:02+08:00 Q60 GPU1 END
+2026-12-14T20:05:41+08:00 START sc-funcs-orig-s0 (GPU 1)
+2026-12-14T20:16:47+08:00 DONE t29-c7-repeat2: t29-c7-repeat2: greedy 90/131 vote 96/131 coverage 111/131 pass@1 63.2% | dev vote 23/31 | 48.4 min
+2026-12-14T20:16:47+08:00 START t29-sc-docstring (GPU 0)
+2026-12-14T20:18:46+08:00 DONE sc-funcs-orig-s0: sc-funcs-orig-s0: greedy 94/131 vote 96/131 coverage 109/131 pass@1 62.6% | dev vote 23/31 | 12.5 min
+2026-12-14T20:18:46+08:00 START sc-funcon-orig-s0 (GPU 1)
+2026-12-14T20:28:28+08:00 DONE sc-funcon-orig-s0: E131 consensus: helpers 956, replaced 119, candidates changed 119; wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_sc-funcon-orig-s0.jsonl (581s)
+2026-12-14T20:28:28+08:00 START sc-funcs-rwD-s0 (GPU 1)
+2026-12-14T20:42:02+08:00 DONE sc-funcs-rwD-s0: sc-funcs-rwD-s0: greedy 93/131 vote 97/131 coverage 114/131 pass@1 63.0% | dev vote 26/31 | 13.0 min
+2026-12-14T20:42:02+08:00 START sc-funcon-rwD-s0 (GPU 1)
+2026-12-14T20:51:33+08:00 DONE sc-funcon-rwD-s0: E131 consensus: helpers 929, replaced 97, candidates changed 96; wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_sc-funcon-rwD-s0.jsonl (571s)
+2026-12-14T20:51:33+08:00 START sc-funcs-orig-s1 (GPU 1)
+2026-12-14T21:04:58+08:00 DONE sc-funcs-orig-s1: sc-funcs-orig-s1: greedy 94/131 vote 98/131 coverage 114/131 pass@1 63.0% | dev vote 24/31 | 12.8 min
+2026-12-14T21:04:58+08:00 START sc-funcon-orig-s1 (GPU 1)
+2026-12-14T21:14:52+08:00 DONE sc-funcon-orig-s1: E131 consensus: helpers 960, replaced 103, candidates changed 103; wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_sc-funcon-orig-s1.jsonl (594s)
+2026-12-14T21:14:52+08:00 START sc-funcs-rwD-s1 (GPU 1)
+2026-12-14T21:21:13+08:00 DONE t29-sc-docstring: t29-sc-docstring: greedy 98/131 vote 102/131 coverage 113/131 pass@1 66.5% | dev vote 24/31 | 63.7 min
+2026-12-14T21:21:13+08:00 Q60 GPU0 END
+2026-12-14T21:21:41+08:00 START c7-funcs-orig-s0 (GPU 0)
+2026-12-14T21:22:18+08:00 DONE CSV submission-29a.csv: wrote 600 rows to /home/S115065538/nthu-nlp-hw4-codegen/outputs-47/submission-29a.csv; tas; differs from V21 on 42/600
+2026-12-14T21:23:26+08:00 DONE CSV submission-29b.csv: wrote 600 rows to /home/S115065538/nthu-nlp-hw4-codegen/outputs-47/submission-29b.csv; tas; differs from V21 on 39/600
+2026-12-14T21:28:25+08:00 DONE sc-funcs-rwD-s1: sc-funcs-rwD-s1: greedy 93/131 vote 97/131 coverage 114/131 pass@1 63.6% | dev vote 25/31 | 12.9 min
+2026-12-14T21:28:25+08:00 START sc-funcon-rwD-s1 (GPU 1)
+2026-12-14T21:30:52+08:00 DONE c7-funcs-orig-s0: c7-funcs-orig-s0: greedy 77/131 vote 95/131 coverage 109/131 pass@1 56.2% | dev vote 23/31 | 8.5 min
+2026-12-14T21:30:52+08:00 START c7-funcon-orig-s0 (GPU 0)
+2026-12-14T21:35:15+08:00 DONE c7-funcon-orig-s0: E131 consensus: helpers 590, replaced 74, candidates changed 74; wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_c7-funcon-orig-s0.jsonl (263s)
+2026-12-14T21:35:15+08:00 START c7-funcs-rwD-s0 (GPU 0)
+2026-12-14T21:38:01+08:00 DONE sc-funcon-rwD-s1: E131 consensus: helpers 939, replaced 100, candidates changed 96; wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_sc-funcon-rwD-s1.jsonl (576s)
+2026-12-14T21:38:01+08:00 Q57 sc END
+2026-12-14T21:38:41+08:00 START sc-mp05t10-orig-s0 (GPU 1) --min-p 0.05 --temperature 1.0
+2026-12-14T21:43:30+08:00 DONE c7-funcs-rwD-s0: c7-funcs-rwD-s0: greedy 75/131 vote 95/131 coverage 110/131 pass@1 55.1% | dev vote 24/31 | 7.6 min
+2026-12-14T21:43:30+08:00 START c7-funcon-rwD-s0 (GPU 0)
+2026-12-14T21:47:51+08:00 DONE sc-mp05t10-orig-s0: sc-mp05t10-orig-s0: greedy 100/131 vote 104/131 coverage 112/131 pass@1 70.1% | dev vote 25/31 | 8.6 min
+2026-12-14T21:47:51+08:00 START sc-mp05t10-rwD-s0 (GPU 1) --min-p 0.05 --temperature 1.0
+2026-12-14T21:48:12+08:00 DONE c7-funcon-rwD-s0: E131 consensus: helpers 596, replaced 65, candidates changed 65; wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_c7-funcon-rwD-s0.jsonl (281s)
+2026-12-14T21:48:12+08:00 START c7-funcs-orig-s1 (GPU 0)
+2026-12-14T21:57:02+08:00 DONE c7-funcs-orig-s1: c7-funcs-orig-s1: greedy 77/131 vote 88/131 coverage 106/131 pass@1 56.3% | dev vote 22/31 | 8.1 min
+2026-12-14T21:57:02+08:00 START c7-funcon-orig-s1 (GPU 0)
+2026-12-14T21:57:05+08:00 DONE sc-mp05t10-rwD-s0: sc-mp05t10-rwD-s0: greedy 99/131 vote 100/131 coverage 114/131 pass@1 70.8% | dev vote 24/31 | 8.6 min
+2026-12-14T21:57:05+08:00 START sc-mp05t10-orig-s1 (GPU 1) --min-p 0.05 --temperature 1.0
+2026-12-14T22:01:38+08:00 DONE c7-funcon-orig-s1: E131 consensus: helpers 581, replaced 57, candidates changed 57; wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_c7-funcon-orig-s1.jsonl (275s)
+2026-12-14T22:01:38+08:00 START c7-funcs-rwD-s1 (GPU 0)
+2026-12-14T22:06:09+08:00 DONE sc-mp05t10-orig-s1: sc-mp05t10-orig-s1: greedy 100/131 vote 100/131 coverage 115/131 pass@1 70.1% | dev vote 24/31 | 8.5 min
+2026-12-14T22:06:09+08:00 START sc-mp05t10-rwD-s1 (GPU 1) --min-p 0.05 --temperature 1.0
+2026-12-14T22:10:26+08:00 DONE c7-funcs-rwD-s1: c7-funcs-rwD-s1: greedy 75/131 vote 96/131 coverage 107/131 pass@1 58.6% | dev vote 24/31 | 8.1 min
+2026-12-14T22:10:26+08:00 START c7-funcon-rwD-s1 (GPU 0)
+2026-12-14T22:15:20+08:00 DONE c7-funcon-rwD-s1: E131 consensus: helpers 622, replaced 61, candidates changed 60; wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_c7-funcon-rwD-s1.jsonl (293s)
+2026-12-14T22:15:20+08:00 Q57 c7 END
+2026-12-14T22:15:29+08:00 DONE sc-mp05t10-rwD-s1: sc-mp05t10-rwD-s1: greedy 99/131 vote 107/131 coverage 112/131 pass@1 71.4% | dev vote 25/31 | 8.7 min
+2026-12-14T22:15:29+08:00 START sc-mp20t10-orig-s0 (GPU 1) --min-p 0.2 --temperature 1.0
+2026-12-14T22:15:41+08:00 START c7-mp10t20-orig-s0 (GPU 0) --min-p 0.1 --temperature 2.0
+2026-12-14T22:16:01+08:00 START E131 score
+2026-12-14T22:23:34+08:00 DONE E131 score: AVG orig V21 [103, 101] 102.0;AVG orig c7:c7-funcs-{set}-s{k} [103, 104] 103.5;AVG orig sc:sc-funcs-{set}-s{k} [100, 100] 100.0;AVG orig both:sc-funcs-{set}-s{k},c7-funcs-{set}-s{k} [98, 98] 98.0;AVG orig c7:c7-funcon-{set}-s{k} [100, 103] 101.5;AVG orig sc:sc-funcon-{set}-s{k} [102, 102] 102.0;AVG orig both:sc-funcon-{set}-s{k},c7-funcon-{set}-s{k} [99, 100] 99.5;AVG rwD V21 [104, 101] 102.5;AVG rwD c7:c7-funcs-{set}-s{k} [107, 103] 105.0;AVG rwD sc:sc-funcs-{set}-s{k} [99, 103] 101.0;AVG rwD both:sc-funcs-{set}-s{k},c7-funcs-{set}-s{k} [101, 103] 102.0;AVG rwD c7:c7-funcon-{set}-s{k} [105, 102] 103.5;AVG rwD sc:sc-funcon-{set}-s{k} [98, 100] 99.0;AVG rwD both:sc-funcon-{set}-s{k},c7-funcon-{set}-s{k} [99, 101] 100.0;
+2026-12-14T22:23:57+08:00 DONE sc-mp20t10-orig-s0: sc-mp20t10-orig-s0: greedy 100/131 vote 104/131 coverage 111/131 pass@1 73.5% | dev vote 25/31 | 7.9 min
+2026-12-14T22:23:57+08:00 START sc-mp20t10-rwD-s0 (GPU 1) --min-p 0.2 --temperature 1.0
+2026-12-14T22:24:27+08:00 DONE c7-mp10t20-orig-s0: c7-mp10t20-orig-s0: greedy 86/131 vote 97/131 coverage 109/131 pass@1 55.3% | dev vote 24/31 | 8.0 min
+2026-12-14T22:24:27+08:00 START c7-mp10t20-rwD-s0 (GPU 0) --min-p 0.1 --temperature 2.0
+2026-12-14T22:33:04+08:00 DONE sc-mp20t10-rwD-s0: sc-mp20t10-rwD-s0: greedy 99/131 vote 105/131 coverage 115/131 pass@1 73.6% | dev vote 25/31 | 8.6 min
+2026-12-14T22:33:04+08:00 START sc-mp20t10-orig-s1 (GPU 1) --min-p 0.2 --temperature 1.0
+2026-12-14T22:33:15+08:00 DONE c7-mp10t20-rwD-s0: c7-mp10t20-rwD-s0: greedy 85/131 vote 94/131 coverage 111/131 pass@1 53.5% | dev vote 24/31 | 8.0 min
+2026-12-14T22:33:15+08:00 START c7-mp10t20-orig-s1 (GPU 0) --min-p 0.1 --temperature 2.0
+2026-12-14T22:41:29+08:00 DONE c7-mp10t20-orig-s1: c7-mp10t20-orig-s1: greedy 86/131 vote 100/131 coverage 113/131 pass@1 56.1% | dev vote 25/31 | 7.5 min
+2026-12-14T22:41:29+08:00 START c7-mp10t20-rwD-s1 (GPU 0) --min-p 0.1 --temperature 2.0
+2026-12-14T22:41:41+08:00 DONE sc-mp20t10-orig-s1: sc-mp20t10-orig-s1: greedy 100/131 vote 101/131 coverage 111/131 pass@1 72.6% | dev vote 25/31 | 8.0 min
+2026-12-14T22:41:41+08:00 START sc-mp20t10-rwD-s1 (GPU 1) --min-p 0.2 --temperature 1.0
+2026-12-14T22:50:27+08:00 DONE c7-mp10t20-rwD-s1: c7-mp10t20-rwD-s1: greedy 85/131 vote 95/131 coverage 113/131 pass@1 56.6% | dev vote 25/31 | 8.2 min
+2026-12-14T22:50:27+08:00 START c7-mp20t20-orig-s0 (GPU 0) --min-p 0.2 --temperature 2.0
+2026-12-14T22:50:33+08:00 DONE sc-mp20t10-rwD-s1: sc-mp20t10-rwD-s1: greedy 99/131 vote 102/131 coverage 114/131 pass@1 73.0% | dev vote 24/31 | 8.3 min
+2026-12-14T22:50:33+08:00 START sc-mp20t15-orig-s0 (GPU 1) --min-p 0.2 --temperature 1.5
+2026-12-14T22:57:39+08:00 DONE c7-mp20t20-orig-s0: c7-mp20t20-orig-s0: greedy 86/131 vote 94/131 coverage 112/131 pass@1 61.2% | dev vote 24/31 | 6.5 min
+2026-12-14T22:57:39+08:00 START c7-mp20t20-rwD-s0 (GPU 0) --min-p 0.2 --temperature 2.0
+2026-12-14T22:59:59+08:00 DONE sc-mp20t15-orig-s0: sc-mp20t15-orig-s0: greedy 100/131 vote 102/131 coverage 112/131 pass@1 68.2% | dev vote 25/31 | 8.9 min
+2026-12-14T22:59:59+08:00 START sc-mp20t15-rwD-s0 (GPU 1) --min-p 0.2 --temperature 1.5
+2026-12-14T23:05:05+08:00 DONE c7-mp20t20-rwD-s0: c7-mp20t20-rwD-s0: greedy 85/131 vote 94/131 coverage 114/131 pass@1 59.1% | dev vote 24/31 | 6.7 min
+2026-12-14T23:05:05+08:00 START c7-mp20t20-orig-s1 (GPU 0) --min-p 0.2 --temperature 2.0
+2026-12-14T23:09:23+08:00 DONE sc-mp20t15-rwD-s0: sc-mp20t15-rwD-s0: greedy 99/131 vote 101/131 coverage 115/131 pass@1 68.7% | dev vote 25/31 | 8.8 min
+2026-12-14T23:09:23+08:00 START sc-mp20t15-orig-s1 (GPU 1) --min-p 0.2 --temperature 1.5
+2026-12-14T23:12:46+08:00 DONE c7-mp20t20-orig-s1: c7-mp20t20-orig-s1: greedy 86/131 vote 96/131 coverage 113/131 pass@1 59.2% | dev vote 22/31 | 7.0 min
+2026-12-14T23:12:46+08:00 START c7-mp20t20-rwD-s1 (GPU 0) --min-p 0.2 --temperature 2.0
+2026-12-14T23:18:36+08:00 DONE sc-mp20t15-orig-s1: sc-mp20t15-orig-s1: greedy 100/131 vote 103/131 coverage 112/131 pass@1 69.0% | dev vote 25/31 | 8.6 min
+2026-12-14T23:18:36+08:00 START sc-mp20t15-rwD-s1 (GPU 1) --min-p 0.2 --temperature 1.5
+2026-12-14T23:20:17+08:00 DONE c7-mp20t20-rwD-s1: c7-mp20t20-rwD-s1: greedy 85/131 vote 92/131 coverage 111/131 pass@1 58.5% | dev vote 21/31 | 6.8 min
+2026-12-14T23:20:17+08:00 START c7-mp20t30-orig-s0 (GPU 0) --min-p 0.2 --temperature 3.0
+2026-12-14T23:27:45+08:00 DONE sc-mp20t15-rwD-s1: sc-mp20t15-rwD-s1: greedy 99/131 vote 106/131 coverage 115/131 pass@1 70.3% | dev vote 25/31 | 8.6 min
+2026-12-14T23:27:45+08:00 START sc-ns10t10-orig-s0 (GPU 1) --top-nsigma 1.0 --temperature 1.0
+2026-12-14T23:32:21+08:00 DONE c7-mp20t30-orig-s0: c7-mp20t30-orig-s0: greedy 86/131 vote 95/131 coverage 111/131 pass@1 47.0% | dev vote 25/31 | 11.3 min
+2026-12-14T23:32:21+08:00 START c7-mp20t30-rwD-s0 (GPU 0) --min-p 0.2 --temperature 3.0
+2026-12-14T23:36:32+08:00 DONE sc-ns10t10-orig-s0: sc-ns10t10-orig-s0: greedy 100/131 vote 102/131 coverage 113/131 pass@1 74.4% | dev vote 25/31 | 8.2 min
+2026-12-14T23:36:32+08:00 START sc-ns10t10-rwD-s0 (GPU 1) --top-nsigma 1.0 --temperature 1.0
+2026-12-14T23:44:18+08:00 DONE c7-mp20t30-rwD-s0: c7-mp20t30-rwD-s0: greedy 85/131 vote 97/131 coverage 110/131 pass@1 48.8% | dev vote 24/31 | 11.2 min
+2026-12-14T23:44:19+08:00 START c7-mp20t30-orig-s1 (GPU 0) --min-p 0.2 --temperature 3.0
+2026-12-14T23:45:48+08:00 DONE sc-ns10t10-rwD-s0: sc-ns10t10-rwD-s0: greedy 99/131 vote 104/131 coverage 110/131 pass@1 72.4% | dev vote 25/31 | 8.7 min
+2026-12-14T23:45:48+08:00 START sc-ns10t10-orig-s1 (GPU 1) --top-nsigma 1.0 --temperature 1.0
+2026-12-14T23:54:27+08:00 DONE sc-ns10t10-orig-s1: sc-ns10t10-orig-s1: greedy 100/131 vote 104/131 coverage 114/131 pass@1 74.1% | dev vote 25/31 | 8.1 min
+2026-12-14T23:54:27+08:00 START sc-ns10t10-rwD-s1 (GPU 1) --top-nsigma 1.0 --temperature 1.0
+2026-12-14T23:57:04+08:00 DONE c7-mp20t30-orig-s1: c7-mp20t30-orig-s1: greedy 86/131 vote 92/131 coverage 109/131 pass@1 47.7% | dev vote 23/31 | 12.0 min
+2026-12-14T23:57:04+08:00 START c7-mp20t30-rwD-s1 (GPU 0) --min-p 0.2 --temperature 3.0
+2026-12-15T00:03:41+08:00 DONE sc-ns10t10-rwD-s1: sc-ns10t10-rwD-s1: greedy 99/131 vote 102/131 coverage 114/131 pass@1 72.4% | dev vote 25/31 | 8.7 min
+2026-12-15T00:03:41+08:00 Q58 sc END
+2026-12-15T00:04:13+08:00 START sc-uscd-orig-s0 (GPU 1)
+2026-12-15T00:10:20+08:00 DONE c7-mp20t30-rwD-s1: c7-mp20t30-rwD-s1: greedy 85/131 vote 86/131 coverage 110/131 pass@1 46.5% | dev vote 23/31 | 12.5 min
+2026-12-15T00:10:20+08:00 START c7-mp05t15-orig-s0 (GPU 0) --min-p 0.05 --temperature 1.5
+2026-12-15T00:18:08+08:00 DONE c7-mp05t15-orig-s0: c7-mp05t15-orig-s0: greedy 86/131 vote 95/131 coverage 112/131 pass@1 57.9% | dev vote 24/31 | 7.1 min
+2026-12-15T00:18:08+08:00 START c7-mp05t15-rwD-s0 (GPU 0) --min-p 0.05 --temperature 1.5
+2026-12-15T00:21:55+08:00 DONE sc-uscd-orig-s0: sc-uscd-orig-s0: greedy 97/131 vote 102/131 coverage 112/131 pass@1 66.6% | dev vote 24/31 | 17.1 min
+2026-12-15T00:21:55+08:00 START sc-uscd-rwD-s0 (GPU 1)
+2026-12-15T00:26:27+08:00 DONE c7-mp05t15-rwD-s0: c7-mp05t15-rwD-s0: greedy 85/131 vote 97/131 coverage 113/131 pass@1 58.9% | dev vote 22/31 | 7.6 min
+2026-12-15T00:26:27+08:00 START c7-mp05t15-orig-s1 (GPU 0) --min-p 0.05 --temperature 1.5
+2026-12-15T00:33:53+08:00 DONE c7-mp05t15-orig-s1: c7-mp05t15-orig-s1: greedy 86/131 vote 94/131 coverage 115/131 pass@1 59.0% | dev vote 24/31 | 6.8 min
+2026-12-15T00:33:53+08:00 START c7-mp05t15-rwD-s1 (GPU 0) --min-p 0.05 --temperature 1.5
+2026-12-15T00:40:36+08:00 DONE sc-uscd-rwD-s0: sc-uscd-rwD-s0: greedy 95/131 vote 101/131 coverage 114/131 pass@1 66.8% | dev vote 26/31 | 18.1 min
+2026-12-15T00:40:36+08:00 START sc-uscd-orig-s1 (GPU 1)
+2026-12-15T00:41:54+08:00 DONE c7-mp05t15-rwD-s1: c7-mp05t15-rwD-s1: greedy 85/131 vote 90/131 coverage 111/131 pass@1 57.2% | dev vote 22/31 | 7.4 min
+2026-12-15T00:41:54+08:00 START c7-mp20t15-orig-s0 (GPU 0) --min-p 0.2 --temperature 1.5
+2026-12-15T00:49:14+08:00 DONE c7-mp20t15-orig-s0: c7-mp20t15-orig-s0: greedy 86/131 vote 94/131 coverage 111/131 pass@1 64.6% | dev vote 24/31 | 6.7 min
+2026-12-15T00:49:14+08:00 START c7-mp20t15-rwD-s0 (GPU 0) --min-p 0.2 --temperature 1.5
+2026-12-15T00:56:51+08:00 DONE c7-mp20t15-rwD-s0: c7-mp20t15-rwD-s0: greedy 85/131 vote 96/131 coverage 111/131 pass@1 65.2% | dev vote 24/31 | 6.9 min
+2026-12-15T00:56:51+08:00 START c7-mp20t15-orig-s1 (GPU 0) --min-p 0.2 --temperature 1.5
+2026-12-15T00:58:36+08:00 DONE sc-uscd-orig-s1: sc-uscd-orig-s1: greedy 97/131 vote 101/131 coverage 110/131 pass@1 66.2% | dev vote 24/31 | 17.4 min
+2026-12-15T00:58:36+08:00 START sc-uscd-rwD-s1 (GPU 1)
+2026-12-15T01:04:03+08:00 DONE c7-mp20t15-orig-s1: c7-mp20t15-orig-s1: greedy 86/131 vote 95/131 coverage 110/131 pass@1 62.9% | dev vote 24/31 | 6.5 min
+2026-12-15T01:04:03+08:00 START c7-mp20t15-rwD-s1 (GPU 0) --min-p 0.2 --temperature 1.5
+2026-12-15T01:11:38+08:00 DONE c7-mp20t15-rwD-s1: c7-mp20t15-rwD-s1: greedy 85/131 vote 95/131 coverage 109/131 pass@1 63.4% | dev vote 24/31 | 6.9 min
+2026-12-15T01:11:38+08:00 START c7-ns10t10-orig-s0 (GPU 0) --top-nsigma 1.0 --temperature 1.0
+2026-12-15T01:18:42+08:00 DONE sc-uscd-rwD-s1: sc-uscd-rwD-s1: greedy 95/131 vote 98/131 coverage 111/131 pass@1 66.8% | dev vote 25/31 | 19.5 min
+2026-12-15T01:18:42+08:00 Q61 sc END
+2026-12-15T01:18:43+08:00 DONE c7-ns10t10-orig-s0: c7-ns10t10-orig-s0: greedy 86/131 vote 94/131 coverage 110/131 pass@1 66.3% | dev vote 23/31 | 6.4 min
+2026-12-15T01:18:43+08:00 START c7-ns10t10-rwD-s0 (GPU 0) --top-nsigma 1.0 --temperature 1.0
+2026-12-15T01:25:52+08:00 DONE c7-ns10t10-rwD-s0: c7-ns10t10-rwD-s0: greedy 85/131 vote 89/131 coverage 105/131 pass@1 63.1% | dev vote 22/31 | 6.3 min
+2026-12-15T01:25:52+08:00 START c7-ns10t10-orig-s1 (GPU 0) --top-nsigma 1.0 --temperature 1.0
+2026-12-15T01:32:25+08:00 DONE c7-ns10t10-orig-s1: c7-ns10t10-orig-s1: greedy 86/131 vote 98/131 coverage 109/131 pass@1 67.1% | dev vote 24/31 | 5.7 min
+2026-12-15T01:32:25+08:00 START c7-ns10t10-rwD-s1 (GPU 0) --top-nsigma 1.0 --temperature 1.0
+2026-12-15T01:39:11+08:00 DONE c7-ns10t10-rwD-s1: c7-ns10t10-rwD-s1: greedy 85/131 vote 91/131 coverage 106/131 pass@1 63.9% | dev vote 22/31 | 5.9 min
+2026-12-15T01:39:11+08:00 START c7-ns10t15-orig-s0 (GPU 0) --top-nsigma 1.0 --temperature 1.5
+2026-12-15T01:45:49+08:00 DONE c7-ns10t15-orig-s0: c7-ns10t15-orig-s0: greedy 86/131 vote 96/131 coverage 109/131 pass@1 64.1% | dev vote 25/31 | 5.8 min
+2026-12-15T01:45:49+08:00 START c7-ns10t15-rwD-s0 (GPU 0) --top-nsigma 1.0 --temperature 1.5
+2026-12-15T01:52:29+08:00 DONE c7-ns10t15-rwD-s0: c7-ns10t15-rwD-s0: greedy 85/131 vote 95/131 coverage 109/131 pass@1 63.9% | dev vote 23/31 | 5.8 min
+2026-12-15T01:52:29+08:00 START c7-ns10t15-orig-s1 (GPU 0) --top-nsigma 1.0 --temperature 1.5
+2026-12-15T01:59:02+08:00 DONE c7-ns10t15-orig-s1: c7-ns10t15-orig-s1: greedy 86/131 vote 95/131 coverage 109/131 pass@1 63.3% | dev vote 23/31 | 5.8 min
+2026-12-15T01:59:02+08:00 START c7-ns10t15-rwD-s1 (GPU 0) --top-nsigma 1.0 --temperature 1.5
+2026-12-15T02:05:42+08:00 DONE c7-ns10t15-rwD-s1: c7-ns10t15-rwD-s1: greedy 85/131 vote 90/131 coverage 109/131 pass@1 64.3% | dev vote 22/31 | 5.9 min
+2026-12-15T02:05:42+08:00 Q58 c7 END
+2026-12-15T02:06:14+08:00 START c7-uscd-orig-s0 (GPU 0)
+2026-12-15T02:06:40+08:00 START E132 score
+2026-12-15T02:17:01+08:00 DONE c7-uscd-orig-s0: c7-uscd-orig-s0: greedy 85/131 vote 94/131 coverage 110/131 pass@1 61.7% | dev vote 23/31 | 10.1 min
+2026-12-15T02:17:01+08:00 START c7-uscd-rwD-s0 (GPU 0)
+2026-12-15T02:27:35+08:00 DONE c7-uscd-rwD-s0: c7-uscd-rwD-s0: greedy 85/131 vote 95/131 coverage 110/131 pass@1 60.8% | dev vote 25/31 | 9.8 min
+2026-12-15T02:27:35+08:00 START c7-uscd-orig-s1 (GPU 0)
+2026-12-15T02:28:14+08:00 DONE E132 score: AVG orig V21 [103, 101] 102.0;AVG orig c7:c7-minp10-{set}-s{k} [103, 100] 101.5;AVG orig c7:c7-minp15-{set}-s{k} [106, 101] 103.5;AVG orig c7:c7-mp10t20-{set}-s{k} [103, 105] 104.0;AVG orig c7:c7-mp20t20-{set}-s{k} [105, 101] 103.0;AVG orig c7:c7-mp20t30-{set}-s{k} [106, 100] 103.0;AVG orig c7:c7-mp05t15-{set}-s{k} [104, 102] 103.0;AVG orig c7:c7-mp20t15-{set}-s{k} [105, 101] 103.0;AVG orig c7:c7-ns10t10-{set}-s{k} [102, 102] 102.0;AVG orig c7:c7-ns10t15-{set}-s{k} [103, 100] 101.5;AVG orig sc:sc-minp10-{set}-s{k} [104, 102] 103.0;AVG orig sc:sc-minp15-{set}-s{k} [104, 101] 102.5;AVG orig sc:sc-mp05t10-{set}-s{k} [104, 102] 103.0;AVG orig sc:sc-mp20t10-{set}-s{k} [105, 100] 102.5;AVG orig sc:sc-mp20t15-{set}-s{k} [103, 101] 102.0;AVG orig sc:sc-ns10t10-{set}-s{k} [104, 103] 103.5;AVG orig both:sc-minp10-{set}-s{k},c7-minp15-{set}-s{k} [105, 104] 104.5;AVG orig both:sc-minp10-{set}-s{k},c7-mp10t20-{set}-s{k} [104, 102] 103.0;AVG orig both:sc-minp10-{set}-s{k},c7-mp20t20-{set}-s{k} [102, 101] 101.5;AVG orig both:sc-minp10-{set}-s{k},c7-mp20t30-{set}-s{k} [104, 100] 102.0;AVG orig both:sc-minp10-{set}-s{k},c7-ns10t15-{set}-s{k} [103, 101] 102.0;AVG orig both:sc-ns10t10-{set}-s{k},c7-ns10t15-{set}-s{k} [104, 101] 102.5;AVG orig both:sc-mp20t10-{set}-s{k},c7-mp20t20-{set}-s{k} [103, 99] 101.0;AVG rwD V21 [104, 101] 102.5;AVG rwD c7:c7-minp10-{set}-s{k} [105, 101] 103.0;AVG rwD c7:c7-minp15-{set}-s{k} [105, 102] 103.5;AVG rwD c7:c7-mp10t20-{set}-s{k} [103, 104] 103.5;AVG rwD c7:c7-
+2026-12-15T02:38:01+08:00 DONE c7-uscd-orig-s1: c7-uscd-orig-s1: greedy 85/131 vote 95/131 coverage 110/131 pass@1 63.2% | dev vote 23/31 | 9.6 min
+2026-12-15T02:38:01+08:00 START c7-uscd-rwD-s1 (GPU 0)
+2026-12-15T02:48:30+08:00 DONE c7-uscd-rwD-s1: c7-uscd-rwD-s1: greedy 85/131 vote 91/131 coverage 109/131 pass@1 59.5% | dev vote 22/31 | 9.6 min
+2026-12-15T02:48:30+08:00 Q61 c7 END
+2026-12-15T02:48:42+08:00 START E136 score
+2026-12-15T02:52:42+08:00 DONE E136 score: AVG orig V21 [103, 101] 102.0;AVG orig c7:c7-uscd-{set}-s{k} [102, 101] 101.5;AVG orig sc:sc-uscd-{set}-s{k} [101, 101] 101.0;AVG orig both:sc-uscd-{set}-s{k},c7-uscd-{set}-s{k} [100, 102] 101.0;AVG rwD V21 [104, 101] 102.5;AVG rwD c7:c7-uscd-{set}-s{k} [106, 102] 104.0;AVG rwD sc:sc-uscd-{set}-s{k} [103, 102] 102.5;AVG rwD both:sc-uscd-{set}-s{k},c7-uscd-{set}-s{k} [104, 102] 103.0;
+2026-12-15T08:06:59+08:00 START c7mpc-s520 (GPU 0)
+2026-12-15T08:06:59+08:00 START c7mpc-s1314 (GPU 1)
+2026-12-15T08:13:31+08:00 DONE c7mpc-s1314: c7mpc-s1314: greedy 86/131 vote 97/131 coverage 109/131 pass@1 62.7% | dev vote 25/31 | 5.9 min
+2026-12-15T08:13:31+08:00 START c7r2mpc-s1314 (GPU 1)
+2026-12-15T08:14:22+08:00 DONE c7mpc-s520: c7mpc-s520: greedy 86/131 vote 96/131 coverage 110/131 pass@1 61.8% | dev vote 25/31 | 6.7 min
+2026-12-15T08:14:22+08:00 START c7r2mpc-s520 (GPU 0)
+2026-12-15T08:21:16+08:00 DONE c7r2mpc-s1314: c7r2mpc-s1314: greedy 90/131 vote 97/131 coverage 111/131 pass@1 62.2% | dev vote 22/31 | 7.2 min
+2026-12-15T08:21:16+08:00 START scmpc-s1314 (GPU 1)
+2026-12-15T08:24:07+08:00 DONE c7r2mpc-s520: c7r2mpc-s520: greedy 90/131 vote 99/131 coverage 112/131 pass@1 63.3% | dev vote 23/31 | 9.1 min
+2026-12-15T08:24:07+08:00 START scmpc-s520 (GPU 0)
+2026-12-15T08:30:15+08:00 DONE scmpc-s1314: scmpc-s1314: greedy 100/131 vote 105/131 coverage 114/131 pass@1 71.9% | dev vote 26/31 | 8.4 min
+2026-12-15T08:30:15+08:00 START c7mpc-s888 (GPU 1)
+2026-12-15T08:34:51+08:00 DONE scmpc-s520: scmpc-s520: greedy 100/131 vote 105/131 coverage 113/131 pass@1 74.0% | dev vote 25/31 | 10.1 min
+2026-12-15T08:34:51+08:00 START c7mpc-s666 (GPU 0)
+2026-12-15T08:37:00+08:00 DONE c7mpc-s888: c7mpc-s888: greedy 86/131 vote 93/131 coverage 112/131 pass@1 61.3% | dev vote 25/31 | 6.2 min
+2026-12-15T08:37:00+08:00 START c7r2mpc-s888 (GPU 1)
+2026-12-15T08:42:23+08:00 DONE c7mpc-s666: c7mpc-s666: greedy 86/131 vote 95/131 coverage 110/131 pass@1 61.8% | dev vote 25/31 | 6.8 min
+2026-12-15T08:42:23+08:00 START c7r2mpc-s666 (GPU 0)
