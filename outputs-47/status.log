@@ -402,3 +402,5 @@
 2026-12-15T08:37:00+08:00 START c7r2mpc-s888 (GPU 1)
 2026-12-15T08:42:23+08:00 DONE c7mpc-s666: c7mpc-s666: greedy 86/131 vote 95/131 coverage 110/131 pass@1 61.8% | dev vote 25/31 | 6.8 min
 2026-12-15T08:42:23+08:00 START c7r2mpc-s666 (GPU 0)
+2026-12-15T08:45:13+08:00 DONE c7r2mpc-s888: c7r2mpc-s888: greedy 90/131 vote 98/131 coverage 115/131 pass@1 63.6% | dev vote 23/31 | 7.6 min
+2026-12-15T08:45:13+08:00 START scmpc-s888 (GPU 1)
