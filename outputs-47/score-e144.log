@@ -1,0 +1,15 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+520 {'V21': 101, 'base.1': 102, '+pnone2': 102, '+pnone2w.5': 102} test changed {'base.1': 8, '+pnone2': 8, '+pnone2w.5': 8}
+666 {'V21': 102, 'base.1': 103, '+pnone2': 103, '+pnone2w.5': 103} test changed {'base.1': 13, '+pnone2': 13, '+pnone2w.5': 13}
+168 {'V21': 106, 'base.1': 107, '+pnone2': 107, '+pnone2w.5': 107} test changed {'base.1': 8, '+pnone2': 8, '+pnone2w.5': 8}
+9487 {'V21': 103, 'base.1': 105, '+pnone2': 105, '+pnone2w.5': 105} test changed {'base.1': 8, '+pnone2': 8, '+pnone2w.5': 8}
+5566 {'V21': 100, 'base.1': 101, '+pnone2': 101, '+pnone2w.5': 101} test changed {'base.1': 9, '+pnone2': 9, '+pnone2w.5': 9}
+1314 {'V21': 104, 'base.1': 105, '+pnone2': 105, '+pnone2w.5': 105} test changed {'base.1': 9, '+pnone2': 9, '+pnone2w.5': 9}
+888 {'V21': 102, 'base.1': 104, '+pnone2': 104, '+pnone2w.5': 104} test changed {'base.1': 10, '+pnone2': 10, '+pnone2w.5': 10}
+9527 {'V21': 101, 'base.1': 103, '+pnone2': 103, '+pnone2w.5': 103} test changed {'base.1': 11, '+pnone2': 11, '+pnone2w.5': 11}
+42 {'V21': 104, 'base.1': 105, '+pnone2': 105, '+pnone2w.5': 105} test changed {'base.1': 7, '+pnone2': 7, '+pnone2w.5': 7}
+1337 {'V21': 104, 'base.1': 106, '+pnone2': 106, '+pnone2w.5': 106} test changed {'base.1': 8, '+pnone2': 10, '+pnone2w.5': 9}
+AVG V21 [101, 102, 106, 103, 100, 104, 102, 101, 104, 104] 102.7 vs V21 +0.00 wins 0 losses 0 test changed None
+AVG base.1 [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [8, 13, 8, 8, 9, 9, 10, 11, 7, 8]
+AVG +pnone2 [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [8, 13, 8, 8, 9, 9, 10, 11, 7, 10]
+AVG +pnone2w.5 [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [8, 13, 8, 8, 9, 9, 10, 11, 7, 9]

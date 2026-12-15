@@ -19,6 +19,7 @@ g = {}; exec(src(3), g); exec(src(9), g); exec(src(10), g)
 import ast
 from collections import Counter
 FILTER = os.environ.get("FILTER", "1") == "1"
+PNONE = os.environ.get("PNONE", "0") == "1"  # E144: some (not all) outputs None -> weight 0.5
 def key(v): return json.dumps(g["canonical"](v), sort_keys=True, default=repr)
 def degen(q, vals):
     if not vals or len(vals) < 3 or len(set(q["inputs"])) < 3: return False
@@ -46,7 +47,11 @@ for q in questions:
         raise SystemExit(f"{tid} missing from {missing}")
     texts = [t for r in raws for t in r[tid]["greedy"]] + [t for r in raws for t in r[tid]["samples"]]
     codes, outs = g["run_candidates"](q, texts)
-    w = wvote(outs, [0.1 if FILTER and degen(q, o) else 1 for o in outs])
+    def weight(o):
+        if FILTER and degen(q, o): return 0.1
+        if PNONE and o and 0 < sum(v is None for v in o) < len(o): return 0.5
+        return 1
+    w = wvote(outs, [weight(o) for o in outs])
     values = outs[w] if outs[w] else []
     failed += not values
     rows.append((tid, json.dumps(values, ensure_ascii=True, allow_nan=False)))

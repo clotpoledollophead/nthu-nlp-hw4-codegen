@@ -1,0 +1,20 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+520 {'V21': 101, 'base.1': 102, 'base0': 102, 'base.3': 102, '+anyarg': 102, '+pnone': 102, '+mixed': 102, '+errstr': 102, 'all': 102} test changed {'base.1': 8, 'base0': 10, 'base.3': 4, '+anyarg': 10, '+pnone': 8, '+mixed': 8, '+errstr': 8, 'all': 10}
+666 {'V21': 102, 'base.1': 103, 'base0': 102, 'base.3': 103, '+anyarg': 103, '+pnone': 103, '+mixed': 103, '+errstr': 103, 'all': 103} test changed {'base.1': 13, 'base0': 13, 'base.3': 10, '+anyarg': 14, '+pnone': 13, '+mixed': 13, '+errstr': 13, 'all': 14}
+168 {'V21': 106, 'base.1': 107, 'base0': 107, 'base.3': 107, '+anyarg': 107, '+pnone': 107, '+mixed': 107, '+errstr': 107, 'all': 107} test changed {'base.1': 8, 'base0': 11, 'base.3': 5, '+anyarg': 9, '+pnone': 8, '+mixed': 9, '+errstr': 8, 'all': 10}
+9487 {'V21': 103, 'base.1': 105, 'base0': 105, 'base.3': 104, '+anyarg': 105, '+pnone': 105, '+mixed': 105, '+errstr': 105, 'all': 105} test changed {'base.1': 8, 'base0': 11, 'base.3': 6, '+anyarg': 10, '+pnone': 8, '+mixed': 8, '+errstr': 8, 'all': 10}
+5566 {'V21': 100, 'base.1': 101, 'base0': 101, 'base.3': 101, '+anyarg': 101, '+pnone': 101, '+mixed': 101, '+errstr': 101, 'all': 101} test changed {'base.1': 9, 'base0': 11, 'base.3': 6, '+anyarg': 10, '+pnone': 9, '+mixed': 9, '+errstr': 9, 'all': 10}
+1314 {'V21': 104, 'base.1': 105, 'base0': 105, 'base.3': 104, '+anyarg': 105, '+pnone': 105, '+mixed': 105, '+errstr': 105, 'all': 105} test changed {'base.1': 9, 'base0': 12, 'base.3': 7, '+anyarg': 11, '+pnone': 9, '+mixed': 9, '+errstr': 9, 'all': 11}
+888 {'V21': 102, 'base.1': 104, 'base0': 104, 'base.3': 103, '+anyarg': 104, '+pnone': 104, '+mixed': 104, '+errstr': 104, 'all': 104} test changed {'base.1': 10, 'base0': 14, 'base.3': 7, '+anyarg': 12, '+pnone': 10, '+mixed': 10, '+errstr': 10, 'all': 12}
+9527 {'V21': 101, 'base.1': 103, 'base0': 103, 'base.3': 103, '+anyarg': 103, '+pnone': 103, '+mixed': 103, '+errstr': 103, 'all': 103} test changed {'base.1': 11, 'base0': 14, 'base.3': 8, '+anyarg': 12, '+pnone': 11, '+mixed': 11, '+errstr': 11, 'all': 12}
+42 {'V21': 104, 'base.1': 105, 'base0': 105, 'base.3': 104, '+anyarg': 105, '+pnone': 105, '+mixed': 105, '+errstr': 105, 'all': 105} test changed {'base.1': 7, 'base0': 8, 'base.3': 2, '+anyarg': 9, '+pnone': 7, '+mixed': 7, '+errstr': 7, 'all': 9}
+1337 {'V21': 104, 'base.1': 106, 'base0': 106, 'base.3': 106, '+anyarg': 106, '+pnone': 106, '+mixed': 106, '+errstr': 106, 'all': 106} test changed {'base.1': 8, 'base0': 10, 'base.3': 6, '+anyarg': 8, '+pnone': 8, '+mixed': 8, '+errstr': 8, 'all': 8}
+AVG V21 [101, 102, 106, 103, 100, 104, 102, 101, 104, 104] 102.7 vs V21 +0.00 wins 0 losses 0 test changed None
+AVG base.1 [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [8, 13, 8, 8, 9, 9, 10, 11, 7, 8]
+AVG base0 [102, 102, 107, 105, 101, 105, 104, 103, 105, 106] 104.0 vs V21 +1.30 wins 9 losses 0 test changed [10, 13, 11, 11, 11, 12, 14, 14, 8, 10]
+AVG base.3 [102, 103, 107, 104, 101, 104, 103, 103, 104, 106] 103.7 vs V21 +1.00 wins 8 losses 0 test changed [4, 10, 5, 6, 6, 7, 7, 8, 2, 6]
+AVG +anyarg [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [10, 14, 9, 10, 10, 11, 12, 12, 9, 8]
+AVG +pnone [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [8, 13, 8, 8, 9, 9, 10, 11, 7, 8]
+AVG +mixed [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [8, 13, 9, 8, 9, 9, 10, 11, 7, 8]
+AVG +errstr [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [8, 13, 8, 8, 9, 9, 10, 11, 7, 8]
+AVG all [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs V21 +1.40 wins 10 losses 0 test changed [10, 14, 10, 10, 10, 11, 12, 12, 9, 8]
