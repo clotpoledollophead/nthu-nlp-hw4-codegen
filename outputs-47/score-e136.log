@@ -1,0 +1,8 @@
+AVG orig V21 [103, 101] 102.0
+AVG orig c7:c7-uscd-{set}-s{k} [102, 101] 101.5
+AVG orig sc:sc-uscd-{set}-s{k} [101, 101] 101.0
+AVG orig both:sc-uscd-{set}-s{k},c7-uscd-{set}-s{k} [100, 102] 101.0
+AVG rwD V21 [104, 101] 102.5
+AVG rwD c7:c7-uscd-{set}-s{k} [106, 102] 104.0
+AVG rwD sc:sc-uscd-{set}-s{k} [103, 102] 102.5
+AVG rwD both:sc-uscd-{set}-s{k},c7-uscd-{set}-s{k} [104, 102] 103.0

@@ -1,0 +1,14 @@
+AVG orig V21 [103, 101] 102.0
+AVG orig c7:c7-funcs-{set}-s{k} [103, 104] 103.5
+AVG orig sc:sc-funcs-{set}-s{k} [100, 100] 100.0
+AVG orig both:sc-funcs-{set}-s{k},c7-funcs-{set}-s{k} [98, 98] 98.0
+AVG orig c7:c7-funcon-{set}-s{k} [100, 103] 101.5
+AVG orig sc:sc-funcon-{set}-s{k} [102, 102] 102.0
+AVG orig both:sc-funcon-{set}-s{k},c7-funcon-{set}-s{k} [99, 100] 99.5
+AVG rwD V21 [104, 101] 102.5
+AVG rwD c7:c7-funcs-{set}-s{k} [107, 103] 105.0
+AVG rwD sc:sc-funcs-{set}-s{k} [99, 103] 101.0
+AVG rwD both:sc-funcs-{set}-s{k},c7-funcs-{set}-s{k} [101, 103] 102.0
+AVG rwD c7:c7-funcon-{set}-s{k} [105, 102] 103.5
+AVG rwD sc:sc-funcon-{set}-s{k} [98, 100] 99.0
+AVG rwD both:sc-funcon-{set}-s{k},c7-funcon-{set}-s{k} [99, 101] 100.0

@@ -1834,7 +1834,10 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - 共識（consensus）：[funcon47.py](outputs-47/funcon47.py)：每個候選先在題目輸入上執行並記錄每個 helper 實際收到的參數（最多 6 組）；同一模型只看 helper 的簽名與 docstring 重寫 4 次；原 helper 與 4 個新版本在記錄的參數上執行，保留與最多其他版本輸出相同的版本（平手保留原版），附加在候選後面取代原定義。
   - 原始與 rwD 各 2 組 seed、兩個模型；比較 funcs（只分治）與 funcon（分治 + 共識），只換 7B、只換 Seed、兩個都換。模型權重不變。
 - **採用門檻**：同 E125。
-- **結果**：待填。
+- **結果**（原始／rwD，V21 102.0／102.5）：
+  - 只分治 funcs：只換 7B **103.5／105.0**；只換 Seed 100.0／101.0；兩個都換 98.0／102.0。
+  - 分治 + 共識 funcon：只換 7B 101.5／103.5；只換 Seed 102.0／99.0；兩個都換 99.5／100.0。共識每組 seed 換掉 57–119 個 helper。
+- **結論**：Seed-Coder 拆函式會變差；7B 拆函式 +1.5／+2.5，但沒有每組 seed 都贏，未達門檻。共識步驟反而讓 7B 掉 2 分：helper 的 docstring 太短，重寫的版本常和原版在邊界情況不一致，多數決選到錯的。不採用。
 
 ## E132：調整 min-p（溫度、門檻）與 top-nσ（12-14 晚，queue58）
 
@@ -1844,13 +1847,24 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - Seed-Coder-8B：min_p／T = 0.05／1.0、0.2／1.0、0.2／1.5；top-nσ n=1.0、T=1.0。
   - 原始與 rwD 各 2 組 seed；[score58.sh](outputs-47/score58.sh) 與 V21 及 E125 的設定一起比較（只換 7B、只換 Seed、兩個都換的幾個組合）。
 - **之後**：最好的組合用 10 組新 seed 確認（同 E121 的做法），通過才考慮做 notebook。
-- **結果**：待填。
+- **結果**（原始／rwD，V21 102.0／102.5；完整表在 `outputs-47/score-e132.log`）：
+  - 最好：Seed min-p 0.1 T1.0 + 7B min-p 0.1 T1.5 **104.5／105.0**，4 個 seed-評估集組合都比同 seed 的 V21 高（原始 105/104 vs 103/101；rwD 105/105 vs 104/101）。
+  - 只換 7B：min-p 0.1 T2.0 104.0／103.5；0.2／T3.0 103.0／105.0；0.2／T1.5 103.0／105.0；其他 101.5–103.5。
+  - 只換 Seed：102.0–103.5，沒有明顯贏的。
+  - top-nσ：7B 102.0／103.0、101.5／102.0；Seed 103.5／102.0；兩個都換 102.5／103.5。沒有改善。
+- **結論**：min-p 兩個模型都用是目前 2 組 seed 下最穩的組合（+2.5／+2.5，略低於 +3 門檻但沒有一組輸）。進 E137 做 10 組 seed 確認。
 
 ## E133：prompt repetition 的 10 組 seed 確認（12-14，queue59，優先於 E131／E132）
 
 - **設定**：原始敘述，取樣 seed 用 E120 的 10 個數字，與 E120 同 seed 的 V21 一對一比較（[e133score47.py](outputs-47/e133score47.py)）。每組 seed 跑三個：Coder-7B repeat2、Seed-Coder repeat2、Seed-Coder docstring。比較：A 兩個都 repeat2；B Seed docstring + 7B 原 prompt；C Seed docstring + 7B repeat2；D／E 只換其中一個為 repeat2。
 - **採用門檻**：平均 ≥ +2（10 組平均的雜訊約 ±0.6）且勝多於負；通過的話做 notebook（V29），並先算 Kaggle 時間（repeat2 的 prompt 約長一倍，只影響 prefill）。
-- **結果**：待填。
+- **結果**（10 組 seed，原始敘述；V21 平均 102.7）：
+  - A 兩個都 repeat2：103.5，**+0.8**，7 勝 3 負。
+  - B Seed docstring + 7B 原 prompt：102.2，−0.5，3 勝 2 平 5 負。
+  - C Seed docstring + 7B repeat2：104.0，**+1.3**，6 勝 3 平 1 負（每組 103–105，變異最小）。
+  - D Seed repeat2 + 7B 原 prompt：102.5，−0.2，4 勝 1 平 5 負。
+  - E Seed 原 prompt + 7B repeat2：104.1，**+1.4**，6 勝 2 平 2 負。
+- **結論**：增益幾乎全部來自 7B repeat2（C、E 約 +1.3～+1.4，D 沒有）；Seed 換格式沒有幫助。都沒有達到 +2 門檻。E127 的 +3 是 2 組 seed 的運氣。約 +1.3 題／131 ≈ +1%，和 LB 的 ±0.01 雜訊差不多大。
 
 ## E134：prompt 格式候選的 test 答案與提交檔（12-14，queue60，在 E133 之後、E131／E132 之前）
 
@@ -1858,7 +1872,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - `outputs-47/submission-29a.csv`：兩個模型都 repeat2（E133 的 A）。
   - `outputs-47/submission-29b.csv`：Seed-Coder docstring + Coder-7B repeat2（E133 的 C）。
 - **注意**：是否值得提交看 E133 的 10 組 seed 結果；目前 2/10 組：A +1.5、C +1.0。
-- **結果**：待填。
+- **結果**：兩個 CSV 都已產生。29a 與 V21 不同的有 42/600 題，29b 有 39/600 題。依 E133，29b（C 組，+1.3、只輸 1 組）是兩者中較好的；預期 public LB 與 V21 相差在雜訊範圍內。Public LB 待填（若使用者提交）。
 
 ## E135：多 prompt 混合投票（12-14，離線，不用 GPU）
 
@@ -1867,8 +1881,15 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **結果**（V21 原始 102.0、rwD 102.5；兩個都 repeat2 為 105.0／106.0）：mix4 102.0／104.5；mix4g 103.0／105.0；mixrd 103.0／107.0；union 103.0／107.5；union3 102.5／107.0；Seed mix4g + 7B repeat2 103.5／106.0；Seed repeat2 + 7B mix4g 104.0／106.0。
 - **結論**：混合在 rwD 上最高到 +5，但原始敘述只有 +0～+1，兩個評估集不一致（V28 也是 rwD 高、LB 低）。都不比「兩個都 repeat2」穩定，不採用。
 
-## E136：USCD 式選擇性自我對比解碼（排程中，queue61，E132 之後）
+## E136：USCD 式選擇性自我對比解碼（12-15 凌晨，queue61）
 
 - **來源**：USCD（Wang et al. 2024, [arXiv 2409.05923](https://arxiv.org/abs/2409.05923)）：用拿掉範例的「lame prompt」得到同一模型的雜訊分布，只在標準 prompt 不確定時扣掉；只做推論，論文在 HumanEval／MBPP 等平均 pass@1 +16.59%（舊模型）。
 - **設定**：[bench21.py](outputs-21/bench21.py) `--uscd`（SelfContrast：同一模型在只有題目、沒有 system prompt 與範例的 prompt 上另有 KV cache；最大機率 < 0.5 時用 1.5·log p − 0.5·log p_lame，只在 p ≥ 0.1·p_max 的 token 中選）。E126 的 0.5B amateur 讓 7B 變差；這裡 amateur 是同一個模型。原始與 rwD 各 2 組 seed，兩個模型。
+- **結果**（原始／rwD，V21 102.0／102.5）：只換 7B 101.5／104.0；只換 Seed 101.0／102.5；兩個都換 101.0／103.0。速度約慢 1.7 倍（7B 一組 ~10 分鐘 vs ~6 分鐘）。
+- **結論**：原始敘述上都比 V21 差，沒有重現論文的提升（論文的模型比 Coder-7B／Seed-Coder 舊很多，新模型在「不確定」的 token 上本來就比較準）。不採用。
+
+## E137：min-p 的 10 組 seed 確認，及與 7B repeat2 疊加（12-15，queue62）
+
+- **設定**：原始敘述、E120 的 10 個 seed 數字，與同 seed 的 V21、E133 一對一比較（[e137score47.py](outputs-47/e137score47.py)）。每組 seed 跑三個：7B min-p 0.1 T1.5、7B repeat2 + min-p 0.1 T1.5、Seed min-p 0.1 T1.0。比較：F 兩個都 min-p（E132 最好）；G 只換 7B 為 min-p；H Seed min-p + 7B repeat2 min-p；I Seed 原 prompt + 7B repeat2 min-p；J Seed docstring + 7B repeat2 min-p；K Seed min-p + 7B repeat2；以及 E133 的 C、E。
+- **採用門檻**：同 E133（平均 ≥ +2 且勝多於負）。通過的組合再產生 test 答案與 CSV。
 - **結果**：待填。
