@@ -1942,3 +1942,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **結果（10 組 seed）**：兩種權重都與 42f 相同（104.1，+1.4，10 勝 0 負），沒有任何一組變差；test 多改 0–2 題。用 V21 的 test 答案：兩種權重都只多改 MBPP/944，[11, None, None] → [10, 17, 9]（依敘述正確）。
 - **CSV**：`outputs-47/submission-44f.csv`（[sub142.py](outputs-47/sub142.py) `PNONE=1`，權重 0.5）。與 V21 差 8 題（同 42f 的 8 題，其中 944 改為正確答案），與 42f 只差 MBPP/944。依敘述：44f 比 V21 多對 MBPP/20、651、944，MBPP/475 可能也對；其餘 4 題兩者都錯。
 - **Public LB**：待填。
+
+## E145：44f 加第三個模型（OxCoder-9B 或 K2-Horizon-7B），三個模型都用除錯器迴圈（12-15，queue64）
+
+- **動機**：使用者要求在 44f 上加入第三個模型，並讓三個模型都有回饋修正迴圈。模型上限 3 個，所以 OxCoder 與 K2 分開測（各自當第三個）。E122／E123 中兩者當 V21 第三票都約 +1.5（2 組 seed），當時沒有過濾規則。
+- **設定**：
+  - 生成：OxCoder-9B（關閉 thinking，batch 1）；K2-Horizon-7B 低推理量（think_faster，最多 4096 tokens，batch 1）。V21 protocol（1 greedy + 8、T=1.0），E120 的 10 個 seed 數字（與同 seed 的 V21 一對一），只跑 131 題離線；最後各跑一次 `--test` 供產生 CSV。
+  - 修正迴圈：[rep145.py](outputs-47/rep145.py) = rep141 加上 OxCoder 與 K2（K2 修正時用不推理模式：生成提示後補上 `</ifm|think_faster>`）；seed 42／520／666，搭配 E141 已有的 Seed／7B 修正。
+  - 評分：[e145score47.py](outputs-47/e145score47.py)：V21、44f（過濾 + 部分 None）、V21+X、44f+X（X 權重 1／0.5）、44f+X + 修正（只有 3 組 seed）、44f + 修正。同時與 V21 和 44f 比較。
+- **採用門檻**：比 44f 平均 ≥ +2、勝多於負；之後還要算 Kaggle T4 上三個模型的時間（K2 推理模式可能不可行）。
+- **結果**：待填。
