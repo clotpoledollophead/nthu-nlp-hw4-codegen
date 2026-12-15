@@ -404,3 +404,48 @@
 2026-12-15T08:42:23+08:00 START c7r2mpc-s666 (GPU 0)
 2026-12-15T08:45:13+08:00 DONE c7r2mpc-s888: c7r2mpc-s888: greedy 90/131 vote 98/131 coverage 115/131 pass@1 63.6% | dev vote 23/31 | 7.6 min
 2026-12-15T08:45:13+08:00 START scmpc-s888 (GPU 1)
+2026-12-15T08:52:11+08:00 DONE c7r2mpc-s666: c7r2mpc-s666: greedy 90/131 vote 99/131 coverage 112/131 pass@1 63.4% | dev vote 24/31 | 9.1 min
+2026-12-15T08:52:11+08:00 START scmpc-s666 (GPU 0)
+2026-12-15T08:54:26+08:00 DONE scmpc-s888: scmpc-s888: greedy 100/131 vote 103/131 coverage 116/131 pass@1 71.8% | dev vote 25/31 | 8.7 min
+2026-12-15T08:54:26+08:00 START c7mpc-s9527 (GPU 1)
+2026-12-15T09:00:47+08:00 DONE c7mpc-s9527: c7mpc-s9527: greedy 86/131 vote 96/131 coverage 113/131 pass@1 61.8% | dev vote 24/31 | 5.8 min
+2026-12-15T09:00:47+08:00 START c7r2mpc-s9527 (GPU 1)
+2026-12-15T09:02:43+08:00 DONE scmpc-s666: scmpc-s666: greedy 100/131 vote 105/131 coverage 114/131 pass@1 71.1% | dev vote 25/31 | 9.8 min
+2026-12-15T09:02:43+08:00 START c7mpc-s168 (GPU 0)
+2026-12-15T09:09:02+08:00 DONE c7r2mpc-s9527: c7r2mpc-s9527: greedy 90/131 vote 95/131 coverage 111/131 pass@1 61.2% | dev vote 23/31 | 7.7 min
+2026-12-15T09:09:02+08:00 START scmpc-s9527 (GPU 1)
+2026-12-15T09:09:57+08:00 DONE c7mpc-s168: c7mpc-s168: greedy 86/131 vote 91/131 coverage 112/131 pass@1 60.9% | dev vote 24/31 | 6.5 min
+2026-12-15T09:09:57+08:00 START c7r2mpc-s168 (GPU 0)
+2026-12-15T09:18:00+08:00 DONE scmpc-s9527: scmpc-s9527: greedy 100/131 vote 104/131 coverage 115/131 pass@1 73.3% | dev vote 25/31 | 8.4 min
+2026-12-15T09:18:00+08:00 START c7mpc-s42 (GPU 1)
+2026-12-15T09:19:32+08:00 DONE c7r2mpc-s168: c7r2mpc-s168: greedy 90/131 vote 96/131 coverage 112/131 pass@1 62.8% | dev vote 24/31 | 8.8 min
+2026-12-15T09:19:32+08:00 START scmpc-s168 (GPU 0)
+2026-12-15T09:24:40+08:00 DONE c7mpc-s42: c7mpc-s42: greedy 86/131 vote 97/131 coverage 115/131 pass@1 62.7% | dev vote 25/31 | 5.9 min
+2026-12-15T09:24:40+08:00 START c7r2mpc-s42 (GPU 1)
+2026-12-15T09:30:19+08:00 DONE scmpc-s168: scmpc-s168: greedy 100/131 vote 103/131 coverage 113/131 pass@1 72.4% | dev vote 24/31 | 10.0 min
+2026-12-15T09:30:19+08:00 START c7mpc-s9487 (GPU 0)
+2026-12-15T09:33:01+08:00 DONE c7r2mpc-s42: c7r2mpc-s42: greedy 90/131 vote 98/131 coverage 112/131 pass@1 63.2% | dev vote 23/31 | 7.6 min
+2026-12-15T09:33:01+08:00 START scmpc-s42 (GPU 1)
+2026-12-15T09:37:57+08:00 DONE c7mpc-s9487: c7mpc-s9487: greedy 86/131 vote 91/131 coverage 111/131 pass@1 62.8% | dev vote 24/31 | 7.0 min
+2026-12-15T09:37:57+08:00 START c7r2mpc-s9487 (GPU 0)
+2026-12-15T09:42:30+08:00 DONE scmpc-s42: scmpc-s42: greedy 100/131 vote 103/131 coverage 114/131 pass@1 71.9% | dev vote 25/31 | 8.9 min
+2026-12-15T09:42:30+08:00 START c7mpc-s1337 (GPU 1)
+2026-12-15T09:46:58+08:00 DONE c7r2mpc-s9487: c7r2mpc-s9487: greedy 90/131 vote 100/131 coverage 113/131 pass@1 62.9% | dev vote 24/31 | 8.3 min
+2026-12-15T09:46:58+08:00 START scmpc-s9487 (GPU 0)
+2026-12-15T09:49:14+08:00 DONE c7mpc-s1337: c7mpc-s1337: greedy 86/131 vote 92/131 coverage 111/131 pass@1 61.2% | dev vote 24/31 | 6.1 min
+2026-12-15T09:49:14+08:00 START c7r2mpc-s1337 (GPU 1)
+2026-12-15T09:57:19+08:00 DONE scmpc-s9487: scmpc-s9487: greedy 100/131 vote 103/131 coverage 114/131 pass@1 72.5% | dev vote 24/31 | 9.7 min
+2026-12-15T09:57:19+08:00 START c7mpc-s5566 (GPU 0)
+2026-12-15T09:57:25+08:00 DONE c7r2mpc-s1337: c7r2mpc-s1337: greedy 90/131 vote 99/131 coverage 110/131 pass@1 62.8% | dev vote 24/31 | 7.6 min
+2026-12-15T09:57:25+08:00 START scmpc-s1337 (GPU 1)
+2026-12-15T10:05:04+08:00 DONE c7mpc-s5566: c7mpc-s5566: greedy 86/131 vote 97/131 coverage 111/131 pass@1 61.6% | dev vote 25/31 | 7.1 min
+2026-12-15T10:05:04+08:00 START c7r2mpc-s5566 (GPU 0)
+2026-12-15T10:06:35+08:00 DONE scmpc-s1337: scmpc-s1337: greedy 100/131 vote 106/131 coverage 117/131 pass@1 72.4% | dev vote 26/31 | 8.6 min
+2026-12-15T10:06:35+08:00 Q62 GPU1 END
+2026-12-15T10:06:49+08:00 START rep141 seed-coder-8b 42 520 666 (GPU 1)
+2026-12-15T10:14:25+08:00 DONE c7r2mpc-s5566: c7r2mpc-s5566: greedy 90/131 vote 98/131 coverage 112/131 pass@1 62.5% | dev vote 22/31 | 8.7 min
+2026-12-15T10:14:25+08:00 START scmpc-s5566 (GPU 0)
+2026-12-15T10:24:44+08:00 DONE scmpc-s5566: scmpc-s5566: greedy 100/131 vote 105/131 coverage 114/131 pass@1 72.4% | dev vote 24/31 | 9.6 min
+2026-12-15T10:24:44+08:00 Q62 GPU0 END
+2026-12-15T10:24:50+08:00 START rep141 coder-7b 42 520 666 (GPU 0)
+2026-12-15T10:25:00+08:00 START E137 score
