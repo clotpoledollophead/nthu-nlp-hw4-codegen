@@ -2072,4 +2072,4 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **提交檔**（sub142.py 新增 `BOOLFIX=1`、`CAP=M`；不設時與 53a 逐位元組相同，已確認）：
   - [submission-53c.csv](outputs-47/submission-53c.csv)：53a + bool（`PNONE=1 PRED=outputs-47/pred153_c7b.json LAM=2 BOOLFIX=1`）。與 53a 只差 2 題：871 改為 `[false, false, true]`（依原始 MBPP 與敘述都是對的），899 改為全部 `true`（原始 MBPP 參考解有 bug，`arr[i]-arr[i]` 永遠不小於 0，所以永遠回傳 True；原始 assert 都是 True）。53a 贏的 12 題全部保留。
   - [submission-53d.csv](outputs-47/submission-53d.csv)：53c + cap4。cap4 沒有修好 318／609（44f 的多數在 4 票以內），還失去 213，比 53c 差，**不建議上傳**。
-- **Public LB**：待填。
+- **Public LB**：**53c 0.8950**（53a 0.8900 → +0.005，與 42f 同分）。53c 與 53a 只差 871、899 兩題，所以至少一題在 public 且改對，與人工檢查一致。
