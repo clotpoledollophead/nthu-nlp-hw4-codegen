@@ -18,10 +18,12 @@ from nbfuncs import g, ROOT
 M, MODE = sys.argv[1], sys.argv[2]
 TEST = "--test" in sys.argv
 SEQ = "--seq" in sys.argv
+HARNESS = "--harness" in sys.argv  # E159: MBPP evaluation-harness prompt (Austin et al. 2021 format)
 NS = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 0
 SEEDS = [int(a) for i, a in enumerate(sys.argv[3:], 3) if not a.startswith("--") and sys.argv[i - 1] != "--n"]
 HUB = {"scb": "/workspace/hf_cache/models/Seed-Coder-8B-Base", "c7b": "/workspace/hf_cache/models/Qwen2.5-Coder-7B",
-       "sc2": "/workspace/hf_cache/models/starcoder2-7b"}[M]
+       "sc2": "/workspace/hf_cache/models/starcoder2-7b",
+       "dsb": "/workspace/hf_cache/models/deepseek-coder-6.7b-base"}[M]
 O21 = ROOT / "outputs-21"; O47 = ROOT / "outputs-47"
 shot_rows = random.Random(2026).sample(g["train_rows"], 3)
 shots = {s["task_id"] for s in shot_rows}
@@ -73,13 +75,18 @@ if MODE == "pred":
     #               original test file), calls predicted in order
     #       --n K   K samples per call (T=0.8, top-p 0.95) instead of greedy: {task: [[text]*K per input]}
     FEWT = "".join(head(r) + "\n".join(r["test_list"]) + "\n\n\n" for r in shot_rows)
+    HP = lambda r: f"You are an expert Python programmer, and here is your task: {desc(r)} Your code should pass these tests:\n\n"
+    if HARNESS:  # E159: shots in the harness format, target = header + its asserts (sequential)
+        FEWT = "".join(HP(r) + "\n".join(r["test_list"]) + "\n[BEGIN]\n" + r["code"].strip().replace("\r\n", "\n") + "\n[DONE]\n"
+                       for r in shot_rows)
+        head = HP; SEQ = True
     tok.padding_side = "left"; t0 = time.time(); torch.manual_seed(0)
-    out = O47 / f"pred{157 if (SEQ or NS) else 153}_{M}{'_seq' if SEQ else ''}{f'_n{NS}' if NS else ''}.json"
+    out = O47 / f"pred{159 if HARNESS else 157 if (SEQ or NS) else 153}_{M}{'_harness' if HARNESS else '_seq' if SEQ else ''}{f'_n{NS}' if NS else ''}.json"
     res = {t: [None] * len(rows[t]["inputs"]) for t in rows}
     def run(items, bs):
         outs = []
         for i in range(0, len(items), bs):
-            enc = tok(items[i:i + bs], return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
+            enc = tok(items[i:i + bs], return_tensors="pt", padding=True, add_special_tokens=(M == "dsb")).to("cuda")
             kw = dict(do_sample=True, temperature=0.8, top_p=0.95, num_return_sequences=NS) if NS else dict(do_sample=False)
             with torch.inference_mode():
                 o = model.generate(**enc, max_new_tokens=160, pad_token_id=tok.pad_token_id, **kw)
