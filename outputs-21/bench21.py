@@ -53,6 +53,13 @@ ap.add_argument("--shot-seed", type=int, default=None,
 ap.add_argument("--rewrites", default=None, help="E74: JSON {task_id: description} replacing the description of tasks and shots")
 ap.add_argument("--orig-shots", action="store_true", help="E74: with --rewrites, keep the original few-shot descriptions")
 ap.add_argument("--shot-ids", default=None, help="E74: comma-separated train task ids used as the few-shot examples")
+ap.add_argument("--pred-asserts", default=None,
+                help="E161: JSON {task_id: [predicted output text per input]} (base-model recall, base152.py pred); the "
+                     "user turn ends with 'Your code should pass these tests:' and the predicted asserts (MBPP's "
+                     "original prompt style). Few-shot examples show their real asserts.")
+ap.add_argument("--pa-minlp", type=float, default=None,
+                help="E163: with --pred-asserts from base152.py --lp ([text, sum, n, min lp] per call), keep only "
+                     "predictions whose lowest token log-prob is above this")
 ap.add_argument("--scot", action="store_true",
                 help="E75: structured chain-of-thought (Li et al., TOSEM 2025): plan (input, output, numbered "
                      "sequence/branch/loop steps) before the code; the 3 V21 examples get hand-written plans")
@@ -321,6 +328,35 @@ def fmt(p):
     return p
 
 
+_PA = None
+if args.pred_asserts:
+    import ast as _ast2
+    sys.path.insert(0, str(ROOT / "outputs-42"))
+    from nbfuncs import g as _G42
+    _PA = json.loads(Path(args.pred_asserts).read_text())
+
+
+def _pa_prompt(row, shot=False):
+    """E161: description + asserts (the shot's real ones, or the predicted ones for the task)."""
+    if shot:
+        lines = list(row["test_list"])
+    else:
+        ins = row.get("inputs") or _G42["assert_inputs"](row) or []
+        lines = []
+        for a, x in zip(ins, _PA.get(row["task_id"], [])):
+            if args.pa_minlp is not None and isinstance(x, list) and x[3] <= args.pa_minlp:
+                continue
+            x = (x[0] if isinstance(x, list) else x or "").strip()
+            try:
+                _ast2.literal_eval(x)
+            except Exception:
+                continue
+            lines.append("assert " + _G42["call_text"](row, a) + " == " + x)
+    if not lines:
+        return row["prompt"]
+    return row["prompt"].rstrip("\n") + "\n\nYour code should pass these tests:\n" + "\n".join(lines) + "\n"
+
+
 def chat(row):
     m = [] if args.no_system else [{"role": "system", "content": SYSTEM_PROMPT}]
     for s in SHOTS:
@@ -329,12 +365,18 @@ def chat(row):
             answer = _shot_results(s) + "\n\n" + answer
         elif args.reason:
             answer = SHOT_REASONS[args.reason][s["task_id"]] + "\n\n" + answer
-        prompt = _with_calls(s) if args.reason == "tdpr" else s["prompt"]
+        prompt = _with_calls(s) if args.reason == "tdpr" else _pa_prompt(s, True) if _PA else s["prompt"]
         m += [{"role": "user", "content": fmt(prompt)}, {"role": "assistant", "content": answer, **({args.shot_think: ""} if args.shot_think else {})}]
-    m += [{"role": "user", "content": fmt(_with_calls(row) if args.reason == "tdpr" else row["prompt"])}]
+    m += [{"role": "user", "content": fmt(_with_calls(row) if args.reason == "tdpr" else _pa_prompt(row) if _PA else row["prompt"])}]
     if args.no_system:  # put the instructions in the first user turn instead
         m[0] = dict(m[0], content=SYSTEM_PROMPT + "\n\n" + m[0]["content"])
     return m
+
+
+if os.environ.get("PA_DRY"):  # E161: print the chat of the first test task and the first offline task, then stop
+    for _r in (rows[0], rows[-1]):
+        print(json.dumps(chat(_r)[-1]["content"])); print(json.dumps(chat(_r)[-2]["content"])[:400])
+    sys.exit()
 
 
 if args.strip_think:

@@ -2128,3 +2128,32 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - harness 格式對 Qwen 正確率沒有改變；DeepSeek 記得的 MBPP 值比 Qwen base 少（與 StarCoder2 類似）。多個預測者疊加仍然是總加分太大而變差。
 - **結論**：都沒有超過 53c，**維持 53c（主）＋ 44f（保險）**。
+
+## E160：用現有預測檔改變加分方式，及以信心值篩選預測（12-16，離線＋GPU 1）
+
+- **設定**：[e160score47.py](outputs-47/e160score47.py)（不用 GPU）：53c 設定只改加分規則。浮點容差（預測寫幾位小數就比到幾位）、全部呼叫都對再加分、多個預測者平均（avgK）、多數決（majK：至少 need 個預測者同意的值才加分）、c7b 加上其他預測者同意。[e160lp47.py](outputs-47/e160lp47.py)：[base152.py](outputs-47/base152.py) `pred --lp` 重新產生 Qwen base 的 greedy 預測並記錄每個 token 的 log-prob（pred160_c7b_lp.json，batch 4 避免 OOM），只在信心夠高時加分。
+- **預測信心與正確率**（最低 token log-prob）：> −0.05：24／24＝100%；(−0.2, −0.05]：78%；(−0.5, −0.2]：76%；(−1, −0.5]：54%；(−2, −1]：18%；更低 0%。信心與正確率高度相關。
+- **結果**（10 組 seed，與 53c 107.1 比）：
+  - 浮點容差、全部對再加分：±0（只有 all+2 +0.2）。
+  - 多預測者平均：全部 ≤ 0（avg3 L2 ±0，其他 −0.5～−1.7）。
+  - 多數決：maj5≥3 L2 **+0.7（7 勝 1 負）**，但附近的設定都較差（≥2 −0.2、≥4 −1.0、L3 +0.1），其他子集約 +0.2～+0.4（[score-e160b.log](outputs-47/score-e160b.log)），是約 20 個設定中挑出的尖峰，視為雜訊。
+  - 信心篩選：min>−1 L2 +0.1、min>−0.5 −1.0、min>−0.2 −2.7、機率加權 L3 +0.2。信心低的錯誤預測本來就很少對上任何群，篩掉它們沒有好處，篩太嚴反而失去正確的加分。
+- **結論**：都不採用，**維持 53c**。
+
+## E161：把 base 模型預測的 assert 放進 prompt 讓 7B-Instruct 寫程式（12-16，queue75，GPU 0）
+
+- **動機**：MBPP 原始 prompt 有 3 個 assert，很多題目的確切行為只由測試決定（Microsoft MBUPP；MHPP：MBPP 約 19% 錯誤來自敘述不清或測試）。我們有 base 模型回想的 assert（依序版 60.4% 正確）。
+- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--pred-asserts FILE`：題目最後加上「Your code should pass these tests:」和預測的 assert（只用能解析的值），few-shot 範例附上真正的 assert。Qwen2.5-Coder-7B-Instruct，預測檔 pred157_c7b_seq.json，其他同 V21（1 greedy + 8）。prompt 變長，batch 8 OOM，改 4（每個 seed 約 66 分鐘）。評分 [e161score47.py](outputs-47/e161score47.py)：取代 7B（swap）或加入（add w），有無加分。
+- **seed 42 初步**：7B greedy **86 → 95**／131（單一模型大幅變好），但投票：53c 109、swap 105、add1.0 108、add 但不加分 109（與 53c 同）。這些候選已經含有預測值，再加分等於重複計算。另兩組 seed 進行中。
+
+## E162：用回想的測試做 self-debugging（12-16，queue76，GPU 1）
+
+- **來源**：Self-Debugging（Chen et al., ICLR 2024）、Reflexion（Shinn et al., NeurIPS 2023）、LDB（Zhong et al., ACL 2024）：用單元測試的回饋修正程式碼。
+- **設定**：[rep162.py](outputs-47/rep162.py)：只用 E160 中信心高的預測（最低 token log-prob > −0.5）當測試；若池中沒有任何群符合該題全部信心高的預測，就把最大的 2 群的代表程式碼連同失敗的 assert（「你的函式回傳 X，測試期望 Y」）交給 7B-Instruct 修正，最多 2 輪。每組 seed 約 110 題、190 個程式碼。評分 [e162score47.py](outputs-47/e162score47.py)：修正後的程式碼加入池中（權重 w），或只加入修正後符合預測的。
+- **seed 42 初步**：離線 25 題被修正，修正後有 15 題通過真正的測試，但**沒有任何一題是原本池中沒有正確答案的**；只加符合預測的：±0；全部加入：−1。另兩組 seed 進行中。
+
+## E163：E161 的延伸（排程中，queue77）
+
+- (a) 7B-Instruct，只放信心高的預測 assert（`--pred-asserts pred160_c7b_lp.json --pa-minlp -0.5`），減少錯誤 assert 的誤導；GPU 0，在 E161 之後。
+- (b) Seed-Coder-8B-Instruct 加上預測 assert（pred157_c7b_seq.json，batch 2）；GPU 1，在 E162 之後。
+- 各 3 組 seed（42、520、666），用 e161score47.py（`C7PA`／`SCPA` 環境變數）評分。
