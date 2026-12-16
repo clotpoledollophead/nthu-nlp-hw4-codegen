@@ -1,0 +1,18 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+tasks where both prompts agree on every call: 65/131; of those all-correct (strict): 38
+42 {'support<1.01': {'fix': 3, 'break': 18, 'swap': 27}, 'support<0.5': {'fix': 0, 'break': 2, 'swap': 5}, 'support<0.67': {'fix': 1, 'break': 2, 'swap': 7}, 'support<0.34': {'fix': 0, 'break': 1, 'swap': 2}, 'support<0.2': {'fix': 0, 'break': 0, 'swap': 1}}
+520 {'support<1.01': {'fix': 5, 'break': 36, 'swap': 53}, 'support<0.5': {'fix': 0, 'break': 4, 'swap': 10}, 'support<0.67': {'fix': 1, 'break': 4, 'swap': 13}, 'support<0.34': {'fix': 0, 'break': 1, 'swap': 3}, 'support<0.2': {'fix': 0, 'break': 0, 'swap': 2}}
+666 {'support<1.01': {'fix': 7, 'break': 55, 'swap': 79}, 'support<0.5': {'fix': 0, 'break': 6, 'swap': 14}, 'support<0.67': {'fix': 1, 'break': 7, 'swap': 18}, 'support<0.34': {'fix': 0, 'break': 1, 'swap': 4}, 'support<0.2': {'fix': 0, 'break': 0, 'swap': 3}}
+168 {'support<1.01': {'fix': 10, 'break': 74, 'swap': 107}, 'support<0.5': {'fix': 0, 'break': 9, 'swap': 19}, 'support<0.67': {'fix': 1, 'break': 13, 'swap': 27}, 'support<0.34': {'fix': 0, 'break': 3, 'swap': 6}, 'support<0.2': {'fix': 0, 'break': 1, 'swap': 4}}
+9487 {'support<1.01': {'fix': 13, 'break': 93, 'swap': 134}, 'support<0.5': {'fix': 0, 'break': 9, 'swap': 21}, 'support<0.67': {'fix': 1, 'break': 16, 'swap': 32}, 'support<0.34': {'fix': 0, 'break': 3, 'swap': 7}, 'support<0.2': {'fix': 0, 'break': 1, 'swap': 5}}
+5566 {'support<1.01': {'fix': 16, 'break': 111, 'swap': 162}, 'support<0.5': {'fix': 0, 'break': 11, 'swap': 27}, 'support<0.67': {'fix': 2, 'break': 20, 'swap': 42}, 'support<0.34': {'fix': 0, 'break': 4, 'swap': 8}, 'support<0.2': {'fix': 0, 'break': 1, 'swap': 5}}
+1314 {'support<1.01': {'fix': 18, 'break': 130, 'swap': 189}, 'support<0.5': {'fix': 0, 'break': 11, 'swap': 29}, 'support<0.67': {'fix': 3, 'break': 23, 'swap': 49}, 'support<0.34': {'fix': 0, 'break': 4, 'swap': 8}, 'support<0.2': {'fix': 0, 'break': 1, 'swap': 5}}
+888 {'support<1.01': {'fix': 22, 'break': 149, 'swap': 216}, 'support<0.5': {'fix': 0, 'break': 12, 'swap': 31}, 'support<0.67': {'fix': 4, 'break': 27, 'swap': 56}, 'support<0.34': {'fix': 0, 'break': 4, 'swap': 9}, 'support<0.2': {'fix': 0, 'break': 1, 'swap': 5}}
+9527 {'support<1.01': {'fix': 26, 'break': 168, 'swap': 244}, 'support<0.5': {'fix': 0, 'break': 14, 'swap': 34}, 'support<0.67': {'fix': 4, 'break': 31, 'swap': 62}, 'support<0.34': {'fix': 0, 'break': 5, 'swap': 11}, 'support<0.2': {'fix': 0, 'break': 1, 'swap': 6}}
+1337 {'support<1.01': {'fix': 29, 'break': 186, 'swap': 271}, 'support<0.5': {'fix': 0, 'break': 17, 'swap': 40}, 'support<0.67': {'fix': 4, 'break': 35, 'swap': 70}, 'support<0.34': {'fix': 0, 'break': 7, 'swap': 15}, 'support<0.2': {'fix': 0, 'break': 1, 'swap': 7}}
+TOTAL over 10 seeds (per seed = / 10 )
+  support<1.01 {'fix': 29, 'break': 186, 'swap': 271} net/seed -15.70
+  support<0.5 {'fix': 0, 'break': 17, 'swap': 40} net/seed -1.70
+  support<0.67 {'fix': 4, 'break': 35, 'swap': 70} net/seed -3.10
+  support<0.34 {'fix': 0, 'break': 7, 'swap': 15} net/seed -0.70
+  support<0.2 {'fix': 0, 'break': 1, 'swap': 7} net/seed -0.10
