@@ -24,8 +24,18 @@ def key(v): return json.dumps(g["canonical"](v), sort_keys=True, default=repr)
 # E153: PRED=pred153_c7b.json[,pred153_scb.json] LAM=2 -> base-model predicted outputs as extra votes
 PRED = [json.loads(Path(p).read_text()) for p in os.environ.get("PRED", "").split(",") if p]
 LAM = float(os.environ.get("LAM", "2"))
+BOOLFIX = os.environ.get("BOOLFIX", "0") == "1"  # E155: True/False == 1/0 when matching predictions
+CAP = float(os.environ["CAP"]) if os.environ.get("CAP") else None  # E155: bonus only among clusters within CAP of the top
+def nb(v):
+    if isinstance(v, bool): return int(v)
+    if isinstance(v, (list, tuple)): return [nb(x) for x in v]
+    if isinstance(v, dict): return {k: nb(x) for k, x in v.items()}
+    return v
+def mkey(v):
+    try: return key(nb(v) if BOOLFIX else v)
+    except Exception: return None
 def pkey(t):
-    try: return key(ast.literal_eval(t))
+    try: return mkey(ast.literal_eval(t))
     except Exception: return None
 def degen(q, vals):
     if not vals or len(vals) < 3 or len(set(q["inputs"])) < 3: return False
@@ -64,8 +74,10 @@ for q in questions:
             if v:
                 k = json.dumps(g["canonical"](v), sort_keys=True); cl[k] += x; first.setdefault(k, i)
         pr = [[pkey(P[tid][j]) for P in PRED] for j in range(len(q["inputs"]))]
-        bonus = lambda i: sum(sum(p is not None and key(v) == p for p in ps) for v, ps in zip(outs[i], pr))
-        w = first[max(cl, key=lambda k: (cl[k] + LAM * bonus(first[k]), -first[k]))] if cl else 0
+        bonus = lambda i: sum(sum(p is not None and mkey(v) == p for p in ps) for v, ps in zip(outs[i], pr))
+        top = max(cl.values()) if cl else 0
+        cands = [k for k in cl if CAP is None or cl[k] >= top - CAP]
+        w = first[max(cands, key=lambda k: (cl[k] + LAM * bonus(first[k]), -first[k]))] if cl else 0
     else:
         w = wvote(outs, ws)
     values = outs[w] if outs[w] else []
