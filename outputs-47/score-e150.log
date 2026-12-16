@@ -1,0 +1,37 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+520 {'44f': 102, 'sc G w0.3': 103, 'sc G w0.1': 98, 'sc G+X w0.3': 105, 'sc G+X w0.1': 103, 'c7 G w0.3': 104, 'c7 G w0.1': 102, 'c7 G+X w0.3': 104, 'c7 G+X w0.1': 102, 'sc&c7 G w0.3': 102, 'sc&c7 G w0.1': 101, 'sc&c7 G+X w0.3': 104, 'sc&c7 G+X w0.1': 103, 'sc|c7 G w0.3': 105, 'sc|c7 G w0.1': 101, 'sc|c7 G+X w0.3': 106, 'sc|c7 G+X w0.1': 103}
+666 {'44f': 103, 'sc G w0.3': 102, 'sc G w0.1': 99, 'sc G+X w0.3': 104, 'sc G+X w0.1': 103, 'c7 G w0.3': 102, 'c7 G w0.1': 102, 'c7 G+X w0.3': 102, 'c7 G+X w0.1': 104, 'sc&c7 G w0.3': 103, 'sc&c7 G w0.1': 103, 'sc&c7 G+X w0.3': 103, 'sc&c7 G+X w0.1': 103, 'sc|c7 G w0.3': 101, 'sc|c7 G w0.1': 99, 'sc|c7 G+X w0.3': 102, 'sc|c7 G+X w0.1': 103}
+168 {'44f': 107, 'sc G w0.3': 106, 'sc G w0.1': 103, 'sc G+X w0.3': 107, 'sc G+X w0.1': 104, 'c7 G w0.3': 106, 'c7 G w0.1': 106, 'c7 G+X w0.3': 106, 'c7 G+X w0.1': 106, 'sc&c7 G w0.3': 106, 'sc&c7 G w0.1': 106, 'sc&c7 G+X w0.3': 107, 'sc&c7 G+X w0.1': 107, 'sc|c7 G w0.3': 106, 'sc|c7 G w0.1': 103, 'sc|c7 G+X w0.3': 107, 'sc|c7 G+X w0.1': 104}
+9487 {'44f': 105, 'sc G w0.3': 102, 'sc G w0.1': 101, 'sc G+X w0.3': 104, 'sc G+X w0.1': 104, 'c7 G w0.3': 105, 'c7 G w0.1': 103, 'c7 G+X w0.3': 104, 'c7 G+X w0.1': 104, 'sc&c7 G w0.3': 105, 'sc&c7 G w0.1': 104, 'sc&c7 G+X w0.3': 105, 'sc&c7 G+X w0.1': 105, 'sc|c7 G w0.3': 102, 'sc|c7 G w0.1': 100, 'sc|c7 G+X w0.3': 104, 'sc|c7 G+X w0.1': 103}
+5566 {'44f': 101, 'sc G w0.3': 100, 'sc G w0.1': 100, 'sc G+X w0.3': 102, 'sc G+X w0.1': 102, 'c7 G w0.3': 102, 'c7 G w0.1': 100, 'c7 G+X w0.3': 102, 'c7 G+X w0.1': 102, 'sc&c7 G w0.3': 102, 'sc&c7 G w0.1': 102, 'sc&c7 G+X w0.3': 102, 'sc&c7 G+X w0.1': 102, 'sc|c7 G w0.3': 100, 'sc|c7 G w0.1': 98, 'sc|c7 G+X w0.3': 103, 'sc|c7 G+X w0.1': 103}
+1314 {'44f': 105, 'sc G w0.3': 104, 'sc G w0.1': 101, 'sc G+X w0.3': 106, 'sc G+X w0.1': 105, 'c7 G w0.3': 104, 'c7 G w0.1': 104, 'c7 G+X w0.3': 103, 'c7 G+X w0.1': 104, 'sc&c7 G w0.3': 106, 'sc&c7 G w0.1': 105, 'sc&c7 G+X w0.3': 106, 'sc&c7 G+X w0.1': 106, 'sc|c7 G w0.3': 102, 'sc|c7 G w0.1': 100, 'sc|c7 G+X w0.3': 104, 'sc|c7 G+X w0.1': 104}
+888 {'44f': 104, 'sc G w0.3': 105, 'sc G w0.1': 102, 'sc G+X w0.3': 105, 'sc G+X w0.1': 104, 'c7 G w0.3': 102, 'c7 G w0.1': 101, 'c7 G+X w0.3': 102, 'c7 G+X w0.1': 101, 'sc&c7 G w0.3': 105, 'sc&c7 G w0.1': 104, 'sc&c7 G+X w0.3': 105, 'sc&c7 G+X w0.1': 104, 'sc|c7 G w0.3': 102, 'sc|c7 G w0.1': 99, 'sc|c7 G+X w0.3': 103, 'sc|c7 G+X w0.1': 102}
+9527 {'44f': 103, 'sc G w0.3': 102, 'sc G w0.1': 101, 'sc G+X w0.3': 103, 'sc G+X w0.1': 103, 'c7 G w0.3': 104, 'c7 G w0.1': 104, 'c7 G+X w0.3': 103, 'c7 G+X w0.1': 103, 'sc&c7 G w0.3': 103, 'sc&c7 G w0.1': 103, 'sc&c7 G+X w0.3': 103, 'sc&c7 G+X w0.1': 103, 'sc|c7 G w0.3': 103, 'sc|c7 G w0.1': 102, 'sc|c7 G+X w0.3': 104, 'sc|c7 G+X w0.1': 104}
+42 {'44f': 105, 'sc G w0.3': 105, 'sc G w0.1': 105, 'sc G+X w0.3': 108, 'sc G+X w0.1': 108, 'c7 G w0.3': 105, 'c7 G w0.1': 105, 'c7 G+X w0.3': 105, 'c7 G+X w0.1': 105, 'sc&c7 G w0.3': 105, 'sc&c7 G w0.1': 105, 'sc&c7 G+X w0.3': 105, 'sc&c7 G+X w0.1': 105, 'sc|c7 G w0.3': 105, 'sc|c7 G w0.1': 105, 'sc|c7 G+X w0.3': 107, 'sc|c7 G+X w0.1': 107}
+1337 {'44f': 106, 'sc G w0.3': 104, 'sc G w0.1': 102, 'sc G+X w0.3': 106, 'sc G+X w0.1': 104, 'c7 G w0.3': 104, 'c7 G w0.1': 103, 'c7 G+X w0.3': 104, 'c7 G+X w0.1': 104, 'sc&c7 G w0.3': 105, 'sc&c7 G w0.1': 105, 'sc&c7 G+X w0.3': 106, 'sc&c7 G+X w0.1': 106, 'sc|c7 G w0.3': 103, 'sc|c7 G w0.1': 101, 'sc|c7 G+X w0.3': 105, 'sc|c7 G+X w0.1': 103}
+AVG 44f [102, 103, 107, 105, 101, 105, 104, 103, 105, 106] 104.1 vs 44f +0.00 w/l 0 0
+AVG sc G w0.3 [103, 102, 106, 102, 100, 104, 105, 102, 105, 104] 103.3 vs 44f -0.80 w/l 2 7
+AVG sc G w0.1 [98, 99, 103, 101, 100, 101, 102, 101, 105, 102] 101.2 vs 44f -2.90 w/l 0 9
+AVG sc G+X w0.3 [105, 104, 107, 104, 102, 106, 105, 103, 108, 106] 105.0 vs 44f +0.90 w/l 6 1
+AVG sc G+X w0.1 [103, 103, 104, 104, 102, 105, 104, 103, 108, 104] 104.0 vs 44f -0.10 w/l 3 3
+AVG c7 G w0.3 [104, 102, 106, 105, 102, 104, 102, 104, 105, 104] 103.8 vs 44f -0.30 w/l 3 5
+AVG c7 G w0.1 [102, 102, 106, 103, 100, 104, 101, 104, 105, 103] 103.0 vs 44f -1.10 w/l 1 7
+AVG c7 G+X w0.3 [104, 102, 106, 104, 102, 103, 102, 103, 105, 104] 103.5 vs 44f -0.60 w/l 2 6
+AVG c7 G+X w0.1 [102, 104, 106, 104, 102, 104, 101, 103, 105, 104] 103.5 vs 44f -0.60 w/l 2 5
+AVG sc&c7 G w0.3 [102, 103, 106, 105, 102, 106, 105, 103, 105, 105] 104.2 vs 44f +0.10 w/l 3 2
+AVG sc&c7 G w0.1 [101, 103, 106, 104, 102, 105, 104, 103, 105, 105] 103.8 vs 44f -0.30 w/l 1 4
+AVG sc&c7 G+X w0.3 [104, 103, 107, 105, 102, 106, 105, 103, 105, 106] 104.6 vs 44f +0.50 w/l 4 0
+AVG sc&c7 G+X w0.1 [103, 103, 107, 105, 102, 106, 104, 103, 105, 106] 104.4 vs 44f +0.30 w/l 3 0
+AVG sc|c7 G w0.3 [105, 101, 106, 102, 100, 102, 102, 103, 105, 103] 102.9 vs 44f -1.20 w/l 1 7
+AVG sc|c7 G w0.1 [101, 99, 103, 100, 98, 100, 99, 102, 105, 101] 100.8 vs 44f -3.30 w/l 0 9
+AVG sc|c7 G+X w0.3 [106, 102, 107, 104, 103, 104, 103, 104, 107, 105] 104.5 vs 44f +0.40 w/l 4 5
+AVG sc|c7 G+X w0.1 [103, 103, 104, 103, 103, 104, 102, 104, 107, 103] 103.6 vs 44f -0.50 w/l 4 5
+DIAG (44f winner; distinct violating candidates)
+  c7 G {'viol&right': 69, 'cand viol&right': 813, 'cand viol&wrong': 2359, 'clean&right': 972, 'clean&wrong': 176, 'viol&wrong': 93}
+  c7 G+X {'clean&right': 897, 'cand viol&right': 1575, 'cand viol&wrong': 1799, 'viol&right': 144, 'clean&wrong': 202, 'viol&wrong': 67}
+  sc G {'viol&right': 70, 'cand viol&right': 747, 'cand viol&wrong': 1752, 'clean&right': 971, 'clean&wrong': 224, 'viol&wrong': 45}
+  sc G+X {'viol&right': 78, 'cand viol&right': 1092, 'cand viol&wrong': 1438, 'clean&right': 963, 'clean&wrong': 225, 'viol&wrong': 44}
+  sc&c7 G {'viol&right': 23, 'cand viol&right': 291, 'cand viol&wrong': 1008, 'clean&right': 1018, 'clean&wrong': 239, 'viol&wrong': 30}
+  sc&c7 G+X {'clean&right': 1006, 'cand viol&right': 460, 'cand viol&wrong': 715, 'clean&wrong': 248, 'viol&wrong': 21, 'viol&right': 35}
+  sc|c7 G {'viol&right': 116, 'cand viol&right': 1269, 'cand viol&wrong': 3103, 'clean&right': 925, 'clean&wrong': 161, 'viol&wrong': 108}
+  sc|c7 G+X {'viol&right': 187, 'cand viol&right': 2207, 'cand viol&wrong': 2522, 'clean&right': 854, 'clean&wrong': 179, 'viol&wrong': 90}
