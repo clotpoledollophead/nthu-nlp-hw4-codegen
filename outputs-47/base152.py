@@ -17,8 +17,11 @@ from nbfuncs import g, ROOT
 
 M, MODE = sys.argv[1], sys.argv[2]
 TEST = "--test" in sys.argv
-SEEDS = [int(a) for a in sys.argv[3:] if a != "--test"]
-HUB = {"scb": "/workspace/hf_cache/models/Seed-Coder-8B-Base", "c7b": "/workspace/hf_cache/models/Qwen2.5-Coder-7B"}[M]
+SEQ = "--seq" in sys.argv
+NS = int(sys.argv[sys.argv.index("--n") + 1]) if "--n" in sys.argv else 0
+SEEDS = [int(a) for i, a in enumerate(sys.argv[3:], 3) if not a.startswith("--") and sys.argv[i - 1] != "--n"]
+HUB = {"scb": "/workspace/hf_cache/models/Seed-Coder-8B-Base", "c7b": "/workspace/hf_cache/models/Qwen2.5-Coder-7B",
+       "sc2": "/workspace/hf_cache/models/starcoder2-7b"}[M]
 O21 = ROOT / "outputs-21"; O47 = ROOT / "outputs-47"
 shot_rows = random.Random(2026).sample(g["train_rows"], 3)
 shots = {s["task_id"] for s in shot_rows}
@@ -66,19 +69,37 @@ if MODE == "lp":
 if MODE == "pred":
     # E153: the base model completes MBPP-format test lines "assert f(args) == " (greedy, one line). Shots: the
     # 3 few-shot tasks with their real MBPP asserts. Output outputs-47/pred153_<model>.json {task: [text per input]}
+    # E157: --seq   each call's prompt also holds the model's own earlier asserts of the same task (like the
+    #               original test file), calls predicted in order
+    #       --n K   K samples per call (T=0.8, top-p 0.95) instead of greedy: {task: [[text]*K per input]}
     FEWT = "".join(head(r) + "\n".join(r["test_list"]) + "\n\n\n" for r in shot_rows)
-    tok.padding_side = "left"; out = O47 / f"pred153_{M}.json"; t0 = time.time()
-    items = [(t, j, FEWT + head(rows[t]) + "assert " + g["call_text"](rows[t], a) + " == ")
-             for t in rows for j, a in enumerate(rows[t]["inputs"])]
+    tok.padding_side = "left"; t0 = time.time(); torch.manual_seed(0)
+    out = O47 / f"pred{157 if (SEQ or NS) else 153}_{M}{'_seq' if SEQ else ''}{f'_n{NS}' if NS else ''}.json"
     res = {t: [None] * len(rows[t]["inputs"]) for t in rows}
-    for i in range(0, len(items), 16):
-        b = items[i:i + 16]
-        enc = tok([x[2] for x in b], return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
-        with torch.inference_mode():
-            o = model.generate(**enc, do_sample=False, max_new_tokens=160, pad_token_id=tok.pad_token_id)
-        for (t, j, _), txt in zip(b, tok.batch_decode(o[:, enc.input_ids.shape[1]:], skip_special_tokens=True)):
-            res[t][j] = txt.split("\n")[0].strip()
-    out.write_text(json.dumps(res)); print(f"pred {M}: {len(items)} calls in {(time.time() - t0) / 60:.1f} min", flush=True)
+    def run(items, bs):
+        outs = []
+        for i in range(0, len(items), bs):
+            enc = tok(items[i:i + bs], return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
+            kw = dict(do_sample=True, temperature=0.8, top_p=0.95, num_return_sequences=NS) if NS else dict(do_sample=False)
+            with torch.inference_mode():
+                o = model.generate(**enc, max_new_tokens=160, pad_token_id=tok.pad_token_id, **kw)
+            dec = [x.split("\n")[0].strip() for x in tok.batch_decode(o[:, enc.input_ids.shape[1]:], skip_special_tokens=True)]
+            outs += [dec[j * NS:(j + 1) * NS] for j in range(len(dec) // NS)] if NS else dec
+        return outs
+    if SEQ:
+        done = {t: "" for t in rows}
+        for j in range(max(len(r["inputs"]) for r in rows.values())):
+            ts = [t for t in rows if j < len(rows[t]["inputs"])]
+            call = lambda t: "assert " + g["call_text"](rows[t], rows[t]["inputs"][j]) + " == "
+            got = run([FEWT + head(rows[t]) + done[t] + call(t) for t in ts], 16 if not NS else 4)
+            for t, x in zip(ts, got):
+                res[t][j] = x; done[t] += call(t) + (x if not NS else x[0]) + "\n"
+    else:
+        items = [(t, j, FEWT + head(rows[t]) + "assert " + g["call_text"](rows[t], a) + " == ")
+                 for t in rows for j, a in enumerate(rows[t]["inputs"])]
+        got = run([x[2] for x in items], 16 if not NS else 4)
+        for (t, j, _), x in zip(items, got): res[t][j] = x
+    out.write_text(json.dumps(res)); print(f"pred {M} -> {out.name} in {(time.time() - t0) / 60:.1f} min", flush=True)
     sys.exit()
 
 STOPS = ['\n"""', "\n\n\n", "\nassert ", "\nprint(", "\nif __name__", "\n# Test", "\n# Example"]
