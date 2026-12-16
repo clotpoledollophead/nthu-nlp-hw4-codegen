@@ -1,0 +1,23 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 {'44f': 105, '44f+pred L1': 108, '44f+pred L2': 109, '44f+pred L3': 108, 'SB': 108, 'SB+pred L1': 111, 'SB+pred L2': 110, 'SB+pred L3': 110, 'S7B': 103, 'S7B+pred L1': 105, 'S7B+pred L2': 108, 'S7B+pred L3': 108}
+520 {'44f': 102, '44f+pred L1': 104, '44f+pred L2': 106, '44f+pred L3': 106, 'SB': 106, 'SB+pred L1': 107, 'SB+pred L2': 107, 'SB+pred L3': 106, 'S7B': 104, 'S7B+pred L1': 106, 'S7B+pred L2': 106, 'S7B+pred L3': 105}
+666 {'44f': 103, '44f+pred L1': 105, '44f+pred L2': 109, '44f+pred L3': 109, 'SB': 105, 'SB+pred L1': 105, 'SB+pred L2': 105, 'SB+pred L3': 104, 'S7B': 103, 'S7B+pred L1': 102, 'S7B+pred L2': 105, 'S7B+pred L3': 105}
+168 {'44f': 107, '44f+pred L1': 107, '44f+pred L2': 107, '44f+pred L3': 106, 'SB': 107, 'SB+pred L1': 107, 'SB+pred L2': 107, 'SB+pred L3': 105, 'S7B': 105, 'S7B+pred L1': 105, 'S7B+pred L2': 107, 'S7B+pred L3': 106}
+9487 {'44f': 105, '44f+pred L1': 106, '44f+pred L2': 106, '44f+pred L3': 106, 'SB': 105, 'SB+pred L1': 106, 'SB+pred L2': 107, 'SB+pred L3': 107, 'S7B': 102, 'S7B+pred L1': 105, 'S7B+pred L2': 103, 'S7B+pred L3': 103}
+5566 {'44f': 101, '44f+pred L1': 103, '44f+pred L2': 103, '44f+pred L3': 104, 'SB': 106, 'SB+pred L1': 106, 'SB+pred L2': 107, 'SB+pred L3': 106, 'S7B': 104, 'S7B+pred L1': 105, 'S7B+pred L2': 107, 'S7B+pred L3': 106}
+1314 {'44f': 105, '44f+pred L1': 107, '44f+pred L2': 109, '44f+pred L3': 108, 'SB': 105, 'SB+pred L1': 105, 'SB+pred L2': 106, 'SB+pred L3': 107, 'S7B': 105, 'S7B+pred L1': 106, 'S7B+pred L2': 106, 'S7B+pred L3': 106}
+888 {'44f': 104, '44f+pred L1': 105, '44f+pred L2': 106, '44f+pred L3': 106, 'SB': 104, 'SB+pred L1': 107, 'SB+pred L2': 107, 'SB+pred L3': 107, 'S7B': 106, 'S7B+pred L1': 106, 'S7B+pred L2': 107, 'S7B+pred L3': 107}
+9527 {'44f': 103, '44f+pred L1': 103, '44f+pred L2': 105, '44f+pred L3': 105, 'SB': 106, 'SB+pred L1': 106, 'SB+pred L2': 107, 'SB+pred L3': 108, 'S7B': 105, 'S7B+pred L1': 105, 'S7B+pred L2': 106, 'S7B+pred L3': 107}
+1337 {'44f': 106, '44f+pred L1': 106, '44f+pred L2': 107, '44f+pred L3': 106, 'SB': 106, 'SB+pred L1': 107, 'SB+pred L2': 108, 'SB+pred L3': 107, 'S7B': 104, 'S7B+pred L1': 106, 'S7B+pred L2': 106, 'S7B+pred L3': 105}
+AVG 44f [105, 102, 103, 107, 105, 101, 105, 104, 103, 106] 104.1 vs 44f +0.00 w/l 0 0
+AVG 44f+pred L1 [108, 104, 105, 107, 106, 103, 107, 105, 103, 106] 105.4 vs 44f +1.30 w/l 7 0
+AVG 44f+pred L2 [109, 106, 109, 107, 106, 103, 109, 106, 105, 107] 106.7 vs 44f +2.60 w/l 9 0
+AVG 44f+pred L3 [108, 106, 109, 106, 106, 104, 108, 106, 105, 106] 106.4 vs 44f +2.30 w/l 8 1
+AVG SB [108, 106, 105, 107, 105, 106, 105, 104, 106, 106] 105.8 vs 44f +1.70 w/l 5 0
+AVG SB+pred L1 [111, 107, 105, 107, 106, 106, 105, 107, 106, 107] 106.7 vs 44f +2.60 w/l 8 0
+AVG SB+pred L2 [110, 107, 105, 107, 107, 107, 106, 107, 107, 108] 107.1 vs 44f +3.00 w/l 9 0
+AVG SB+pred L3 [110, 106, 104, 105, 107, 106, 107, 107, 108, 107] 106.7 vs 44f +2.60 w/l 9 1
+AVG S7B [103, 104, 103, 105, 102, 104, 105, 106, 105, 104] 104.1 vs 44f +0.00 w/l 4 4
+AVG S7B+pred L1 [105, 106, 102, 105, 105, 105, 106, 106, 105, 106] 105.1 vs 44f +1.00 w/l 5 2
+AVG S7B+pred L2 [108, 106, 105, 107, 103, 107, 106, 107, 106, 106] 106.1 vs 44f +2.00 w/l 7 1
+AVG S7B+pred L3 [108, 105, 105, 106, 103, 106, 106, 107, 107, 105] 105.8 vs 44f +1.70 w/l 7 3

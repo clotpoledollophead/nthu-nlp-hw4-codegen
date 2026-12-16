@@ -21,6 +21,12 @@ from collections import Counter
 FILTER = os.environ.get("FILTER", "1") == "1"
 PNONE = os.environ.get("PNONE", "0") == "1"  # E144: some (not all) outputs None -> weight 0.5
 def key(v): return json.dumps(g["canonical"](v), sort_keys=True, default=repr)
+# E153: PRED=pred153_c7b.json[,pred153_scb.json] LAM=2 -> base-model predicted outputs as extra votes
+PRED = [json.loads(Path(p).read_text()) for p in os.environ.get("PRED", "").split(",") if p]
+LAM = float(os.environ.get("LAM", "2"))
+def pkey(t):
+    try: return key(ast.literal_eval(t))
+    except Exception: return None
 def degen(q, vals):
     if not vals or len(vals) < 3 or len(set(q["inputs"])) < 3: return False
     if len({key(v) for v in vals}) == 1: return True
@@ -51,7 +57,17 @@ for q in questions:
         if FILTER and degen(q, o): return 0.1
         if PNONE and o and 0 < sum(v is None for v in o) < len(o): return 0.5
         return 1
-    w = wvote(outs, [weight(o) for o in outs])
+    ws = [weight(o) for o in outs]
+    if PRED:  # E153: + LAM for every call where the cluster's output equals a base model's "assert f(args) == " value
+        cl, first = Counter(), {}
+        for i, (v, x) in enumerate(zip(outs, ws)):
+            if v:
+                k = json.dumps(g["canonical"](v), sort_keys=True); cl[k] += x; first.setdefault(k, i)
+        pr = [[pkey(P[tid][j]) for P in PRED] for j in range(len(q["inputs"]))]
+        bonus = lambda i: sum(sum(p is not None and key(v) == p for p in ps) for v, ps in zip(outs[i], pr))
+        w = first[max(cl, key=lambda k: (cl[k] + LAM * bonus(first[k]), -first[k]))] if cl else 0
+    else:
+        w = wvote(outs, ws)
     values = outs[w] if outs[w] else []
     failed += not values
     rows.append((tid, json.dumps(values, ensure_ascii=True, allow_nan=False)))

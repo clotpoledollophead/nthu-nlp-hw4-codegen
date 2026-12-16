@@ -2003,3 +2003,45 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - 最佳 sc G+X ×0.3：**105.0（+0.9，6 勝 1 負）**；sc&c7 G+X ×0.3：104.6（+0.5，4 勝 0 負）。只用評分輸入的版本都是負的（sc G ×0.1 −2.9、sc|c7 G ×0.1 −3.3）。
   - 精確度（44f 的勝出答案被標記時）：sc G+X 標記 78 個正確、44 個錯誤；c7 G 93 錯／69 對；sc&c7 G+X 21 錯／35 對。召回率約 16%（270 次錯誤中抓到 44 次）。**被標記的勝出答案多半其實是對的**：模型寫的性質本身常錯（例如照錯誤理解重寫公式、型別假設錯）。
 - **結論**：未達 +2 門檻，**不採用**。性質訊號的精確度低於 50%，若用它驅動修正迴圈，會把正確答案改壞的次數多於改好的次數，所以不做第三步（性質違反回饋修正）。
+
+## E151：用 base 模型的程式 log-prob 重新排序 44f（12-16，queue67）
+
+- **動機**：E120／29b 顯示評分者跟隨原始 MBPP 的行為，而不是改寫後的敘述。base（只預訓練、未指令微調）程式模型可能記得 MBPP 原始解答的寫法。依使用者規則，MBPP 在模型訓練資料中沒關係。E42 只用指令模型算過 log-prob。
+- **模型**：[ByteDance-Seed/Seed-Coder-8B-Base](https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base)（scb）、[Qwen/Qwen2.5-Coder-7B](https://huggingface.co/Qwen/Qwen2.5-Coder-7B)（c7b，base）。名稱 8B／7B，只做推論。
+- **設定**：[base152.py](outputs-47/base152.py) `lp`：V21 每個不同候選，在「3 個 few-shot 題（docstring 敘述 + 參考程式）+ 本題 docstring 敘述」之後的程式 token log-prob。[e151score47.py](outputs-47/e151score47.py)：前兩群差距 ≤ 0／1／2／4 時選 log-prob（平均或總和）高者；或權重 × exp(b·(lp − 最大 lp))。
+- **結果**（10 組 seed，44f 104.1）：scb 最佳 tie m0／m1 sum 104.5（+0.4）；c7b 最佳 tie m0 sum 104.3（+0.2）；lpw b10 −4.6／−4.8。**不採用**。
+
+## E152：base 模型當生成者（12-16，queue67／69）
+
+- **設定**：base152.py `gen`：補完格式（3 個 few-shot 題：docstring 敘述 + 參考程式；本題 docstring + 簽名），1 greedy + 8 樣本（T=0.8、top-p 0.95），停在 `"""`、空兩行、assert、print。[e152score47.py](outputs-47/e152score47.py)（沿用 e147 的設定名稱，「gr」= base 模型）。生成很快：131 題約 5 分鐘，test 731 題 31 分鐘（本機）。
+- **結果**：
+  - c7b 單獨 88.3；**Seed + c7b（44f 規則）3 組 seed +3.0，10 組 seed 縮為 105.8（+1.7，5 勝 0 負）**，未達門檻。作為第三個模型 ±0。
+  - scb 當搭檔（3 組 seed）：Seed + scb 44f 103.67（+0.33）。同家族的 base 模型與 Seed 差異太小。
+- c7b 的程式風格很像 MBPP 原始參考解（2 空格縮排、GeeksforGeeks 式註解）。
+
+## E153：base 模型補完「assert f(args) == 」當額外票（12-16，queue68）
+
+- **設定**：base152.py `pred`：few-shot 為 3 個範例題的 docstring 敘述 + 真正的 MBPP assert 行；本題 docstring 敘述後接 `assert <呼叫> == `，greedy 補完一行，離線與 test 所有呼叫（c7b 19 分鐘、scb 27 分鐘）。[e153score47.py](outputs-47/e153score47.py)：44f 的每一群，每個與預測值相同（canonical）的呼叫 + L。
+- **預測正確率**（對離線題真正的 assert 值）：c7b 48.7%、scb 46.4%（E73 指令模型約 63%）。
+- **結果**（10 組 seed，44f 104.1）：
+  - c7b：L0.5 +0.7（6 勝 0 負）、L1 +1.3（7 勝 0 負）、**L2 106.7（+2.6，9 勝 0 負）**、L4 +2.2（7 勝 2 負）。
+  - scb：**L2 106.5（+2.4，9 勝 0 負）**。兩者一起：L1 106.7（+2.6，10 勝 0 負）。
+- 正確率比指令模型低，但增益大很多：base 模型預測對的呼叫，正好是指令模型照改寫敘述做、而原始 MBPP 答案不同的那些。兩個不同 base 模型都重現，機制可信。
+- 例：MBPP/140 的預測為 `[3, 4, 5, 7, 1]`，與原始 MBPP assert 相同。
+
+## E154：E152 + E153 組合（12-16）
+
+- **設定**：[e154score47.py](outputs-47/e154score47.py)，10 組 seed，都用 44f 規則。
+- **結果**（44f 104.1）：
+
+| 組合 | 模型數 | 平均 | 比 44f |
+|---|---|---|---|
+| 44f + c7b 預測 L2 | 3 | 106.7 | +2.6（9 勝 0 負） |
+| **Seed + c7b 生成 + c7b 預測 L2（SB+pred）** | **2** | **107.1** | **+3.0（9 勝 0 負）** |
+| Seed + c7b 生成 + 預測 L1 | 2 | 106.7 | +2.6（8 勝 0 負） |
+| Seed + 7B-Instruct + c7b 生成 + 預測 L2 | 3 | 106.1 | +2.0（7 勝 1 負） |
+
+- **提交檔**（[sub142.py](outputs-47/sub142.py) 新增 `PRED`、`LAM`；不設 PRED 時與 44f 逐位元組相同，已確認）：
+  - [submission-53a.csv](outputs-47/submission-53a.csv)：44f + c7b 預測 L2（`PNONE=1 PRED=outputs-47/pred153_c7b.json LAM=2`，V21 兩個 test 檔）。與 44f 差 25 題。
+  - [submission-53b.csv](outputs-47/submission-53b.csv)：SB+pred L2（Seed test 檔 + outputs-21/raw-21_e152-c7b-test-s42.jsonl）。與 44f 差 47 題、與 53a 差 34 題。
+- **Public LB**：待填。若上傳後成立，notebook 要加入 c7b 的補完生成與 assert 預測（Kaggle 時間待估）。

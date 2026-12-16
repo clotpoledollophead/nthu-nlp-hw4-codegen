@@ -1,0 +1,23 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 {'44f': 105, 'tie m0 mean': 105, 'tie m0 sum': 106, 'tie m1 mean': 105, 'tie m1 sum': 104, 'tie m2 mean': 106, 'tie m2 sum': 105, 'tie m4 mean': 105, 'tie m4 sum': 104, 'lpw b1': 103, 'lpw b3': 105, 'lpw b10': 104}
+520 {'44f': 102, 'tie m0 mean': 103, 'tie m0 sum': 102, 'tie m1 mean': 105, 'tie m1 sum': 105, 'tie m2 mean': 105, 'tie m2 sum': 105, 'tie m4 mean': 103, 'tie m4 sum': 105, 'lpw b1': 101, 'lpw b3': 105, 'lpw b10': 100}
+666 {'44f': 103, 'tie m0 mean': 103, 'tie m0 sum': 103, 'tie m1 mean': 104, 'tie m1 sum': 103, 'tie m2 mean': 101, 'tie m2 sum': 102, 'tie m4 mean': 101, 'tie m4 sum': 99, 'lpw b1': 102, 'lpw b3': 101, 'lpw b10': 97}
+168 {'44f': 107, 'tie m0 mean': 106, 'tie m0 sum': 107, 'tie m1 mean': 105, 'tie m1 sum': 106, 'tie m2 mean': 104, 'tie m2 sum': 105, 'tie m4 mean': 104, 'tie m4 sum': 106, 'lpw b1': 104, 'lpw b3': 99, 'lpw b10': 96}
+9487 {'44f': 105, 'tie m0 mean': 105, 'tie m0 sum': 105, 'tie m1 mean': 105, 'tie m1 sum': 104, 'tie m2 mean': 103, 'tie m2 sum': 103, 'tie m4 mean': 102, 'tie m4 sum': 102, 'lpw b1': 105, 'lpw b3': 102, 'lpw b10': 98}
+5566 {'44f': 101, 'tie m0 mean': 101, 'tie m0 sum': 102, 'tie m1 mean': 103, 'tie m1 sum': 104, 'tie m2 mean': 103, 'tie m2 sum': 103, 'tie m4 mean': 103, 'tie m4 sum': 101, 'lpw b1': 101, 'lpw b3': 100, 'lpw b10': 102}
+1314 {'44f': 105, 'tie m0 mean': 104, 'tie m0 sum': 105, 'tie m1 mean': 103, 'tie m1 sum': 103, 'tie m2 mean': 103, 'tie m2 sum': 104, 'tie m4 mean': 103, 'tie m4 sum': 104, 'lpw b1': 103, 'lpw b3': 102, 'lpw b10': 100}
+888 {'44f': 104, 'tie m0 mean': 105, 'tie m0 sum': 105, 'tie m1 mean': 104, 'tie m1 sum': 103, 'tie m2 mean': 103, 'tie m2 sum': 104, 'tie m4 mean': 98, 'tie m4 sum': 102, 'lpw b1': 103, 'lpw b3': 98, 'lpw b10': 99}
+9527 {'44f': 103, 'tie m0 mean': 103, 'tie m0 sum': 104, 'tie m1 mean': 103, 'tie m1 sum': 105, 'tie m2 mean': 103, 'tie m2 sum': 105, 'tie m4 mean': 99, 'tie m4 sum': 102, 'lpw b1': 103, 'lpw b3': 101, 'lpw b10': 98}
+1337 {'44f': 106, 'tie m0 mean': 104, 'tie m0 sum': 104, 'tie m1 mean': 102, 'tie m1 sum': 102, 'tie m2 mean': 102, 'tie m2 sum': 102, 'tie m4 mean': 98, 'tie m4 sum': 99, 'lpw b1': 103, 'lpw b3': 101, 'lpw b10': 99}
+AVG c7b 44f [105, 102, 103, 107, 105, 101, 105, 104, 103, 106] 104.1 vs 44f +0.00 w/l 0 0
+AVG c7b tie m0 mean [105, 103, 103, 106, 105, 101, 104, 105, 103, 104] 103.9 vs 44f -0.20 w/l 2 3
+AVG c7b tie m0 sum [106, 102, 103, 107, 105, 102, 105, 105, 104, 104] 104.3 vs 44f +0.20 w/l 4 1
+AVG c7b tie m1 mean [105, 105, 104, 105, 105, 103, 103, 104, 103, 102] 103.9 vs 44f -0.20 w/l 3 3
+AVG c7b tie m1 sum [104, 105, 103, 106, 104, 104, 103, 103, 105, 102] 103.9 vs 44f -0.20 w/l 3 6
+AVG c7b tie m2 mean [106, 105, 101, 104, 103, 103, 103, 103, 103, 102] 103.3 vs 44f -0.80 w/l 3 6
+AVG c7b tie m2 sum [105, 105, 102, 105, 103, 103, 104, 104, 105, 102] 103.8 vs 44f -0.30 w/l 3 5
+AVG c7b tie m4 mean [105, 103, 101, 104, 102, 103, 103, 98, 99, 98] 101.6 vs 44f -2.50 w/l 2 7
+AVG c7b tie m4 sum [104, 105, 99, 106, 102, 101, 104, 102, 102, 99] 102.4 vs 44f -1.70 w/l 1 8
+AVG c7b lpw b1 [103, 101, 102, 104, 105, 101, 103, 103, 103, 103] 102.8 vs 44f -1.30 w/l 0 7
+AVG c7b lpw b3 [105, 105, 101, 99, 102, 100, 102, 98, 101, 101] 101.4 vs 44f -2.70 w/l 1 8
+AVG c7b lpw b10 [104, 100, 97, 96, 98, 102, 100, 99, 98, 99] 99.3 vs 44f -4.80 w/l 1 9
