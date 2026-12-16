@@ -45,6 +45,10 @@ def head(row):
 FEW = "".join(head(r) + r["code"].strip().replace("\r\n", "\n") + "\n\n\n" for r in shot_rows)
 
 tok = AutoTokenizer.from_pretrained(HUB)
+if M == "dsb":  # E159: this transformers loads DeepSeek's byte-level BPE as a SentencePiece Llama tokenizer
+    from transformers import PreTrainedTokenizerFast  # (drops spaces/newlines); use tokenizer.json directly
+    _c = json.load(open(HUB + "/tokenizer_config.json")); _s = lambda x: x["content"] if isinstance(x, dict) else x
+    tok = PreTrainedTokenizerFast(tokenizer_file=HUB + "/tokenizer.json", bos_token=_s(_c["bos_token"]), eos_token=_s(_c["eos_token"]))
 model = AutoModelForCausalLM.from_pretrained(HUB, dtype=torch.bfloat16).to("cuda").eval(); model.requires_grad_(False)
 if tok.pad_token_id is None: tok.pad_token = tok.eos_token
 
@@ -85,8 +89,9 @@ if MODE == "pred":
     res = {t: [None] * len(rows[t]["inputs"]) for t in rows}
     def run(items, bs):
         outs = []
+        if M == "dsb": items = [tok.bos_token + x for x in items]; bs = min(bs, 4)
         for i in range(0, len(items), bs):
-            enc = tok(items[i:i + bs], return_tensors="pt", padding=True, add_special_tokens=(M == "dsb")).to("cuda")
+            enc = tok(items[i:i + bs], return_tensors="pt", padding=True, add_special_tokens=False).to("cuda")
             kw = dict(do_sample=True, temperature=0.8, top_p=0.95, num_return_sequences=NS) if NS else dict(do_sample=False)
             with torch.inference_mode():
                 o = model.generate(**enc, max_new_tokens=160, pad_token_id=tok.pad_token_id, **kw)

@@ -2110,3 +2110,21 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：[e158sub47.py](outputs-47/e158sub47.py)：只在兩種 prompt（單獨呼叫 pred153、依序 pred157）對每個呼叫都同意、且 53c 勝出群的支持度低於門檻時，以預測值取代。用真正的 assert 值嚴格比對（bool 與整數不同）。
 - **結果**：兩種 prompt 全部同意的離線題目 65／131，其中全部正確只有 38（58%）。每個門檻都是改壞多於改好：支持度 < 0.2 淨 −0.1／seed、< 0.5 −1.7、< 0.67 −3.1、全部取代 −15.7。
 - **結論**：預測值只適合當投票加分，不能直接提交。**不採用**。
+
+## E159：harness prompt 格式與 DeepSeek-Coder 預測者（12-16，queue72／rerun73）
+
+- **動機**：E153 的預測 prompt 是自訂格式；改用 MBPP 原始評測 harness 的 prompt（"You are an expert Python programmer, and here is your task: … Your code should pass these tests: … [BEGIN] … [DONE]"），可能更貼近模型訓練時看過的 MBPP 文字。並加入第三個 base 模型 [deepseek-ai/deepseek-coder-6.7b-base](https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-base)（名稱 6.7B，只做推論）。
+- **設定**：[base152.py](outputs-47/base152.py) `pred` 新增 `--harness`（強制依序）與 `dsb` 模型；評分用 [e157score47.py](outputs-47/e157score47.py)（53c 設定，只換預測檔）。
+- **DeepSeek tokenizer 問題**：此 transformers 版本會把它載成 SentencePiece 的 LlamaTokenizer，空白與換行全部消失，第一次結果正確率 0%（保留為 pred153_dsb_broken.json）。改用 `PreTrainedTokenizerFast(tokenizer_file=tokenizer.json)` 並手動加 BOS，harness 版 batch 16 會 OOM，降為 4。
+- **結果**（10 組 seed，44f 104.1）：
+
+| 預測者 | 正確率 | L1 | L2 | L3 |
+|---|---|---|---|---|
+| c7b 單獨呼叫（53c） | 55.8% | +1.3 | **+3.0（8 勝 0 負）** | +2.5 |
+| c7b harness | 55.8% | +1.2 | +2.7（8 勝 0 負） | +2.2 |
+| dsb 單獨呼叫 | 47.2% | +1.3 | +2.2（9 勝 1 負） | +2.0 |
+| dsb harness | 45.2% | +1.3 | +2.2（8 勝 1 負） | +1.9 |
+| 四個一起 | — | +1.8 | +0.8 | — |
+
+- harness 格式對 Qwen 正確率沒有改變；DeepSeek 記得的 MBPP 值比 Qwen base 少（與 StarCoder2 類似）。多個預測者疊加仍然是總加分太大而變差。
+- **結論**：都沒有超過 53c，**維持 53c（主）＋ 44f（保險）**。
