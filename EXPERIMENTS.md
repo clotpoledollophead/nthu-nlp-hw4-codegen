@@ -2144,7 +2144,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **動機**：MBPP 原始 prompt 有 3 個 assert，很多題目的確切行為只由測試決定（Microsoft MBUPP；MHPP：MBPP 約 19% 錯誤來自敘述不清或測試）。我們有 base 模型回想的 assert（依序版 60.4% 正確）。
 - **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--pred-asserts FILE`：題目最後加上「Your code should pass these tests:」和預測的 assert（只用能解析的值），few-shot 範例附上真正的 assert。Qwen2.5-Coder-7B-Instruct，預測檔 pred157_c7b_seq.json，其他同 V21（1 greedy + 8）。prompt 變長，batch 8 OOM，改 4（每個 seed 約 66 分鐘）。評分 [e161score47.py](outputs-47/e161score47.py)：取代 7B（swap）或加入（add w），有無加分。
-- **seed 42 初步**：7B greedy **86 → 95**／131（單一模型大幅變好），但投票：53c 109、swap 105、add1.0 108、add 但不加分 109（與 53c 同）。這些候選已經含有預測值，再加分等於重複計算。另兩組 seed 進行中。
+- **結果**（3 組 seed，與 53c 108.3 比，[score-e163-e161-c7pa.log](outputs-47/score-e163-e161-c7pa.log)）：7B greedy **86 → 95**（每組 seed 都一樣），7B 單獨投票 96／99／99。但與 Seed 一起投票：swap −4.3、swap 不加分 −1.3、add1.0 −0.67、add0.5 −1.7。覆蓋率（池中有正確答案）沒有增加（113 → 110），預測的 assert 讓樣本更集中在預測值上，錯的預測也一起被放大；加分再重複計算同一個訊號。
+- **結論**：單一模型大幅變好，但對 53c 的兩模型投票沒有幫助。**不採用**。
 
 ## E162：用回想的測試做 self-debugging（12-16，queue76，GPU 1）
 
@@ -2153,8 +2154,10 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **結果**（3 組 seed，[score-e162.log](outputs-47/score-e162.log)）：每組 seed 離線約 24 題被修正（第 1 輪約 28 個、第 2 輪約 10 個程式碼變成符合預測），修正後約 14 題通過真正的測試，但 **3 組 seed 都沒有任何一題是原本池中沒有正確答案的**。只加符合預測的：每組都與 53c 相同（±0）；全部加入：w 0.5～2 −0.33、w 4 −0.67。
 - **結論**：回想的測試能讓模型改出符合預測的程式碼，但這些題目池中本來就有正確答案（53c 已經選得到）；池中沒有正確答案的題目修不好。**不採用**。
 
-## E163：E161 的延伸（排程中，queue77）
+## E163：E161 的延伸（12-16 晚，queue77）
 
-- (a) 7B-Instruct，只放信心高的預測 assert（`--pred-asserts pred160_c7b_lp.json --pa-minlp -0.5`），減少錯誤 assert 的誤導；GPU 0，在 E161 之後。
-- (b) Seed-Coder-8B-Instruct 加上預測 assert（pred157_c7b_seq.json，batch 2）；GPU 1，在 E162 之後。
-- 各 3 組 seed（42、520、666），用 e161score47.py（`C7PA`／`SCPA` 環境變數）評分。
+- (a) 7B-Instruct 只放信心高的預測 assert（`--pred-asserts pred160_c7b_lp.json --pa-minlp -0.5`）；(b) Seed-Coder-8B-Instruct 加上預測 assert（pred157_c7b_seq.json，batch 2，每組 seed 約 83 分鐘）。各 3 組 seed，[e161score47.py](outputs-47/e161score47.py)（`C7PA`／`SCPA`）。
+- **結果**（與 53c 108.3 比）：
+  - (a) 7B greedy 91（全部 assert 為 95），覆蓋率 109–113；swap −3.0、add0.5 ±0（1 勝 1 負）、add1.0 −0.33。
+  - (b) **Seed greedy 100 → 97**（變差）；取代 Seed −7.0、加入 −3.7、兩個都換 −5.7～−7.3、三個池都用 −1.7～−3.3。
+- **結論**：預測 assert 只對較弱的 7B 有幫助，對 Seed 反而有害；沒有任何組合超過 53c。「預測值」這條路在選擇（53c 加分）之外都沒有用：直接提交（E158）、篩選（E160）、修正（E162）、放進 prompt（E161／E163）都不行。**維持 53c（主）＋ 44f（保險）**。
