@@ -1,0 +1,9 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 15026.20it/s]
+s42: 219 ambiguous tasks (96 selected by EC) in 93 s
+s42: 179 descriptions rewritten in 4.5 min
+s520: 213 ambiguous tasks (98 selected by EC) in 79 s
+s520: 170 descriptions rewritten in 4.2 min
+s666: 221 ambiguous tasks (104 selected by EC) in 78 s
+s666: 183 descriptions rewritten in 4.2 min

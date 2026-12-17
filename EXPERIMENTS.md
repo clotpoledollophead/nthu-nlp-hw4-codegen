@@ -2189,3 +2189,18 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - MBUPP（[EMNLP 2024 Findings](https://aclanthology.org/2024.findings-emnlp.902.pdf)）：MBPP 很多失敗來自輸出的資料結構（tuple 或 list）。檢查後：我們的分群用 `json.dumps(canonical(v))`，tuple 與 list 同一群；提交檔也用 JSON，所以 tuple 會寫成 list，評分端也分不出來，這條路沒有影響。但離線評分執行真正的 assert（`(1, 2) != [1, 2]`），可能把評分端會接受的答案算錯；對所有設定的影響相同。
 - 模型合併（[arXiv 2601.21115](https://arxiv.org/html/2601.21115v1)）需要改 >2B 模型的權重，不符合規定；activation steering（[arXiv 2603.23629](https://arxiv.org/pdf/2603.23629v2)）只用於控制語言或套件，沒有 MBPP 正確率的提升。
 - 結論：「回想的輸出值」這條路已從各角度試過（加分、直接提交、篩選、修正、prompt、更大的池），只有 53c 的加分有用。**維持 53c（主）＋ 44f（保險）**。
+
+## E166：MBUPP 式「一對多」投票（12-17，離線）
+
+- **來源**：MBUPP（Rahman et al., [Findings of EMNLP 2024](https://aclanthology.org/2024.findings-emnlp.902.pdf)）：MBPP 敘述沒有指定輸出的資料結構，MBUPP 接受多組等價的 assertion（dict ↔ list of pairs、tuple／set ↔ list、數字 ↔ 字串、validator ↔ filter 等），模型可解率平均 +45%。
+- **檢查**：沙盒回傳 JSON，tuple 與 set 已經變成 list、dict 的 key 變成字串，所以只剩 dict ↔ list of pairs 與數字 ↔ 字串兩種等價需要處理。
+- **設定**：[e166score47.py](outputs-47/e166score47.py)：兩層投票。第 1 層用不分格式的 key 分組（同一個答案的不同資料結構合併），分數 = 票數 + L1 × 不分格式的預測加分；第 2 層在勝出的組內用 53c（精確票數 + 2 × 精確加分）選格式。正規化：all（兩種都開）、struct（只開 dict ↔ pairs）、numstr（只開數字 ↔ 字串）。
+- **結果**（10 組 seed，53c 107.1）：struct L1=2 +0.1（1 勝 0 負）；其他 −0.4～−1.7。
+- **結論**：合併格式沒有幫助（JSON 已經處理掉大部分格式差異，數字 ↔ 字串合併反而有害）。**不採用**。
+
+## E167：SpecFix 式敘述修正（12-17，queue78，兩張 GPU）
+
+- **來源**：SpecFix（[arXiv 2505.07270](https://arxiv.org/html/2505.07270v3)）：由取樣程式的分群偵測敘述不清（semantic entropy SE），用敘述中的範例算一致性 EC；選出符合範例的最大群、拒絕另一群，讓 LLM 對照兩者最小幅度改寫敘述；只在 SE′ < SE 且 EC′ > EC 時採用。論文：43.6% 的敘述被修改，修改後 Pass@1 +30.9%。
+- **設定**：[spec167.py](outputs-47/spec167.py)：池（Seed + 7B）第二大群權重 ≥ 2 視為不清楚；我們的敘述沒有範例，用 base 模型信心高的預測（pred160，最低 token log-prob > −0.5）代替。選擇：符合全部信心高預測的最大群；沒有就用 53c 的勝出群。拒絕：另一個最大群。7B-Instruct 看兩個程式和它們的結果，改寫敘述（不含程式碼、不列呼叫與結果）。接著用 [bench21.py](outputs-21/bench21.py) `--rewrites` 以改寫後的敘述重新產生兩個池（3 組 seed）。評分 [e167score47.py](outputs-47/e167score47.py)：SpecFix 驗證（SE′ < SE 且 EC′ ≥ EC）後取代或加入原池。
+- **偵測與改寫**：每組 seed 約 220／731 題不清楚（約 100 題有符合全部預測的群），約 180 題改寫成功。例：MBPP/462 的改寫加上「不含空集合」與子集合的排序方式。
+- **結果**：進行中。

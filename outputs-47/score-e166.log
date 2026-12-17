@@ -1,0 +1,21 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 {'53c': 109, 'all L1=1': 108, 'all L1=2': 109, 'all L1=3': 108, 'struct L1=1': 108, 'struct L1=2': 109, 'struct L1=3': 107, 'numstr L1=1': 108, 'numstr L1=2': 109, 'numstr L1=3': 108}
+520 {'53c': 107, 'all L1=1': 104, 'all L1=2': 106, 'all L1=3': 106, 'struct L1=1': 104, 'struct L1=2': 107, 'struct L1=3': 107, 'numstr L1=1': 104, 'numstr L1=2': 106, 'numstr L1=3': 106}
+666 {'53c': 109, 'all L1=1': 105, 'all L1=2': 109, 'all L1=3': 109, 'struct L1=1': 105, 'struct L1=2': 109, 'struct L1=3': 109, 'numstr L1=1': 105, 'numstr L1=2': 109, 'numstr L1=3': 109}
+168 {'53c': 107, 'all L1=1': 107, 'all L1=2': 107, 'all L1=3': 106, 'struct L1=1': 107, 'struct L1=2': 108, 'struct L1=3': 108, 'numstr L1=1': 107, 'numstr L1=2': 107, 'numstr L1=3': 106}
+9487 {'53c': 107, 'all L1=1': 106, 'all L1=2': 106, 'all L1=3': 106, 'struct L1=1': 106, 'struct L1=2': 107, 'struct L1=3': 106, 'numstr L1=1': 106, 'numstr L1=2': 106, 'numstr L1=3': 106}
+5566 {'53c': 105, 'all L1=1': 103, 'all L1=2': 103, 'all L1=3': 104, 'struct L1=1': 105, 'struct L1=2': 105, 'struct L1=3': 105, 'numstr L1=1': 103, 'numstr L1=2': 103, 'numstr L1=3': 104}
+1314 {'53c': 108, 'all L1=1': 107, 'all L1=2': 109, 'all L1=3': 108, 'struct L1=1': 106, 'struct L1=2': 108, 'struct L1=3': 108, 'numstr L1=1': 107, 'numstr L1=2': 109, 'numstr L1=3': 108}
+888 {'53c': 107, 'all L1=1': 105, 'all L1=2': 106, 'all L1=3': 106, 'struct L1=1': 105, 'struct L1=2': 107, 'struct L1=3': 107, 'numstr L1=1': 105, 'numstr L1=2': 106, 'numstr L1=3': 106}
+9527 {'53c': 106, 'all L1=1': 103, 'all L1=2': 105, 'all L1=3': 105, 'struct L1=1': 103, 'struct L1=2': 106, 'struct L1=3': 105, 'numstr L1=1': 103, 'numstr L1=2': 105, 'numstr L1=3': 105}
+1337 {'53c': 106, 'all L1=1': 106, 'all L1=2': 107, 'all L1=3': 106, 'struct L1=1': 105, 'struct L1=2': 106, 'struct L1=3': 105, 'numstr L1=1': 106, 'numstr L1=2': 107, 'numstr L1=3': 106}
+AVG 53c [109, 107, 109, 107, 107, 105, 108, 107, 106, 106] 107.1 vs 53c +0.00 w/l 0 0
+AVG all L1=1 [108, 104, 105, 107, 106, 103, 107, 105, 103, 106] 105.4 vs 53c -1.70 w/l 0 8
+AVG all L1=2 [109, 106, 109, 107, 106, 103, 109, 106, 105, 107] 106.7 vs 53c -0.40 w/l 2 5
+AVG all L1=3 [108, 106, 109, 106, 106, 104, 108, 106, 105, 106] 106.4 vs 53c -0.70 w/l 0 7
+AVG struct L1=1 [108, 104, 105, 107, 106, 105, 106, 105, 103, 105] 105.4 vs 53c -1.70 w/l 0 8
+AVG struct L1=2 [109, 107, 109, 108, 107, 105, 108, 107, 106, 106] 107.2 vs 53c +0.10 w/l 1 0
+AVG struct L1=3 [107, 107, 109, 108, 106, 105, 108, 107, 105, 105] 106.7 vs 53c -0.40 w/l 1 4
+AVG numstr L1=1 [108, 104, 105, 107, 106, 103, 107, 105, 103, 106] 105.4 vs 53c -1.70 w/l 0 8
+AVG numstr L1=2 [109, 106, 109, 107, 106, 103, 109, 106, 105, 107] 106.7 vs 53c -0.40 w/l 2 5
+AVG numstr L1=3 [108, 106, 109, 106, 106, 104, 108, 106, 105, 106] 106.4 vs 53c -0.70 w/l 0 7
