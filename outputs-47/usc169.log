@@ -1,0 +1,13 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 14876.32it/s]
+s42: 480 tasks in 3.3 min
+s520: 484 tasks in 3.2 min
+s666: 479 tasks in 3.2 min
+s168: 469 tasks in 3.2 min
+s9487: 478 tasks in 3.4 min
+s5566: 459 tasks in 3.4 min
+s1314: 470 tasks in 3.3 min
+s888: 476 tasks in 3.4 min
+s9527: 453 tasks in 3.1 min
+s1337: 477 tasks in 3.2 min

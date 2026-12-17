@@ -1,0 +1,13 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 {'53c': 109, 'new-acc': 106, 'new-all': 104, 'add-acc': 106, 'add-all': 106, 'rewritten': 40, 'accepted': 29, 'rw: old ok new bad': 7, 'rw: old bad new ok': 2}
+520 {'53c': 107, 'new-acc': 105, 'new-all': 102, 'add-acc': 107, 'add-all': 106, 'rewritten': 44, 'accepted': 32, 'rw: old ok new bad': 6, 'rw: old bad new ok': 1}
+666 {'53c': 109, 'new-acc': 108, 'new-all': 107, 'add-acc': 109, 'add-all': 108, 'rewritten': 46, 'accepted': 40, 'rw: old ok new bad': 3, 'rw: old bad new ok': 1}
+AVG 53c [109, 107, 109] 108.33 vs 53c +0.00 w/l 0 0
+AVG new-acc [106, 105, 108] 106.33 vs 53c -2.00 w/l 0 3
+AVG new-all [104, 102, 107] 104.33 vs 53c -4.00 w/l 0 3
+AVG add-acc [106, 107, 109] 107.33 vs 53c -1.00 w/l 0 1
+AVG add-all [106, 106, 108] 106.67 vs 53c -1.67 w/l 0 3
+AVG rewritten [40, 44, 46] 43.33 vs 53c -65.00 w/l 0 3
+AVG accepted [29, 32, 40] 33.67 vs 53c -74.67 w/l 0 3
+AVG rw: old ok new bad [7, 6, 3] 5.33 vs 53c -103.00 w/l 0 3
+AVG rw: old bad new ok [2, 1, 1] 1.33 vs 53c -107.00 w/l 0 3

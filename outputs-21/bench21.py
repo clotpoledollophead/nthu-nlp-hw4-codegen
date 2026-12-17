@@ -109,6 +109,32 @@ SYSTEM_PROMPTS = {
             "Return exactly the type the task implies. When the description is ambiguous, choose its most "
             "literal and most common interpretation.",
 }
+# E170: the "ponytail" coding skill (github.com/DietrichGebert/ponytail, MIT), its rules that apply to writing
+# one function, followed by the base output rules.
+SYSTEM_PROMPTS["ponytail"] = (
+    "You are a lazy senior developer. The best code is the code never written. You solve the whole problem with "
+    "the least new code. Take the first option that fully works: the standard library; then one line a reader gets "
+    "at a glance; otherwise the minimum code that works. No abstraction, wrapper, type conversion, option or "
+    "\"for later\" code nobody asked for. Keep values in the form the platform already gives you. A one-liner that "
+    "needs decoding is not short. Be lazy about the solution, never about the task: finish every part it needs. "
+    "Between options of equal size, take the one that is correct on edge cases. " + BASE)
+# E171: Karpathy-style coding guidelines (github.com/forrestchang/andrej-karpathy-skills), the parts that apply to
+# writing one function; assumptions go in code comments so the reply stays one code block.
+SYSTEM_PROMPTS["karpathy"] = (
+    "Think before coding. Don't assume silently: if the task allows several interpretations, choose the one a "
+    "standard exercise most likely means and state it, with your other assumptions (input types, bounds, return "
+    "type), in one or two # comment lines at the top of the function body. Simplicity first: minimum code that "
+    "solves the problem, nothing speculative, no abstractions, no error handling for impossible scenarios. "
+    "Would a senior engineer say this is overcomplicated? If yes, simplify. Return only concise Python source in "
+    "one code block. Define the requested function with its exact name. Include any required standard-library "
+    "imports. Follow all rules and edge cases. Do not include a docstring or explanation outside the code.")
+# E172: test-driven development (github.com/obra/superpowers, skills/test-driven-development): the tests are written
+# as asserts after the function; a candidate whose own assert fails produces no output and drops out of the vote.
+SYSTEM_PROMPTS["tdd"] = (
+    "Use test-driven development. First decide two or three test calls with the exact results the task requires, "
+    "then write the minimal function that passes them. Return only Python source in one code block: the function, "
+    "then the tests as assert lines after it. Define the requested function with its exact name. Include any "
+    "required standard-library imports. Follow all rules and edge cases. Do not include a docstring or explanation.")
 SYSTEM_PROMPTS["scot"] = (
     "First write a short structured plan: the input, the output, then numbered steps that use only sequence, "
     "branch (if/else) and loop (for/while) structures. Then write the Python function in one ```python code block. "
@@ -361,6 +387,8 @@ def chat(row):
     m = [] if args.no_system else [{"role": "system", "content": SYSTEM_PROMPT}]
     for s in SHOTS:
         answer = "```python\n" + SHOT_CODE.get(args.system, {}).get(s["task_id"], s["code"].expandtabs(4).strip()) + "\n```"
+        if args.system == "tdd":  # E172: the shot answers end with two of their own (training-set) asserts
+            answer = answer[:-4] + "\n\n" + "\n".join(s["test_list"][:2]) + "\n```"
         if args.reason == "tdpr":
             answer = _shot_results(s) + "\n\n" + answer
         elif args.reason:
