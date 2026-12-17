@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 18879.97it/s]
+nominal size 7.0B, counted 7,615,616,512 parameters
+e167-c7-s42: Qwen/Qwen2.5-Coder-7B-Instruct 7,615,616,512 params, eos [151645, 151643]
+e167-c7-s42: greedy 93/131 vote 99/131 coverage 108/131 pass@1 63.8% | dev vote 24/31 | 39.0 min
