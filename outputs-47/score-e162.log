@@ -1,0 +1,15 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 {'53c': 109, '+rep 0.5': 108, '+ok 0.5': 109, '+rep 1': 108, '+ok 1': 109, '+rep 2': 108, '+ok 2': 109, '+rep 4': 108, '+ok 4': 109, 'tasks repaired': 25, 'repaired code passes': 15} new coverage: []
+520 {'53c': 107, '+rep 0.5': 107, '+ok 0.5': 107, '+rep 1': 107, '+ok 1': 107, '+rep 2': 107, '+ok 2': 107, '+rep 4': 107, '+ok 4': 107, 'tasks repaired': 23, 'repaired code passes': 13} new coverage: []
+666 {'53c': 109, '+rep 0.5': 109, '+ok 0.5': 109, '+rep 1': 109, '+ok 1': 109, '+rep 2': 109, '+ok 2': 109, '+rep 4': 108, '+ok 4': 109, 'tasks repaired': 23, 'repaired code passes': 13} new coverage: []
+AVG 53c [109, 107, 109] 108.33 vs 53c +0.00 w/l 0 0
+AVG +rep 0.5 [108, 107, 109] 108.0 vs 53c -0.33 w/l 0 1
+AVG +ok 0.5 [109, 107, 109] 108.33 vs 53c +0.00 w/l 0 0
+AVG +rep 1 [108, 107, 109] 108.0 vs 53c -0.33 w/l 0 1
+AVG +ok 1 [109, 107, 109] 108.33 vs 53c +0.00 w/l 0 0
+AVG +rep 2 [108, 107, 109] 108.0 vs 53c -0.33 w/l 0 1
+AVG +ok 2 [109, 107, 109] 108.33 vs 53c +0.00 w/l 0 0
+AVG +rep 4 [108, 107, 108] 107.67 vs 53c -0.67 w/l 0 2
+AVG +ok 4 [109, 107, 109] 108.33 vs 53c +0.00 w/l 0 0
+AVG tasks repaired [25, 23, 23] 23.67 vs 53c -84.67 w/l 0 3
+AVG repaired code passes [15, 13, 13] 13.67 vs 53c -94.67 w/l 0 3
