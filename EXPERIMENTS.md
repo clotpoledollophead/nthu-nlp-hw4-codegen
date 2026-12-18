@@ -2263,6 +2263,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：[sub142.py](outputs-47/sub142.py) 新增 `REPAIR=a.json,b.json`：只在沒有任何可執行候選的題目，對 E66 的修正答案（[repair30.py](outputs-30/repair30.py)：把第一個候選、失敗的呼叫與錯誤訊息回饋給模型，Seed + 7B 各 1 greedy + 8 樣本）做同樣的投票。不設 REPAIR 時與 53c 逐位元組相同（已確認）。
 - **CSV**：[submission-53f.csv](outputs-47/submission-53f.csv)（`PNONE=1 PRED=outputs-47/pred153_c7b.json LAM=2 BOOLFIX=1 REPAIR=outputs-30/repair30_seed-coder-8b.json,outputs-30/repair30_coder-7b.json`）。與 53c 只差這 2 題：252 → `[[1.0, 0.0], [4.0, 0.0], [5.0, 0.0]]`，363 → 每個元素加 k。依敘述兩題都對。
 - **預期**：只改原本一定錯的題目，不會變差；600 題中 +2，public 約 +0–2 題（看這 2 題是否在 public）。建議以 53f 取代 53c 當主提交。
+- **Public LB**：**53f 0.8950**（= 53c）。兩題的修正沒有反映在 public，表示 252、363 應該都在 private；修正仍保留在最終提交。
 
 ## E180：規則式限定詞路由（routed prompt）與 test CSV 53g（12-18）
 
