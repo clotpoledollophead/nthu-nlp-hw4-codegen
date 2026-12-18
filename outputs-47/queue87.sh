@@ -8,7 +8,7 @@ cd $O21
 log() { echo "$(date -Is) $*" >> $O/status.log; }
 until grep -q "Q86 GPU$GPU END" $O/status.log; do sleep 60; done
 log "START Q87 GPU$GPU $MODEL"
-for s in 42 520 666; do
+for s in 520 666; do
   T=""; [ $s = 42 ] && T="--test"
   if [ "$MODEL" = c7 ]; then
     python bench21.py e180-c7-s$s Qwen/Qwen2.5-Coder-7B-Instruct --inference-only $T --sample-seed $s --system routed \

@@ -1,0 +1,4 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+e172-both | V21 | 31 dev tasks | [22, 22, 21] | avg 21.67
+e172-both | 44f | 31 dev tasks | [22, 23, 22] | avg 22.33
+e172-both | 53c | 31 dev tasks | [22, 23, 22] | avg 22.33

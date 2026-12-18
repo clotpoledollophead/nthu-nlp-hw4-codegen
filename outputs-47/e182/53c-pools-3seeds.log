@@ -1,0 +1,4 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+53c-pools-3seeds | V21 | 31 dev tasks | [25, 25, 26] | avg 25.33
+53c-pools-3seeds | 44f | 31 dev tasks | [26, 26, 26] | avg 26.00
+53c-pools-3seeds | 53c | 31 dev tasks | [26, 26, 27] | avg 26.33
