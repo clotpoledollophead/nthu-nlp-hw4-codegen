@@ -1,0 +1,30 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 new sc new c7
+42 {'53c': 109, 'swap-c7': 106, 'swap-sc': 107, 'swap-both': 107, 'add-both': 106, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+520 new sc new c7
+520 {'53c': 107, 'swap-c7': 107, 'swap-sc': 104, 'swap-both': 106, 'add-both': 106, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+666 new sc new c7
+666 {'53c': 109, 'swap-c7': 106, 'swap-sc': 107, 'swap-both': 108, 'add-both': 105, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+168 new sc new c7
+168 {'53c': 107, 'swap-c7': 105, 'swap-sc': 106, 'swap-both': 106, 'add-both': 107, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+9487 new sc new c7
+9487 {'53c': 107, 'swap-c7': 109, 'swap-sc': 103, 'swap-both': 105, 'add-both': 107, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+5566 new sc new c7
+5566 {'53c': 105, 'swap-c7': 106, 'swap-sc': 105, 'swap-both': 108, 'add-both': 107, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+1314 new sc new c7
+1314 {'53c': 108, 'swap-c7': 107, 'swap-sc': 107, 'swap-both': 107, 'add-both': 106, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+888 new sc new c7
+888 {'53c': 107, 'swap-c7': 105, 'swap-sc': 107, 'swap-both': 107, 'add-both': 106, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+9527 new sc new c7
+9527 {'53c': 106, 'swap-c7': 105, 'swap-sc': 107, 'swap-both': 108, 'add-both': 106, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+1337 new sc new c7
+1337 {'53c': 106, 'swap-c7': 106, 'swap-sc': 106, 'swap-both': 109, 'add-both': 106, 'greedy c7': 86, 'greedy c7-new': 86, 'greedy sc': 100, 'greedy sc-new': 100}
+AVG 53c [109, 107, 109, 107, 107, 105, 108, 107, 106, 106] 107.1 vs 53c +0.00 w/l 0 0
+AVG swap-c7 [106, 107, 106, 105, 109, 106, 107, 105, 105, 106] 106.2 vs 53c -0.90 w/l 2 6
+AVG swap-sc [107, 104, 107, 106, 103, 105, 107, 107, 107, 106] 105.9 vs 53c -1.20 w/l 1 6
+AVG swap-both [107, 106, 108, 106, 105, 108, 107, 107, 108, 109] 107.1 vs 53c +0.00 w/l 3 6
+AVG add-both [106, 106, 105, 107, 107, 107, 106, 106, 106, 106] 106.2 vs 53c -0.90 w/l 1 5
+AVG greedy c7 [86, 86, 86, 86, 86, 86, 86, 86, 86, 86] 86.0 vs 53c -21.10 w/l 0 10
+AVG greedy c7-new [86, 86, 86, 86, 86, 86, 86, 86, 86, 86] 86.0 vs 53c -21.10 w/l 0 10
+AVG greedy sc [100, 100, 100, 100, 100, 100, 100, 100, 100, 100] 100.0 vs 53c -7.10 w/l 0 10
+AVG greedy sc-new [100, 100, 100, 100, 100, 100, 100, 100, 100, 100] 100.0 vs 53c -7.10 w/l 0 10

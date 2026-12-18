@@ -2263,3 +2263,10 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：[sub142.py](outputs-47/sub142.py) 新增 `REPAIR=a.json,b.json`：只在沒有任何可執行候選的題目，對 E66 的修正答案（[repair30.py](outputs-30/repair30.py)：把第一個候選、失敗的呼叫與錯誤訊息回饋給模型，Seed + 7B 各 1 greedy + 8 樣本）做同樣的投票。不設 REPAIR 時與 53c 逐位元組相同（已確認）。
 - **CSV**：[submission-53f.csv](outputs-47/submission-53f.csv)（`PNONE=1 PRED=outputs-47/pred153_c7b.json LAM=2 BOOLFIX=1 REPAIR=outputs-30/repair30_seed-coder-8b.json,outputs-30/repair30_coder-7b.json`）。與 53c 只差這 2 題：252 → `[[1.0, 0.0], [4.0, 0.0], [5.0, 0.0]]`，363 → 每個元素加 k。依敘述兩題都對。
 - **預期**：只改原本一定錯的題目，不會變差；600 題中 +2，public 約 +0–2 題（看這 2 題是否在 public）。建議以 53f 取代 53c 當主提交。
+
+## E180：規則式限定詞路由（routed prompt）與 test CSV 53g（12-18）
+
+- **設定**：[precise_router.py](outputs-47/precise_router.py)：約 30 條一般規則（one-based、inclusive、smaller than、first-occurrence order、preserving duplicates、first longest、rounded to N decimal、or None if、引號中的回傳字串、check whether、as a string…）。偵測到限定詞的題目，system prompt = 基本規則 + 只有對應的幾條，並引用觸發的原文；其他題目維持原 prompt。觸發率：test 205／600，離線 26／134（其中 17 題是 check whether）。[bench21.py](outputs-21/bench21.py) `--system routed`。
+- **test CSV**：seed 42 含 600 題 test；[e180csv.py](outputs-47/e180csv.py) 以 53f 的池為基礎，只把 205 題路由題的候選換成 routed 的，其餘相同，同 53f 投票 → [submission-53g.csv](outputs-47/submission-53g.csv)。與 53f 差 17 題（全部是路由題）。base 模型高信心預測在這 17 題上 0 個呼叫，無法用來判斷。
+- **17 題依敘述逐題判斷**（只看改寫後的敘述與輸入推理，非查答案）：53g 對、53f 錯 4 題（305 找到 P 開頭的字對、318 體積 18、114 把次數 append 進 tuple、348 [2, 5, 14, 0, 1]）；53f 對、53g 錯 7–8 題（916 依索引順序的三元組、160 回傳 tuple、953 最大頻率 1、155 10 → 0、914 'aaaa' 不是兩字元交替、651 子集、659 首次出現順序，387「even or odd」可能是字串而非 bool——路由規則「check whether → True/False」在這題反而有害）；都錯 4 題（138、907、609、949）；490 只差集合順序。
+- **結論**：53g 約比 53f −3～−4，不上傳。路由後的池是重新生成的，換掉的 205 題除了 prompt 效果之外還有取樣差異，而且「check whether → bool」這類規則會蓋過敘述中的其他說法。不採用；離線 seed 520／666 的分數仍會記錄。
