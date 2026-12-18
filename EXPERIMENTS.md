@@ -2221,3 +2221,38 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **結果**（10 組 seed，53c 平均 107.1）：純 USC 63.0（−44.1，0 勝 10 負）；tb 0.5 106.9（−0.2，2／3）、tb 1 −1.8、tb 2 −2.9、tb 3 −4.7；add 1 107.1（±0，3／3）、add 2 −0.4、add 4 −1.6（0／10）。
 - **原因**：嚴重的位置偏誤：seed 42 上 4 個選項的 195 題有 164 題選 C，3 個選項的 124 題有 79 題選 C（最後一個）；只有 2 個選項時才偏向 A。8B 模型無法可靠地比較程式，選擇幾乎與內容無關。
 - **結論**：不採用。若要再試需要排列順序去偏（每題多次打亂順序取平均），但純 USC 差距太大，價值不高。
+
+## E170：「ponytail」coding skill 當 system prompt（12-17，queue80／81，兩張 GPU）
+
+- **來源**：Claude Code 的 coding skill [ponytail](https://github.com/DietrichGebert/ponytail)（「懶惰的資深工程師」：用最少的新程式碼完整解決問題）。本地模型無法載入 skill，改成把內容放進 system prompt。
+- **設定**：[bench21.py](outputs-21/bench21.py) `--system ponytail`：保留適用於寫單一函式的規則（先用標準函式庫、再用一眼看懂的一行、不加多餘的抽象或型別轉換、做完整個任務、同樣長度時選邊界情況正確的），刪掉 repo 相關的部分（grep 呼叫者、改 fixture、結尾說明），後面接原本的輸出規則。7B 與 Seed-Coder 以 53c 的設定（1 greedy + 8 取樣）重新產生池，3 組 seed。評分 [e170score47.py](outputs-47/e170score47.py)：新池取代 7B、Seed 或兩者，或與舊池合併，用 53c 的投票。
+- **結果**（42／520／666，53c 平均 108.33）：swap-c7 106.33（−2.00，0 勝 3 負）、swap-sc 106.0（−2.33，0／2）、swap-both 107.0（−1.33，1／2）、add-both 104.0（−4.33，0／3）。greedy：7B 86 → 84、Seed 100 → 99。
+- **結論**：程式變短，但正確率沒有提高；我們的錯誤主要來自敘述的解讀，ponytail 管的是寫法。不採用。
+
+## E171：Karpathy 式 coding 準則當 system prompt（12-17，queue81／82）
+
+- **來源**：[andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) 的 CLAUDE.md：先想再寫（不默默假設，有多種解讀時說出來）、簡單優先。
+- **設定**：`--system karpathy`：有多種解讀時選標準練習題最可能的意思，並把假設（輸入型別、邊界、回傳型別）寫成函式開頭一兩行 `#` 註解；最少的程式、不加抽象。few-shot 範例沒有註解。其餘同 E170（3 組 seed，[e170score47.py](outputs-47/e170score47.py) `TAG=e171`）。
+- **結果**（53c 平均 108.33）：swap-c7 106.67（−1.67，0／3）、swap-sc 106.33（−2.00，0／3）、swap-both 106.33（−2.00，0／2）、add-both 105.0（−3.33，0／3）。greedy：7B 86 → 86、Seed 100 → 102。
+- **結論**：Seed 的 greedy 多 2 題，但 8 個取樣變得更一致、多樣性下降，投票全部輸 53c。不採用。
+
+## E172：測試驅動開發（TDD）skill 當 system prompt（12-17，queue81／82）
+
+- **來源**：[superpowers](https://github.com/obra/superpowers) 的 test-driven-development skill。
+- **設定**：`--system tdd`：先決定 2–3 個測試呼叫與確切結果，再寫最少的函式，把測試寫成函式後面的 assert；few-shot 範例後面附上它們自己（訓練集）的兩個 assert。沙盒中自己的 assert 失敗的候選沒有輸出，等於自我過濾。另評 E172b：執行前刪掉模型自己寫的 assert（`STRIP_ASSERTS=1`）。
+- **結果**（53c 平均 108.33）：保留 assert：greedy 7B 86 → 63、Seed 100 → 78；swap-c7 −1.00（1／2）、swap-sc −2.33（0／3）、swap-both 98.67（−9.67，0／3）、add-both ±0（1／1）。刪掉 assert（E172b）：greedy 7B 86 → 92、Seed 100 → 100；swap-c7 ±0（1／1）、swap-sc −1.67、swap-both −0.33（1／1）、add-both −2.00（0／3）。
+- **結論**：模型自己寫的測試常常是錯的（約 1/4 的 greedy 被自己的錯誤 assert 刪掉），自我過濾反而有害。「先想測試」本身讓 7B greedy 多 6 題，但投票後沒有好處。不採用。
+
+## E173：Step-back prompting（12-17／18，queue83）
+
+- **來源**：Step-Back Prompting（Zheng et al., ICLR 2024）：先退一步說出背後的一般問題，再解題。
+- **設定**：`--reason stepback --max-new 768`：先寫一兩行「Standard exercise:」，用常見教科書說法說出這是哪個標準練習題、輸入與確切輸出，再寫程式；3 個訓練集範例附手寫的 step-back 句子。3 組 seed，兩個模型（`TAG=e173`）。
+- **結果**（53c 平均 108.33）：swap-c7 108.33（±0，1／1）、swap-sc 105.67（−2.67，1／2）、swap-both 105.67（−2.67，1／2）、add-both 105.0（−3.33，0／3）。greedy：7B 86 → **94**、Seed 100 → 100。
+- **結論**：對 7B 單一答案幫助最大（+8，所有 prompt 變體中最高之一），但池子的投票已經涵蓋這些題目，swap-c7 只打平。不採用。
+
+## E174：Analogical prompting（12-18，queue83）
+
+- **來源**：Analogical Prompting（Yasunaga et al., ICLR 2024）：先讓模型自己回想相似的題目與解法，再解題。
+- **設定**：`--reason analog --max-new 768`：先寫一兩行「Similar:」（相似的練習題、解法、一個呼叫與結果），再寫程式；3 個訓練集範例附手寫的相似題。7B 3 組 seed；Seed-Coder 只完成 seed 42（另兩組超過 8–10 小時的排程時限而跳過，評分時沿用舊的 Seed 池）。
+- **結果**（53c 平均 108.33）：swap-c7 108.0（−0.33，1／2）、swap-sc 107.33（−1.00，0／1，只有 seed 42 不同）、swap-both 108.67（+0.33，2 勝 1 負）、add-both 107.0（−1.33，0／2）。greedy 7B 86 → 90。
+- **結論**：swap-both +0.33 只是雜訊等級（且 Seed 只有一組 seed 是新的），遠低於門檻。不採用。

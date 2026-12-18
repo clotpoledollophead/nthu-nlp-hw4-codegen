@@ -63,7 +63,8 @@ ap.add_argument("--pa-minlp", type=float, default=None,
 ap.add_argument("--scot", action="store_true",
                 help="E75: structured chain-of-thought (Li et al., TOSEM 2025): plan (input, output, numbered "
                      "sequence/branch/loop steps) before the code; the 3 V21 examples get hand-written plans")
-ap.add_argument("--reason", default=None, choices=["scot", "plan", "cgo", "tdp", "mot", "tdpe", "tdpr", "sek", "rar"],
+ap.add_argument("--reason", default=None, choices=["scot", "plan", "cgo", "tdp", "mot", "tdpe", "tdpr", "sek", "rar",
+                                                   "stepback", "analog"],
                 help="E75-E79: reasoning written before the code (system prompt + hand-written reasoning for the 3 examples)")
 ap.add_argument("--beams", type=int, default=0,
                 help="E50: beam search with this many beams replaces greedy; the top beam is candidate 0, all beams are saved")
@@ -157,6 +158,35 @@ SCOT_PLANS = {
 _TAIL = (" Then write the Python function in one ```python code block. Define the requested function with its exact "
          "name. Include any required standard-library imports. Follow all rules and edge cases. "
          "Do not include a docstring, test or explanation after the code.")
+# E173 step-back prompting (Zheng et al., ICLR 2024): first name the standard exercise behind the task in its usual
+# textbook wording (input, output, edge conventions), then write the code for it.
+SYSTEM_PROMPTS["stepback"] = ("First take a step back: in one or two lines starting with Standard exercise:, state the "
+                              "standard programming exercise this task is, in its usual textbook wording, with its "
+                              "input and the exact output it returns." + _TAIL)
+# E174 analogical prompting (Yasunaga et al., ICLR 2024): first recall one or two similar exercises with a one-line
+# solution idea and one example call, then solve the task.
+SYSTEM_PROMPTS["analog"] = ("First recall one or two similar programming exercises you know, each as one line starting "
+                            "with Similar:, giving the exercise, its solution idea and one example call with its "
+                            "result." + _TAIL)
+SHOT_REASONS_E173 = {
+    "stepback": {
+        "MBPP/623": "Standard exercise: given a list of numbers and n, return a new list with each number raised to "
+                    "the power n, e.g. nth_nums([1, 2, 3], 2) -> [1, 4, 9].",
+        "MBPP/728": "Standard exercise: element-wise sum of two lists of equal length, returned as a list, "
+                    "e.g. sum_list([1, 2], [5, 6]) -> [6, 8].",
+        "MBPP/757": "Standard exercise: count the pairs of strings in a list where one string is the reverse of the "
+                    "other, returned as an integer count.",
+    },
+    "analog": {
+        "MBPP/623": "Similar: square every number in a list: [x ** 2 for x in nums]; square_nums([1, 2]) -> [1, 4].\n"
+                    "Similar: cube every number with map: list(map(lambda x: x ** 3, nums)); cube_nums([2]) -> [8].",
+        "MBPP/728": "Similar: multiply two lists element-wise: [a * b for a, b in zip(l1, l2)]; "
+                    "mul_list([1, 2], [3, 4]) -> [3, 8].",
+        "MBPP/757": "Similar: check if a string is a palindrome: s == s[::-1]; is_palindrome('aba') -> True.\n"
+                    "Similar: count pairs (i, j) in a list that satisfy a condition with two nested loops over i <= j; "
+                    "count_equal_pairs(['a', 'a']) -> 3.",
+    },
+}
 # E76 self-planning (Jiang et al., TOSEM 2024): a few short numbered steps in plain language, then the code.
 SYSTEM_PROMPTS["plan"] = "First write a short plan: a few numbered steps in plain language." + _TAIL
 SHOT_REASONS = {"scot": SCOT_PLANS, "plan": {
@@ -281,6 +311,7 @@ SHOT_REASONS["mot"] = {
 }
 if args.scot:
     args.reason = "scot"
+SHOT_REASONS.update(SHOT_REASONS_E173)
 if args.reason:
     args.system = args.reason
 # E131 (FunCoder divide step, Chen et al., NeurIPS 2024, arXiv 2405.20092): the solution as small helper functions,

@@ -1,0 +1,16 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 new sc new c7
+42 {'53c': 109, 'swap-c7': 108, 'swap-sc': 108, 'swap-both': 97, 'add-both': 109, 'greedy c7': 86, 'greedy c7-new': 63, 'greedy sc': 100, 'greedy sc-new': 78}
+520 new sc new c7
+520 {'53c': 107, 'swap-c7': 108, 'swap-sc': 104, 'swap-both': 100, 'add-both': 108, 'greedy c7': 86, 'greedy c7-new': 63, 'greedy sc': 100, 'greedy sc-new': 78}
+666 new sc new c7
+666 {'53c': 109, 'swap-c7': 106, 'swap-sc': 106, 'swap-both': 99, 'add-both': 108, 'greedy c7': 86, 'greedy c7-new': 63, 'greedy sc': 100, 'greedy sc-new': 78}
+AVG 53c [109, 107, 109] 108.33 vs 53c +0.00 w/l 0 0
+AVG swap-c7 [108, 108, 106] 107.33 vs 53c -1.00 w/l 1 2
+AVG swap-sc [108, 104, 106] 106.0 vs 53c -2.33 w/l 0 3
+AVG swap-both [97, 100, 99] 98.67 vs 53c -9.67 w/l 0 3
+AVG add-both [109, 108, 108] 108.33 vs 53c +0.00 w/l 1 1
+AVG greedy c7 [86, 86, 86] 86.0 vs 53c -22.33 w/l 0 3
+AVG greedy c7-new [63, 63, 63] 63.0 vs 53c -45.33 w/l 0 3
+AVG greedy sc [100, 100, 100] 100.0 vs 53c -8.33 w/l 0 3
+AVG greedy sc-new [78, 78, 78] 78.0 vs 53c -30.33 w/l 0 3

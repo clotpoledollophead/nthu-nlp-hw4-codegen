@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: karpathy | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 19028.76it/s]
+nominal size 8.0B, counted 8,250,462,208 parameters
+e171-sc-s42: /workspace/hf_cache/models/Seed-Coder-8B-Instruct 8,250,462,208 params, eos [2]
+e171-sc-s42: greedy 102/131 vote 104/131 coverage 115/131 pass@1 67.3% | dev vote 25/31 | 61.0 min
