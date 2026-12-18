@@ -119,6 +119,23 @@ SYSTEM_PROMPTS["ponytail"] = (
     "\"for later\" code nobody asked for. Keep values in the form the platform already gives you. A one-liner that "
     "needs decoding is not short. Be lazy about the solution, never about the task: finish every part it needs. "
     "Between options of equal size, take the one that is correct on edge cases. " + BASE)
+# E179: precision guide: general in-context examples of how common qualifier phrases in a task description map to
+# code (generic phrase patterns, not taken from any task's answer), added to the base rules; descriptions unchanged.
+# E180: router: tasks whose description has qualifier phrases (outputs-47/precise_router.py) get the base rules plus
+# only the matched rules, quoting the phrase; other tasks keep the base prompt.
+SYSTEM_PROMPTS["routed"] = BASE
+SYSTEM_PROMPTS["precise"] = (BASE + " Read every qualifier in the description and implement it exactly. Examples:\n"
+    "- 'one-based position k' -> index k - 1; 'zero-based index i' -> index i.\n"
+    "- 'in the inclusive interval [a, b]' -> range(a, b + 1); 'smaller than n' -> range(n), excluding n.\n"
+    "- 'distinct elements, preserving first-occurrence order' -> list(dict.fromkeys(items)), not set().\n"
+    "- 'preserving order and duplicates' -> keep repeated items in their original order.\n"
+    "- 'the first longest sublist' -> max(lists, key=len), which keeps the first one on ties.\n"
+    "- 'strictly positive' -> x > 0; 'nonnegative' -> x >= 0.\n"
+    "- 'rounded to two decimal places' -> round(value, 2).\n"
+    "- \"return 'Yes' if ..., otherwise 'No'\" -> return exactly those strings.\n"
+    "- 'or None if absent' -> return None when there is no match.\n"
+    "- 'check whether ...' with no stated return value -> return True or False.\n"
+    "- 'as a tuple' / 'as a list' / 'as a string' -> return exactly that type.")
 # E171: Karpathy-style coding guidelines (github.com/forrestchang/andrej-karpathy-skills), the parts that apply to
 # writing one function; assumptions go in code comments so the reply stays one code block.
 SYSTEM_PROMPTS["karpathy"] = (
@@ -415,7 +432,11 @@ def _pa_prompt(row, shot=False):
 
 
 def chat(row):
-    m = [] if args.no_system else [{"role": "system", "content": SYSTEM_PROMPT}]
+    sp = SYSTEM_PROMPT
+    if args.system == "routed":  # E180
+        sys.path.insert(0, "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47"); from precise_router import system_prompt
+        sp = system_prompt(BASE, row["prompt"].split("\n\nImplement")[0]) or BASE
+    m = [] if args.no_system else [{"role": "system", "content": sp}]
     for s in SHOTS:
         answer = "```python\n" + SHOT_CODE.get(args.system, {}).get(s["task_id"], s["code"].expandtabs(4).strip()) + "\n```"
         if args.system == "tdd":  # E172: the shot answers end with two of their own (training-set) asserts

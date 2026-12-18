@@ -2256,3 +2256,10 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：`--reason analog --max-new 768`：先寫一兩行「Similar:」（相似的練習題、解法、一個呼叫與結果），再寫程式；3 個訓練集範例附手寫的相似題。7B 3 組 seed；Seed-Coder 只完成 seed 42（另兩組超過 8–10 小時的排程時限而跳過，評分時沿用舊的 Seed 池）。
 - **結果**（53c 平均 108.33）：swap-c7 108.0（−0.33，1／2）、swap-sc 107.33（−1.00，0／1，只有 seed 42 不同）、swap-both 108.67（+0.33，2 勝 1 負）、add-both 107.0（−1.33，0／2）。greedy 7B 86 → 90。
 - **結論**：swap-both +0.33 只是雜訊等級（且 Seed 只有一組 seed 是新的），遠低於門檻。不採用。
+
+## E181：53c 加上執行錯誤修正 → submission-53f（12-18）
+
+- **動機**：53c 有 2 題（MBPP/252、363）沒有任何候選能在給定輸入上執行，提交 `[]`，一定錯。兩題都是敘述與實際輸入不符（252 說複數，輸入是整數；363 說 tuple，輸入是 tuple 的 list）。V24 的 E66 執行錯誤修正已處理過，但 53c 沒有用到。
+- **設定**：[sub142.py](outputs-47/sub142.py) 新增 `REPAIR=a.json,b.json`：只在沒有任何可執行候選的題目，對 E66 的修正答案（[repair30.py](outputs-30/repair30.py)：把第一個候選、失敗的呼叫與錯誤訊息回饋給模型，Seed + 7B 各 1 greedy + 8 樣本）做同樣的投票。不設 REPAIR 時與 53c 逐位元組相同（已確認）。
+- **CSV**：[submission-53f.csv](outputs-47/submission-53f.csv)（`PNONE=1 PRED=outputs-47/pred153_c7b.json LAM=2 BOOLFIX=1 REPAIR=outputs-30/repair30_seed-coder-8b.json,outputs-30/repair30_coder-7b.json`）。與 53c 只差這 2 題：252 → `[[1.0, 0.0], [4.0, 0.0], [5.0, 0.0]]`，363 → 每個元素加 k。依敘述兩題都對。
+- **預期**：只改原本一定錯的題目，不會變差；600 題中 +2，public 約 +0–2 題（看這 2 題是否在 public）。建議以 53f 取代 53c 當主提交。

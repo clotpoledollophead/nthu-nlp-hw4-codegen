@@ -56,6 +56,8 @@ for f in files:
     raws.append({json.loads(l)["task_id"]: json.loads(l) for l in open(f)})
 questions = g["questions"]  # already in sample_submission order
 failed, rows = 0, []
+# E181: REPAIR=a.json[,b.json] (repair30.py output: execution-feedback rewrites) for tasks with no runnable candidate
+REPAIR = [json.loads(Path(p).read_text()) for p in os.environ.get("REPAIR", "").split(",") if p]; repaired = 0
 for q in questions:
     tid = q["task_id"]
     missing = [f for f, r in zip(files, raws) if tid not in r]
@@ -81,9 +83,15 @@ for q in questions:
     else:
         w = wvote(outs, ws)
     values = outs[w] if outs[w] else []
+    if not values and REPAIR and all(tid in R for R in REPAIR):  # E181: no candidate runs -> vote over repaired answers
+        rt = [t for R in REPAIR for t in R[tid]["greedy"]] + [t for R in REPAIR for t in R[tid]["samples"]]
+        rc, ro = g["run_candidates"](q, rt)
+        rw = wvote(ro, [weight(o) for o in ro])
+        values = ro[rw] if ro[rw] else []
+        repaired += bool(values)
     failed += not values
     rows.append((tid, json.dumps(values, ensure_ascii=True, allow_nan=False)))
 with open(out_path, "w", encoding="utf-8", newline="") as fh:
     wr = csv.writer(fh); wr.writerow(("task_id", "outputs")); wr.writerows(rows)
-print(f"wrote {len(rows)} rows to {out_path}; tasks with no runnable candidate: {failed}/{len(rows)}; "
+print(f"wrote {len(rows)} rows to {out_path}; repaired {repaired}; tasks with no runnable candidate: {failed}/{len(rows)}; "
       f"files: {', '.join(Path(f).parent.name + '/' + Path(f).name for f in files)}", flush=True)

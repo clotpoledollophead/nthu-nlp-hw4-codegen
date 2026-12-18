@@ -42,7 +42,8 @@ P = lambda a, b, t: a[t]["greedy"] + b[t]["greedy"] + a[t]["samples"] + b[t]["sa
 for s in SEEDS:
     sc, c7 = load(R21 / f"raw-21_v21t-sc-s{s}.jsonl"), load(R21 / f"raw-21_v21t-c7-s{s}.jsonl")
     # a model whose new pool is missing for this seed (deadline-skipped) keeps its old pool
-    f_sc, f_c7 = R21 / f"raw-21_{TAG}-sc-s{s}.jsonl", R21 / f"raw-21_{TAG}-c7-s{s}.jsonl"
+    f_sc = R21 / os.environ.get("SC_FILE", f"raw-21_{TAG}-sc-s{{s}}.jsonl").format(s=s)  # E175: other pool names
+    f_c7 = R21 / os.environ.get("C7_FILE", f"raw-21_{TAG}-c7-s{{s}}.jsonl").format(s=s)
     nsc, nc7 = load(f_sc) if f_sc.exists() else sc, load(f_c7) if f_c7.exists() else c7
     if os.environ.get("STRIP_ASSERTS"):  # E172b: drop the model's own top-level assert lines before running
         strip = lambda t: "\n".join(l for l in t.split("\n") if not l.startswith("assert "))
