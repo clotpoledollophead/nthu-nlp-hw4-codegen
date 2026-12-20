@@ -1,0 +1,13 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+arm ref: 80 train tasks, 80 examples (0 self-generated), eval dev 31, holdout 20
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 14542.04it/s]
+Qwen/Qwen2.5-Coder-1.5B-Instruct: nominal 1.5B, counted 1,548,330,496, trainable 4,616,192
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+Traceback (most recent call last):
+  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-24/sft24.py", line 204, in <module>
+    logp = torch.log_softmax(logits[:, :-1].float(), -1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.55 GiB. GPU 0 has a total capacity of 23.56 GiB of which 286.75 MiB is free. Process 3426346 has 7.08 GiB memory in use. Process 3493947 has 8.69 GiB memory in use. Including non-PyTorch memory, this process has 7.48 GiB memory in use. Of the allocated memory 7.12 GiB is allocated by PyTorch, and 54.49 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

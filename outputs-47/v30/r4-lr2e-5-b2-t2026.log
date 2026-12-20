@@ -23,3 +23,5 @@ EVAL epoch 6: dev: greedy 17/31 vote 18/31 cover 21/31 p@1 27.2% | holdout: gree
 epoch 7: train loss 0.3348 (55.5 min)
 EVAL epoch 7: dev: greedy 17/31 vote 19/31 cover 21/31 p@1 26.5% | holdout: greedy 6/20 vote 7/20 cover 10/20 p@1 18.9%
 epoch 8: train loss 0.3285 (65.1 min)
+EVAL epoch 8: dev: greedy 17/31 vote 18/31 cover 20/31 p@1 25.1% | holdout: greedy 4/20 vote 7/20 cover 10/20 p@1 18.3%
+done in 73.6 min

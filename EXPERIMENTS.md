@@ -2286,6 +2286,29 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **sft24.py 新增**（預設不變，V29 不受影響）：`--train-seed`（LoRA 初始化與資料順序；few-shot 範例與 holdout 固定）、`--no-eval0`（略過未訓練的評估）。
 - **第一階段**（[queue-v30.sh](outputs-47/queue-v30.sh)、[jobs-v30.txt](outputs-47/jobs-v30.txt)，48 次訓練）：rank {4, 8, 16, 32} × lr {2e-5, 5e-5, 1e-4, 2e-4} × batch {2, 4, 8}，每次 8 epochs、每個 epoch 評分（epochs 1–8 一併得到；lr 線性衰減到第 8 個 epoch，所以「第 5 個 epoch」與「只訓練 5 epochs」的 lr 排程不完全相同）。其餘設定同 V29 Step 1（所有 projection 層、alpha = 2 × rank、V3 3-shot prompt）。每張 GPU 3 個工作同時執行，只保留分數、刪除 adapter 權重（最佳組合再重新訓練）。彙整：[v30score.py](outputs-47/v30score.py)；每次訓練、每個 epoch 的完整分數寫入 [all_results.tsv](outputs-47/v30/all_results.tsv)（vote、dev、holdout、greedy、train loss），所有組合 × epoch 的表格寫入 [all_results.md](outputs-47/v30/all_results.md)，完成後整張表貼在本節。
 - **排程**（使用者選擇「V30 先於 V29 的 prompt runs」）：12-20 09:51 停掉 Q91 的父程序（reproduce 的 Step 2 繼續）；GPU 0 立即開始 V30，GPU 1 等 V29 Step 2 結束後加入；[v29resume.sh](outputs-47/v29resume.sh) 在 reproduce 與 6 個 V30 worker 都結束後才啟動 V29 的 E191 prompt workers。
+- **OOM 重跑**（12-20 12:46）：batch 4／8 在每張 GPU 3 個工作時有 31 次訓練 CUDA OOM（batch 4 約 9.2 GB、batch 8 約 14.7 GB）；改成每張 GPU 1 個工作重跑（slot 4，使用者選擇維持 1 個）。
+- **部分結果**（12-20 13:16，20／48 組；vote／51，單一訓練 seed）：所有組合都比未訓練（25）高約 1–3 題；同一組合相鄰 epoch 相差 4–7 題，大於組合間差異。8 個 epoch 平均：r32 lr5e-5 b2 27.9、r8 lr5e-5 b2（V29 Step 1 設定）27.8、r16 lr2e-4 b4 27.6；lr 5e-5 平均最好（27.0），rank 幾乎沒有影響。
+- **結果**：執行中（全部完成後貼上 all_results.md）。
+- **後續**：原本排的 [v30pipe.sh](outputs-47/v30pipe.sh)（V30 最佳 + V29 Step 2 近似流程）已取消，由 V31 取代。
+
+## V31／E194：`REPRODUCE.md` 方法照文件執行，Step 1 用 V30 最佳值（12-20，排在 V30 後）
+
+- **流程**（[v31.sh](outputs-47/v31.sh)、[gen31.py](outputs-47/gen31.py)、[vote31.py](outputs-47/vote31.py)）：
+  - Step 1：Qwen2.5-Coder-1.5B-Instruct，LoRA 只在 q/v、0-shot、只用 train 訓練（sft24 新增 `--targets qv --shots 0`；評估改為 10 個樣本、T=0.8、top_p 0.95、只投樣本 `--eval-n 10 --eval-temp 0.8 --eval-top-p 0.95 --eval-samples-only`，預設不變）；rank／lr／batch／epoch 取 V30 中 8 個 epoch 平均 vote 最高的組合與其最佳 epoch。每題 10 個候選。
+  - Step 2：Qwen2.5-Coder-7B-Instruct，依敘述的詞集合 Jaccard 相似度從 train 取 3 個範例，每個 prompt 列出函式會被怎麼呼叫（只有參數，不含期望值）；seed 2026、2027 各 20 個樣本，T=0.8、top_p 0.95、512 tokens。
+  - Step 3：Step 1 的 10 個 + seed 2026 的 20 個候選中，最大一組不到 9 成的題交給 Step 4。
+  - Step 4：Qwen3-8B（revision `b968826`，12-20 下載，16.4 GB）；RTX 3090 不支援 FP8，改用 bf16（該 revision 本身就是 bf16 權重）；thinking 模式、推理最多 6144 tokens（用完時補上 `</think>`）、答案最多 1024 tokens、T=0.6、top_p 0.95、top_k 20，每題 4 個樣本；prompt 為 0-shot + 呼叫列表（文件未指定）。
+  - 投票：1.5B 與 7B 候選每個 1 票、Qwen3 每個 10 票；每個輸入都回傳 None 的組不列入 → `submission-v31.csv`。
+- **離線檢查**：test 600 題之外也對 dev 31 + holdout 20 產生候選，逐步驟算 vote（step1、step2、steps1-2、final）。
+- **與文件不同處**：Step 4 用 bf16 而非 FP8；Step 1 的值是 V30（所有 projection 層、3-shot）調出來的，套用到 q/v、0-shot（使用者選擇先照文件執行，再於 V32 重跑網格）。
+- **冒煙測試**：三個步驟（Step 2 以 1.5B、Step 4 以 Qwen3-1.7B 代替）與投票都通過。
+- **結果**：執行中。
+
+## V32／E195：V30 網格以 `REPRODUCE.md` 的 Step 1 設定重跑，再執行方法（12-20，排在 V31 後）
+
+- **網格**（[queue-v32.sh](outputs-47/queue-v32.sh)、[jobs-v32.txt](outputs-47/jobs-v32.txt)）：同 V30 的 48 組（rank × lr × batch，8 epochs），但 LoRA 只在 q/v、0-shot、10 樣本 T=0.8 評估；每張 GPU 1 個工作。
+- **方法**：以 V32 最佳組合重跑 V31 流程（Step 2 與已算過的 Step 4 共用快取）→ `submission-v32.csv`。
+- **排程**：[chain31.sh](outputs-47/chain31.sh)：V30 結束 → V31 → V32 網格 → V32 → `CHAIN31 END` 後 [v29resume.sh](outputs-47/v29resume.sh) 才啟動 Q91。
 - **結果**：執行中。
 
 ## V29／E190：Version 29 = queue91（`REPRODUCE.md` 可重現流程 + E191 prompt screening）（12-19，排在 Q90 後）

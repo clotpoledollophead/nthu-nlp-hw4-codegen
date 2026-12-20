@@ -4,7 +4,7 @@ import json, re
 from collections import defaultdict
 from pathlib import Path
 
-V = Path(__file__).parent / "v30"
+import sys; V = Path(__file__).parent / (sys.argv[1] if len(sys.argv) > 1 else "v30")  # V32: python v30score.py v32
 rows = []
 for h in sorted(V.glob("*/history-24.json")):
     d = json.loads(h.read_text()); a = d["args"]; name = h.parent.name

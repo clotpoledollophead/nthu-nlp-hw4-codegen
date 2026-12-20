@@ -28,6 +28,12 @@ ap.add_argument("--trust", action="store_true")
 ap.add_argument("--train-seed", type=int, default=None, help="V30: seed for LoRA init and data order (default 2026); "
                 "the few-shot examples and the holdout stay fixed")
 ap.add_argument("--no-eval0", action="store_true", help="V30: skip the epoch-0 (untrained) evaluation")
+# V31 (REPRODUCE.md step 1): q/v-only LoRA, 0-shot prompt, 10 samples at T=0.8 / top_p 0.95 voted without the greedy
+ap.add_argument("--targets", default="all", choices=["all", "qv"], help="V31: LoRA target modules")
+ap.add_argument("--shots", type=int, default=3, choices=[0, 3], help="V31: 0 = no few-shot examples (train and eval)")
+ap.add_argument("--eval-n", type=int, default=8, help="V31: samples per eval task")
+ap.add_argument("--eval-temp", type=float, default=1.0); ap.add_argument("--eval-top-p", type=float, default=1.0)
+ap.add_argument("--eval-samples-only", action="store_true", help="V31: vote over the samples only (greedy still reported)")
 args = ap.parse_args()
 OUT = Path(args.out or ROOT / "outputs-24" / args.arm); OUT.mkdir(parents=True, exist_ok=True)
 
@@ -78,7 +84,7 @@ def answer(code):
 
 def chat(row):
     m = [{"role": "system", "content": SYSTEM_PROMPT}]
-    for s in SHOTS:
+    for s in (SHOTS if args.shots else []):  # V31: --shots 0 drops the examples (the train/holdout split is unchanged)
         m += [{"role": "user", "content": s["prompt"]}, {"role": "assistant", "content": answer(s["code"])}]
     return m + [{"role": "user", "content": row["prompt"]}]
 
@@ -118,7 +124,8 @@ base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant
 base.enable_input_require_grads()
 model = get_peft_model(base, LoraConfig(
     task_type=TaskType.CAUSAL_LM, r=args.rank, lora_alpha=2 * args.rank, lora_dropout=0.05,
-    target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
+    target_modules=["q_proj", "v_proj"] if args.targets == "qv" else
+    ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
 for p in model.parameters():
     if p.requires_grad:
         p.data = p.data.float()
@@ -150,7 +157,8 @@ def generate(rows, n):
     model.eval()
     prompts = [tok.apply_chat_template(chat(r), tokenize=False, add_generation_prompt=True) for r in rows]
     enc = tok(prompts, padding=True, add_special_tokens=False, return_tensors="pt").to("cuda")
-    kw = dict(do_sample=True, num_return_sequences=n, temperature=1.0, top_p=1.0, top_k=0) if n else dict(do_sample=False)
+    kw = dict(do_sample=True, num_return_sequences=n, temperature=args.eval_temp, top_p=args.eval_top_p, top_k=0) \
+        if n else dict(do_sample=False)
     with torch.autocast("cuda", dtype=torch.bfloat16):
         out = model.generate(input_ids=enc.input_ids, attention_mask=enc.attention_mask, max_new_tokens=512,
                              eos_token_id=eos, pad_token_id=tok.pad_token_id, use_cache=True, **kw)
@@ -164,13 +172,14 @@ def evaluate(tag):
         sc = {"greedy": 0, "vote": 0, "coverage": 0, "pass_at_1": 0.0, "n": len(rows)}
         for i in range(0, len(rows), 8):
             b = rows[i:i + 8]
-            gt, st = generate(b, 0), generate(b, 8)
+            N = args.eval_n
+            gt, st = generate(b, 0), generate(b, N)
             for j, r in enumerate(b):
-                texts = [gt[j]] + st[j * 8:(j + 1) * 8]
+                texts = [gt[j]] + st[j * N:(j + 1) * N]
                 inputs = g["assert_inputs"](r)
                 if inputs:
                     codes, outs = g["run_candidates"](dict(r, inputs=inputs), texts)
-                    w = vote(outs)[0]
+                    w = 1 + vote(outs[1:])[0] if args.eval_samples_only else vote(outs)[0]
                 else:
                     codes, w = [clean_code(t, r) for t in texts], 0
                 passed = [passes_dev(r, c) for c in codes]

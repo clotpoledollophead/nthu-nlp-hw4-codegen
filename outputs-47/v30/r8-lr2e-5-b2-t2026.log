@@ -11,3 +11,17 @@ EVAL epoch 1: dev: greedy 16/31 vote 18/31 cover 20/31 p@1 27.2% | holdout: gree
 /home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-Coder-1.5B-Instruct - will assume that the vocabulary was not modified.
   warnings.warn(
 epoch 2: train loss 0.4247 (11.1 min)
+EVAL epoch 2: dev: greedy 19/31 vote 19/31 cover 22/31 p@1 23.3% | holdout: greedy 7/20 vote 8/20 cover 11/20 p@1 17.8%
+epoch 3: train loss 0.3785 (20.2 min)
+EVAL epoch 3: dev: greedy 16/31 vote 18/31 cover 20/31 p@1 25.1% | holdout: greedy 6/20 vote 7/20 cover 10/20 p@1 17.2%
+epoch 4: train loss 0.3364 (29.3 min)
+EVAL epoch 4: dev: greedy 17/31 vote 17/31 cover 19/31 p@1 29.4% | holdout: greedy 6/20 vote 6/20 cover 11/20 p@1 16.1%
+epoch 5: train loss 0.3071 (37.2 min)
+EVAL epoch 5: dev: greedy 18/31 vote 19/31 cover 21/31 p@1 30.1% | holdout: greedy 5/20 vote 6/20 cover 8/20 p@1 18.3%
+epoch 6: train loss 0.2845 (45.1 min)
+EVAL epoch 6: dev: greedy 15/31 vote 20/31 cover 21/31 p@1 29.0% | holdout: greedy 6/20 vote 9/20 cover 11/20 p@1 25.0%
+epoch 7: train loss 0.2683 (52.4 min)
+EVAL epoch 7: dev: greedy 14/31 vote 17/31 cover 22/31 p@1 29.0% | holdout: greedy 6/20 vote 7/20 cover 10/20 p@1 22.2%
+epoch 8: train loss 0.2589 (59.3 min)
+EVAL epoch 8: dev: greedy 14/31 vote 18/31 cover 21/31 p@1 28.3% | holdout: greedy 6/20 vote 9/20 cover 9/20 p@1 24.4%
+done in 66.5 min
