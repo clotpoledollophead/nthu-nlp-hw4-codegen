@@ -1,0 +1,122 @@
+{
+ "args": {
+  "arm": "ref",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "candidates": "/home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_yi-coder-1.5b.jsonl",
+  "out": "outputs-47/repro-step1",
+  "epochs": 5,
+  "lr": 5e-05,
+  "rank": 8,
+  "batch": 2,
+  "per_task": 4,
+  "limit": 0,
+  "trust": false
+ },
+ "n_examples": 80,
+ "n_self": 0,
+ "epochs": {
+  "1": 0.4526,
+  "2": 0.355,
+  "3": 0.2842,
+  "4": 0.227,
+  "5": 0.1919
+ },
+ "evals": {
+  "epoch0": {
+   "dev": {
+    "greedy": 16,
+    "vote": 16,
+    "coverage": 18,
+    "pass_at_1": 0.319,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 7,
+    "vote": 9,
+    "coverage": 12,
+    "pass_at_1": 0.2333,
+    "n": 20
+   }
+  },
+  "epoch1": {
+   "dev": {
+    "greedy": 15,
+    "vote": 18,
+    "coverage": 19,
+    "pass_at_1": 0.233,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 6,
+    "vote": 7,
+    "coverage": 9,
+    "pass_at_1": 0.1667,
+    "n": 20
+   }
+  },
+  "epoch2": {
+   "dev": {
+    "greedy": 17,
+    "vote": 18,
+    "coverage": 20,
+    "pass_at_1": 0.2616,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 7,
+    "vote": 8,
+    "coverage": 9,
+    "pass_at_1": 0.2,
+    "n": 20
+   }
+  },
+  "epoch3": {
+   "dev": {
+    "greedy": 15,
+    "vote": 18,
+    "coverage": 20,
+    "pass_at_1": 0.3154,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 6,
+    "vote": 7,
+    "coverage": 8,
+    "pass_at_1": 0.1944,
+    "n": 20
+   }
+  },
+  "epoch4": {
+   "dev": {
+    "greedy": 15,
+    "vote": 16,
+    "coverage": 21,
+    "pass_at_1": 0.3656,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 7,
+    "vote": 8,
+    "coverage": 12,
+    "pass_at_1": 0.2278,
+    "n": 20
+   }
+  },
+  "epoch5": {
+   "dev": {
+    "greedy": 16,
+    "vote": 18,
+    "coverage": 24,
+    "pass_at_1": 0.3978,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 6,
+    "vote": 7,
+    "coverage": 10,
+    "pass_at_1": 0.2333,
+    "n": 20
+   }
+  }
+ }
+}

@@ -97,6 +97,8 @@
 | E79 | 2026-12-06 | Modularization-of-Thought（MoT）候選／混合 | Seed-Coder-8B + Coder-7B | 7B 單獨投票 99.5、Seed 99.5；低共識題加入 −0.23；混合 +0.38（145／101） | — | 不採用 |
 | V27 | 2026-12-06 | **Version 27**：V21 + Coder-7B 用 self-planning（E76）+ 執行錯誤修正 | Seed-Coder-8B + Coder-7B | dev 26/31；與 V21 差 37 題、與 25a 差 35 題 | （未提交） | — |
 | V28 | 2026-12-06 | **Version 28**：V21 + Coder-7B 先寫呼叫範例（E78）+ 執行錯誤修正 | Seed-Coder-8B + Coder-7B | dev 25/31；與 V21 差 32 題、與 25a 差 30 題 | 0.8650（25a −0.030） | 不採用；維持 25a／25b |
+| E190 | 2026-12-19 | `REPRODUCE.md` 可重現流程（Step 1–2 可用部分） | Qwen2.5-Coder-1.5B LoRA；Qwen2.5-Coder-7B | 待執行；不宣稱分數 | – | 排隊中；Step 3/4 受缺少實作／checkpoint 限制 |
+| E191 | 2026-12-19 | 合約與已知 edge-case prompt screening（`precise`／`edge`／`literal`） | Seed-Coder-8B + Coder-7B | 12 個 dev runs（結果待填） | – | 排在 E190 後執行 |
 | E80 | 2026-12-06 | 現有候選池的組合（相對 V28） | Seed-Coder-8B + Coder-7B | 7B TDP 16 樣本 +0.52；兩模型各 16 +0.62；混合 TDP／plan／CGO −0.8～−1.8；加回 7B 原 prompt −2.15；Seed ×1.5 −0.26 | — | 不採用 |
 | E82 | 2026-12-06 | 用 7B 自己寫的 Example 當測試（CodeT 式） | Seed-Coder-8B + Coder-7B | 相對 V28：加分 +0.09～−0.08；只留通過最多的 −9.84；CodeT −3.88 | — | 不採用 |
 | E81／E83／E84 | 2026-12-06 | 7B TDP 再 2 組（s2–3）、TDP + 邊界例（tdpe）、TDP 用真實呼叫（tdpr）；成對比較 | Seed-Coder-8B + Coder-7B | 相對 V21：TDP s0–1 +4.40、s2–3 +4.12、tdpe +5.89（300／0）、tdpr +3.39 | — | V28 LB 下降後不採用 |
@@ -2257,6 +2259,110 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **結果**（53c 平均 108.33）：swap-c7 108.0（−0.33，1／2）、swap-sc 107.33（−1.00，0／1，只有 seed 42 不同）、swap-both 108.67（+0.33，2 勝 1 負）、add-both 107.0（−1.33，0／2）。greedy 7B 86 → 90。
 - **結論**：swap-both +0.33 只是雜訊等級（且 Seed 只有一組 seed 是新的），遠低於門檻。不採用。
 
+## E187／E188：事實回想（recall）與需求列舉（musts）prompt；E173 step-back 的 test 候選（12-19，queue90，執行中）
+
+- **動機**：E184／E186 的人工檢查顯示錯誤主要是兩類：數學／領域知識（命名數列、公式記錯）與忽略精確敘述中的字詞，而且大多數題目池中沒有正確候選，投票無法補救，必須改變生成。所有離線評估集（原始、test 風格、rwD）都誤判過 prompt 變體（E93），所以這次同時產生 test 候選，最後以 53h 為基礎做 CSV，逐題依敘述判斷並交由 LB 決定。
+- **E187 recall**：[bench21.py](outputs-21/bench21.py) `--reason recall`：先寫 1–3 行「Facts:」，說出題目中每個命名的數、數列、形狀或規則的精確定義或公式，附前幾項或一個算例，再寫程式。
+- **E188 musts**：`--reason musts`：先逐行寫「Must:」，列出敘述中寫明的要求（輸出型別與格式、順序、平手、邊界情況），再寫程式。兩者的 3 個 few-shot 範例都附手寫的短句（不看參考答案）。
+- **Smoke**（7B，4 題）：兩種格式都正確，greedy 4／4。
+- **排程**（[queue90.sh](outputs-47/queue90.sh)，兩張 GPU 從 [jobs90.txt](outputs-47/jobs90.txt) 輪流取工作，約 17–18 小時）：(1) recall、musts 的離線 3 組 seed（42、520、666），兩個模型；(2) step-back、recall、musts 的 seed 42 含 600 題 test；(3) step-back、recall 的 seed 520 含 test。`--max-new 768`。
+- **評分**：[e187score.sh](outputs-47/e187score.sh)、[e188score.sh](outputs-47/e188score.sh)（swap-c7／swap-sc／swap-both，53c 投票）；test 候選之後以 53h 為基礎做 add／swap CSV，逐題判斷改變的答案。
+- **執行**：queue90 12-19 12:02–19:39（約 7.5 小時，比預估快很多）。
+- **離線結果**（53c 平均 108.33）：recall swap-c7 106.33、swap-sc 105.00、swap-both 105.00；musts swap-c7 105.33、swap-sc 104.00、swap-both 103.67。兩者都比 53c 差 2–4.7 題。test 候選的判斷見 E192。
+
+## E192：step-back／recall／musts 的 test 候選加入 53h（12-20）
+
+- **設定**：[sub142.py](outputs-47/sub142.py) 新增 `ROUTER=all`（所有題目都加入額外候選）與 `EXTRA_GREEDY=1`（只加入額外池的 greedy）。以 53h 為基礎做 8 種 CSV：sb_c7_g（step-back 7B 兩組 seed 的 greedy，權重 1）、sb_both_g（step-back 兩模型兩組 seed 的 greedy）、sb_all05（step-back 兩模型 seed 42 全部候選，權重 0.5）、rc_c7_g、rc_both_g、rc_all05（recall 同樣三種）、mu_both_g（musts 兩模型 greedy）、all3_g（三種 prompt 兩模型 seed 42 的 greedy）。
+- **改變題數**（vs 53h）：每種 8–18 題，合計 32 題。
+- **逐題依敘述判斷**（+1 = 修正 53h 的錯、−1 = 改錯 53h 對的）：sb_all05 +7／−5（**+2**）、sb_both_g +5／−3（**+2**）、sb_c7_g +4／−4（0）、mu_both_g +2／−2（0）、all3_g +5／−7（−2）、rc_c7_g +5／−7（−2）、rc_both_g +2／−6（−4）、rc_all05 +5／−9（−4）。step-back 常修正：268 star number、609、417、668、547、125、147；常改錯：953（幾乎每個變體都改錯）、243、914、462。
+- **CSV**：[submission-53i.csv](outputs-47/submission-53i.csv)（sb_both_g）、[submission-53j.csv](outputs-47/submission-53j.csv)（sb_all05）。
+- **結論**：recall 與 musts 不採用。step-back 依人工判斷約 +2，但在判斷誤差範圍內，離線也只打平（E173）；可上傳 53i 由 LB 判斷，53h 仍為主提交。
+
+## V30／E193：Qwen2.5-Coder-1.5B-Instruct LoRA 超參數搜尋（V29 Step 1 的調整，12-20，規劃中）
+
+- **目的**：V29 Step 1（`REPRODUCE.md`：LoRA r=8、lr 5e-5、batch 2、5 epochs）的 rank、learning rate、batch size、epochs 是固定值；V30 以網格搜尋找最佳組合。
+- **評估**：[sft24.py](outputs-24/sft24.py) 每個 epoch 後在 dev 31 + holdout 20 題（不參與訓練）以 1 greedy + 8 樣本、執行投票評分，所以每次訓練同時得到各 epoch 的分數。
+- **雜訊**：V29 Step 1 的前幾個 epoch：未訓練 25／51、epoch 1–3 為 25、26、25（vote），差異在雜訊內；單一 seed 的網格容易挑到雜訊，所以第一階段後再以其他訓練 seed 確認前幾名。
+- **sft24.py 新增**（預設不變，V29 不受影響）：`--train-seed`（LoRA 初始化與資料順序；few-shot 範例與 holdout 固定）、`--no-eval0`（略過未訓練的評估）。
+- **第一階段**（[queue-v30.sh](outputs-47/queue-v30.sh)、[jobs-v30.txt](outputs-47/jobs-v30.txt)，48 次訓練）：rank {4, 8, 16, 32} × lr {2e-5, 5e-5, 1e-4, 2e-4} × batch {2, 4, 8}，每次 8 epochs、每個 epoch 評分（epochs 1–8 一併得到；lr 線性衰減到第 8 個 epoch，所以「第 5 個 epoch」與「只訓練 5 epochs」的 lr 排程不完全相同）。其餘設定同 V29 Step 1（所有 projection 層、alpha = 2 × rank、V3 3-shot prompt）。每張 GPU 3 個工作同時執行，只保留分數、刪除 adapter 權重（最佳組合再重新訓練）。彙整：[v30score.py](outputs-47/v30score.py)；每次訓練、每個 epoch 的完整分數寫入 [all_results.tsv](outputs-47/v30/all_results.tsv)（vote、dev、holdout、greedy、train loss），所有組合 × epoch 的表格寫入 [all_results.md](outputs-47/v30/all_results.md)，完成後整張表貼在本節。
+- **排程**（使用者選擇「V30 先於 V29 的 prompt runs」）：12-20 09:51 停掉 Q91 的父程序（reproduce 的 Step 2 繼續）；GPU 0 立即開始 V30，GPU 1 等 V29 Step 2 結束後加入；[v29resume.sh](outputs-47/v29resume.sh) 在 reproduce 與 6 個 V30 worker 都結束後才啟動 V29 的 E191 prompt workers。
+- **結果**：執行中。
+
+## V29／E190：Version 29 = queue91（`REPRODUCE.md` 可重現流程 + E191 prompt screening）（12-19，排在 Q90 後）
+
+- **來源**：[REPRODUCE.md](REPRODUCE.md)。這是重現說明，不是可直接執行的單一腳本；本次用 [reproduce_runner.sh](outputs-47/reproduce_runner.sh) 串接 repo 中已有的元件。
+- **Step 1（可執行）**：`outputs-24/sft24.py ref`，Qwen2.5-Coder-1.5B-Instruct，LoRA rank 8、lr `5e-5`、batch 2、5 epochs，只用 train。現有 trainer 的 target modules 比文件寫的 q/v-only 更廣，這個差異已記錄，不冒充完全相同的重現。
+- **Step 2（近似）**：Qwen2.5-Coder-7B-Instruct，seed 2026／2027，T=0.8、top-p 0.95、最多 512 tokens、3-shot、含 test 生成。此 checkout 沒有 `REPRODUCE.md` 指定的 Jaccard retrieval＋call-list prompt 實作，因此標為 approximation。
+- **Step 3**：候選挑選／低於九成題目轉交 Step 4 的 glue script 不存在，記錄為 skipped。
+- **Step 4**：Qwen3-8B revision `b968826`、FP8 checkpoint 未在本地 cache，記錄為 skipped，不下載或假造結果。
+- **狀態**：由 [queue91_contract.sh](outputs-47/queue91_contract.sh) 在 Q90 兩個 worker 完成後優先啟動；完整 log 寫入 `outputs-47/reproduce.nohup.log`、`repro-step1.log` 與 `repro-step2-c7-s*.log`。結果與失敗原因完成後再補，不先填分數。
+
+## V29／E191：精確輸出合約／已知 edge-case prompt screening（V29 的第二部分，12-19，排在 E190 後）
+
+- **設定**：[queue91_contract.sh](outputs-47/queue91_contract.sh)；兩個模型各跑 `precise`、`edge`、`literal` 三種 system prompt，seed 42／520，共 12 個 dev-only runs。
+- `precise` 強調 one-based／inclusive／順序／平手／精確回傳型別等一般合約；`edge` 明列空輸入、零、負數、重複與型別；`literal` 要求模糊敘述採最字面且常見的教科書解讀。
+- **排程順序**：等待 Q90 的 GPU0/GPU1 `END` marker → 執行 E190 → 才啟動兩張 GPU 的 E191 workers。
+- **結果**：待執行；dev 分數、候選覆蓋率與每題錯誤類型完成後補記。沒有 test CSV 或 public 分數會在沒有驗證前填入。
+
+## E186：人工閱讀估計 53h 分數（12-18）
+
+- **方法**：只依敘述與輸入推理（不查答案），按 53f 勝出票數比例分層閱讀：低共識（≤0.5）71 題全讀、中共識（0.5–0.8）107 題全讀、高共識（>0.8）420 題隨機抽 80 題（seed 0）。
+- **結果**：低共識約 26 錯 + 3 無法判斷（53h 已修正 3 題）；中共識約 10 錯 + 2 題浮點／bool 格式不確定（535 單一圓面積多算一倍、138 結果反轉、211 n=1、613、275 平手取最後、5 3×n 骨牌、375 平手取較小、143 單獨 list 算 1、35 rectangular number、72 平方差）；高共識抽樣 2／80 錯（305 找不到 P 開頭的字對、411 camel case 大小寫），推估 420 題約 10 錯（不確定範圍大）。
+- **估計**：600 題約 49 錯 → 約 0.92。53f 的 public 為 0.8950，表示人工閱讀會漏掉一部分（參考答案的特殊行為、浮點格式等），實際應落在約 0.90 ± 0.02；53h 預期比 53f 高約 +0.005（600 題 +3）。
+
+## E182：各方法在 dev（31 題）上的分數（12-18）
+
+- **設定**：[e182dev47.py](outputs-47/e182dev47.py)：只計 31 題 dev，10 組 seed 平均。
+- **結果**：V21 25.0、44f 25.8、53c 25.7；E170–E174 的 prompt 變體大致與 53c 持平，只有 tdd 明顯較差（22.3）。
+- **結論**：dev 題數太少，差異在 1 題以內，無法區分 44f 與 53c；確認 tdd 有害。
+
+## E176：投票參數網格（12-18）
+
+- **設定**：[e176grid47.py](outputs-47/e176grid47.py)：對 53c 的投票參數（退化候選權重、部分 None 權重、base 預測加分 LAM、BOOLFIX 等）做網格，131 題離線集 10 組 seed；另做 split-half（一半 seed 選參數、另一半驗證）。
+- **結果**：最佳組合只比 53c 高 +0.1，split-half 驗證後為 0。
+- **結論**：53c 的參數已是最佳，不更動。
+
+## E175：min-p 取樣（12-18）
+
+- **設定**：以 min-p 取代原本的 top-p／溫度取樣產生 8 個樣本，其餘同 53c。
+- **結果**：所有設定都 ≤ 53c。
+- **結論**：不採用。
+
+## E183：溫和路由 prompt（routed2）加入候選池（12-18）
+
+- **設定**：[precise_router.py](outputs-47/precise_router.py) `gentle_prompt`：只引用敘述中的限定詞原文，不規定程式寫法（去掉 check whether→bool、distinct、regex、回傳型別等規則）；test 觸發 168 題、離線 9 題。[bench21.py](outputs-21/bench21.py) `--system routed2`，Seed + 7B 各 seed 42（含 test）。
+- **離線**（[e183add47.py](outputs-47/e183add47.py)，在路由題加入候選，權重 0.25／0.5／1）：c7 三種權重皆 ±0；sc+c7 0.25／0.5 ±0、1.0 −0.33。
+- **test**：以 53h 為基礎（`SPEC=1 EXTRA=raw-21_e183-sc-s42.jsonl,raw-21_e183-c7-s42.jsonl ROUTER=gentle EXTRA_W=0.5|1.0`）。W0.5 改變 5 題、W1.0 改變 6 題。依敘述逐題判斷：318 新的 [18, 2, 0] 對（只在 W1.0）；160 改成字串（敘述要求 tuple）、155 改錯、243 平手順序改錯（應先出現的 key 在前）；305 改成字串 "Python PHP"（應為一對字，仍可能錯）、348 兩邊都錯。
+- **結論**：W0.5 約 −3、W1.0 約 −2，不採用。
+
+## E178：三個新模型（Nemotron-Cascade-8B、MiMo-V2.6-Distill-Qwen-9B、granite-4.2-8b）（12-18）
+
+- **設定**：皆 ≤10B、只做推論、關閉 thinking；各 1 greedy + 8 樣本、3 組 seed，131 題離線集（[queue85.sh](outputs-47/queue85.sh)、[e178score.sh](outputs-47/e178score.sh)）。分數 = 用新模型取代 53c 池中的 7B 或 Seed，其餘同 53c 投票。
+- **單模型（seed 42）**：Nemotron greedy 79、vote 87、coverage 98、pass@1 58.3%；granite greedy 79、vote 84、coverage 102、pass@1 53.6%；MiMo greedy 71、vote 82、coverage 99、pass@1 35.6%。
+- **取代後**（53c 平均 108.33）：Nemotron 取代 7B 106.00／取代 Seed 97.33；MiMo 105.67／102.67；granite 105.33／102.33。
+- **結論**：三個都比現有兩個模型差，不採用。
+
+## E179：精確 system prompt（phrase→code 指引）離線分數（12-18）
+
+- **設定**：[bench21.py](outputs-21/bench21.py) `--system precise`：在 system prompt 加 11 行一般指引（one-based、inclusive、first occurrence、平手規則、回傳型別照敘述…），敘述本身不改。Seed + 7B 各 3 組 seed，131 題離線集，53c 投票（[e179score.sh](outputs-47/e179score.sh)）。
+- **結果**（53c [109, 107, 109] 平均 108.33）：swap-c7 [111, 108, 108] 109.00（+0.67，2 勝 1 負）、swap-both [108, 107, 108] 107.67（−0.67）、swap-sc [105, 106, 104] 105.00（−3.33）。輸出中「vs 53c」欄全為 +0.00 是同一個比較基準錯誤。
+- **結論**：只換 7B 的 +0.67 在雜訊範圍內（split 一勝一負），Seed 明顯變差。離線集用的是原始模糊敘述，指引大多用不上；不採用。
+
+## E177：取樣溫度 5×5 網格（12-18）
+
+- **設定**：Seed-Coder 與 Qwen2.5-Coder-7B 的取樣溫度各取 {0.4, 0.7, 1.0, 1.3, 1.6}（greedy 不變，各 8 個樣本），3 組 seed（42、520、666），用 53c 的投票方式在 131 題離線集上計分（[e177score.sh](outputs-47/e177score.sh)）。
+- **結果**（平均通過題數）：最好的是 sc1.0-c71.0 = 108.33，也就是 53c 原本的溫度；其次 sc1.0-c70.7 107.33、sc1.0-c71.3／c71.6 106.33；Seed 溫度 1.3 以上明顯變差（98.7–105.3），0.4／0.7 約 104–106。輸出中「vs 53c」欄全為 +0.00 是腳本的比較基準設錯，不影響平均值。
+- **結論**：目前的溫度 1.0／1.0 已是網格中最佳，不更動。
+
+## E185：敘述限定詞 → 輸出形式檢查（spec veto）→ submission-53h（12-18）
+
+- **動機（E184 人工檢查）**：[sub142.py](outputs-47/sub142.py) 新增 `DUMP=path`，輸出 53f 每題勝出的程式、票數比例與第二名（[winners53f.jsonl](outputs-47/winners53f.jsonl)；勝出票數比例 ≤0.3：31 題、0.3–0.5：40、0.5–0.8：107、>0.8：420）。逐題閱讀 71 題低共識題的程式，只依敘述推理：約 39 題看起來對、29 題錯、3 題無法判斷。錯誤分四類：數學／領域知識（約 12，例如 rencontres、Entringer、lucky number、star number、拋物線焦點；通常兩個群都錯）；忽略精確敘述中的字詞（約 9，例如「string tuples」卻轉 int、「digit count」卻用 sum 排序、「overlapping positions once」卻重複）；原始敘述模糊（約 5）；邏輯錯誤（約 3）。base 預測 +2 加權在 23 題推翻最大群：約 12 題推對、3 題推錯，淨效益為正，與 E176 一致。
+- **設定**：[spec_check.py](outputs-47/spec_check.py)：7 條一般規則，只檢查輸出的形式（型別、重複、順序、允許的字串），不涉及任何特定答案：「Python string representation」→ 輸出是 str；「string tuples」→ 元素是 str；「distinct」→ 平坦 list 無重複；「overlapping positions once」→ 輸入無重複時輸出無重複；「sort … by digit count」→ 位數遞增；「return 'X' or 'Y'」→ 輸出 ∈ {X, Y}；「in ascending order」→ 遞增。`SPEC=1`：若至少一個候選通過，違反規則的候選直接排除（權重 0，也不參與 base 預測加分；因為 318 曾經以 0.7% 票數靠加分勝出，只降權不夠）。
+- **觸發**：test 35／600 題；離線 1／134（MBPP/760，輸出是 bool，規則不適用），離線分數必然不變，無法驗證。
+- **CSV**：[submission-53h.csv](outputs-47/submission-53h.csv)（53f 指令加 `SPEC=1`）。排除了 9 題中的部分候選，但只有 3 題輸出改變：906 → 字串 tuple `("2016", "09", "02")`、949 → 依總位數排序、219 → 重疊只算一次。三題依敘述都是 53f 錯、53h 對；其餘 6 題被排除的都是落選候選，沒有副作用。
+- **預期**：600 題 +3，public 約 +0–2 題（看這 3 題是否在 public）。
+- **Public LB**：待上傳。
+
 ## E181：53c 加上執行錯誤修正 → submission-53f（12-18）
 
 - **動機**：53c 有 2 題（MBPP/252、363）沒有任何候選能在給定輸入上執行，提交 `[]`，一定錯。兩題都是敘述與實際輸入不符（252 說複數，輸入是整數；363 說 tuple，輸入是 tuple 的 list）。V24 的 E66 執行錯誤修正已處理過，但 53c 沒有用到。
@@ -2270,4 +2376,5 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：[precise_router.py](outputs-47/precise_router.py)：約 30 條一般規則（one-based、inclusive、smaller than、first-occurrence order、preserving duplicates、first longest、rounded to N decimal、or None if、引號中的回傳字串、check whether、as a string…）。偵測到限定詞的題目，system prompt = 基本規則 + 只有對應的幾條，並引用觸發的原文；其他題目維持原 prompt。觸發率：test 205／600，離線 26／134（其中 17 題是 check whether）。[bench21.py](outputs-21/bench21.py) `--system routed`。
 - **test CSV**：seed 42 含 600 題 test；[e180csv.py](outputs-47/e180csv.py) 以 53f 的池為基礎，只把 205 題路由題的候選換成 routed 的，其餘相同，同 53f 投票 → [submission-53g.csv](outputs-47/submission-53g.csv)。與 53f 差 17 題（全部是路由題）。base 模型高信心預測在這 17 題上 0 個呼叫，無法用來判斷。
 - **17 題依敘述逐題判斷**（只看改寫後的敘述與輸入推理，非查答案）：53g 對、53f 錯 4 題（305 找到 P 開頭的字對、318 體積 18、114 把次數 append 進 tuple、348 [2, 5, 14, 0, 1]）；53f 對、53g 錯 7–8 題（916 依索引順序的三元組、160 回傳 tuple、953 最大頻率 1、155 10 → 0、914 'aaaa' 不是兩字元交替、651 子集、659 首次出現順序，387「even or odd」可能是字串而非 bool——路由規則「check whether → True/False」在這題反而有害）；都錯 4 題（138、907、609、949）；490 只差集合順序。
+- **離線分數**（[e180score.sh](outputs-47/e180score.sh)；只把 26 題路由題的候選換掉，其餘沿用 53c 池；53c 平均 108.33）：e180m-both 107.67、e180m-c7 108.00、e180m-sc 107.33；對照組（同樣 26 題改用 E179 精確 prompt 的池）e179m-both 108.33、e179m-c7 108.00、e179m-sc 108.33。全部 ≤ 53c。
 - **結論**：53g 約比 53f −3～−4，不上傳。路由後的池是重新生成的，換掉的 205 題除了 prompt 效果之外還有取樣差異，而且「check whether → bool」這類規則會蓋過敘述中的其他說法。不採用；離線 seed 520／666 的分數仍會記錄。

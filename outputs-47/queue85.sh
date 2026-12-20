@@ -6,7 +6,7 @@ export PATH=$ROOT/.venv5/bin:$PATH HF_HOME=/workspace/hf_cache HF_HUB_OFFLINE=1 
        PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True CUDA_VISIBLE_DEVICES=$GPU
 cd $O21
 log() { echo "$(date -Is) $*" >> $O/status.log; }
-until grep -q "Q87 GPU$GPU END" $O/status.log; do sleep 60; done
+until grep -q "${Q85WAIT:-Q87 GPU$GPU END}" $O/status.log; do sleep 60; done
 log "START Q85 GPU$GPU $*"
 for job in "$@"; do
   IFS=: read n b s <<< "$job"

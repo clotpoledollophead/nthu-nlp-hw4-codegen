@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 14064.67it/s]
+nominal size 8.0B, counted 8,190,735,360 parameters
+e178-Nemotron-Cascade-8B-s666: /workspace/hf_cache/models/Nemotron-Cascade-8B 8,190,735,360 params, eos [151645, 151643]
+e178-Nemotron-Cascade-8B-s666: greedy 79/131 vote 82/131 coverage 95/131 pass@1 55.7% | dev vote 20/31 | 8.2 min

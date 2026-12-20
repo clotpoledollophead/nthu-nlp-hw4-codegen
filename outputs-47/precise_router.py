@@ -55,3 +55,26 @@ def system_prompt(base, description):
         return None
     lines = "\n".join(f'- The description says "{p}": {r}' for p, r in hits)
     return base + " Read every qualifier in the description and implement it exactly. Qualifiers found in this task:\n" + lines
+
+
+# E183 gentle variant: only order / tie / bound / sign / rounding / None / quoted-string qualifiers, and the prompt only
+# points at the phrases (no prescribed code). Dropped: check whether -> bool, distinct, regex, return-type rules.
+GENTLE = re.compile("|".join([
+    r"\bone-based\b|\b1-based\b|\bzero-based\b|\b0-based\b", r"\binclusive\b|\bexclusive\b",
+    r"\b(smaller|less|greater|larger) than\b|\b(at most|at least|no more than|up to)\b",
+    r"\bstrictly \w+\b|\bnon-?negative\b|\bpositive\b",
+    r"first[- ]occurrence order|order of first (appearance|occurrence)|first-seen( key)? order",
+    r"\b(in (input|occurrence|original|the same|row-major) order|preserving (the )?order)\b",
+    r"\b(and|with|keeping|retaining|preserving) duplicates\b",
+    r"\b(the )?(first|last) (longest|shortest|largest|smallest|maximum|minimum|occurrence|match|pair|index|position)\b",
+    r"\bon ties\b|\bbreaking ties\b|\bties\b", r"\b(ascending|descending|increasing|decreasing) (order|frequency|value|count)\b",
+    r"\bstabl[ey]\b", r"\brounded (to \w+ decimal places|up|down)\b",
+    r"\bor None\b|\bNone if\b|\bNone unless\b", r"'[^']+'",
+]), re.I)
+
+
+def gentle_prompt(base, description):
+    found = list(dict.fromkeys(m.group(0) for m in GENTLE.finditer(description)))
+    if not found:
+        return None
+    return base + " Pay close attention to these details of the description: " + "; ".join(f'"{p}"' for p in found) + "."

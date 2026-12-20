@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 53c params: 111
+520 53c params: 108
+666 53c params: 108
+BASE lam 2 wd 0.1 wp 0.5 wsc 1.0 wg 1.0: [111, 108, 108] avg 109.00 vs 53c +0.00 w/l 0 0
+TOP lam 2 wd 0.1 wp 0.5 wsc 1.0 wg 1.0: [111, 108, 108] avg 109.00 vs 53c +0.00 w/l 0 0

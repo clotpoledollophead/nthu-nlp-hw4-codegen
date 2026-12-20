@@ -25,6 +25,9 @@ ap.add_argument("--batch", type=int, default=8)
 ap.add_argument("--per-task", type=int, default=4)
 ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--trust", action="store_true")
+ap.add_argument("--train-seed", type=int, default=None, help="V30: seed for LoRA init and data order (default 2026); "
+                "the few-shot examples and the holdout stay fixed")
+ap.add_argument("--no-eval0", action="store_true", help="V30: skip the epoch-0 (untrained) evaluation")
 args = ap.parse_args()
 OUT = Path(args.out or ROOT / "outputs-24" / args.arm); OUT.mkdir(parents=True, exist_ok=True)
 
@@ -63,6 +66,10 @@ train = [r for r in g["train_rows"] if r["task_id"] not in shot_ids | HOLDOUT]
 evals = {"dev": g["dev_rows"], "holdout": [r for r in g["train_rows"] if r["task_id"] in HOLDOUT]}
 if args.limit:
     train = train[: args.limit]; evals = {k: v[: args.limit] for k, v in evals.items()}
+
+
+TSEED = args.train_seed if args.train_seed is not None else SEED  # V30
+random.seed(TSEED); torch.manual_seed(TSEED)
 
 
 def answer(code):
@@ -178,11 +185,12 @@ def evaluate(tag):
 
 
 history = {"args": vars(args), "n_examples": len(examples), "n_self": n_self, "epochs": {}, "evals": {}}
-history["evals"]["epoch0"] = evaluate("epoch 0")
+if not args.no_eval0:
+    history["evals"]["epoch0"] = evaluate("epoch 0")
 t0 = time.time()
 for epoch in range(1, args.epochs + 1):
     model.train()
-    order = list(range(len(data))); random.Random(SEED + epoch).shuffle(order)
+    order = list(range(len(data))); random.Random(TSEED + epoch).shuffle(order)
     tot_loss = tot_tok = 0
     for i in range(0, len(order), args.batch):
         batch = [data[k] for k in order[i:i + args.batch]]

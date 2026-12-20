@@ -1,0 +1,8 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+routed offline tasks: 26
+add c7 W=0.25: [109, 107, 109] vs 53c [109, 107, 109] (+0.00, w/l 0 0) used ['c7', 'c7', 'c7']
+add c7 W=0.5: [109, 107, 109] vs 53c [109, 107, 109] (+0.00, w/l 0 0) used ['c7', 'c7', 'c7']
+add c7 W=1.0: [109, 107, 109] vs 53c [109, 107, 109] (+0.00, w/l 0 0) used ['c7', 'c7', 'c7']
+add sc+c7 W=0.25: [109, 107, 109] vs 53c [109, 107, 109] (+0.00, w/l 0 0) used ['c7+sc', 'c7', 'c7']
+add sc+c7 W=0.5: [109, 107, 109] vs 53c [109, 107, 109] (+0.00, w/l 0 0) used ['c7+sc', 'c7', 'c7']
+add sc+c7 W=1.0: [108, 107, 109] vs 53c [109, 107, 109] (-0.33, w/l 0 1) used ['c7+sc', 'c7', 'c7']

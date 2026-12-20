@@ -64,7 +64,7 @@ ap.add_argument("--scot", action="store_true",
                 help="E75: structured chain-of-thought (Li et al., TOSEM 2025): plan (input, output, numbered "
                      "sequence/branch/loop steps) before the code; the 3 V21 examples get hand-written plans")
 ap.add_argument("--reason", default=None, choices=["scot", "plan", "cgo", "tdp", "mot", "tdpe", "tdpr", "sek", "rar",
-                                                   "stepback", "analog"],
+                                                   "stepback", "analog", "recall", "musts"],
                 help="E75-E79: reasoning written before the code (system prompt + hand-written reasoning for the 3 examples)")
 ap.add_argument("--beams", type=int, default=0,
                 help="E50: beam search with this many beams replaces greedy; the top beam is candidate 0, all beams are saved")
@@ -124,6 +124,7 @@ SYSTEM_PROMPTS["ponytail"] = (
 # E180: router: tasks whose description has qualifier phrases (outputs-47/precise_router.py) get the base rules plus
 # only the matched rules, quoting the phrase; other tasks keep the base prompt.
 SYSTEM_PROMPTS["routed"] = BASE
+SYSTEM_PROMPTS["routed2"] = BASE  # E183
 SYSTEM_PROMPTS["precise"] = (BASE + " Read every qualifier in the description and implement it exactly. Examples:\n"
     "- 'one-based position k' -> index k - 1; 'zero-based index i' -> index i.\n"
     "- 'in the inclusive interval [a, b]' -> range(a, b + 1); 'smaller than n' -> range(n), excluding n.\n"
@@ -185,6 +186,29 @@ SYSTEM_PROMPTS["stepback"] = ("First take a step back: in one or two lines start
 SYSTEM_PROMPTS["analog"] = ("First recall one or two similar programming exercises you know, each as one line starting "
                             "with Similar:, giving the exercise, its solution idea and one example call with its "
                             "result." + _TAIL)
+# E187 fact recall (aimed at the math/knowledge errors of E184/E186): first state the exact definition, formula or
+# first few values of every named quantity, sequence or rule the task uses, then write code that reproduces them.
+SYSTEM_PROMPTS["recall"] = ("First recall the facts the task depends on: in one to three lines starting with Facts:, "
+                            "state the exact definition or formula of every named number, sequence, shape or rule in "
+                            "the task, with its first few values or a worked example." + _TAIL)
+# E188 requirement listing (aimed at the spec slips of E184/E186): first list every requirement the task's wording
+# states (output type and format, order, ties, edge cases), one per line starting with Must:, then write the code.
+SYSTEM_PROMPTS["musts"] = ("First list the requirements stated in the task's wording, one per line starting with "
+                           "Must:, covering the output type and format, ordering, ties and edge cases it mentions."
+                           + _TAIL)
+SHOT_REASONS_E187 = {
+    "recall": {
+        "MBPP/623": "Facts: x raised to the power n is x ** n, e.g. 2 ** 3 = 8 and 3 ** 2 = 9.",
+        "MBPP/728": "Facts: an element-wise sum adds the items at the same index, e.g. [1, 2] and [5, 6] give [6, 8].",
+        "MBPP/757": "Facts: the reverse of a string s is s[::-1], e.g. 'abc' reversed is 'cba'.",
+    },
+    "musts": {
+        "MBPP/623": "Must: raise every number in the list to the power n.\nMust: keep the list order.",
+        "MBPP/728": "Must: add the items at the same position of the two lists.\nMust: return one sum per position.",
+        "MBPP/757": "Must: compare each string with the strings after it.\n"
+                    "Must: count a pair when one string is the reverse of the other.",
+    },
+}
 SHOT_REASONS_E173 = {
     "stepback": {
         "MBPP/623": "Standard exercise: given a list of numbers and n, return a new list with each number raised to "
@@ -329,6 +353,7 @@ SHOT_REASONS["mot"] = {
 if args.scot:
     args.reason = "scot"
 SHOT_REASONS.update(SHOT_REASONS_E173)
+SHOT_REASONS.update(SHOT_REASONS_E187)
 if args.reason:
     args.system = args.reason
 # E131 (FunCoder divide step, Chen et al., NeurIPS 2024, arXiv 2405.20092): the solution as small helper functions,
@@ -436,6 +461,9 @@ def chat(row):
     if args.system == "routed":  # E180
         sys.path.insert(0, "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47"); from precise_router import system_prompt
         sp = system_prompt(BASE, row["prompt"].split("\n\nImplement")[0]) or BASE
+    if args.system == "routed2":  # E183 gentle router
+        sys.path.insert(0, "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47"); from precise_router import gentle_prompt
+        sp = gentle_prompt(BASE, row["prompt"].split("\n\nImplement")[0]) or BASE
     m = [] if args.no_system else [{"role": "system", "content": sp}]
     for s in SHOTS:
         answer = "```python\n" + SHOT_CODE.get(args.system, {}).get(s["task_id"], s["code"].expandtabs(4).strip()) + "\n```"
