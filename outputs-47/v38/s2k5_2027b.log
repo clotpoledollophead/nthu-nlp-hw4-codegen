@@ -1,0 +1,52 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 15135.44it/s]
+step2: Qwen/Qwen2.5-Coder-7B-Instruct adapter=None seed=2027 47 tasks to do (4 done), 20 samples, batch 1
+1/47 tasks, 0.1 min
+2/47 tasks, 0.2 min
+3/47 tasks, 0.3 min
+4/47 tasks, 0.4 min
+5/47 tasks, 0.4 min
+6/47 tasks, 0.5 min
+7/47 tasks, 0.6 min
+8/47 tasks, 0.7 min
+9/47 tasks, 0.8 min
+10/47 tasks, 0.9 min
+11/47 tasks, 1.0 min
+12/47 tasks, 1.1 min
+13/47 tasks, 1.2 min
+14/47 tasks, 1.3 min
+15/47 tasks, 1.4 min
+16/47 tasks, 1.4 min
+17/47 tasks, 1.5 min
+18/47 tasks, 1.6 min
+19/47 tasks, 1.7 min
+20/47 tasks, 1.8 min
+21/47 tasks, 1.8 min
+22/47 tasks, 2.0 min
+23/47 tasks, 2.0 min
+24/47 tasks, 2.2 min
+25/47 tasks, 2.3 min
+26/47 tasks, 2.5 min
+27/47 tasks, 2.6 min
+28/47 tasks, 2.7 min
+29/47 tasks, 2.8 min
+30/47 tasks, 2.9 min
+31/47 tasks, 3.0 min
+32/47 tasks, 3.1 min
+33/47 tasks, 3.2 min
+34/47 tasks, 3.3 min
+35/47 tasks, 3.4 min
+36/47 tasks, 3.5 min
+37/47 tasks, 3.6 min
+38/47 tasks, 3.7 min
+39/47 tasks, 3.8 min
+40/47 tasks, 3.9 min
+41/47 tasks, 4.0 min
+42/47 tasks, 4.1 min
+43/47 tasks, 4.2 min
+44/47 tasks, 4.3 min
+45/47 tasks, 4.4 min
+46/47 tasks, 4.5 min
+47/47 tasks, 4.6 min
+step2 done: 47 tasks in 4.6 min

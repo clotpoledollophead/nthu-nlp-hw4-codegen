@@ -264,3 +264,52 @@ step4: Qwen/Qwen3-8B adapter=None seed=2026 4 tasks to do (247 done), 4 samples,
 3/4 tasks, 2.3 min
 4/4 tasks, 3.3 min
 step4 done: 4 tasks in 3.3 min
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 23490.08it/s]
+step4: Qwen/Qwen3-8B adapter=None seed=2026 0 tasks to do (251 done), 4 samples, batch 1
+step4 done: 0 tasks in 0.0 min
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 15334.75it/s]
+step4: Qwen/Qwen3-8B adapter=None seed=2026 39 tasks to do (251 done), 4 samples, batch 1
+1/39 tasks, 0.3 min
+2/39 tasks, 1.0 min
+3/39 tasks, 1.7 min
+4/39 tasks, 2.7 min
+5/39 tasks, 3.2 min
+6/39 tasks, 6.3 min
+7/39 tasks, 8.0 min
+8/39 tasks, 8.4 min
+9/39 tasks, 8.8 min
+10/39 tasks, 9.4 min
+11/39 tasks, 9.9 min
+12/39 tasks, 10.5 min
+13/39 tasks, 10.8 min
+14/39 tasks, 11.4 min
+15/39 tasks, 12.0 min
+16/39 tasks, 13.2 min
+17/39 tasks, 14.6 min
+18/39 tasks, 15.0 min
+19/39 tasks, 15.2 min
+20/39 tasks, 16.0 min
+21/39 tasks, 17.6 min
+22/39 tasks, 18.2 min
+23/39 tasks, 18.5 min
+24/39 tasks, 18.9 min
+25/39 tasks, 19.8 min
+26/39 tasks, 20.2 min
+27/39 tasks, 21.7 min
+28/39 tasks, 22.4 min
+29/39 tasks, 22.7 min
+30/39 tasks, 23.2 min
+31/39 tasks, 24.1 min
+32/39 tasks, 24.8 min
+33/39 tasks, 25.0 min
+34/39 tasks, 25.6 min
+35/39 tasks, 25.9 min
+36/39 tasks, 26.3 min
+37/39 tasks, 27.3 min
+38/39 tasks, 27.9 min
+39/39 tasks, 31.7 min
+step4 done: 39 tasks in 31.7 min

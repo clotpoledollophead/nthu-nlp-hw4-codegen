@@ -18,11 +18,16 @@ from pathlib import Path
 
 ROOT = Path("/home/S115065538/nthu-nlp-hw4-codegen")
 ap = argparse.ArgumentParser()
-ap.add_argument("step", choices=["step1", "step2", "step4"]); ap.add_argument("out")
+ap.add_argument("step", choices=["step1", "step2", "step4", "pred", "raw"]); ap.add_argument("out")
 ap.add_argument("--adapter"); ap.add_argument("--seed", type=int, default=2026)
 ap.add_argument("--tasks"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--batch", type=int, default=0)
 ap.add_argument("--hub", help="smoke tests only: a smaller model with the same template")
 ap.add_argument("--model", help="V37: step 2 with another model (e.g. Seed-Coder-8B-Instruct), same prompt and sampling")
+ap.add_argument("--shots4", action="store_true", help="V40: step 4 with the Jaccard 3 shots (as step 2)")
+ap.add_argument("--beams", type=int, default=0, help="V43: step 2 beam search (top beam saved as the greedy answer)")
+ap.add_argument("--hint", help="V44: step 4 with a disagreement note per task (jsonl {task_id, hint})")
+ap.add_argument("--dry", action="store_true", help="print the first prompt and exit (no model load)")
+ap.add_argument("--prompts", help="raw: jsonl of {id, messages}; Qwen3-8B thinking, 1 answer each (V42 judge)")
 ap.add_argument("--k", type=int, default=3, help="step 2: number of Jaccard-retrieved shots (5-shot check)")
 ap.add_argument("--shots3", action="store_true", help="V33: step 1 with the V3 3-shot prompt (adapters trained as in V30)")
 args = ap.parse_args()
@@ -46,6 +51,8 @@ train_rows = g["train_rows"]
 import random
 SHOTS3 = random.Random(2026).sample(train_rows, 3)  # = sft24.SHOTS (SEED 2026)
 rows = list(g["questions"]) + list(g["dev_rows"]) + [r for r in train_rows if r["task_id"] in HOLDOUT]
+if args.step == "raw":
+    rows = [dict(task_id=x["id"], messages=x["messages"]) for x in map(json.loads, open(args.prompts))]
 if args.tasks:
     keep = set(Path(args.tasks).read_text().split()); rows = [r for r in rows if r["task_id"] in keep]
 if args.limit:
@@ -109,15 +116,35 @@ def chat(r):
         for s in shots(r, args.k):
             m += [{"role": "user", "content": with_calls(s)}, {"role": "assistant", "content": answer(s["code"])}]
         return m + [{"role": "user", "content": with_calls(r)}]
-    return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": with_calls(r)}]
+    if args.step == "pred":  # V41: Qwen3 predicts each call's return value
+        return [{"role": "system", "content": PRED_PROMPT},
+                {"role": "user", "content": desc(r) + "\n\nCalls:\n" + "\n".join(calls(r))}]
+    if args.step == "raw":
+        return r["messages"]
+    m = [{"role": "system", "content": SYSTEM_PROMPT}]
+    for s in (shots(r, 3) if args.shots4 else []):  # V40
+        m += [{"role": "user", "content": with_calls(s)}, {"role": "assistant", "content": answer(s["code"])}]
+    return m + [{"role": "user", "content": with_calls(r) + ("\n\n" + HINT[r["task_id"]] if r["task_id"] in HINT else "")}]
 
 
-hub = {"step1": "Qwen/Qwen2.5-Coder-1.5B-Instruct", "step2": "Qwen/Qwen2.5-Coder-7B-Instruct", "step4": "Qwen/Qwen3-8B"}[args.step]
-rev = "b968826d9c46dd6066d109eabc6255188de91218" if args.step == "step4" and not args.hub else None
+HINT = {x["task_id"]: x["hint"] for x in map(json.loads, open(args.hint))} if args.hint else {}
+
+
+PRED_PROMPT = ("You work out exactly what a Python function described in words returns. For each call, reason about the "
+               "exact return value (type, order, formatting). Then answer with one line per call, in the given order, "
+               "exactly in the form: assert CALL == VALUE   where VALUE is a Python literal. Write nothing else after "
+               "the assert lines.")
+
+
+THINK = args.step in ("step4", "pred", "raw")  # Qwen3-8B thinking mode
+hub = {"step1": "Qwen/Qwen2.5-Coder-1.5B-Instruct", "step2": "Qwen/Qwen2.5-Coder-7B-Instruct"}.get(args.step, "Qwen/Qwen3-8B")
+rev = "b968826d9c46dd6066d109eabc6255188de91218" if THINK and not args.hub else None
 hub = args.hub or args.model or hub
 tok = AutoTokenizer.from_pretrained(hub, padding_side="left", revision=rev)
 if tok.pad_token_id is None:
     tok.pad_token = tok.eos_token
+if args.dry:
+    print(tok.apply_chat_template(chat(rows[0]), tokenize=False, add_generation_prompt=True, **(dict(enable_thinking=True) if THINK else {}))); raise SystemExit
 model = AutoModelForCausalLM.from_pretrained(hub, torch_dtype=torch.bfloat16, revision=rev).to("cuda").eval()
 if args.adapter:
     from peft import PeftModel
@@ -126,9 +153,9 @@ assert args.step != "step1" or args.adapter, "step1 needs the trained adapter"
 im_end = tok.convert_tokens_to_ids("<|im_end|>")  # Seed-Coder has no <|im_end|>: its turns end with the eos token
 eos = list(dict.fromkeys([t for t in (im_end, tok.eos_token_id) if t is not None and t != tok.unk_token_id]))
 torch.manual_seed(args.seed)
-N = {"step1": 10, "step2": 20, "step4": 4}[args.step]
-B = args.batch or {"step1": 8, "step2": 2, "step4": 1}[args.step]
-tkw = dict(enable_thinking=True) if args.step == "step4" else {}
+N = {"step1": 10, "step2": 20, "step4": 4}.get(args.step, 1)
+B = args.batch or {"step1": 8, "step2": 2}.get(args.step, 1)
+tkw = dict(enable_thinking=True) if THINK else {}
 print(f"{args.step}: {hub} adapter={args.adapter} seed={args.seed} {len(rows)} tasks to do ({len(done)} done), "
       f"{N} samples, batch {B}", flush=True)
 
@@ -144,7 +171,14 @@ def sample(prompts, n, max_new, stop, **kw):
 
 def gen(batch):
     prompts = [tok.apply_chat_template(chat(r), tokenize=False, add_generation_prompt=True, **tkw) for r in batch]
-    if args.step != "step4":
+    if args.beams:  # V43: deterministic beam search, the top beam only
+        enc = tok(prompts, padding=True, add_special_tokens=False, return_tensors="pt").to("cuda")
+        with torch.inference_mode():
+            out = model.generate(input_ids=enc.input_ids, attention_mask=enc.attention_mask, max_new_tokens=512,
+                                 do_sample=False, num_beams=args.beams, num_return_sequences=1, eos_token_id=eos,
+                                 pad_token_id=tok.pad_token_id, use_cache=True)
+        return [[t] for t in tok.batch_decode(out[:, enc.input_ids.shape[1]:], skip_special_tokens=True)]
+    if not THINK:
         ids = sample(prompts, N, 512, eos, temperature=0.8, top_p=0.95, top_k=0)
         texts = tok.batch_decode(ids, skip_special_tokens=True)
         return [texts[i * N:(i + 1) * N] for i in range(len(batch))]
@@ -175,7 +209,8 @@ with open(args.out, "a") as f:
     for i in range(0, len(rows), B):
         b = rows[i:i + B]
         for r, texts in zip(b, gen(b)):
-            f.write(json.dumps({"task_id": r["task_id"], "greedy": [], "samples": texts}) + "\n")
+            f.write(json.dumps({"task_id": r["task_id"], "greedy": texts if args.beams else [],
+                                "samples": [] if args.beams else texts}) + "\n")
         f.flush()
         print(f"{i + len(b)}/{len(rows)} tasks, {(time.time() - t0) / 60:.1f} min", flush=True)
 print(f"{args.step} done: {len(rows)} tasks in {(time.time() - t0) / 60:.1f} min", flush=True)

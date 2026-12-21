@@ -1,0 +1,4 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+offline 51: step1 31 | step2_s2026 39 | steps1-2 39 | final 40 | cover 45 | offline_routed 32
+routed 442 of 651 (test 410); step-4 candidates for 442 tasks; test failed 0
+wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-47/submission-v37.csv

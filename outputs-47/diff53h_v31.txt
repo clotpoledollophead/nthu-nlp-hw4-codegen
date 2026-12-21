@@ -1,0 +1,216 @@
+==MBPP/328 Write a function to rotate a list of length n left by m positions, wrapping around.
+  inputs: ["([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3, 10)", "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 2, 10)", "([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5, 10)", "([1, 2, 3], 4, 3)", "([], 0, 0)"]
+  53h: [[4, 5, 6, 7, 8, 9, 10, 1, 2, 3], [3, 4, 5, 6, 7, 8, 9, 10, 1, 2], [6, 7, 8, 9, 10, 1, 2, 3, 4, 5], [1, 2, 3], []]
+  v31: [[4, 5, 6, 7, 8, 9, 10, 1, 2, 3], [3, 4, 5, 6, 7, 8, 9, 10, 1, 2], [6, 7, 8, 9, 10, 1, 2, 3, 4, 5], [2, 3, 1], []]
+==MBPP/709 Write a function to count distinct first components for each second component in a list of pairs. Return the dictionary's Python string representation in first-seen key order.
+  inputs: ["([(3, 4), (1, 2), (2, 4), (8, 2), (7, 2), (8, 1), (9, 1), (8, 4), (10, 4)],)", "([(4, 5), (2, 3), (3, 5), (9, 3), (8, 3), (9, 2), (10, 2), (9, 5), (11, 5)],)", "([(6, 5), (3, 4), (2, 6), (11, 1), (8, 22), (8, 11), (4, 3), (14, 3), (11, 6)],)"]
+  53h: ["{4: 3, 2: 1, 1: 8}", "{5: 4, 3: 2, 2: 9}", "{5: 6, 4: 3, 6: 2, 1: 11, 22: 8, 11: 8, 3: 4}"]
+  v31: ["{4: [3, 2, 8, 10], 2: [1, 8, 7], 1: [8, 9]}", "{5: [4, 3, 9, 11], 3: [2, 9, 8], 2: [9, 10]}", "{5: [6], 4: [3], 6: [2, 11], 1: [11], 22: [8], 11: [8], 3: [4, 14]}"]
+==MBPP/248 Write a function to sum the reciprocals of integers 1 through n, inclusive.
+  inputs: ["(7,)", "(4,)", "(19,)"]
+  53h: [2.592857142857143, 2.0833333333333335, 3.5477396571436817]
+  v31: [2.5928571428571425, 2.083333333333333, 3.547739657143682]
+==MBPP/305 Write a function to return the first pair of consecutive words starting with uppercase P across the input strings, or None if absent.
+  inputs: ["(['Python PHP', 'Java JavaScript', 'c c++'],)", "(['Python Programming', 'Java Programming'],)", "(['Pqrst Pqr', 'qrstuv'],)"]
+  53h: [null, null, null]
+  v31: [["Python", "PHP"], ["Python", "Programming"], ["Pqrst", "Pqr"]]
+==MBPP/138 Write a function to check whether a positive integer is a sum of distinct powers 2**k with k>=1.
+  inputs: ["(10,)", "(7,)", "(14,)"]
+  53h: [false, true, false]
+  v31: [true, false, true]
+==MBPP/907 Write a function to return the first n lucky sieve numbers in ascending order.
+  inputs: ["(10,)", "(5,)", "(8,)"]
+  53h: [[2, 3, 5, 7, 11, 13, 17, 19, 23, 29], [2, 3, 5, 7, 11], [2, 3, 5, 7, 11, 13, 17, 19]]
+  v31: [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6, 7, 8]]
+==MBPP/211 Write a function to count n-bit binary numbers with both first and last bits set, for n>=1.
+  inputs: ["(2,)", "(3,)", "(1,)"]
+  53h: [1, 2, 0]
+  v31: [1, 2, 1]
+==MBPP/951 Write a function to find the maximum of similar indices in two lists of tuples.
+  inputs: ["([(2, 4), (6, 7), (5, 1)], [(5, 4), (8, 10), (8, 14)])", "([(3, 5), (7, 8), (6, 2)], [(6, 5), (9, 11), (9, 15)])", "([(4, 6), (8, 9), (7, 3)], [(7, 6), (10, 12), (10, 16)])"]
+  53h: [[[5, 4], [8, 10], [8, 14]], [[6, 5], [9, 11], [9, 15]], [[7, 6], [10, 12], [10, 16]]]
+  v31: [14, 15, 16]
+==MBPP/236 Write a function to count side-K equilateral triangles of both orientations in a side-N triangular unit grid, or -1 if K>N.
+  inputs: ["(4, 2)", "(4, 3)", "(1, 3)", "(4, 4)", "(3, 2)"]
+  53h: [3, 1, -1, 0, 1]
+  v31: [9, 4, -1, 1, 4]
+==MBPP/490 Write a function to return distinct pairs whose reverse also occurs, representing each pair with its smaller component first.
+  inputs: ["([(6, 7), (2, 3), (7, 6), (9, 8), (10, 2), (8, 9)],)", "([(7, 8), (3, 4), (8, 7), (10, 9), (11, 3), (9, 10)],)", "([(8, 9), (4, 5), (9, 8), (11, 10), (12, 4), (10, 11)],)"]
+  53h: [[[[6, 7], [7, 6]], [[8, 9], [9, 8]]], [[[7, 8], [8, 7]], [[9, 10], [10, 9]]], [[[8, 9], [9, 8]], [[10, 11], [11, 10]]]]
+  v31: [[[6, 7], [8, 9]], [[9, 10], [7, 8]], [[8, 9], [10, 11]]]
+==MBPP/867 Write a function to return the smallest positive integer to add so the sum of n entries is even.
+  inputs: ["([1, 2, 3, 4, 5, 6, 7, 8, 9], 9)", "([1, 2, 3, 4, 5, 6, 7, 8], 8)", "([1, 2, 3], 3)"]
+  53h: [1, 0, 0]
+  v31: [1, 2, 2]
+==MBPP/318 Write a function to maximize cuboid volume with nonnegative integer side lengths summing to s.
+  inputs: ["(8,)", "(4,)", "(1,)"]
+  53h: [8, 4, 1]
+  v31: [18, 2, 0]
+==MBPP/346 Write a function to find entringer number e(n, k).
+  inputs: ["(4, 3)", "(4, 2)", "(3, 1)"]
+  53h: [4, 6, 3]
+  v31: [8, 6, 2]
+==MBPP/22 Write a function to find the first duplicate element in a given array of integers.
+  inputs: ["([1, 2, 3, 4, 4, 5],)", "([1, 2, 3, 4],)", "([1, 1, 2, 3, 3, 2, 2],)"]
+  53h: [4, -1, 1]
+  v31: [4, null, 1]
+==MBPP/417 Write a function to combine consecutive pairs sharing their first component into tuples containing that component followed by their second components.
+  inputs: ["([('x', 'y'), ('x', 'z'), ('w', 't')],)", "([('a', 'b'), ('a', 'c'), ('d', 'e')],)", "([('f', 'g'), ('f', 'g'), ('h', 'i')],)"]
+  53h: [[["w", "t"], ["x", "y", "z"]], [["a", "b", "c"], ["d", "e"]], [["f", "g", "g"], ["h", "i"]]]
+  v31: [[["x", "y", "z"], ["w", "t"]], [["a", "b", "c"], ["d", "e"]], [["f", "g", "g"], ["h", "i"]]]
+==MBPP/613 Write a function to find the maximum value in record list as tuple attribute in the given tuple list.
+  inputs: ["([('key1', [3, 4, 5]), ('key2', [1, 4, 2]), ('key3', [9, 3])],)", "([('key1', [4, 5, 6]), ('key2', [2, 5, 3]), ('key3', [10, 4])],)", "([('key1', [5, 6, 7]), ('key2', [3, 6, 4]), ('key3', [11, 5])],)"]
+  53h: [[9, 3], [10, 4], [11, 5]]
+  v31: [9, 10, 11]
+==MBPP/609 Write a function to minimize floor(A*x/B) over integers x>=max(B-1,N), for A>=0 and B>0.
+  inputs: ["(10, 20, 30)", "(1, 2, 1)", "(11, 10, 9)"]
+  53h: [10, 1, 1]
+  v31: [15, 0, 9]
+==MBPP/415 Write a function to return the maximum-product pair in original order, choosing the earliest index pair on ties.
+  inputs: ["([1, 2, 3, 4, 7, 0, 8, 4],)", "([0, -1, -2, -4, 5, 0, -6],)", "([1, 2, 3],)", "([-4, -6, 5],)"]
+  53h: [[7, 8], [-4, -6], [2, 3], [-4, -6]]
+  v31: [[4, 6], [3, 6], [1, 2], [0, 1]]
+==MBPP/275 Write a function to return the last one-based position maximizing ceil(a[i]/m) among n positive entries.
+  inputs: ["([2, 5, 4], 3, 2)", "([4, 3], 2, 2)", "([1, 2, 3, 4], 4, 1)"]
+  53h: [2, 1, 4]
+  v31: [2, 2, 4]
+==MBPP/768 Write a python function to check for odd parity of a given number.
+  inputs: ["(13,)", "(21,)", "(18,)"]
+  53h: [1, 1, 0]
+  v31: [true, true, false]
+==MBPP/714 Write a function to factor n and sum, over prime exponents e, the greatest k with k*(k+1)/2<=e.
+  inputs: ["(24,)", "(12,)", "(4,)"]
+  53h: [3, 3, 1]
+  v31: [3, 2, 1]
+==MBPP/147 Write a function to return the maximum top-to-bottom triangle path sum through row m, moving down or down-right. The triangle is stored in a rectangular array.
+  inputs: ["([[1, 0, 0], [4, 8, 0], [1, 5, 3]], 2, 2)", "([[13, 0, 0], [7, 4, 0], [2, 4, 6]], 2, 2)", "([[2, 0, 0], [11, 18, 0], [21, 25, 33]], 2, 2)"]
+  53h: [9, 20, 20]
+  v31: [14, 24, 53]
+==MBPP/651 Write a function to check if one tuple is a subset of another tuple.
+  inputs: ["((10, 4, 5, 6), (5, 10))", "((1, 2, 3, 4), (5, 6))", "((7, 8, 9, 10), (10, 8))"]
+  53h: [true, false, true]
+  v31: [false, false, false]
+==MBPP/529 Write a function to find the nth jacobsthal-lucas number.
+  inputs: ["(5,)", "(2,)", "(4,)"]
+  53h: [53, 4, 22]
+  v31: [31, 5, 17]
+==MBPP/246 Write a function for computing square roots using the babylonian method.
+  inputs: ["(10,)", "(2,)", "(9,)"]
+  53h: [3.162277660168379, 1.4142135623746899, 3.0000000000393214]
+  v31: [3.162277660168379, 1.414213562373095, 3.0]
+==MBPP/110 Write a function to return uncovered closed integer intervals within [strt_val,stop_val], normalizing input interval endpoints and merging overlaps.
+  inputs: ["([(6, 9), (15, 34), (48, 70)], 2, 100)", "([(7, 2), (15, 19), (38, 50)], 5, 60)", "([(7, 2), (15, 19), (38, 50)], 1, 52)", "([(2, 3), (6, 7)], 1, 8)"]
+  53h: [[[2, 5], [10, 14], [35, 47], [71, 100]], [[5, 6], [5, 14], [20, 37], [51, 60]], [[1, 6], [3, 14], [20, 37], [51, 52]], [[1, 1], [4, 5], [8, 8]]]
+  v31: [[[2, 5], [10, 14], [35, 47], [71, 100]], [[8, 14], [20, 37], [51, 60]], [[1, 1], [8, 14], [20, 37], [51, 52]], [[1, 1], [4, 5], [8, 8]]]
+==MBPP/185 Write a function to return the focus of y=a*x*x+b*x+c for nonzero a.
+  inputs: ["(5, 3, 2)", "(9, 8, 4)", "(2, 4, 6)"]
+  53h: [[-0.3, 1.55], [-0.4444444444444444, 2.2222222222222223], [-1.0, 4.0]]
+  v31: [[-0.3, 1.6], [-0.4444444444444444, 2.25], [-1.0, 4.125]]
+==MBPP/5 Write a function to find the number of ways to fill it with 2 x 1 dominoes for the given 3 x n board.
+  inputs: ["(2,)", "(8,)", "(12,)"]
+  53h: [2, 34, 233]
+  v31: [3, 153, 2131]
+==MBPP/214 Write a function to convert radians to degrees.
+  inputs: ["(90,)", "(60,)", "(120,)"]
+  53h: [5156.620156177409, 3437.746770784939, 6875.493541569878]
+  v31: [5156.620156177409, 3437.7467707849396, 6875.493541569879]
+==MBPP/218 Write a function to find the fewest additions of positive A to itself needed to reach a multiple of positive B.
+  inputs: ["(2, 4)", "(4, 10)", "(1, 4)", "(6, 4)", "(3, 9)"]
+  53h: [1, 4, 3, 1, 2]
+  v31: [2, 5, 4, 2, 3]
+==MBPP/268 Write a function to find the n'th star number.
+  inputs: ["(3,)", "(4,)", "(5,)"]
+  53h: [18, 34, 55]
+  v31: [37, 73, 121]
+==MBPP/696 Write a function to zip two given lists of lists.
+  inputs: ["([[1, 3], [5, 7], [9, 11]], [[2, 4], [6, 8], [10, 12, 14]])", "([[1, 2], [3, 4], [5, 6]], [[7, 8], [9, 10], [11, 12]])", "([['a', 'b'], ['c', 'd']], [['e', 'f'], ['g', 'h']])"]
+  53h: [[[1, 3, 2, 4], [5, 7, 6, 8], [9, 11, 10, 12, 14]], [[1, 2, 7, 8], [3, 4, 9, 10], [5, 6, 11, 12]], [["a", "b", "e", "f"], ["c", "d", "g", "h"]]]
+  v31: [[[[1, 3], [2, 4]], [[5, 7], [6, 8]], [[9, 11], [10, 12, 14]]], [[[1, 2], [7, 8]], [[3, 4], [9, 10]], [[5, 6], [11, 12]]], [[["a", "b"], ["e", "f"]], [["c", "d"], ["g", "h"]]]]
+==MBPP/375 Write a function to round a number to the nearest multiple of a positive integer, choosing the smaller multiple on exact ties.
+  inputs: ["(4722, 10)", "(1111, 5)", "(219, 2)"]
+  53h: [4720, 1110, 220]
+  v31: [4720, 1110, 218]
+==MBPP/668 Write a python function to replace multiple occurence of character by single.
+  inputs: ["('peep', 'e')", "('Greek', 'e')", "('Moon', 'o')"]
+  53h: ["pe", "Grek", "Mon"]
+  v31: ["pep", "Grek", "Mon"]
+==MBPP/448 Write a function to sum P(0) through P(n), with P(0)=3, P(1)=0, P(2)=2 and P(n)=P(n-2)+P(n-3).
+  inputs: ["(9,)", "(10,)", "(11,)"]
+  53h: [33, 44, 58]
+  v31: [49, 66, 88]
+==MBPP/35 Write a function to find the n-th rectangular number.
+  inputs: ["(4,)", "(5,)", "(6,)"]
+  53h: [10, 15, 21]
+  v31: [20, 30, 42]
+==MBPP/391 Write a function to zip three lists into [{id:{name:value}},...] in input order.
+  inputs: ["(['S001', 'S002', 'S003', 'S004'], ['Adina Park', 'Leyton Marsh', 'Duncan Boyle', 'Saim Richards'], [85, 98, 89, 92])", "(['abc', 'def', 'ghi', 'jkl'], ['python', 'program', 'language', 'programs'], [100, 200, 300, 400])", "(['A1', 'A2', 'A3', 'A4'], ['java', 'C', 'C++', 'DBMS'], [10, 20, 30, 40])
+  53h: [[{"S001": {"Adina Park": 85}}, {"S002": {"Leyton Marsh": 98}}, {"S003": {"Duncan Boyle": 89}}, {"S004": {"Saim Richards": 92}}], [{"abc": {"python": 100}}, {"def": {"program": 200}}, {"ghi": {"language": 300}}, {"jkl": {"programs": 400}}], [{"A1": {"java": 10}}, {"A2": {"C": 20}}, {"A3": {"C++": 30
+  v31: [[{"id": "S001", "name": "Adina Park", "value": 85}, {"id": "S002", "name": "Leyton Marsh", "value": 98}, {"id": "S003", "name": "Duncan Boyle", "value": 89}, {"id": "S004", "name": "Saim Richards", "value": 92}], [{"id": "abc", "name": "python", "value": 100}, {"id": "def", "name": "program", "valu
+==MBPP/857 Write a function to list out the list of given strings individually using map function.
+  inputs: ["(['Red', 'Blue', 'Black', 'White', 'Pink'],)", "(['python'],)", "([' red ', 'green', ' black', 'blue ', ' orange', 'brown'],)"]
+  53h: [[["R", "e", "d"], ["B", "l", "u", "e"], ["B", "l", "a", "c", "k"], ["W", "h", "i", "t", "e"], ["P", "i", "n", "k"]], [["p", "y", "t", "h", "o", "n"]], [[" ", "r", "e", "d", " "], ["g", "r", "e", "e", "n"], [" ", "b", "l", "a", "c", "k"], ["b", "l", "u", "e", " "], [" ", "o", "r", "a", "n", "g", "e"
+  v31: [["Red", "Blue", "Black", "White", "Pink"], ["python"], ["red", "green", "black", "blue", "orange", "brown"]]
+==MBPP/387 Write a python function to check whether the hexadecimal number is even or odd.
+  inputs: ["('AB3454D',)", "('ABC',)", "('AAD',)"]
+  53h: ["Odd", "Even", "Odd"]
+  v31: ["odd", "even", "odd"]
+==MBPP/320 Write a function to calculate the difference between the squared sum of first n natural numbers and the sum of squared first n natural numbers.
+  inputs: ["(12,)", "(20,)", "(54,)"]
+  53h: [5434, 41230, 2151270]
+  v31: [5434.0, 41230.0, 2151270.0]
+==MBPP/159 Write a function to return the Northern Hemisphere season, starting spring March 20, summer June 21, autumn September 22 and winter December 21.
+  inputs: ["('January', 4)", "('October', 28)", "('June', 6)", "('December', 1)", "('December', 21)"]
+  53h: ["Winter", "Autumn", "Spring", "Autumn", "Autumn"]
+  v31: ["winter", "autumn", "spring", "autumn", "winter"]
+==MBPP/60 Write a function to return the longest subsequence length with adjacent absolute differences at most one.
+  inputs: ["([2, 5, 6, 3, 7, 6, 5, 8], 8)", "([-2, -1, 5, -1, 4, 0, 3], 7)", "([9, 11, 13, 15, 18], 5)"]
+  53h: [3, 2, 1]
+  v31: [5, 4, 1]
+==MBPP/266 Write a function to find the lateral surface area of a cube.
+  inputs: ["(5,)", "(9,)", "(10,)"]
+  53h: [100, 324, 400]
+  v31: [100.0, 324.0, 400.0]
+==MBPP/865 Write a function to return n-times a list using map function.
+  inputs: ["([1, 2, 3, 4, 5, 6, 7], 3)", "([1, 2, 3, 4, 5, 6, 7], 4)", "([1, 2, 3, 4, 5, 6, 7], 10)"]
+  53h: [[3, 6, 9, 12, 15, 18, 21], [4, 8, 12, 16, 20, 24, 28], [10, 20, 30, 40, 50, 60, 70]]
+  v31: [[1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7], [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 
+==MBPP/429 Write a function to extract the elementwise and tuples from the given two tuples.
+  inputs: ["((10, 4, 6, 9), (5, 2, 3, 3))", "((1, 2, 3, 4), (5, 6, 7, 8))", "((8, 9, 11, 12), (7, 13, 14, 17))"]
+  53h: [[[10, 5], [4, 2], [6, 3], [9, 3]], [[1, 5], [2, 6], [3, 7], [4, 8]], [[8, 7], [9, 13], [11, 14], [12, 17]]]
+  v31: [[0, 0, 2, 1], [1, 2, 3, 0], [0, 9, 10, 0]]
+==MBPP/198 Write a function to find the largest triangle that can be inscribed in an ellipse.
+  inputs: ["(4, 2)", "(5, 7)", "(9, 1)", "(2, 2)"]
+  53h: [4.0, 17.5, 4.5, 2.0]
+  v31: [10.392304845413264, 45.46633369868303, 11.691342951089922, 5.196152422706632]
+==MBPP/348 Write a function to count length-n sequences of +1 and -1 with all prefix sums nonnegative and total zero.
+  inputs: ["(4,)", "(6,)", "(8,)", "(3,)", "(0,)"]
+  53h: [5, 13, 34, 3, 1]
+  v31: [2, 5, 14, 0, 1]
+==MBPP/243 Write a function to group pairs by key into (key,distinct_values...,count) tuples, preserving first-seen value order and sorting by decreasing count then first-key occurrence.
+  inputs: ["([(1, 'Jake'), (2, 'Bob'), (1, 'Cara')],)", "([('b', 'ball'), ('a', 'arm'), ('b', 'b'), ('a', 'ant')],)", "([(2, 'Mark'), (3, 'Maze'), (2, 'Sara')],)", "([('a', 1), ('b', 2), ('b', 2)],)"]
+  53h: [[[1, "Jake", "Cara", 2], [2, "Bob", 1]], [["b", "ball", "b", 2], ["a", "arm", "ant", 2]], [[2, "Mark", "Sara", 2], [3, "Maze", 1]], [["b", 2, 2], ["a", 1, 1]]]
+  v31: [[[1, ["Jake", "Cara"], 2], [2, ["Bob"], 1]], [["b", ["ball", "b"], 2], ["a", ["arm", "ant"], 2]], [[2, ["Mark", "Sara"], 2], [3, ["Maze"], 1]], [["b", [2], 2], ["a", [1], 1]]]
+==MBPP/72 Write a python function to check whether the given number can be represented as difference of two squares or not.
+  inputs: ["(5,)", "(10,)", "(15,)"]
+  53h: [true, true, false]
+  v31: [true, false, true]
+==MBPP/926 Write a function to count permutations of n items with exactly m fixed points.
+  inputs: ["(7, 2)", "(3, 0)", "(3, 1)"]
+  53h: [25, 1, 2]
+  v31: [924, 2, 3]
+==MBPP/206 Write a function to perform the adjacent element concatenation in the given tuples.
+  inputs: ["(('DSP ', 'IS ', 'BEST ', 'FOR ', 'ALL ', 'UTS'),)", "(('RES ', 'IS ', 'BEST ', 'FOR ', 'ALL ', 'QESR'),)", "(('MSAM', 'IS ', 'BEST ', 'FOR ', 'ALL ', 'SKD'),)"]
+  53h: [["DSP IS ", "IS BEST ", "BEST FOR ", "FOR ALL ", "ALL UTS"], ["RES IS ", "IS BEST ", "BEST FOR ", "FOR ALL ", "ALL QESR"], ["MSAMIS ", "IS BEST ", "BEST FOR ", "FOR ALL ", "ALL SKD"]]
+  v31: ["DSP IS BEST FOR ALL UTS", "RES IS BEST FOR ALL QESR", "MSAMIS BEST FOR ALL SKD"]
+==MBPP/335 Write a function to sum n arithmetic-progression terms with first term a and difference d.
+  inputs: ["(1, 5, 2)", "(2, 6, 4)", "(1, 4, 5)"]
+  53h: [25, 72, 34]
+  v31: [25.0, 72.0, 34.0]
+==MBPP/125 Write a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.
+  inputs: ["('11000010001', 11)", "('10111', 5)", "('11011101100101', 14)"]
+  53h: [4, 2, 8]
+  v31: [6, 1, 2]
+==MBPP/547 Write a python function to find the sum of hamming distances of all consecutive numbers from o to n.
+  inputs: ["(4,)", "(2,)", "(5,)"]
+  53h: [16, 4, 25]
+  v31: [7, 3, 8]
