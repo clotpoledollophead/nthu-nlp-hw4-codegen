@@ -22,6 +22,8 @@ ap.add_argument("step", choices=["step1", "step2", "step4"]); ap.add_argument("o
 ap.add_argument("--adapter"); ap.add_argument("--seed", type=int, default=2026)
 ap.add_argument("--tasks"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--batch", type=int, default=0)
 ap.add_argument("--hub", help="smoke tests only: a smaller model with the same template")
+ap.add_argument("--model", help="V37: step 2 with another model (e.g. Seed-Coder-8B-Instruct), same prompt and sampling")
+ap.add_argument("--k", type=int, default=3, help="step 2: number of Jaccard-retrieved shots (5-shot check)")
 ap.add_argument("--shots3", action="store_true", help="V33: step 1 with the V3 3-shot prompt (adapters trained as in V30)")
 args = ap.parse_args()
 
@@ -104,7 +106,7 @@ def chat(r):
         return m + [{"role": "user", "content": r["prompt"]}]
     if args.step == "step2":
         m = [{"role": "system", "content": SYSTEM_PROMPT}]
-        for s in shots(r):
+        for s in shots(r, args.k):
             m += [{"role": "user", "content": with_calls(s)}, {"role": "assistant", "content": answer(s["code"])}]
         return m + [{"role": "user", "content": with_calls(r)}]
     return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": with_calls(r)}]
@@ -112,7 +114,7 @@ def chat(r):
 
 hub = {"step1": "Qwen/Qwen2.5-Coder-1.5B-Instruct", "step2": "Qwen/Qwen2.5-Coder-7B-Instruct", "step4": "Qwen/Qwen3-8B"}[args.step]
 rev = "b968826d9c46dd6066d109eabc6255188de91218" if args.step == "step4" and not args.hub else None
-hub = args.hub or hub
+hub = args.hub or args.model or hub
 tok = AutoTokenizer.from_pretrained(hub, padding_side="left", revision=rev)
 if tok.pad_token_id is None:
     tok.pad_token = tok.eos_token
@@ -121,8 +123,8 @@ if args.adapter:
     from peft import PeftModel
     model = PeftModel.from_pretrained(model, args.adapter).merge_and_unload()
 assert args.step != "step1" or args.adapter, "step1 needs the trained adapter"
-im_end = tok.convert_tokens_to_ids("<|im_end|>")
-eos = list(dict.fromkeys([im_end, tok.eos_token_id]))
+im_end = tok.convert_tokens_to_ids("<|im_end|>")  # Seed-Coder has no <|im_end|>: its turns end with the eos token
+eos = list(dict.fromkeys([t for t in (im_end, tok.eos_token_id) if t is not None and t != tok.unk_token_id]))
 torch.manual_seed(args.seed)
 N = {"step1": 10, "step2": 20, "step4": 4}[args.step]
 B = args.batch or {"step1": 8, "step2": 2, "step4": 1}[args.step]

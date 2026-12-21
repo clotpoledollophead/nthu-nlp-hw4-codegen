@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: edge | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 20143.21it/s]
+nominal size 7.0B, counted 7,615,616,512 parameters
+q91-edge-c7-s520: Qwen/Qwen2.5-Coder-7B-Instruct 7,615,616,512 params, eos [151645, 151643]
+q91-edge-c7-s520: greedy 92/131 vote 98/131 coverage 111/131 pass@1 63.9% | dev vote 25/31 | 5.9 min

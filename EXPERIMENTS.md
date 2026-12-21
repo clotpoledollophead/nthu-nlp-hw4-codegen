@@ -2398,6 +2398,45 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - `submission-v32.csv` 與 V31、V33 各有 10 題不同，與 53h 有 54 題不同。
   - 結論：網格中 35/51 的最佳組，產生候選時 step1 只有 28，網格最佳值是單一 seed 的雜訊；Step 1 的設定對最終分數沒有幫助。
 
+## V34／V35：V31 加上 53h 的 V21-prompt 候選池（V34）或 step-back 候選池（V35）（12-21，CPU）
+
+- **目的**（使用者 12-21：「use the best tested prompt along with v31」，選擇兩者都做）：把之前測過最好的 prompt 產生的候選加入 V31 的最終投票。
+- **設定**：[vote31.py](outputs-47/vote31.py) 新增 `--extra FILES --extra-w W`：額外候選只參與最終投票，路由不變（仍是 step 1 + 7B seed 2026），所以不需要新的 Qwen3-8B。
+  - V34：53h 的池（V21 prompt，Seed-Coder-8B + Coder-7B，各 1 greedy + 8 樣本）：test 用 `outputs-v21/raw-21_*_test.jsonl`（53h 實際用的檔），離線 51 題用 `raw-21_v21t-*-s42.jsonl`（同 prompt）→ [v34/h53_sc.jsonl、h53_c7.jsonl](outputs-47/v34/)。
+  - V35：E173 step-back（seed 42，兩個模型各 9 個）。
+  - 權重 1 與 0.5 各一。
+- **結果**：
+  - 離線 51 題：兩個池單獨都是 41/51；加入 V31 後 final 都是 **42**（不變），四種設定的離線分數相同。
+  - test：權重 1 與 V31 差 5 題（211、375、857、243、206），權重 0.5 差 2 題（243、206）。V34 與 V35 的 CSV 逐位元組相同（重跑確認）：這 5 題中兩個池都與 V31 的 7B 多數答案一致，額外 18 票推翻 Qwen3-8B 的 40 票；例如 206 V31（Qwen3）為接起來的字串、加入後為相鄰元素串接的 tuple；211 由 Qwen3 的 [1, 2, 1] 改為 [1, 2, 0]。
+  - 結論：額外的池等於加重 7B 類答案、減弱 Qwen3-8B；離線沒有差別，test 只影響 2–5 題。不建議提交（可作為 LB 探測：[v34/sub-v34-w1.csv](outputs-47/v34/sub-v34-w1.csv)）。
+
+## V36：V31 加上 53h 的 spec veto（E185）（12-21，CPU）
+
+- **設定**：vote31.py 新增 `--spec`：與 sub142.py `SPEC=1` 相同，只在 test 題使用 [spec_check.py](outputs-47/spec_check.py)；若至少一個候選通過，違反敘述限定詞形式規則的候選權重設 0。
+- **結果**：spec veto 在 15 題觸發，但 `submission-v36.csv` 與 V31 逐位元組相同：被排除的都是落選候選。53h 靠 veto 修正的 906、949、219 三題，V31 本來就答對（與 53h 相同）。
+- **結論**：對 V31 沒有影響，不需要提交。
+
+## V37：V31 的 Step 2 改用 Seed-Coder-8B-Instruct（取代 7B）（12-21，排在 Q91 後）
+
+- **目的**（使用者 12-21：「using seed coder the same way as Qwen2.5-Coder-7B-Instruct」）：作業規定最多 3 個語言模型，V31 已用 3 個；使用者選擇以 Seed-Coder 取代 7B（1.5B LoRA + Seed-Coder-8B + Qwen3-8B）。
+- **設定**（[v37.sh](outputs-47/v37.sh)）：Step 1 沿用 V31 的候選（v31_s1.jsonl）；Step 2 用 gen31 新增的 `--model`（Seed-Coder 沒有 `<|im_end|>`，以 eos 結束），prompt 與取樣同 7B（Jaccard 3-shot + 呼叫列表，20 樣本，T=0.8、top_p 0.95、512 tokens），seed 2026（GPU0）與 2027（GPU1）同時跑，batch 1；Step 3 以 step 1 + Seed seed 2026 路由；Step 4 只對未快取的新路由題跑 Qwen3-8B；投票同 V31 → `submission-v37.csv`。
+- **排程**：等 Q91 兩張 GPU 的 worker 都結束才開始（只比對 Q91 這次重新啟動之後的結束標記）。
+- **第一次執行失敗**（12-21 10:02–11:05）：等待 Q91 的條件比對到 12-20 17:42 錯誤啟動時也寫過的同一行開始標記，10:02 GPU1 的 Q91 一結束就開始，GPU0 上 Q91 最後一個工作還在跑，seed 2026 載入時 OOM；seed 2027 在 GPU1 完成（651 題，62.7 分鐘）。
+- **重跑**（11:40，[chain38.sh](outputs-47/chain38.sh)）：v37.sh 拿掉等待；尚未完成的 seed 依題目分成兩半在兩張 GPU 同時跑（GPU0 用 seed 2026、GPU1 用 2126），再合併成 s2seed_2026.jsonl。
+- **結果**：執行中。
+
+## V31 的 Qwen3 票數權重掃描（12-21，CPU）
+
+- **設定**：vote31.py 新增 `--s4-w`（每個 Qwen3 候選的票數，預設 10），用 V31 現有候選重算。
+- **結果**（離線 51 題 final／test 與 V31 不同的題數）：權重 3：42／38 題；5：**43**／17；7：42／9；10（V31）：42／0；15：42／5；20：42／8；40：42／9。
+- **結論**：只有權重 5 在離線多 1 題，屬單題雜訊；權重 7–40 離線都相同、test 只差 5–9 題。維持 10，不另外提交。CSV 在 [v38/](outputs-47/v38/)。
+
+## 5-shot Step 2 檢查與 V38（Qwen3-8B 路由門檻 1.0）（12-21，排在 V37 後）
+
+- **5-shot**：gen31 新增 `--k`（Jaccard 範例數，預設 3）；7B 只在離線 51 題以 5 個範例跑 seed 2026／2027，與 3-shot 比較 step2_s2026、steps1-2 與 final。之前兩個 Qwen 檢索 3 個與 6 個範例的票選同為 38/51，預期沒有差別。
+- **V38**：V31 的候選不變，路由門檻由 0.9 改為 1.0（step 1 + seed 2026 的 30 個候選不是全部同一組就交給 Qwen3-8B），只對未快取的新路由題跑 Step 4（離線題先跑）→ `submission-v38.csv`。
+- **結果**：排隊中（chain38.sh：V37 → 5-shot → V38）。
+
 ## V29／E190：Version 29 = queue91（`REPRODUCE.md` 可重現流程 + E191 prompt screening）（12-19，排在 Q90 後）
 
 - **來源**：[REPRODUCE.md](REPRODUCE.md)。這是重現說明，不是可直接執行的單一腳本；本次用 [reproduce_runner.sh](outputs-47/reproduce_runner.sh) 串接 repo 中已有的元件。
@@ -2412,7 +2451,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **設定**：[queue91_contract.sh](outputs-47/queue91_contract.sh)；兩個模型各跑 `precise`、`edge`、`literal` 三種 system prompt，seed 42／520，共 12 個 dev-only runs。
 - `precise` 強調 one-based／inclusive／順序／平手／精確回傳型別等一般合約；`edge` 明列空輸入、零、負數、重複與型別；`literal` 要求模糊敘述採最字面且常見的教科書解讀。
 - **排程順序**：等待 Q90 的 GPU0/GPU1 `END` marker → 執行 E190 → 才啟動兩張 GPU 的 E191 workers。
-- **結果**：待執行；dev 分數、候選覆蓋率與每題錯誤類型完成後補記。沒有 test CSV 或 public 分數會在沒有驗證前填入。
+- **結果**（12-21 09:06–10:08 重跑全部 12 個，每個 6–13 分鐘；131 題離線集，53c 投票，seed 42／520；53c [109, 107] 平均 108.00）：
+  - precise：swap-c7 [111, 108] **109.50**（+1.5）、swap-both 107.50、swap-sc 105.50。
+  - edge：swap-c7 107.00、swap-sc 107.50、swap-both 107.00。
+  - literal：swap-c7 107.00、swap-sc 106.00、swap-both 106.50。
+  - 單模型（seed 42）：precise-c7 vote 98／131、precise-sc 104；edge-c7 98、edge-sc 106；literal-c7 94、literal-sc 103。
+  - 結論：只有 precise 換 7B 高於 53c（+1.5，兩個 seed 都 ≥ 53c），與 E179 的 +0.67 方向一致，但仍在雜訊範圍；其他都較差。只有 dev／離線候選，沒有 test 候選，不產生 CSV。輸出中「vs 53c」欄全為 +0.00 是同一個比較基準錯誤。
 
 ## E186：人工閱讀估計 53h 分數（12-18）
 

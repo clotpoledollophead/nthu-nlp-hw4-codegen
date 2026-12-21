@@ -1018,3 +1018,37 @@
 2026-12-21T08:54:57+08:00 v32 step3: 441 routed; step 4 start
 2026-12-21T09:04:43+08:00 v32 END -> submission-v32.csv (Loaded 600 test tasks, 31 dev tasks and 103 training tasks.)
 2026-12-21T09:04:43+08:00 CHAIN31 END
+2026-12-21T09:06:12+08:00 V29 resuming Q91 prompt workers after V30
+2026-12-21T09:06:12+08:00 START Q91 GPU0
+2026-12-21T09:06:12+08:00 START Q91 GPU1
+2026-12-21T09:06:12+08:00 RUN Q91 GPU0 q91-precise-c7-s42
+2026-12-21T09:06:12+08:00 RUN Q91 GPU1 q91-precise-c7-s520
+2026-12-21T09:15:32+08:00 DONE q91 q91-precise-c7-s520
+2026-12-21T09:15:32+08:00 RUN Q91 GPU1 q91-precise-sc-s520
+2026-12-21T09:16:25+08:00 DONE q91 q91-precise-c7-s42
+2026-12-21T09:16:25+08:00 RUN Q91 GPU0 q91-precise-sc-s42
+2026-12-21T09:27:57+08:00 DONE q91 q91-precise-sc-s520
+2026-12-21T09:27:57+08:00 RUN Q91 GPU1 q91-edge-c7-s520
+2026-12-21T09:30:29+08:00 DONE q91 q91-precise-sc-s42
+2026-12-21T09:30:29+08:00 RUN Q91 GPU0 q91-edge-c7-s42
+2026-12-21T09:34:27+08:00 DONE q91 q91-edge-c7-s520
+2026-12-21T09:34:27+08:00 RUN Q91 GPU1 q91-edge-sc-s520
+2026-12-21T09:38:10+08:00 DONE q91 q91-edge-c7-s42
+2026-12-21T09:38:10+08:00 RUN Q91 GPU0 q91-edge-sc-s42
+2026-12-21T09:38:13+08:00 Queue change: V37 (V31 with Seed-Coder-8B replacing the 7B in step 2) waits for both Q91 workers to finish, then runs on both GPUs.
+2026-12-21T09:44:58+08:00 DONE q91 q91-edge-sc-s520
+2026-12-21T09:44:58+08:00 RUN Q91 GPU1 q91-literal-c7-s520
+2026-12-21T09:49:33+08:00 DONE q91 q91-edge-sc-s42
+2026-12-21T09:49:33+08:00 RUN Q91 GPU0 q91-literal-c7-s42
+2026-12-21T09:51:13+08:00 DONE q91 q91-literal-c7-s520
+2026-12-21T09:51:13+08:00 RUN Q91 GPU1 q91-literal-sc-s520
+2026-12-21T09:57:16+08:00 DONE q91 q91-literal-c7-s42
+2026-12-21T09:57:16+08:00 RUN Q91 GPU0 q91-literal-sc-s42
+2026-12-21T10:01:47+08:00 DONE q91 q91-literal-sc-s520
+2026-12-21T10:01:47+08:00 Q91 GPU1 END
+2026-12-21T10:02:13+08:00 v37 START step2 = Seed-Coder-8B-Instruct (replaces the 7B), step1 = v31_s1
+2026-12-21T10:08:33+08:00 DONE q91 q91-literal-sc-s42
+2026-12-21T10:08:33+08:00 Q91 GPU0 END
+2026-12-21T11:05:00+08:00 v37 FAIL seed-coder step2 s2026
+2026-12-21T11:40:29+08:00 Queue: chain38.sh = V37 rerun (Seed-Coder seed 2026 split over both GPUs) -> 5-shot step-2 offline check -> V38 (routing share 1.0).
+2026-12-21T11:40:29+08:00 v37 START step2 = Seed-Coder-8B-Instruct (replaces the 7B), step1 = v31_s1
