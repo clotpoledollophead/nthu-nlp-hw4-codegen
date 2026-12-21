@@ -2469,6 +2469,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **注意**：規則是看過這幾題的失敗後寫的，每條在 test 只觸發 1 題，屬於「受 test 敘述啟發的一般規則」；預期 600 題 +4、public 約 +0～2 題（看這 4 題是否在 public）。
 - **Public LB 0.9200**（12-21 使用者回報；V31 0.9150，+0.005，public 多對 1 題）。**目前最佳**。
 
+## V46：敘述全面掃描的輸出形式規則（12-21，CPU）
+
+- **設定**：[rules46.py](outputs-47/rules46.py)（vote31 `--rules46`，與 `--spec --rules` 一起用）：9 條規則：rounded to N decimals → 浮點最多 N 位小數；「or -1 if」→ 不回傳 None／False；「or None if」→ 不回傳 False／''；「return a dictionary」→ dict；「return True if … / True or False」→ bool；「count／number of／how many」（沒有提到平均、面積等）→ 純量不是 float；「return the first n／n smallest」→ 串列長度等於某個整數參數；「return a list of tuples」；「return 'X' or 'Y'」→ 字串在引號內。test 觸發 118 題（count 77 題）。
+- **第一版**：改變 3 題，依敘述全部改錯：443（-1 是合法答案「largest negative」，被當成 sentinel，結果整題沒有候選）、407（「or False if absent」被當成只回傳 bool）、475（「return dictionary items」其實是 list of pairs）。修正這 3 條規則。
+- **修正後**：規則在 17 題排除了落選的候選，但 **最後答案與 V45 逐位元組相同**；離線 final 42。V45 的答案已經符合敘述中寫明的所有形式。
+- **結論**：規則式形式檢查已經用盡；剩下的錯誤是邏輯或數學錯（需要更好的生成或選擇，V39–V44），或是敘述無法決定的慣例。不提交。
+
 ## V39–V42：讓 Qwen3-8B 做更多事（12-21，排在 5-shot 重跑後）
 
 - **動機**：今天所有加入更多 step-2 類候選的做法（V34 53h 池、V35 step-back、V37 Seed-Coder、7B + Seed + Qwen3：41/51）都只是稀釋 Qwen3-8B 的票，離線不升反降；V31 的增益全部來自 Qwen3-8B。離線 51 題中 V31 有 45 題有正解候選、只選對 42 題：3 題選錯（631、615、572，第二名才對），6 題沒有正解候選。以下都在 V31 之上、仍是同 3 個模型。
@@ -2483,6 +2490,30 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **不再採用的舊想法**：test 風格範例（V26 public −0.030）、先寫呼叫範例（V28 −0.030）、預測 assert 放進 prompt（E161／E163）、USC（E169：8B 有嚴重位置偏誤，V42 因此兩種順序都問、用 thinking 模式）、多解讀搜尋（E168）。
 - **排程更改**（12-21 13:40，使用者要求便宜的先跑）：chain40 的主程序停掉、A 階段的兩條 GPU 工作繼續；[chain44.sh](outputs-47/chain44.sh) 等它們結束後跑 V43／V44 離線，再依序跑 test：V42 → V41 → V43 → V44 → V39 → V40（各自只在離線 final ≥ 42 時才跑）。vote31 的改動再次確認與 V31 逐位元組相同。
 - **結果**：A 階段執行中。
+- **離線結果**（12-21 15:20，V31 的候選 + A 階段輸出，離線 51 題 final；V31 = 42）：
+  - V41 預測加票：λ=2 **43**（+1）、λ=5 42、λ=10 42、λ=20 41。
+  - V42 裁判：門檻 0.3 與 0.2 都是 42（各翻 2 題，一對一錯）。
+  - V43 beam top-1 放第一：42（beam 單獨 21/51）。
+  - V39（8 個 Qwen3 樣本）41；V40 取代 42、加入 41（已取消）。V44 只完成 2/15 題。
+- **chain44 停止**（12-21 15:20，使用者要求）：兩張 GPU 讓給 V47。V39–V44 的 test 執行之後再排；只有 V41 λ=2 離線比 V31 好。
+
+## V47：更新後的 REPRODUCE.md（步驟 1–7）+ V45 規則式檢查（12-21，兩張 GPU）
+
+- **來源**：使用者更新的 [REPRODUCE.md](REPRODUCE.md)（加入步驟 5 自我修正與步驟 7 檢查，Qwen3-8B 改用 vLLM FP8）。使用者要求 V47 除了照文件，也要加上 V31 之後有效的改進與規則式方法。
+- **程式**：[outputs-47/v47/](outputs-47/v47/)
+  - [common47.py](outputs-47/v47/common47.py)：資料、prompt、Jaccard 範例（`prompt` 欄位小寫 `[a-z]+`；dev 從 train 挑、test 從 train + dev 挑；600 題中 415 題至少 1 個 dev 範例，與文件相同）、呼叫清單（最多 5 個、300 字元截斷）、步驟 5／7 的執行結果行（`->`、`raises`、`gives no result within the time and memory limits`）。
+  - [sft47.py](outputs-47/v47/sft47.py)：步驟 1 SFT，完全照文件（LoRA q/v r=8 α=16、目標 = 參考程式 + eos、batch 2、AdamW 5e-5 wd 0.01、無 scheduler、clip 1.0、5 epochs、每 epoch dev 10 樣本投票挑 epoch）。
+  - [gen47.py](outputs-47/v47/gen47.py)：步驟 1／2 取樣（每次 generate 1 題，GenerationConfig 只放 pad／eos，T=0.8、top_p 0.95、512 tokens，載入前設 seed）。
+  - [q47.py](outputs-47/v47/q47.py)：Qwen3-8B（b968826）vLLM FP8，兩段生成（推理 ≤ 6144、遇 `</think>` 停，截斷時接文件的那句話，答案 ≤ 1024），每次 64 個 prompt；新的 `.venv-vllm`。
+  - [vote47.py](outputs-47/v47/vote47.py)：步驟 3 路由、步驟 5 prompt、步驟 6 投票（7B s2026、7B s2027、1.5B 各 1 票，修正後 Qwen3 各 10 票；精確 JSON 分組；全 None 組不列入）、步驟 7 換掉規則（≥ 3 個同一組新輸出）。
+- **V31 之後有效的改進**：只有 V45 的規則式檢查在 public 有增益（0.9150 → 0.9200），所以加入：步驟 6 投票時 spec_check（test）+ rules45（全部）：至少一個候選通過時，違反的候選不計票；步驟 7 換掉時，若新輸出違反規則而原答案沒有，不換。V33 的 prompt（public 較低）與 V41 λ=2（離線 +1，但沒有 public 驗證，且需要另一次 Qwen3 執行）不加入。
+- **與文件的差異**：步驟 3 路由時全 None 的組不算共識（V31 也是這樣；文件只對步驟 6 寫明）。
+- **測試**：用 V31 的候選代替步驟 1/2/4 跑 vote47（沒有步驟 5／7 輸出）：dev 步驟 6 26/31，test 與 V45 差 6 題（候選順序與精確 JSON 分組不同）；結果行格式在錯誤、逾時、import 失敗、長 repr 上都檢查過。
+- **SFT 結果**：epoch 1 dev **22/31**（= 文件的 1.5B 22/31），之後 18–20；保留 epoch 1。
+- **排程**：[run_a.sh](outputs-47/v47/run_a.sh)（GPU0：SFT → 1.5B → 7B s2027）、[run_b.sh](outputs-47/v47/run_b.sh)（GPU1：7B s2026，每個 seed 約 45 分鐘）、[run_c.sh](outputs-47/v47/run_c.sh)（路由 → 等 vLLM 安裝 → 步驟 4、5、7 各分兩半在兩張 GPU → `outputs-47/submission-v47.csv`）。
+- **步驟 1–3**（12-21）：1.5B 631 題 11 分鐘；7B 每個 seed 約 47 分鐘（16:19、16:42 完成）。路由 dev **23/31**、test **441/600**（文件 20/31、384/600；重新取樣的差異）。
+- **步驟 4**（16:21 起）：vLLM 0.35.0（torch 2.14 cu130）；3090 沒有 FP8 運算，vLLM 用 Marlin 的 weight-only FP8；KV cache 78k tokens。單卡每 64 題（256 個樣本）約 20 分鐘，16% 的推理到 6144 上限。q47 修正一個 bug：chat template 回傳 BatchEncoding（不是 dict），第一版會把欄位名稱當成 prompt。
+- **結果**：執行中。
 
 ## V29／E190：Version 29 = queue91（`REPRODUCE.md` 可重現流程 + E191 prompt screening）（12-19，排在 Q90 後）
 

@@ -1066,3 +1066,11 @@
 2026-12-21T13:17:07+08:00 K5B END (offline 51: step1 31 | step2_s2026 38 | steps1-2 40 | final 42 | cover 45 | offline_routed 33)
 2026-12-21T13:18:59+08:00 CHAIN40 START phase A (offline): V39 8 samples, V40 3-shot step 4, V41 predictions, V42 judge
 2026-12-21T13:31:39+08:00 Queue change: chain44.sh replaces chain40.sh after its phase-A generation (adds V43 7B beam and V44 Qwen3 rewrite; test order V42, V41, V43, V44, V39, V40).
+2026-12-21T15:10:39+08:00 CHAIN44 phase A2: V43 beam and V44 rewrite (offline)
+2026-12-21T15:18:53+08:00 Queue change: V40 test run cancelled by user; cancel40.sh stops chain44 when it reaches V40.
+2026-12-21T15:20:35+08:00 Queue change: user stopped chain44 (V41-V44 phase A partly done, resumable) to give both GPUs to V47 (updated REPRODUCE.md, vLLM).
+12-21 15:32 V47 A start
+12-21 15:47 V47 step1 done
+12-21 16:19 V47 7B s2026 done
+12-21 16:21 V47 routed dev 23/31, test 441/600 (doc: dev 20/31, test 384/600)
+12-21 16:42 V47 7B s2027 done

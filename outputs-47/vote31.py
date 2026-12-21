@@ -22,6 +22,7 @@ ap.add_argument("--s4"); ap.add_argument("--route-out"); ap.add_argument("--csv"
 # V36: --spec applies 53h's E185 spec veto (spec_check.py): if at least one candidate passes, candidates whose outputs
 # break a description-phrase shape rule get weight 0
 ap.add_argument("--spec", action="store_true")
+ap.add_argument("--rules46", action="store_true", help="V46: rules46.py shape veto (description sweep)")
 ap.add_argument("--rules", action="store_true", help="V45: rules45.py shape veto on test and offline tasks")
 ap.add_argument("--s4-w", type=float, default=10, help="votes per Qwen3 candidate (weight sweep)")
 # V39: --s4 may list several files (comma-separated); their candidates are concatenated per task
@@ -67,7 +68,7 @@ def win(outs, ws):
     return first[max(c, key=lambda k: (c[k], -first[k]))] if c else None
 
 
-import sys; sys.path.insert(0, str(ROOT / "outputs-47")); import spec_check as _sc, rules45 as _r45
+import sys; sys.path.insert(0, str(ROOT / "outputs-47")); import spec_check as _sc, rules45 as _r45, rules46 as _r46
 import ast, re
 def ckey(v):
     try: return json.dumps(g["canonical"](v), sort_keys=True)
@@ -90,7 +91,7 @@ if args.judge:
         m = re.findall(r"Answer:\s*\**\s*([AB])", x["samples"][0])
         JUDGE[x["task_id"]] = m[-1] if m else None
 DUMP = open(args.dump_top2, "w") if args.dump_top2 else None
-R45_HITS = []
+R45_HITS, R46_HITS = [], []
 routed, rows_out, stats = [], [], Counter()
 for r in test + offline:
     tid = r["task_id"]; is_test = "inputs" in r
@@ -118,6 +119,13 @@ for r in test + offline:
         if any(o and not b for o, b in zip(outs, bad)) and any(bad):
             outs = [None if b else o for o, b in zip(outs, bad)]; ws = [0 if b else x for b, x in zip(bad, ws)]
             stats["rules_vetoed"] += 1; R45_HITS.append(tid)
+    if args.rules46:  # V46
+        d46 = r["prompt"].split("\n\nImplement")[0]
+        v46 = [_r46.violations(d46, row["inputs"], o) if o else [] for o in outs]
+        bad = [bool(v) for v in v46]
+        if any(o and not b for o, b in zip(outs, bad)) and any(bad):
+            outs = [None if b else o for o, b in zip(outs, bad)]; ws = [0 if b else x for b, x in zip(bad, ws)]
+            R46_HITS.append(tid + ":" + "+".join(sorted({n for v in v46 for n in v})))
     c, first = groups(outs, ws)
     score = dict(c)
     o0 = sorted(c.values(), reverse=True)
@@ -160,6 +168,7 @@ print(f"routed {len(routed)} of {len(test) + len(offline)} (test {sum(t in {q['t
       f"step-4 candidates for {len(S4)} tasks; test failed {stats['test_failed']}"
       + (f"; spec veto on {stats['spec_vetoed']} test tasks" if args.spec else "")
       + (f"; rule veto on {stats['rules_vetoed']} tasks: {' '.join(R45_HITS)}" if args.rules else "")
+      + (f"; rules46 veto on {len(R46_HITS)} tasks: {' '.join(R46_HITS)}" if args.rules46 else "")
       + f"; close votes {stats['close']}" + (f"; preds parsed {stats['pred_parsed']}" if PRED else "")
       + (f"; judge flips {stats['judge_flip']}" if JUDGE else ""))
 if args.route_out:
