@@ -1074,3 +1074,9 @@
 12-21 16:19 V47 7B s2026 done
 12-21 16:21 V47 routed dev 23/31, test 441/600 (doc: dev 20/31, test 384/600)
 12-21 16:42 V47 7B s2027 done
+12-21 18:04 V47 step 4 done: 464 tasks
+12-21 18:46 V47 step 5 done: 1856 prompts
+12-21 18:49 V47 step 6: dev 31: step1_15b 22 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 27 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 16
+12-21 19:47 V47 step 7 checks done: 2524
+12-21 19:48 V47 final: step 7 replaced dev 0, test 3: MBPP/209 MBPP/838 MBPP/124 (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) wrote ../submission-v47.csv 
+2026-12-21T21:21:37+08:00 V47 finished: submission-v47.csv (dev final 24/31; 27 diffs vs V45, by description ~+2).

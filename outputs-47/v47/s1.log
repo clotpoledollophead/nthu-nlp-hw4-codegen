@@ -1,0 +1,34 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 10710.10it/s]
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+step1 Qwen/Qwen2.5-Coder-1.5B-Instruct seed 2026 part 0/1: 631 tasks to do (0 done)
+[transformers] Passing `generation_config` together with generation-related arguments=({'temperature', 'max_new_tokens', 'top_p', 'do_sample', 'num_return_sequences'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+1/631 0.0 min
+26/631 0.3 min
+51/631 0.8 min
+76/631 1.2 min
+101/631 1.5 min
+126/631 1.9 min
+151/631 2.4 min
+176/631 2.9 min
+201/631 3.3 min
+226/631 3.7 min
+251/631 4.2 min
+276/631 4.7 min
+301/631 5.2 min
+326/631 5.6 min
+351/631 6.0 min
+376/631 6.5 min
+401/631 6.9 min
+426/631 7.3 min
+451/631 7.6 min
+476/631 8.0 min
+501/631 8.5 min
+526/631 8.9 min
+551/631 9.4 min
+576/631 9.7 min
+601/631 10.1 min
+626/631 10.5 min
+done 631 tasks in 10.6 min

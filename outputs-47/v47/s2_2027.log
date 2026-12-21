@@ -1,0 +1,32 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 19179.20it/s]
+step2 Qwen/Qwen2.5-Coder-7B-Instruct seed 2027 part 0/1: 631 tasks to do (0 done)
+[transformers] Passing `generation_config` together with generation-related arguments=({'num_return_sequences', 'do_sample', 'max_new_tokens', 'top_p', 'temperature'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+1/631 0.1 min
+26/631 2.1 min
+51/631 4.5 min
+76/631 6.7 min
+101/631 8.7 min
+126/631 10.9 min
+151/631 13.0 min
+176/631 15.2 min
+201/631 17.2 min
+226/631 19.2 min
+251/631 21.5 min
+276/631 23.8 min
+301/631 26.2 min
+326/631 28.4 min
+351/631 30.8 min
+376/631 33.0 min
+401/631 35.0 min
+426/631 37.1 min
+451/631 39.0 min
+476/631 41.1 min
+501/631 43.7 min
+526/631 45.8 min
+551/631 48.3 min
+576/631 50.2 min
+601/631 52.3 min
+626/631 54.2 min
+done 631 tasks in 54.7 min
