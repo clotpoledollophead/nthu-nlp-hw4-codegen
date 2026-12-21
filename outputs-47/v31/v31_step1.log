@@ -1,0 +1,17 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+arm ref: 80 train tasks, 80 examples (0 self-generated), eval dev 31, holdout 20
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 15044.83it/s]
+Qwen/Qwen2.5-Coder-1.5B-Instruct: nominal 1.5B, counted 1,548,072,448, trainable 4,358,144
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+epoch 1: train loss 0.4966 (0.1 min)
+EVAL epoch 1: dev: greedy 20/31 vote 19/31 cover 25/31 p@1 44.6% | holdout: greedy 11/20 vote 8/20 cover 14/20 p@1 36.4%
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-Coder-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+epoch 2: train loss 0.3733 (1.6 min)
+EVAL epoch 2: dev: greedy 17/31 vote 18/31 cover 24/31 p@1 44.9% | holdout: greedy 7/20 vote 11/20 cover 14/20 p@1 35.9%
+epoch 3: train loss 0.3215 (2.6 min)
+EVAL epoch 3: dev: greedy 18/31 vote 17/31 cover 23/31 p@1 45.2% | holdout: greedy 8/20 vote 9/20 cover 13/20 p@1 38.2%
+done in 3.8 min

@@ -1,0 +1,165 @@
+{
+ "args": {
+  "arm": "ref",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "candidates": "/home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_yi-coder-1.5b.jsonl",
+  "out": "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/v32/r32-lr2e-4-b4-t2026",
+  "epochs": 8,
+  "lr": 0.0002,
+  "rank": 32,
+  "batch": 4,
+  "per_task": 4,
+  "limit": 0,
+  "trust": false,
+  "train_seed": 2026,
+  "no_eval0": true,
+  "targets": "qv",
+  "shots": 0,
+  "eval_n": 10,
+  "eval_temp": 0.8,
+  "eval_top_p": 0.95,
+  "eval_samples_only": true
+ },
+ "n_examples": 80,
+ "n_self": 0,
+ "epochs": {
+  "1": 0.4934,
+  "2": 0.3594,
+  "3": 0.2834,
+  "4": 0.2115,
+  "5": 0.1527,
+  "6": 0.1036,
+  "7": 0.0724,
+  "8": 0.0526
+ },
+ "evals": {
+  "epoch1": {
+   "dev": {
+    "greedy": 18,
+    "vote": 21,
+    "coverage": 26,
+    "pass_at_1": 0.4545,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 11,
+    "vote": 11,
+    "coverage": 14,
+    "pass_at_1": 0.4,
+    "n": 20
+   }
+  },
+  "epoch2": {
+   "dev": {
+    "greedy": 16,
+    "vote": 19,
+    "coverage": 24,
+    "pass_at_1": 0.4194,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 8,
+    "vote": 9,
+    "coverage": 11,
+    "pass_at_1": 0.3727,
+    "n": 20
+   }
+  },
+  "epoch3": {
+   "dev": {
+    "greedy": 17,
+    "vote": 19,
+    "coverage": 25,
+    "pass_at_1": 0.4927,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 10,
+    "vote": 10,
+    "coverage": 13,
+    "pass_at_1": 0.4273,
+    "n": 20
+   }
+  },
+  "epoch4": {
+   "dev": {
+    "greedy": 18,
+    "vote": 22,
+    "coverage": 25,
+    "pass_at_1": 0.4751,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 10,
+    "vote": 10,
+    "coverage": 13,
+    "pass_at_1": 0.4273,
+    "n": 20
+   }
+  },
+  "epoch5": {
+   "dev": {
+    "greedy": 17,
+    "vote": 19,
+    "coverage": 24,
+    "pass_at_1": 0.4428,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 9,
+    "vote": 10,
+    "coverage": 12,
+    "pass_at_1": 0.4227,
+    "n": 20
+   }
+  },
+  "epoch6": {
+   "dev": {
+    "greedy": 12,
+    "vote": 19,
+    "coverage": 22,
+    "pass_at_1": 0.4692,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 7,
+    "vote": 10,
+    "coverage": 10,
+    "pass_at_1": 0.4045,
+    "n": 20
+   }
+  },
+  "epoch7": {
+   "dev": {
+    "greedy": 13,
+    "vote": 15,
+    "coverage": 22,
+    "pass_at_1": 0.4545,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 7,
+    "vote": 9,
+    "coverage": 11,
+    "pass_at_1": 0.3545,
+    "n": 20
+   }
+  },
+  "epoch8": {
+   "dev": {
+    "greedy": 13,
+    "vote": 17,
+    "coverage": 23,
+    "pass_at_1": 0.434,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 9,
+    "vote": 10,
+    "coverage": 11,
+    "pass_at_1": 0.3773,
+    "n": 20
+   }
+  }
+ }
+}

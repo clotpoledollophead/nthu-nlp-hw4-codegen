@@ -26,7 +26,11 @@
   "1": 0.4706,
   "2": 0.4154,
   "3": 0.3532,
-  "4": 0.2954
+  "4": 0.2954,
+  "5": 0.256,
+  "6": 0.2245,
+  "7": 0.1981,
+  "8": 0.1821
  },
  "evals": {
   "epoch1": {
@@ -90,6 +94,70 @@
     "vote": 5,
     "coverage": 9,
     "pass_at_1": 0.1556,
+    "n": 20
+   }
+  },
+  "epoch5": {
+   "dev": {
+    "greedy": 15,
+    "vote": 17,
+    "coverage": 22,
+    "pass_at_1": 0.319,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 6,
+    "vote": 8,
+    "coverage": 9,
+    "pass_at_1": 0.2278,
+    "n": 20
+   }
+  },
+  "epoch6": {
+   "dev": {
+    "greedy": 17,
+    "vote": 22,
+    "coverage": 22,
+    "pass_at_1": 0.3656,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 6,
+    "vote": 8,
+    "coverage": 9,
+    "pass_at_1": 0.2389,
+    "n": 20
+   }
+  },
+  "epoch7": {
+   "dev": {
+    "greedy": 16,
+    "vote": 20,
+    "coverage": 23,
+    "pass_at_1": 0.3692,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 6,
+    "vote": 8,
+    "coverage": 12,
+    "pass_at_1": 0.2778,
+    "n": 20
+   }
+  },
+  "epoch8": {
+   "dev": {
+    "greedy": 16,
+    "vote": 17,
+    "coverage": 22,
+    "pass_at_1": 0.362,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 5,
+    "vote": 8,
+    "coverage": 9,
+    "pass_at_1": 0.2722,
     "n": 20
    }
   }

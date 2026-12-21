@@ -3,11 +3,25 @@
 Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
 arm ref: 80 train tasks, 80 examples (0 self-generated), eval dev 31, holdout 20
 [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 13580.30it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 20825.50it/s]
 Qwen/Qwen2.5-Coder-1.5B-Instruct: nominal 1.5B, counted 1,580,643,840, trainable 36,929,536
 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
-Traceback (most recent call last):
-  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-24/sft24.py", line 204, in <module>
-    logp = torch.log_softmax(logits[:, :-1].float(), -1)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.55 GiB. GPU 0 has a total capacity of 23.56 GiB of which 154.75 MiB is free. Process 3426346 has 7.08 GiB memory in use. Process 3493947 has 8.69 GiB memory in use. Including non-PyTorch memory, this process has 7.61 GiB memory in use. Of the allocated memory 7.24 GiB is allocated by PyTorch, and 63.22 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+epoch 1: train loss 0.4451 (0.2 min)
+EVAL epoch 1: dev: greedy 14/31 vote 14/31 cover 18/31 p@1 16.1% | holdout: greedy 8/20 vote 8/20 cover 10/20 p@1 13.9%
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-Coder-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+epoch 2: train loss 0.2684 (3.4 min)
+EVAL epoch 2: dev: greedy 15/31 vote 21/31 cover 23/31 p@1 40.9% | holdout: greedy 8/20 vote 8/20 cover 11/20 p@1 27.2%
+epoch 3: train loss 0.1358 (5.1 min)
+EVAL epoch 3: dev: greedy 17/31 vote 20/31 cover 24/31 p@1 47.3% | holdout: greedy 5/20 vote 8/20 cover 10/20 p@1 26.7%
+epoch 4: train loss 0.0586 (6.8 min)
+EVAL epoch 4: dev: greedy 19/31 vote 20/31 cover 23/31 p@1 50.2% | holdout: greedy 8/20 vote 8/20 cover 11/20 p@1 30.6%
+epoch 5: train loss 0.0172 (8.3 min)
+EVAL epoch 5: dev: greedy 18/31 vote 18/31 cover 21/31 p@1 48.4% | holdout: greedy 5/20 vote 6/20 cover 8/20 p@1 25.0%
+epoch 6: train loss 0.0040 (9.7 min)
+EVAL epoch 6: dev: greedy 20/31 vote 20/31 cover 21/31 p@1 53.0% | holdout: greedy 6/20 vote 6/20 cover 8/20 p@1 28.9%
+epoch 7: train loss 0.0016 (11.1 min)
+EVAL epoch 7: dev: greedy 20/31 vote 21/31 cover 22/31 p@1 50.9% | holdout: greedy 6/20 vote 6/20 cover 7/20 p@1 25.6%
+epoch 8: train loss 0.0009 (12.5 min)
+EVAL epoch 8: dev: greedy 20/31 vote 22/31 cover 22/31 p@1 51.2% | holdout: greedy 6/20 vote 6/20 cover 9/20 p@1 28.9%
+done in 13.7 min

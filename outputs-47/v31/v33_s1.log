@@ -1,0 +1,89 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 21892.56it/s]
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+step1: Qwen/Qwen2.5-Coder-1.5B-Instruct adapter=/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/v31/v33_step1/adapter-epoch3 seed=2026 651 tasks to do (0 done), 10 samples, batch 8
+8/651 tasks, 0.1 min
+16/651 tasks, 0.3 min
+24/651 tasks, 0.4 min
+32/651 tasks, 0.5 min
+40/651 tasks, 0.7 min
+48/651 tasks, 0.8 min
+56/651 tasks, 0.9 min
+64/651 tasks, 1.0 min
+72/651 tasks, 1.3 min
+80/651 tasks, 1.5 min
+88/651 tasks, 1.7 min
+96/651 tasks, 1.8 min
+104/651 tasks, 2.0 min
+112/651 tasks, 2.1 min
+120/651 tasks, 2.4 min
+128/651 tasks, 2.6 min
+136/651 tasks, 2.7 min
+144/651 tasks, 2.9 min
+152/651 tasks, 3.0 min
+160/651 tasks, 3.1 min
+168/651 tasks, 3.3 min
+176/651 tasks, 3.5 min
+184/651 tasks, 3.7 min
+192/651 tasks, 3.9 min
+200/651 tasks, 4.0 min
+208/651 tasks, 4.3 min
+216/651 tasks, 4.4 min
+224/651 tasks, 4.7 min
+232/651 tasks, 4.9 min
+240/651 tasks, 5.2 min
+248/651 tasks, 5.5 min
+256/651 tasks, 5.7 min
+264/651 tasks, 5.9 min
+272/651 tasks, 6.1 min
+280/651 tasks, 6.4 min
+288/651 tasks, 6.6 min
+296/651 tasks, 6.8 min
+304/651 tasks, 6.9 min
+312/651 tasks, 7.1 min
+320/651 tasks, 7.3 min
+328/651 tasks, 7.7 min
+336/651 tasks, 7.9 min
+344/651 tasks, 8.0 min
+352/651 tasks, 8.2 min
+360/651 tasks, 8.4 min
+368/651 tasks, 8.6 min
+376/651 tasks, 8.8 min
+384/651 tasks, 8.9 min
+392/651 tasks, 9.1 min
+400/651 tasks, 9.3 min
+408/651 tasks, 9.5 min
+416/651 tasks, 9.6 min
+424/651 tasks, 9.7 min
+432/651 tasks, 9.9 min
+440/651 tasks, 10.0 min
+448/651 tasks, 10.2 min
+456/651 tasks, 10.4 min
+464/651 tasks, 10.6 min
+472/651 tasks, 10.9 min
+480/651 tasks, 11.2 min
+488/651 tasks, 11.4 min
+496/651 tasks, 11.5 min
+504/651 tasks, 11.8 min
+512/651 tasks, 11.9 min
+520/651 tasks, 12.2 min
+528/651 tasks, 12.3 min
+536/651 tasks, 12.5 min
+544/651 tasks, 12.6 min
+552/651 tasks, 12.7 min
+560/651 tasks, 12.9 min
+568/651 tasks, 13.1 min
+576/651 tasks, 13.3 min
+584/651 tasks, 13.5 min
+592/651 tasks, 13.7 min
+600/651 tasks, 13.8 min
+608/651 tasks, 14.0 min
+616/651 tasks, 14.1 min
+624/651 tasks, 14.2 min
+632/651 tasks, 14.5 min
+640/651 tasks, 14.6 min
+648/651 tasks, 14.8 min
+651/651 tasks, 14.8 min
+step1 done: 651 tasks in 14.8 min

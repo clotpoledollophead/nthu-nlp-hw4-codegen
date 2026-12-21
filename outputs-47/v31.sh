@@ -3,7 +3,8 @@
 # Usage: v31.sh VER GRID_DIR      e.g.  v31.sh v31 v30   (step 1 = V30's best rank/lr/batch/epoch)
 #                                       v32.sh runs v31.sh v32 v32 after the q/v 0-shot grid
 #   step 1  sft24 with REPRODUCE.md's setup: LoRA on q/v only, 0-shot, eval = 10 samples at T=0.8/top_p 0.95;
-#           rank/lr/batch/epochs = GRID_DIR's best (highest mean vote/51 over epochs 1-8; epoch = its best, ties later)
+#           rank/lr/batch/epochs = GRID_DIR's best (highest mean vote/51 over epochs 1-8, tie: higher best-epoch score;
+#           epoch = its best epoch, ties later)
 #           then gen31 step1 (10 candidates per task)
 #   step 2  gen31 step2, Qwen2.5-Coder-7B, Jaccard 3-shot + call list, 20 samples, seeds 2026 and 2027
 #           (shared by all versions: v31/s2_<seed>.jsonl, resumable)
@@ -27,7 +28,7 @@ rows = list(csv.DictReader(open(sys.argv[1]), delimiter="\t"))
 by = collections.defaultdict(lambda: collections.defaultdict(list))
 for x in rows: by[x["config"]][int(x["epoch"])].append(float(x["vote51"]))
 full = {c: {e: sum(v) / len(v) for e, v in es.items()} for c, es in by.items() if len(es) == 8}
-best = max(full, key=lambda c: sum(full[c].values()) / 8)
+best = max(full, key=lambda c: (round(sum(full[c].values()) / 8, 6), max(full[c].values())))  # tie: higher best epoch
 ep = max(full[best], key=lambda e: (full[best][e], e))
 r, lr, b = re.match(r"r(\d+)-lr([0-9.e-]+)-b(\d+)", best).groups()
 print(best, ep, r, lr, b)

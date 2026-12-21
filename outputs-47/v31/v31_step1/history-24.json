@@ -1,0 +1,80 @@
+{
+ "args": {
+  "arm": "ref",
+  "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+  "candidates": "/home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_yi-coder-1.5b.jsonl",
+  "out": "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/v31/v31_step1",
+  "epochs": 3,
+  "lr": 0.0002,
+  "rank": 32,
+  "batch": 4,
+  "per_task": 4,
+  "limit": 0,
+  "trust": false,
+  "train_seed": 2026,
+  "no_eval0": true,
+  "targets": "qv",
+  "shots": 0,
+  "eval_n": 10,
+  "eval_temp": 0.8,
+  "eval_top_p": 0.95,
+  "eval_samples_only": true
+ },
+ "n_examples": 80,
+ "n_self": 0,
+ "epochs": {
+  "1": 0.4966,
+  "2": 0.3733,
+  "3": 0.3215
+ },
+ "evals": {
+  "epoch1": {
+   "dev": {
+    "greedy": 20,
+    "vote": 19,
+    "coverage": 25,
+    "pass_at_1": 0.4457,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 11,
+    "vote": 8,
+    "coverage": 14,
+    "pass_at_1": 0.3636,
+    "n": 20
+   }
+  },
+  "epoch2": {
+   "dev": {
+    "greedy": 17,
+    "vote": 18,
+    "coverage": 24,
+    "pass_at_1": 0.4487,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 7,
+    "vote": 11,
+    "coverage": 14,
+    "pass_at_1": 0.3591,
+    "n": 20
+   }
+  },
+  "epoch3": {
+   "dev": {
+    "greedy": 18,
+    "vote": 17,
+    "coverage": 23,
+    "pass_at_1": 0.4516,
+    "n": 31
+   },
+   "holdout": {
+    "greedy": 8,
+    "vote": 9,
+    "coverage": 13,
+    "pass_at_1": 0.3818,
+    "n": 20
+   }
+  }
+ }
+}

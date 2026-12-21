@@ -22,6 +22,7 @@ ap.add_argument("step", choices=["step1", "step2", "step4"]); ap.add_argument("o
 ap.add_argument("--adapter"); ap.add_argument("--seed", type=int, default=2026)
 ap.add_argument("--tasks"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--batch", type=int, default=0)
 ap.add_argument("--hub", help="smoke tests only: a smaller model with the same template")
+ap.add_argument("--shots3", action="store_true", help="V33: step 1 with the V3 3-shot prompt (adapters trained as in V30)")
 args = ap.parse_args()
 
 os.environ.setdefault("HW4_DATA_DIR", str(ROOT / "data")); os.environ.setdefault("HW4_OUTPUT_DIR", "/tmp")
@@ -40,6 +41,8 @@ HOLDOUT = {"MBPP/726", "MBPP/611", "MBPP/781", "MBPP/767", "MBPP/606", "MBPP/735
            "MBPP/615", "MBPP/759", "MBPP/801", "MBPP/784", "MBPP/631", "MBPP/629", "MBPP/799", "MBPP/626",
            "MBPP/740", "MBPP/809", "MBPP/802", "MBPP/745"}  # = sft24.HOLDOUT
 train_rows = g["train_rows"]
+import random
+SHOTS3 = random.Random(2026).sample(train_rows, 3)  # = sft24.SHOTS (SEED 2026)
 rows = list(g["questions"]) + list(g["dev_rows"]) + [r for r in train_rows if r["task_id"] in HOLDOUT]
 if args.tasks:
     keep = set(Path(args.tasks).read_text().split()); rows = [r for r in rows if r["task_id"] in keep]
@@ -95,7 +98,10 @@ def answer(code):
 
 def chat(r):
     if args.step == "step1":
-        return [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": r["prompt"]}]
+        m = [{"role": "system", "content": SYSTEM_PROMPT}]
+        for t in (SHOTS3 if args.shots3 else []):  # = sft24.chat with --shots 3
+            m += [{"role": "user", "content": t["prompt"]}, {"role": "assistant", "content": answer(t["code"])}]
+        return m + [{"role": "user", "content": r["prompt"]}]
     if args.step == "step2":
         m = [{"role": "system", "content": SYSTEM_PROMPT}]
         for s in shots(r):

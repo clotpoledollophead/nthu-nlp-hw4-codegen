@@ -1,0 +1,27 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+arm ref: 80 train tasks, 80 examples (0 self-generated), eval dev 31, holdout 20
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 16558.72it/s]
+Qwen/Qwen2.5-Coder-1.5B-Instruct: nominal 1.5B, counted 1,544,259,072, trainable 544,768
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+epoch 1: train loss 0.5098 (0.1 min)
+EVAL epoch 1: dev: greedy 15/31 vote 19/31 cover 26/31 p@1 43.4% | holdout: greedy 11/20 vote 10/20 cover 14/20 p@1 41.4%
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-Coder-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+epoch 2: train loss 0.4026 (1.5 min)
+EVAL epoch 2: dev: greedy 15/31 vote 19/31 cover 23/31 p@1 40.2% | holdout: greedy 8/20 vote 10/20 cover 13/20 p@1 39.6%
+epoch 3: train loss 0.3513 (2.5 min)
+EVAL epoch 3: dev: greedy 16/31 vote 20/31 cover 25/31 p@1 47.8% | holdout: greedy 9/20 vote 11/20 cover 14/20 p@1 43.2%
+epoch 4: train loss 0.3074 (3.9 min)
+EVAL epoch 4: dev: greedy 15/31 vote 19/31 cover 24/31 p@1 44.6% | holdout: greedy 9/20 vote 11/20 cover 14/20 p@1 45.5%
+epoch 5: train loss 0.2730 (5.0 min)
+EVAL epoch 5: dev: greedy 15/31 vote 22/31 cover 25/31 p@1 49.3% | holdout: greedy 11/20 vote 11/20 cover 12/20 p@1 46.8%
+epoch 6: train loss 0.2406 (6.2 min)
+EVAL epoch 6: dev: greedy 15/31 vote 21/31 cover 23/31 p@1 48.1% | holdout: greedy 11/20 vote 11/20 cover 14/20 p@1 50.0%
+epoch 7: train loss 0.2171 (7.2 min)
+EVAL epoch 7: dev: greedy 14/31 vote 19/31 cover 25/31 p@1 46.0% | holdout: greedy 10/20 vote 12/20 cover 14/20 p@1 48.2%
+epoch 8: train loss 0.2037 (8.2 min)
+EVAL epoch 8: dev: greedy 16/31 vote 20/31 cover 24/31 p@1 47.8% | holdout: greedy 10/20 vote 11/20 cover 12/20 p@1 47.7%
+done in 9.1 min
