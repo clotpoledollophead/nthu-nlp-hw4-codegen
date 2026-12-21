@@ -1080,3 +1080,4 @@
 12-21 19:47 V47 step 7 checks done: 2524
 12-21 19:48 V47 final: step 7 replaced dev 0, test 3: MBPP/209 MBPP/838 MBPP/124 (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) wrote ../submission-v47.csv 
 2026-12-21T21:21:37+08:00 V47 finished: submission-v47.csv (dev final 24/31; 27 diffs vs V45, by description ~+2).
+2026-12-21T21:24:19+08:00 V47 public LB 0.9300 (new best; V45 0.9200).
