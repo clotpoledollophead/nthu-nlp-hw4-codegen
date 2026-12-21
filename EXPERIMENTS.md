@@ -99,6 +99,7 @@
 | V28 | 2026-12-06 | **Version 28**：V21 + Coder-7B 先寫呼叫範例（E78）+ 執行錯誤修正 | Seed-Coder-8B + Coder-7B | dev 25/31；與 V21 差 32 題、與 25a 差 30 題 | 0.8650（25a −0.030） | 不採用；維持 25a／25b |
 | E190 | 2026-12-19 | `REPRODUCE.md` 可重現流程（Step 1–2 可用部分） | Qwen2.5-Coder-1.5B LoRA；Qwen2.5-Coder-7B | 待執行；不宣稱分數 | – | 排隊中；Step 3/4 受缺少實作／checkpoint 限制 |
 | E191 | 2026-12-19 | 合約與已知 edge-case prompt screening（`precise`／`edge`／`literal`） | Seed-Coder-8B + Coder-7B | 12 個 dev runs（結果待填） | – | 排在 E190 後執行 |
+| V31／E194 | 2026-12-21 | **Version 31**：`REPRODUCE.md` 四步驟（1.5B LoRA q/v → 7B Jaccard 3-shot + 呼叫列表 → 低共識路由 → Qwen3-8B thinking，bf16） | Qwen2.5-Coder-1.5B LoRA + Qwen2.5-Coder-7B + Qwen3-8B | 離線 51 題 **42/51**（之前最高 40）；路由 test 420/600；與 53h 差 54 題 | **0.9150**（最佳，+0.020） | **建議提交** |
 | E80 | 2026-12-06 | 現有候選池的組合（相對 V28） | Seed-Coder-8B + Coder-7B | 7B TDP 16 樣本 +0.52；兩模型各 16 +0.62；混合 TDP／plan／CGO −0.8～−1.8；加回 7B 原 prompt −2.15；Seed ×1.5 −0.26 | — | 不採用 |
 | E82 | 2026-12-06 | 用 7B 自己寫的 Example 當測試（CodeT 式） | Seed-Coder-8B + Coder-7B | 相對 V28：加分 +0.09～−0.08；只留通過最多的 −9.84；CodeT −3.88 | — | 不採用 |
 | E81／E83／E84 | 2026-12-06 | 7B TDP 再 2 組（s2–3）、TDP + 邊界例（tdpe）、TDP 用真實呼叫（tdpr）；成對比較 | Seed-Coder-8B + Coder-7B | 相對 V21：TDP s0–1 +4.40、s2–3 +4.12、tdpe +5.89（300／0）、tdpr +3.39 | — | V28 LB 下降後不採用 |
@@ -125,6 +126,8 @@
 | E107 | 2026-12-12 | TTRL：strong + entropy 獎勵 0.01（Cui et al. 2025） | VerlTool-GRPO-1.5B | 85 → 81、覆蓋 92 → 85；entropy 0.144 → 0.042 | — | 不採用（係數太小） |
 | E108 | 2026-12-12 | TTRL：strong + KL β=0.04（GRPO） | VerlTool-GRPO-1.5B | ep1 86、覆蓋 100；ep2 83 | — | 不採用（方向可行） |
 | E109–E117 | 2026-12-13 | 隔夜佇列（未啟動，13:02 才開始）：forward KL／JS、低 lr、unlikeliness、pass@k、Self-Harmony、訓練種子、Yi strong、E104 種子檢查與第二輪 co-training | VerlTool、Yi | 執行中 | — | 執行中 |
+
+**目前 public 最佳 CSV**：[outputs-47/submission-v31.csv](outputs-47/submission-v31.csv)（V31，public LB **0.9150**，2026-12-21）。
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = Version 21 的程式碼（public LB 0.8950，2026-12-03 換上；換之前的版本存於 `outputs-v21/official-before-v21.ipynb`）。報告 cell 仍待更新，草稿在 `outputs-v21/report_draft.md`。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。2026-12-05 修正 notebook 開頭說明：Seed-Coder 答案在前的離線投票為 108/131（原寫 105 是 Coder-7B 在前的順序）。
 
@@ -2364,7 +2367,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - 離線 51 題（dev 31 + holdout 20）逐步驟 vote：step1 **31** → step2 seed 2026 **38** → steps1-2 **38** → final（加 Qwen3-8B）**42**；候選覆蓋 45/51；被路由的離線題 33 題。42/51 是所有實驗在這 51 題上的最高分（之前最高為 40/51）。
   - Step 3 路由 453／651 題（test 420／600，70%），比預期多；Step 4 對全部 453 題都產生候選，test 沒有失敗題。
   - `submission-v31.csv` 與 53h 有 54 題不同（600 題中 9%）。
-- **結論**：Qwen3-8B 這一步在離線多對 4 題，是主要增益；Step 1 的 1.5B 加入後沒有改變 steps1-2 的分數。尚未上傳，public 分數待使用者回報。
+  - **Public LB 0.9150**（12-21 使用者回報；之前最佳 V21／53c／53f 0.8950，+0.020，約 public 多對 4 題）。目前最佳。
+- **結論**：Qwen3-8B 這一步在離線多對 4 題，是主要增益；Step 1 的 1.5B 加入後沒有改變 steps1-2 的分數。離線 +2（42 vs 40）與 public +0.020 方向一致。
 
 ## V33／E196：`REPRODUCE.md` 的 Step 2–4，Step 1 完全照 V30 的設定（12-20，排在 V31 後、V32 前）
 
