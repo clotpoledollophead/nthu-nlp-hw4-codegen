@@ -100,6 +100,7 @@
 | E190 | 2026-12-19 | `REPRODUCE.md` 可重現流程（Step 1–2 可用部分） | Qwen2.5-Coder-1.5B LoRA；Qwen2.5-Coder-7B | 待執行；不宣稱分數 | – | 排隊中；Step 3/4 受缺少實作／checkpoint 限制 |
 | E191 | 2026-12-19 | 合約與已知 edge-case prompt screening（`precise`／`edge`／`literal`） | Seed-Coder-8B + Coder-7B | 12 個 dev runs（結果待填） | – | 排在 E190 後執行 |
 | V31／E194 | 2026-12-21 | **Version 31**：`REPRODUCE.md` 四步驟（1.5B LoRA q/v → 7B Jaccard 3-shot + 呼叫列表 → 低共識路由 → Qwen3-8B thinking，bf16） | Qwen2.5-Coder-1.5B LoRA + Qwen2.5-Coder-7B + Qwen3-8B | 離線 51 題 **42/51**（之前最高 40）；路由 test 420/600；與 53h 差 54 題 | **0.9150**（最佳，+0.020） | **建議提交** |
+| V33／E196 | 2026-12-21 | Version 33：V31 的 Step 1 改為 V30 原設定（所有 projection 層、3-shot） | Qwen2.5-Coder-1.5B LoRA + Qwen2.5-Coder-7B + Qwen3-8B | 離線 42/51（= V31）；與 V31 差 12 題 | 0.9100（V31 −0.005） | 不採用；維持 V31 |
 | E80 | 2026-12-06 | 現有候選池的組合（相對 V28） | Seed-Coder-8B + Coder-7B | 7B TDP 16 樣本 +0.52；兩模型各 16 +0.62；混合 TDP／plan／CGO −0.8～−1.8；加回 7B 原 prompt −2.15；Seed ×1.5 −0.26 | — | 不採用 |
 | E82 | 2026-12-06 | 用 7B 自己寫的 Example 當測試（CodeT 式） | Seed-Coder-8B + Coder-7B | 相對 V28：加分 +0.09～−0.08；只留通過最多的 −9.84；CodeT −3.88 | — | 不採用 |
 | E81／E83／E84 | 2026-12-06 | 7B TDP 再 2 組（s2–3）、TDP + 邊界例（tdpe）、TDP 用真實呼叫（tdpr）；成對比較 | Seed-Coder-8B + Coder-7B | 相對 V21：TDP s0–1 +4.40、s2–3 +4.12、tdpe +5.89（300／0）、tdpr +3.39 | — | V28 LB 下降後不採用 |
@@ -2381,7 +2382,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - 離線 51 題：step1 **30** → step2 seed 2026 **38** → steps1-2 **38** → final **42**；覆蓋 45/51；被路由的離線題 35 題。與 V31 完全相同（V31 step1 為 31）。
   - 路由 454／651 題（test 419），新增需要 Qwen3-8B 的題只有少數，Step 4 約 46 分鐘。
   - `submission-v33.csv` 與 V31 有 12 題不同、與 53h 有 58 題不同。
-- **結論**：Step 1 用哪一種 LoRA 設定（q/v 0-shot 或全層 3-shot）對最終結果幾乎沒有影響；最終分數由 7B Step 2 與 Qwen3-8B 決定。尚未上傳。
+  - **Public LB 0.9100**（12-21 使用者回報；V31 0.9150，−0.005，約 public 少對 1 題）。
+- **結論**：Step 1 用哪一種 LoRA 設定（q/v 0-shot 或全層 3-shot）對最終結果幾乎沒有影響；最終分數由 7B Step 2 與 Qwen3-8B 決定。public 比 V31 少 1 題，在 12 題差異的雜訊範圍內；V31 仍為最佳。
 
 ## V32／E195：V30 網格以 `REPRODUCE.md` 的 Step 1 設定重跑，再執行方法（12-20，排在 V33 後）
 
