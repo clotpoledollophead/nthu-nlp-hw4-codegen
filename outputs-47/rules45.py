@@ -46,14 +46,21 @@ def adjacent_pairs(m, desc, args, outs):
     return True
 
 
-@rule(r"\[\s*\{\s*\w+\s*:\s*\{\s*\w+\s*:\s*\w+\s*\}\s*\}")
+@rule(r"\[\s*\{\s*(\w+)\s*:\s*\{\s*(\w+)\s*:\s*(\w+)\s*\}\s*\}")
 def literal_nested_dicts(m, desc, args, outs):
-    """A literal shape like [{id:{name:value}}] -> a list of one-key dicts whose value is a one-key dict."""
+    """A literal shape like [{id:{name:value}}] -> a list of one-key dicts whose value is a one-key dict.
+    V48: the inner dict has one key too, and the keys are values, not the placeholder words themselves (id, name)."""
+    m = m or re.search(r"\[\s*\{\s*(\w+)\s*:\s*\{\s*(\w+)\s*:\s*(\w+)\s*\}\s*\}", desc)
+    names = {w.lower() for w in m.groups()}
     for o in outs:
         if not isinstance(o, list) or not o:
             return False
         for d in o:
-            if not (isinstance(d, dict) and len(d) == 1 and isinstance(next(iter(d.values())), dict)):
+            if not (isinstance(d, dict) and len(d) == 1):
+                return False
+            (k, v), = d.items()
+            if not (isinstance(v, dict) and len(v) == 1) or str(k).lower() in names \
+                    or str(next(iter(v))).lower() in names:
                 return False
     return True
 

@@ -22,6 +22,11 @@ ap.add_argument("--dir", default=str(V47)); ap.add_argument("--canon", action="s
                 help="group with the notebook's canonical() (3 == 3.0, float noise) as V31 did; default exact JSON")
 ap.add_argument("--no-veto", action="store_true", help="REPRODUCE.md as written (no V45 rule veto)")
 ap.add_argument("--csv"); ap.add_argument("--tag", default="")
+# V50 (= V41 on V47): Qwen3's predicted return values (q47 output of PRED prompts, ids = task ids) add LAM votes per
+# call a group matches, only where the runner-up has >= PRED_RATIO of the winner's votes
+ap.add_argument("--pred"); ap.add_argument("--lam", type=float, default=2); ap.add_argument("--pred-ratio", type=float, default=0.1)
+# V51: step 7 may not switch to outputs with more sentinel values (-1 / None / False) than the voted answer
+ap.add_argument("--sentinel", action="store_true")
 args = ap.parse_args()
 D = Path(args.dir)
 BY_ID = {r["task_id"]: r for r in TASKS}
@@ -66,8 +71,38 @@ def bad_by_rules(r, o):
                                                            bool(_sc.violations(desc, r["inputs"], o)))
 
 
-def winner(outs, ws):
-    """Step-6 vote: index of the answer (None if no candidate ran)."""
+def ckey(v):
+    try:
+        return json.dumps(g["canonical"](v), sort_keys=True)
+    except Exception:
+        return None
+
+
+def parse_pred(text, n):
+    """'assert CALL == VALUE' lines -> n canonical keys (all None unless exactly n lines)."""
+    import ast
+    vals = []
+    for line in text.splitlines():
+        line = line.strip().strip("`")
+        if not line.startswith("assert "):
+            continue
+        try:
+            t = ast.parse(line).body[0].test
+            vals.append(ckey(ast.literal_eval(ast.unparse(t.comparators[0]))) if isinstance(t, ast.Compare) else None)
+        except Exception:
+            vals.append(None)
+    return vals if len(vals) == n else [None] * n
+
+
+PRED = {}
+if args.pred:
+    import re as _re
+    for x in map(json.loads, open(args.pred)):
+        PRED[x["id"]] = _re.sub(r"<think>.*?</think>", "", x["texts"][0], flags=_re.S)
+
+
+def winner(outs, ws, pk=None):
+    """Step-6 vote: index of the answer (None if no candidate ran); pk = predicted keys per call (V50)."""
     c, first = Counter(), {}
     for i, (o, w) in enumerate(zip(outs, ws)):
         if o:
@@ -75,6 +110,11 @@ def winner(outs, ws):
     if not c:
         return None
     keep = [k for k in c if not all_none(json.loads(k))] or list(c)
+    if pk and any(p is not None for p in pk) and len(keep) > 1:
+        top = sorted((c[k] for k in keep), reverse=True)
+        if top[1] >= args.pred_ratio * top[0]:
+            for k in keep:
+                c[k] += args.lam * sum(p is not None and ckey(v) == p for v, p in zip(outs[first[k]], pk))
     return first[max(keep, key=lambda k: (c[k], -first[k]))]
 
 
@@ -139,7 +179,9 @@ elif args.cmd == "vote":
                     vetoed = [i for i, b in enumerate(bad) if b]
                     outs = [[] if b else o for o, b in zip(outs, bad)]
                     st["veto_dev" if dev else "veto_test"] += 1
-            w = winner(outs, ws)
+            pk = parse_pred(PRED[tid], len(r["inputs"])) if tid in PRED and r["inputs"] else None
+            st["pred_parsed"] += bool(pk and any(p is not None for p in pk))
+            w = winner(outs, ws, pk)
             w0 = winner(outs[:len(texts)], ws[:len(texts)])  # steps 1-2 only (offline report)
             n2a = len(S2A[tid])
             rec = {"task_id": tid, "code": codes[w] if w is not None else "", "outs": outs[w] if w is not None else [],
@@ -158,7 +200,8 @@ elif args.cmd == "vote":
     print(f"step 5 changed code dev {ch['dev']}/{ch['dev_n']}, test {ch['test']}/{ch['test_n']}; changed outputs dev "
           f"{ch['dev_out']}/{ch['dev_n']}, test {ch['test_out']}/{ch['test_n']} (doc: dev 4/80, test 54/1536)")
     print(f"dev 31: " + " | ".join(f"{k} {st[k]}" for k in ("step1_15b", "step2_7b_s2026", "steps1-2", "step6", "cover"))
-          + f" (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev {st['veto_dev']} test {st['veto_test']}")
+          + f" (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev {st['veto_dev']} test {st['veto_test']}"
+          + (f"; preds parsed {st['pred_parsed']}" if PRED else ""))
 
 else:  # final
     V = {x["task_id"]: x for x in map(json.loads, open(D / "voted.jsonl"))}
@@ -184,8 +227,11 @@ else:  # final
             best = max(cnt, key=lambda k: (cnt[k], -[key(o) for _, o in cand].index(k)))
             if cnt[best] >= 3:
                 c, o = next((c, o) for c, o in cand if key(o) == best)
+                sent = lambda xs: sum(x is None or x is False or (type(x) in (int, float) and x == -1) for x in xs)
                 if not args.no_veto and bad_by_rules(r, o) and not bad_by_rules(r, outs):
                     st["replace_vetoed"] += 1
+                elif args.sentinel and sent(o) > sent(outs):
+                    st["replace_vetoed"] += 1; print(f"  sentinel guard kept {tid}")
                 else:
                     repl.append(tid); code, outs = c, o
         final[tid] = (code, outs)

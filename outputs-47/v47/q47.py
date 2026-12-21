@@ -30,7 +30,7 @@ from vllm.inputs import TokensPrompt
 HUB, REV = "Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218"
 llm = LLM(model=HUB, revision=REV, tokenizer_revision=REV, dtype="bfloat16", quantization="fp8",
           gpu_memory_utilization=0.92, enable_prefix_caching=True, seed=2026,
-          max_model_len=6144 + 1024 + (4096 if args.long else 2048))
+          max_model_len=args.think + 1024 + (4096 if args.long else 2048))  # V49: --think 12288 for cut samples
 tok = llm.get_tokenizer()
 THINK_END = tok.convert_tokens_to_ids("</think>")
 BUDGET = tok.encode("\n\nConsidering the limited time, I have to give the solution based on the thinking directly now."
