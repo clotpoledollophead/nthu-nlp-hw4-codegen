@@ -1082,3 +1082,5 @@
 2026-12-21T21:21:37+08:00 V47 finished: submission-v47.csv (dev final 24/31; 27 diffs vs V45, by description ~+2).
 2026-12-21T21:24:19+08:00 V47 public LB 0.9300 (new best; V45 0.9200).
 2026-12-21T21:34:34+08:00 Queue: run48x.sh = V48 (391 rule fix) + V51 (step-7 sentinel guard) + V49 (12k thinking for cut step-4 samples, GPU1) + V50 (V41 pred bonus lam 2, GPU0).
+12-21 21:35 V48 done: step 7 replaced dev 0, test 3: MBPP/209 MBPP/838 MBPP/124 (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) wrote ../submission-v48.csv 
+12-21 21:36 V51 done:   sentinel guard kept MBPP/838 step 7 replaced dev 0, test 2: MBPP/209 MBPP/124 (doc: test MBPP/138 684 906 218 452); replacements vetoed 1 dev 31: step6 24 | final 24 (doc final 25) wrote ../submission-v51.csv 

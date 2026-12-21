@@ -2530,6 +2530,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## V48–V51：V47 之上的小改動（12-21 21:30 起，[run48x.sh](outputs-47/v47/run48x.sh)）
 
 - **V48**：收緊 rules45 的 `literal_nested_dicts`：敘述寫出 `[{id:{name:value}}]` 時，內層 dict 也只能有一個 key，而且 key 不能是敘述中的佔位字（id、name）。只有 391 觸發改變（V47 的答案是 `{"id": {"name": …, "value": …}}`）；只對投票答案改變的題重跑步驟 7。第一次修改時不小心刪掉了另外兩條規則（flat_tuple_spec、pair_of_input_values），使 415、243 也改變；已從 git 還原後重做，確認只改 391。
+- **V48 結果**（21:35）：[submission-v48.csv](outputs-47/submission-v48.csv) 與 V47 只差 391（改成 `[{"S001": {"Adina Park": 85}}, …]`，依敘述正確）；391 的步驟 7 重做後沒有換掉。
 - **V49**：步驟 4 中推理到 6144 上限的樣本（13%）改用 12288 tokens 重跑（q47 `--think 12288`），只對這些樣本重做步驟 5，再投票，投票答案改變的題重做步驟 7。
 - **V50**：V41 的 Qwen3 輸出預測加分用在 V47（λ=2、第二名 ≥ 第一名 0.1 倍才加）：464 題路由題的預測 prompt（與 V41 相同，只給敘述與呼叫）；[extra48.py](outputs-47/v47/extra48.py) `pred`、vote47 `--pred`。
 - **V51**：V48 + 步驟 7 的 sentinel 保護：新輸出中 -1／None／False 的個數比原答案多時不換（V47 中 838 被換成 -1）。vote47 `final --sentinel`。
