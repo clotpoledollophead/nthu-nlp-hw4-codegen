@@ -1,0 +1,39 @@
+=== candidates by model
+MBPP/22 7B [('[4, -1, 1]', 35), ('[4, null, 1]', 5)]
+MBPP/22 Qwen3-8B [('[4, null, 1]', 3), ('[4, -1, 1]', 1)]
+MBPP/22 Qwen3.5-9B [('[4, null, 1]', 4)]
+MBPP/159 7B [('["Spring", "Winter", "Spring", "Spring", "Spring"]', 6), ('["Winter", "Autumn", "Spring", "Autumn", "Winter"]', 5), ('', 4), ('["Winter", "Autumn", "Summer", "Winter", "Winter"]', 2), ('["winter", "autumn", "spring", "autumn", "winter"]', 2)]
+MBPP/159 Qwen3-8B [('["winter", "autumn", "spring", "autumn", "winter"]', 4)]
+MBPP/159 Qwen3.5-9B [('["Winter", "Autumn", "Spring", "Autumn", "Winter"]', 3), ('["Winter", "Autumn", "Spring", "Autumn", "Autumn"]', 1)]
+MBPP/387 7B [('["Odd", "Even", "Odd"]', 31), ('["ODD", "EVEN", "ODD"]', 8), ('[false, false, false]', 1)]
+MBPP/387 Qwen3-8B [('["odd", "even", "odd"]', 4)]
+MBPP/387 Qwen3.5-9B [('[false, true, false]', 3), ('["Odd", "Even", "Odd"]', 1)]
+MBPP/950 7B [('["Ox", "Tiger", "Dog"]', 40)]
+MBPP/950 Qwen3-8B [('["Ox", "Tiger", "Dog"]', 4)]
+MBPP/950 Qwen3.5-9B [('["Ox", "Tiger", "Dog"]', 4)]
+
+=== train/dev reference code with a special return value; is it stated in the description?
+MBPP/617 {'0': 1, '1': 1, '2': 1} | Write a function to check for the number of jumps required of given length to reach a point of form (d, 0) from origin in a 2d plane.
+MBPP/626 {'None': 1} | Write a python function to find the area of the largest triangle that can be inscribed in a semicircle with a given radius.
+MBPP/735 {'1': 1} | Write a python function to toggle bits of the number except the first and the last bit. https://www.geeksforgeeks.org/toggle-bits-number-expect-first-last-bits/
+MBPP/738 {'0': 1} | Write a function to calculate the geometric sum of n-1. https://www.w3resource.com/python-exercises/data-structures-and-algorithms/python-recursion-exercise-9.php
+MBPP/746 {'None': 1} | Write a function to find area of a sector. The function takes the radius and angle as inputs. Function should return None if the angle is larger than 360 degrees.
+MBPP/801 {'0': 1} | Write a python function to count the number of equal numbers from three given integers.
+MBPP/802 {'0': 1} | Write a python function to count the number of rotations required to generate a sorted array. https://www.geeksforgeeks.org/count-of-rotations-required-to-generate-a-sorted-array/
+MBPP/577 {'1': 1, '6': 1, '4': 1, '0': 1} | Write a python function to find the last digit in factorial of a given number.
+MBPP/595 {"'Not Possible'": 1} | Write a python function to count minimum number of swaps required to convert one binary number represented as a string to another.
+
+=== train/dev references that return fixed words (string constants), with the words' form in the description
+MBPP/595 ['Not Possible'] | Write a python function to count minimum number of swaps required to convert one binary number represented as a string to another.
+
+=== test descriptions that name result words without quotes (2+ alternatives or a list of names)
+522 | Write a function to return the longest strictly increasing then strictly decreasing subsequence length, allowing either part to be empty. | ['([0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15],)', '([1, 11, 2, 10, 4, 5, 2, 1],)', '([80, 60, 30, 
+950 | Write a function to return the Chinese zodiac animal for a Gregorian year, with 2008 corresponding to Rat. | ['(1997,)', '(1998,)', '(1994,)']
+906 | Write a function to return (year,month,day) string tuples matched by /YYYY/MM/DD/ URL paths. | ["('https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid
+245 | Write a function to return the maximum sum of a strictly increasing then strictly decreasing subsequence, allowing either part to be empty. | ['([1, 15, 51, 45, 33, 100, 12, 18, 9], 9)', '([80, 60, 30, 40, 20, 10], 6)', '([2, 3, 14, 16, 21, 23, 29, 30]
+191 | Write a function to check whether the given month name contains 30 days or not. | ["('February',)", "('June',)", "('April',)"]
+939 | Write a function to stably sort dictionaries by ascending 'color' string using a lambda. | ["([{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}, {'make
+910 | Write a function to validate a Gregorian date from (month,day,year), accepting integers or decimal strings. | ['(11, 11, 2002)', '(13, 11, 2002)', "('11', '11', '2002')"]
+387 | Write a python function to check whether the hexadecimal number is even or odd. | ["('AB3454D',)", "('ABC',)", "('AAD',)"]
+159 | Write a function to return the Northern Hemisphere season, starting spring March 20, summer June 21, autumn September 22 and winter December 21. | ["('January', 4)", "('October', 28)", "('June', 6)", "('December', 1)", "('December', 21)"]
+899 | Write a function to check whether all n entries can be removed from either end and appended to form a nondecreasing sequence. | ['([3, 2, 1, 2, 3, 4], 6)', '([2, 1, 4, 5, 1], 5)', '([1, 2, 2, 1, 2, 3], 6)', '([2, 1, 3], 3)', '([1, 3, 2], 

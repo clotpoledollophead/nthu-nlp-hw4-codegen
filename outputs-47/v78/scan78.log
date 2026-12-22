@@ -1,0 +1,41 @@
+=== 1a. unstated 'nothing found' values in V77's answers (some calls return -1 / None / False / '' / [] and others do not)
+443 | not named: {'-1'} | Write a function to return the largest negative list value, or None if absent. | ['([1, 2, 3, -4, -6],)', '([1, 2, 3, -8, -9],)', '([1, 2, 3, 4, -1],)', '([1, -4, -6],)', '([1, 2],)'] | V77 [-4, -8, -1, -4, null] | candidates [('[-4, -8, -1, -4, null]', 48)]
+22 | not named: {'-1'} | Write a function to find the first duplicate element in a given array of integers. | ['([1, 2, 3, 4, 4, 5],)', '([1, 2, 3, 4],)', '([1, 1, 2, 3, 3, 2, 2],)'] | V77 [4, -1, 1] | candidates [('[4, -1, 1]', 36), ('[4, null, 1]', 12)]
+309 | not named: {'-1'} | Write a python function to find the maximum of two numbers. | ['(5, 10)', '(-1, -2)', '(9, 7)'] | V77 [10, -1, 9] | candidates [('[10, -1, 9]', 48)]
+
+=== 1b. train/dev references that can return -1 / None / False next to another kind of value
+MBPP/626 | asserts: [None, 0, 4] | Write a python function to find the area of the largest triangle that can be inscribed in a semicircle with a given radius.
+MBPP/746 | asserts: [6.283185307179586, 31.808625617596654, None] | Write a function to find area of a sector. The function takes the radius and angle as inputs. Function should return None if the angle is larger than 360 degrees.
+MBPP/773 | asserts: [('python', 0, 6), ('programming', 7, 18), ('language', 31, 39), None] | Write a function to find the occurrence and position of the substrings within a string. Return None if there is no match.
+
+=== 2. fixed-string answers
+178 | quoted | ['Matched!', 'Not Matched!'] | Write a function to return 'Matched!' if any supplied regex matches the text, otherwise 'Not Matched!'.
+16 | quoted | ['Found a match!', 'Not matched!'] | Write a function to return 'Found a match!' if the entire string consists of two nonempty lowercase ASCII words joined by one underscore, otherwise 'Not matched!'.
+823 | quoted | ['string doesnt start with the given substring', 'string starts with the given substring'] | Write a function to return 'string starts with the given substring' if the text starts with the supplied regex, otherwise 'string doesnt start with the given substring'.
+552 | quoted | ['Linear Sequence', 'Non Linear Sequence'] | Write a function to return 'Linear Sequence' for a sequence with constant adjacent differences, otherwise 'Non Linear Sequence'.
+482 | quoted | ['No', 'Yes'] | Write a function to return 'Yes' if an uppercase ASCII letter followed by lowercase ASCII letters occurs, otherwise 'No'.
+433 | quoted | ['No, entered number is less than those in the array', 'Yes, the entered number is greater than those in the array'] | Write a function to return 'Yes, the entered number is greater than those in the array' if the number exceeds all entries, otherwise 'No, entered number is less than those in the array'.
+917 | quoted | ['Found a match!', 'Not matched!'] | Write a function to return 'Found a match!' if an uppercase ASCII letter followed by lowercase ASCII letters occurs, otherwise 'Not matched!'.
+950 | NOT quoted | ['Dog', 'Ox', 'Tiger'] | Write a function to return the Chinese zodiac animal for a Gregorian year, with 2008 corresponding to Rat.
+967 | quoted | ['accepted', 'not accepted'] | Write a function to return 'accepted' if all five English vowels occur case-insensitively, otherwise 'not accepted'.
+396 | quoted | ['Invalid', 'Valid'] | Write a function to return 'Valid' if a nonempty string begins and ends with the same character, otherwise 'Invalid'.
+70 | quoted | ['All tuples do not have same length', 'All tuples have same length'] | Write a function to return 'All tuples have same length' if each tuple has the supplied length, otherwise 'All tuples do not have same length'.
+349 | quoted | ['No', 'Yes'] | Write a function to return 'Yes' for a nonempty string of binary digits, otherwise 'No'.
+840 | quoted | ['No', 'Yes'] | Write a function to return 'Yes' if quadratic roots are additive opposites, including complex roots, otherwise 'No'.
+406 | quoted | ['Even Parity', 'Odd Parity'] | Write a function to return 'Even Parity' for an even number of set bits, otherwise 'Odd Parity'.
+930 | quoted | ['Found a match!', 'Not matched!'] | Write a function to return 'Found a match!' if regex ab* occurs, otherwise 'Not matched!'.
+134 | quoted | ['EVEN', 'ODD'] | Write a function to return 'EVEN' or 'ODD' for the last entry after p simultaneous operations replacing each of n entries by the sum of the others.
+880 | quoted | ['1 solution', '2 solutions', 'No solutions'] | Write a function to return '2 solutions', '1 solution' or 'No solutions' for the real roots of a nondegenerate quadratic.
+958 | NOT quoted | ['IV'] | Write a function to convert an integer into a roman numeral.
+387 | NOT quoted | ['Even', 'Odd'] | Write a python function to check whether the hexadecimal number is even or odd.
+44 | quoted | ['Found a match!', 'Not matched!'] | Write a function to return 'Found a match!' if a regex word starts at index zero, otherwise 'Not matched!'.
+186 | quoted | ['Matched!', 'Not Matched!'] | Write a function to return 'Matched!' if any supplied regex occurs in the text, otherwise 'Not Matched!'.
+159 | NOT quoted | ['autumn', 'spring', 'winter'] | Write a function to return the Northern Hemisphere season, starting spring March 20, summer June 21, autumn September 22 and winter December 21.
+826 | quoted | ['Acute-angled Triangle', 'Invalid Triangle', 'Right-angled Triangle'] | Write a function to classify positive sides as 'Acute-angled Triangle', 'Right-angled Triangle' or 'Obtuse-angled Triangle', returning 'Invalid Triangle' for invalid or zero-area triangles.
+774 | quoted | ['Invalid Email', 'Valid Email'] | Write a function to return 'Valid Email' if the whole string matches [a-z0-9]+[._]?[a-z0-9]+@\w+\.\w{2,3}, otherwise 'Invalid Email'.
+434 | quoted | ['Found a match!', 'Not matched!'] | Write a function to return 'Found a match!' if regex ab+ occurs, otherwise 'Not matched!'.
+454 | quoted | ['Found a match!', 'Not matched!'] | Write a function to return 'Found a match!' if a word containing lowercase 'z' occurs, otherwise 'Not matched!'.
+860 | quoted | ['Accept', 'Discard'] | Write a function to return 'Accept' if a string ends with an ASCII letter or digit, otherwise 'Discard'.
+669 | quoted | ['Invalid IP address', 'Valid IP address'] | Write a function to return 'Valid IP address' for four decimal octets from 0 through 255 separated by dots, otherwise 'Invalid IP address'.
+
+=== 3. answers that break a rule (no candidate passes)

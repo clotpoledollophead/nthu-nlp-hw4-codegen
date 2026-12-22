@@ -41,6 +41,7 @@ ap.add_argument("--rules69", action="store_true", help="V69: --rules68 plus grou
 ap.add_argument("--rules70", action="store_true", help="V70 / V71: --rules69 plus JSON set order for 'return distinct X' without a stated order")
 ap.add_argument("--rules73", action="store_true", help="V73: --rules70 plus group h (either_or_words, first_n_items)")
 ap.add_argument("--rules77", action="store_true", help="V77: --rules73 plus group i (to_camel_case)")
+ap.add_argument("--rules78", action="store_true", help="V78: --rules77 plus the usual 'nothing found' value (group j) and capital letters for named fixed words")
 ap.add_argument("--bf", help="V78: brute-force samples of bf77.py ({id, texts}) that also vote on their tasks (search tasks)")
 ap.add_argument("--bfw", type=float, default=20.0, help="V78: weight of each brute-force sample")
 ap.add_argument("--rules61", action="store_true", help="V61: --rules60 plus standalone_list_one")
@@ -57,10 +58,14 @@ ap.add_argument("--num35w", type=float, default=10)
 ap.add_argument("--list35", action="store_true", help="V76: Qwen3.5-9B's samples (--num35) also vote where the answer is a (nested) list "
                 "of numbers, but only samples with exactly the same structure: they decide values, never the format")
 args = ap.parse_args()
-args.rules73 = args.rules73 or args.rules77; args.rules70 = args.rules70 or args.rules73; args.rules69 = args.rules69 or args.rules70; _r58.SET_ORDER = args.rules70
+args.rules77 = args.rules77 or args.rules78; args.rules73 = args.rules73 or args.rules77; args.rules70 = args.rules70 or args.rules73; args.rules69 = args.rules69 or args.rules70; _r58.SET_ORDER = args.rules70
 R58 = ("main", "b", "c", "d", "e", "f", "g") if args.rules69 else ("main", "b", "c", "d", "e", "f") if args.rules68 else ("main", "b", "c", "d", "e") if args.rules64 else ("main", "b", "c", "d") if args.rules61 else ("main", "b", "c") if args.rules60 else ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
 R58 = R58 + ("h",) if args.rules73 else R58
 R58 = R58 + ("i",) if args.rules77 else R58
+if args.rules78:
+    R58 = R58 + ("j",); _r58.NAME_CAPITALS = True
+    _r58.MISSING = _r58.stated_missing([r["prompt"].split("\n\nImplement")[0] for r in TEST])
+    print("stated 'nothing found' values:", {k: dict(v) for k, v in _r58.MISSING.items()}, "| usual:", {k: _r58.usual_missing(k) for k in _r58.MISSING})
 _sc.PLURAL_OK = args.rules69
 D = Path(args.dir)
 BY_ID = {r["task_id"]: r for r in TASKS}
@@ -108,7 +113,8 @@ def bad_by_rules(r, o):
 
 
 def norm(r, o):
-    return _r58.normalize(r["prompt"].split("\n\nImplement")[0], o) if R58 else o
+    d = r["prompt"].split("\n\nImplement")[0]
+    return _r58.name_capitals(d, r["inputs"], _r58.normalize(d, o)) if R58 else o
 
 
 def ckey(v):

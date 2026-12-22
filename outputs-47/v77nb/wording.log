@@ -1,0 +1,32 @@
+128 final [["python", "programming", "language"], ["writing", "program"], ["sorting"]]
+    V61 (original wording; 128/241/452 too) | 7B 0/40
+    V69 | 7B 40/40, Qwen3-8B 4/4, Qwen3.5-9B 4/4, Qwen3-8B repaired 4/4
+    V77 | 7B 40/40, Qwen3-8B 4/4, Qwen3.5-9B 4/4, Qwen3-8B repaired 4/4
+241 final [[[["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", 
+    V61 (original wording; 128/241/452 too) | 7B 33/40, Qwen3-8B 4/4, Qwen3.5-9B 2/4, Qwen3-8B repaired 4/4
+    V69 | 7B 5/40, Qwen3-8B 4/4, Qwen3.5-9B 0/4, Qwen3-8B repaired 4/4
+    V77 | 7B 5/40, Qwen3-8B 4/4, Qwen3.5-9B 0/4, Qwen3-8B repaired 4/4
+452 final [null, 100, 3000]
+    V61 (original wording; 128/241/452 too) | 7B 4/40, Qwen3-8B 0/4, Qwen3.5-9B 0/4, Qwen3-8B repaired 0/4
+    V69 | 7B 40/40, Qwen3-8B 4/4, Qwen3.5-9B 4/4, Qwen3-8B repaired 4/4
+    V77 | 7B 40/40, Qwen3-8B 4/4, Qwen3.5-9B 4/4, Qwen3-8B repaired 4/4
+652 final ["[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]", "[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]", "[(6, 9, 12
+    V61 (original wording; 128/241/452 too) | 7B 0/40, Qwen3-8B 1/4, Qwen3.5-9B 0/4, Qwen3-8B repaired 1/4
+    V69 | 7B 0/40, Qwen3-8B 1/4, Qwen3.5-9B 0/4, Qwen3-8B repaired 1/4
+    V77 | 7B 24/40, Qwen3-8B 3/4, Qwen3.5-9B 3/4, Qwen3-8B repaired 4/4
+218 final [1, 4, 3, 1, 2]
+    V61 (original wording; 128/241/452 too) | 7B 2/40, Qwen3-8B 0/4, Qwen3.5-9B 2/4, Qwen3-8B repaired 0/4
+    V69 | 7B 2/40, Qwen3-8B 0/4, Qwen3.5-9B 2/4, Qwen3-8B repaired 0/4
+    V77 | 7B 14/40, Qwen3-8B 4/4, Qwen3.5-9B 2/4, Qwen3-8B repaired 4/4
+899 final [false, false, false, false, true]
+    V61 (original wording; 128/241/452 too) | 7B 0/40, Qwen3-8B 0/4, Qwen3.5-9B 2/4, Qwen3-8B repaired 0/4
+    V69 | 7B 0/40, Qwen3-8B 0/4, Qwen3.5-9B 2/4, Qwen3-8B repaired 0/4
+    V77 | 7B 2/40, Qwen3-8B 4/4, Qwen3.5-9B 3/4, Qwen3-8B repaired 4/4
+838 final [1, 2, 0]
+    V61 (original wording; 128/241/452 too) | 7B 0/40, Qwen3-8B 0/4, Qwen3.5-9B 0/4, Qwen3-8B repaired 0/4
+    V69 | 7B 0/40, Qwen3-8B 0/4, Qwen3.5-9B 0/4, Qwen3-8B repaired 0/4
+    V77 | 7B 0/40, Qwen3-8B 0/4, Qwen3.5-9B 1/4, Qwen3-8B repaired 0/4
+907 final [[1, 3, 7, 9, 13, 15, 21, 25, 31, 33], [1, 3, 7, 9, 13], [1, 3, 7, 9, 13, 15, 21, 25]]
+    V61 (original wording; 128/241/452 too) | 7B 0/40, Qwen3-8B 0/4, Qwen3.5-9B 0/4, Qwen3-8B repaired 0/4
+    V69 | 7B 0/40, Qwen3-8B 0/4, Qwen3.5-9B 0/4, Qwen3-8B repaired 0/4
+    V77 | 7B 0/40, Qwen3-8B 0/4, Qwen3.5-9B 1/4, Qwen3-8B repaired 1/4

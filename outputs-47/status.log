@@ -1207,3 +1207,6 @@
 12-23 03:28 V77 queue done
 12-23 03:29 note: 'V75x part 1 finished: 201 answers' and 'other validation tasks done' above were cancelled because of the GPU, not finished
 12-23 03:29 brute-force votes rejected: test changes only 838, from one wrong answer to another; no V78. Final file of the night: submission-v77.csv
+12-23 06:31 V77 public LB 0.9700 (new best; V69 0.9550)
+12-23 07:00 V78 (V77 + usual not-found value + capital first letter for named fixed words; CPU only) written: 600 rows valid, differs from V77 only on 22 and 159, both close to coin flips; logged in E204
+12-23 07:03 V77 notebook installed as the official file (executed with saved answers, CSV identical to submission-v77.csv; real-model test waits for the GPUs); logged in E203

@@ -9,6 +9,7 @@ SIMILAR_INDICES (V58b only) is kept separate because it is narrower.
 import ast
 import json
 import re
+from collections import Counter
 
 from rules45 import _args, _seq
 
@@ -272,6 +273,70 @@ def to_camel_case(desc, args, outs):
     if re.search(r"\blower", desc, re.I):
         return True
     return not any(isinstance(o, str) and o[:1].islower() for o in outs)
+
+
+MISSING = {}  # V78: {kind of answer: Counter of the "nothing found" values that descriptions state}; set by vote47 --rules78
+_STATES = re.compile(r"\b(?:or|else|otherwise)\s+(?:return\s+)?(None|-1|False)(?![\w'])")
+_SAYS = re.compile(r"\bNone\b|-1\b|\bFalse\b|\botherwise\b|\babsent\b|\bimpossible\b|\bunreachable\b|\belse\b|\bempty\b|"
+                   r"\bnot found\b|\bif (?:no|none|there)\b", re.I)
+
+
+def answer_kind(desc):
+    """What the function normally returns: a position, a number of things, or a value / item."""
+    if re.search(r"\b(?:index|position)\b(?!-)", desc, re.I):
+        return "position"
+    if re.search(r"\b(?:count|number of|how many|fewest|minimum (?:operations|swaps|jumps|steps|moves|number))\b", desc, re.I):
+        return "count"
+    return "value"
+
+
+def stated_missing(descs):
+    """V78 idea 1: count the values that descriptions state for 'nothing found' ('or None if absent'), per kind of answer."""
+    out = {}
+    for d in descs:
+        m = _STATES.search(d)
+        if m and not re.search(r"\breturn true\b", d, re.I):  # 'return True if ..., otherwise False' answers a yes/no question
+            out.setdefault(answer_kind(d), Counter())[m.group(1)] += 1
+    return out
+
+
+def usual_missing(kind, least=5, share=0.75):
+    """The value most descriptions of this kind state, or "" when the count is small or not clear."""
+    c = MISSING.get(kind) or Counter(); n = sum(c.values()); v, k = c.most_common(1)[0] if c else ("", 0)
+    return v if n >= least and k >= share * n else ""
+
+
+def _inside(x, v):
+    return any(_inside(y, v) for y in x) if isinstance(x, (list, tuple, set)) else type(x) in (int, float) and x == v
+
+
+@rule(r"\b(?:find|return|get|search)\b.*\b(?:first|last|second|third|next|nearest|largest|smallest|longest|shortest)\b", group="j")
+def usual_missing_value(desc, args, outs):
+    """V78 idea 1: the task looks for one item and the description does not say what to return without one. A call that returns
+    None / -1 / False next to ordinary answers must then use the value that the other descriptions of this kind state."""
+    usual = usual_missing(answer_kind(desc))
+    if _SAYS.search(desc) or not usual:
+        return True
+    special = [o is None or o is False or (type(o) in (int, float) and o == -1 and not _inside(a or (), -1)) for a, o in zip(args, outs)]
+    if all(special) or not any(special) or all(isinstance(o, bool) for o, s in zip(outs, special) if not s):
+        return True
+    return all(str(o) == usual for o, s in zip(outs, special) if s)
+
+
+NAME_CAPITALS = False  # V78: switched on by vote47 --rules78
+
+
+def name_capitals(desc, inputs, outs):
+    """V78 ideas 2 and 3: when every answer is a fixed word that the description names without quotes ('spring March 20, summer June
+    21', 'even or odd') and that does not come from the input, its first letter is made a capital before the vote, so that
+    'winter' and 'Winter' share their votes. Evidence: 22 of the 24 fixed answers quoted in the test descriptions start with a
+    capital letter. Descriptions that quote their answers are left alone."""
+    if not outs or not NAME_CAPITALS or re.search(r"['\"]\w[^'\"]*['\"]", desc):
+        return outs
+    named = {w.lower() for w in re.findall(r"[A-Za-z]+", desc)}; given = {w.lower() for w in re.findall(r"[A-Za-z]+", " ".join(inputs))}
+    if not all(isinstance(o, str) and re.fullmatch(r"[A-Za-z]{2,}", o) and o.lower() in named - given for o in outs):
+        return outs
+    return [o[:1].upper() + o[1:] for o in outs]
 
 
 SET_ORDER = False  # V70: switched on by vote47 --rules70

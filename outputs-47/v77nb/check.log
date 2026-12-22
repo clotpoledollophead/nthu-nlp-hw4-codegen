@@ -1,0 +1,83 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+   [0s]
+Reusing saved model answers: coder_2026.jsonl, coder_2027.jsonl, qwen3_out.jsonl, repair1_out.jsonl, repair2_out.jsonl, qwen35_out.jsonl, check_out.jsonl
+Loaded 103 training, 31 dev and 600 test tasks.
+   [0s]
+   [1s]
+Reworded 8 of 734 descriptions: MBPP/652 MBPP/907 MBPP/241 MBPP/128 MBPP/218 MBPP/452 MBPP/838 MBPP/899
+prompts reworded differently: [] | 7B prompts different: 0
+   [3s]
+   [3s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+   [3s]
+   CHECK qwen3: 631 prompts, 0 differ from the original run [], 0 not in it []
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+   CHECK repair1: 2524 prompts, 1 differ from the original run ['MBPP/907|0'], 0 not in it []
+      original: 'cky_num(10) raises IndexError: list index out of range\nlucky_num(5) gives no result within the time and memory limits\nlucky_num(8) gives no result within the time and memory limits\n\nFirst, ignoring these values, your code and the function name, work out from the task description alone what each call'
+      notebook: 'cky_num(10) raises IndexError: list index out of range\nlucky_num(5) raises IndexError: list index out of range\nlucky_num(8) raises IndexError: list index out of range\n\nFirst, ignoring these values, your code and the function name, work out from the task description alone what each call should return'
+repair1: 0 of 2524 prompts to generate
+repair1: changed 61 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+   CHECK repair2: 1044 prompts, 24 differ from the original run ['MBPP/652|0', 'MBPP/652|1', 'MBPP/652|2', 'MBPP/652|3', 'MBPP/907|0', 'MBPP/907|1', 'MBPP/907|2', 'MBPP/907|3'], 4 not in it ['MBPP/674']
+      original: "trix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) -> '[((4, 5), (10, 13), (0, 4)), ((7, 8), (18, 17), (10, 1))]'\nmatrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) -> '[((5, 6), (11, 14), (1, 5)), ((8, 9), (19, 18), (11, 2))]'\nmatrix_to_list([[(6, 7),"
+      notebook: "trix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) -> '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'\nmatrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) -> '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'\nmatrix_to_list([[(6, 7), (9, 10)], [(12, 15), (2"
+      original: "trix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) -> '[((4, 5), (10, 13), (0, 4)), ((7, 8), (18, 17), (10, 1))]'\nmatrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) -> '[((5, 6), (11, 14), (1, 5)), ((8, 9), (19, 18), (11, 2))]'\nmatrix_to_list([[(6, 7),"
+      notebook: "trix_to_list([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]]) -> '[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]'\nmatrix_to_list([[(5, 6), (8, 9)], [(11, 14), (19, 18)], [(1, 5), (11, 2)]]) -> '[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]'\nmatrix_to_list([[(6, 7), (9, 10)], [(12, 15), (2"
+repair2: 28 of 1044 prompts to generate
+repair2: no answer for 28 prompts of 7 tasks: MBPP/652 MBPP/907 MBPP/241 MBPP/218 MBPP/838 MBPP/674 MBPP/899
+repair2: changed 29 of 1044 programs
+   [134s]
+   CHECK qwen35: 631 prompts, 0 differ from the original run [], 0 not in it []
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 793/2524 samples
+   [134s]
+string_representation        matches   7 test descriptions
+items_are_strings            matches   2 test descriptions
+distinct_items               matches  20 test descriptions
+overlap_once                 matches   1 test descriptions
+sorted_by_digit_count        matches   1 test descriptions
+one_of_two_quoted_strings    matches   1 test descriptions
+ascending_order              matches   3 test descriptions
+adjacent_pairs               matches   1 test descriptions
+literal_nested_dicts         matches   1 test descriptions
+flat_tuple_spec              matches   1 test descriptions
+pair_of_input_values         matches   2 test descriptions
+retain_duplicates            matches   1 test descriptions
+count_dict_values            matches   1 test descriptions
+sort_each_default            matches   1 test descriptions
+similar_indices              matches   1 test descriptions
+add_x_to_y                   matches   1 test descriptions
+subset_either_way            matches   1 test descriptions
+standalone_list_one          matches   1 test descriptions
+text_and_span                matches   1 test descriptions
+true_false_varies            matches  67 test descriptions
+plural_tuple_spec            matches   4 test descriptions
+no_unasked_strip             matches 586 test descriptions
+input_unchanged              matches 576 test descriptions
+individually_per_item        matches   2 test descriptions
+either_or_words              matches   1 test descriptions
+first_n_items                matches   1 test descriptions
+to_camel_case                matches   1 test descriptions
+17 of 27 rules match exactly one test description
+   [134s]
+Rules removed candidates in 48 tasks; Qwen3.5-9B took part in 460 of 631 tasks
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+   [165s]
+   CHECK check: 2524 prompts, 0 differ from the original run [], 0 not in it []
+check: 4 of 2524 prompts to generate
+check: no answer for 4 prompts of 1 tasks: MBPP/411
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission.csv; 0 without outputs.
+Total time of this run: 2.9 min
+   [174s]
+votes with other answers: [] | other winning program: []
+rules: 16344 programs with outputs, 434 break one, 0 decisions different; rewrites different: 0
+CSV identical to submission-v77.csv: True [176s]
+exit 0

@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+stated 'nothing found' values: {'position': {'-1': 3, 'None': 2}, 'value': {'None': 9, 'False': 1, '-1': 1}, 'count': {'-1': 5}} | usual: {'position': '', 'value': 'None', 'count': '-1'}
+step 7 replaced dev 0, test 0:  (doc: test MBPP/138 684 906 218 452); replacements vetoed 0
+dev 31: step6 24 | final 24 (doc final 25)
+wrote ../submission-v78.csv
+exit 0

@@ -1,0 +1,16 @@
+7B majority >= 50%, both reasoning models agree on something else: 9 tasks | 7B right 3, reasoning right 3, neither 3 ['MBPP/631', 'MBPP/640', 'MBPP/752', 'MBPP/769', 'MBPP/777', 'MBPP/780', 'MBPP/783', 'MBPP/802', 'MBPP/581']
+7B majority >= 70%, both reasoning models agree on something else: 2 tasks | 7B right 1, reasoning right 0, neither 1 ['MBPP/769', 'MBPP/802']
+7B majority >= 85%, both reasoning models agree on something else: 1 tasks | 7B right 1, reasoning right 0, neither 0 ['MBPP/802']
+
+validation tasks where a candidate group differs from the winner only in special values:
+MBPP/626 winner [0.0, 0.0, 4] 3 WRONG | others [('[-1, -1, 4.0]', 2, 'wrong'), ('[-1, -1, 4]', 1, 'wrong')]
+
+test tasks where a candidate group differs from V77's answer only in special values:
+22 | Write a function to find the first duplicate element in a given array of integers. | V77 [4, -1, 1] | others [('[4, null, 1]', 12)]
+914 | Write a python function to check whether the given string is made up of two alternating characters or not. | V77 [true, false, false] | others [('[true, null, false]', 1)]
+546 | Write a function to return a character's last one-based string position, or None if absent. | V77 [10, 7, null] | others [('[10, 7, 0]', 1)]
+
+capital letters in the samples of 159:
+c7 capital 22 lower 8 of 36
+q3 capital 0 lower 4 of 4
+q35 capital 4 lower 0 of 4
