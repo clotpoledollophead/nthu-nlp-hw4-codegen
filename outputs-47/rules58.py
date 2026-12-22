@@ -1,0 +1,123 @@
+"""V58: more description-phrase -> output-shape checks, on top of rules45 (same contract: violations(desc, inputs, outs)
+names the rules a candidate's outputs break; a breaking candidate gets weight 0 if another candidate passes).
+Every rule fires on wording in the task description and checks only the form of the outputs, never a specific value.
+Also normalize(desc, outs): a "dictionary's Python string representation" is a plain dict repr, so an OrderedDict /
+defaultdict repr string is rewritten to the dict repr it wraps.
+SIMILAR_INDICES (V58b only) is kept separate because it is narrower.
+"""
+# Generative AI usage: written with help from Claude (Anthropic).
+import ast
+import re
+
+from rules45 import _args, _seq
+
+RULES = []
+
+
+def rule(pat, flags=re.I, group="main"):
+    rx = re.compile(pat, flags)
+    def deco(f):
+        RULES.append((f.__name__, rx, f, group)); return f
+    return deco
+
+
+def _hashable(x):
+    try:
+        hash(x); return x
+    except TypeError:
+        return repr(x)
+
+
+@rule(r"\b(?:retain(?:ing|s)?|keep(?:ing|s)?|preserv(?:e|es|ing)|including|with)\s+(?:all\s+)?duplicates\b")
+def retain_duplicates(desc, args, outs):
+    """'retaining duplicates': when an input string/list has a repeated element, a returned list has a repeated item."""
+    for a, o in zip(args, outs):
+        if a is None or not _seq(o) or len(a) != 1:
+            continue
+        x = a[0]
+        if not isinstance(x, (str, list, tuple)) or len(set(map(_hashable, x))) == len(x):
+            continue
+        items = [_hashable(v) for v in o]
+        if items and len(set(items)) == len(items):
+            return False
+    return True
+
+
+def _as_dict(o):
+    if isinstance(o, dict):
+        return o
+    if isinstance(o, str):
+        try:
+            v = ast.literal_eval(o)
+            return v if isinstance(v, dict) else None
+        except Exception:
+            return None
+    return None
+
+
+@rule(r"\bcount (?:the )?(?:distinct|unique|number)\b.*\bdictionar")
+def count_dict_values(desc, args, outs):
+    """'count distinct/unique ... dictionary' -> the dictionary's values are integer counts, not the items themselves."""
+    for o in outs:
+        d = _as_dict(o)
+        if d is None:
+            continue
+        if not all(isinstance(v, int) and not isinstance(v, bool) for v in d.values()):
+            return False
+    return True
+
+
+@rule(r"^(?!.*\b(?:by|key|length|descending|reverse|according|based|frequency|last|second)\b)"
+      r".*\bsort (?:each|every|all(?: the)?) (?:sub-?lists?|inner lists?)\b")
+def sort_each_default(desc, args, outs):
+    """'sort each sublist' with no key / order wording -> every returned inner list is in Python's default order."""
+    for o in outs:
+        if not _seq(o):
+            continue
+        for s in o:
+            if not _seq(s) or len(s) < 2:
+                continue
+            try:
+                if list(s) != sorted(s):
+                    return False
+            except TypeError:
+                pass
+    return True
+
+
+@rule(r"\bsimilar indices\b", group="b")
+def similar_indices(desc, args, outs):
+    """'... of similar indices in two lists of tuples' -> one tuple per index, shaped like the input tuples."""
+    for a, o in zip(args, outs):
+        if a is None or len(a) != 2 or not all(_seq(x) and x and all(_seq(t) for t in x) for x in a):
+            continue
+        if not _seq(o) or len(o) != len(a[0]) or any(not _seq(t) or len(t) != len(a[0][0]) for t in o):
+            return False
+    return True
+
+
+_WRAP = re.compile(r"^(?:OrderedDict|defaultdict)\((?:<class '\w+'>, )?(\{.*\})\)$", re.S)
+_DICT_REPR = re.compile(r"\bdict(?:ionary)?(?:'s)? (?:python )?string representation\b|\bstring representation of (?:the |a )?dict", re.I)
+
+
+def normalize(desc, outs):
+    if not outs or not _DICT_REPR.search(desc):
+        return outs
+    return [(_WRAP.match(o).group(1) if isinstance(o, str) and _WRAP.match(o) else o) for o in outs]
+
+
+def violations(desc, inputs, outs, groups=("main",)):
+    if not outs:
+        return []
+    args = _args(inputs); bad = []
+    for name, rx, f, grp in RULES:
+        if grp in groups and rx.search(desc):
+            try:
+                if not f(desc, args, outs): bad.append(name)
+            except Exception:
+                pass
+    return bad
+
+
+def fires(desc, groups=("main", "b")):
+    return [name for name, rx, f, grp in RULES if grp in groups and rx.search(desc)]

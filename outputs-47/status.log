@@ -1103,3 +1103,13 @@
 12-22 08:34 V57 start (round-2 repair on V49)
 2026-12-22T08:35:59+08:00 Queue: run57.sh = V57 (V52 round-2 repair on top of V49's 12k redo), both GPUs.
 2026-12-22T08:37:02+08:00 Overnight results: by description vs V48 -> V52 +1 (438), V54h ~+2, V49 ~+1, V50 0, V55 ~-2, V56 ~-4, V54 ~-5; 12-check step-7 study logged; V57 running.
+2026-12-22T08:42:40+08:00 V52 public LB 0.9300 (= V48; MBPP/438 not in public or not credited).
+2026-12-22T08:55:20+08:00 Manual V54h vs V52: V52 right 114/236/246, V54h right 104/374, 761 unclear, 899 both wrong (earlier +1 for V49/V54h corrected) -> V52 >= V54h.
+2026-12-22T09:09:32+08:00 Queue: run58.sh = V58/V58b (V52 + rules58: retain_duplicates, count_dict_values, sort_each_default, dict-repr normalization; V58b + similar_indices) step-7 redo after V57.
+2026-12-22T09:16:12+08:00 Queue: run59.sh = V59 (V58 + Qwen3 test-case repair) after V58/V58b.
+12-22 09:18 V57 done: round-2 prompts 1856 step 5 changed code dev 1/92, test 43/1764; changed outputs dev 1/92, test 13/1764 (doc: dev 4/80, test 54/1536) dev 31: step1_15b 22 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 27 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 16 voted program changed in 0 tasks:  step 7 replaced dev 0, test 3: MBPP/209 MBPP/838 MBPP/124 (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
+2026-12-22T09:19:44+08:00 V57 vs V52 by description: V57 right 374/386, V52 right 236/246/438 -> ~-1, not uploaded.
+12-22 09:21 V58 done: step 5 changed code dev 4/92, test 42/1764; changed outputs dev 2/92, test 18/1764 (doc: dev 4/80, test 54/1536) dev 31: step1_15b 22 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 27 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 18 voted program changed in 3 tasks: MBPP/104 MBPP/374 MBPP/709 step 7 replaced dev 0, test 2: MBPP/209 MBPP/124 (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
+12-22 09:22 V58B done: step 5 changed code dev 4/92, test 42/1764; changed outputs dev 2/92, test 18/1764 (doc: dev 4/80, test 54/1536) dev 31: step1_15b 22 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 27 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 19 voted program changed in 4 tasks: MBPP/104 MBPP/374 MBPP/709 MBPP/951 step 7 replaced dev 0, test 2: MBPP/209 MBPP/124 (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
+12-22 09:22 V59 start (Qwen3 test-case repair on V58)
+2026-12-22T09:25:24+08:00 V58 = V52 + 104/374/709 (by description +3); V58b adds 951 (+4). Step 7 kept all.

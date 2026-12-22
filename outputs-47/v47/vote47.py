@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parent.parent))
 from common47 import g, DEV, TEST, TASKS, V47, chat_q3, chat_fix, has_program
-import spec_check as _sc, rules45 as _r45
+import spec_check as _sc, rules45 as _r45, rules58 as _r58
 
 ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["route", "prep5", "vote", "final"])
 ap.add_argument("--dir", default=str(V47)); ap.add_argument("--canon", action="store_true",
@@ -27,8 +27,11 @@ ap.add_argument("--csv"); ap.add_argument("--tag", default="")
 ap.add_argument("--pred"); ap.add_argument("--lam", type=float, default=2); ap.add_argument("--pred-ratio", type=float, default=0.1)
 # V51: step 7 may not switch to outputs with more sentinel values (-1 / None / False) than the voted answer
 ap.add_argument("--sentinel", action="store_true")
+ap.add_argument("--rules58", action="store_true", help="V58: rules58 shape rules + dict-repr normalization")
+ap.add_argument("--rules58b", action="store_true", help="V58b: --rules58 plus the similar-indices rule")
 ap.add_argument("--q3w", type=float, default=10, help="V54: votes per repaired Qwen3 candidate")
 args = ap.parse_args()
+R58 = ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
 D = Path(args.dir)
 BY_ID = {r["task_id"]: r for r in TASKS}
 IS_DEV = {r["task_id"] for r in DEV}
@@ -68,8 +71,14 @@ def bad_by_rules(r, o):
     if not o:
         return False
     desc = r["prompt"].split("\n\nImplement")[0]
+    if R58 and _r58.violations(desc, r["inputs"], o, R58):
+        return True
     return bool(_r45.violations(desc, r["inputs"], o)) or (r["task_id"] not in IS_DEV and
                                                            bool(_sc.violations(desc, r["inputs"], o)))
+
+
+def norm(r, o):
+    return _r58.normalize(r["prompt"].split("\n\nImplement")[0], o) if R58 else o
 
 
 def ckey(v):
@@ -172,6 +181,7 @@ elif args.cmd == "vote":
             ch["dev_out" if dev else "test_out"] += sum(key(a) != key(b) for a, b in zip(o4, o5))
             ch["dev_n" if dev else "test_n"] += len(q4)
             codes, outs = codes + q5, outs + o5
+            outs = [norm(r, o) for o in outs]
             ws = [1] * len(texts) + [args.q3w] * len(q5)
             vetoed = []
             if not args.no_veto:
@@ -219,7 +229,7 @@ else:  # final
                 continue
             ok, c = has_program(t, r)
             c = c if ok else g["clean_code"](t, r)
-            o = run_codes(r, [c])[0]
+            o = norm(r, run_codes(r, [c])[0])
             if not o or all_none(o) or key(o) == key(outs):
                 continue
             cand.append((c, o))
