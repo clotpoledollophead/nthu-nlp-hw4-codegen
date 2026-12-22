@@ -1149,3 +1149,5 @@
 12-22 16:58 V65 start (Qwen3.5-9B in steps 4, 5, 7)
 2026-12-22T16:58:39+08:00 V65 rerun: the 14:43 run failed (Qwen3.5 engine start uses spawn; q47.py had no __main__ guard), so submission-v65.csv from 14:43 had no Qwen3 candidates and is invalid. q47.py fixed (main guard), smoke test OK; runv65.sh restarted, then P65.
 2026-12-22T17:12:14+08:00 Queue: run64s7.sh = V64 step-7 checks for MBPP/534 (after the second P65 completion line). Preliminary submission-v64.csv written without them.
+12-22 22:53 resume after reboot: V65 step 7 (174 left) + P65 Qwen3.5 half
+12-22 22:54 V61 notebook installed as the official file at 21:40; E200 logged (idea checks after V61, V66 candidate: Qwen3.5 votes only on number/bool answers, waits for the P65 validation)

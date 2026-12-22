@@ -1,0 +1,64 @@
+   [0s]
+Reusing saved generations: sft_history.json, s1.jsonl, s2_2026.jsonl, s2_2027.jsonl, q4_out.jsonl, q5a_out.jsonl, q5b_out.jsonl, q7_out.jsonl
+Loaded 103 training, 31 dev and 600 test tasks.
+   [0s]
+   [1s]
+   [1s]
+   [1s]
+epoch 1: train loss 0.6898, dev 22/31
+epoch 2: train loss 0.5884, dev 18/31
+epoch 3: train loss 0.5152, dev 20/31
+epoch 4: train loss 0.4786, dev 20/31
+epoch 5: train loss 0.4606, dev 18/31
+best epoch: 1
+s1.jsonl: 0 of 631 tasks to generate
+   [1s]
+s2_2026.jsonl: 0 of 631 tasks to generate
+s2_2027.jsonl: 0 of 631 tasks to generate
+   [1s]
+Routed to Qwen3-8B: dev 23/31, test 441/600
+   [121s]
+   CHECK q4: 464 prompts, original 464, ids equal True, different 0 []
+q4: 0 of 464 prompts to generate
+Step 4: reasoning reached the limit in 270/1856 samples
+   CHECK q5a: 1856 prompts, original 1856, ids equal True, different 0 []
+q5a: 0 of 1856 prompts to generate
+q5a: changed 59/1856 programs
+   CHECK q5b: 1856 prompts, original 1856, ids equal True, different 0 []
+q5b: 0 of 1856 prompts to generate
+q5b: changed 46/1856 programs
+   [150s]
+string_representation        matches   7 test descriptions
+items_are_strings            matches   2 test descriptions
+distinct_items               matches  20 test descriptions
+overlap_once                 matches   1 test descriptions
+sorted_by_digit_count        matches   1 test descriptions
+one_of_two_quoted_strings    matches   1 test descriptions
+ascending_order              matches   3 test descriptions
+adjacent_pairs               matches   1 test descriptions
+literal_nested_dicts         matches   1 test descriptions
+flat_tuple_spec              matches   1 test descriptions
+pair_of_input_values         matches   2 test descriptions
+retain_duplicates            matches   1 test descriptions
+count_dict_values            matches   1 test descriptions
+sort_each_default            matches   1 test descriptions
+similar_indices              matches   1 test descriptions
+add_x_to_y                   matches   1 test descriptions
+subset_either_way            matches   1 test descriptions
+standalone_list_one          matches   1 test descriptions
+   [150s]
+Rules removed candidates in 22 tasks
+dev, 1.5B LoRA: 22/31
+dev, 7B in-context (40): 25/31
+dev, 1.5B + 7B: 25/31
+dev, 1.5B + 7B + Qwen3: 24/31
+dev, at least one correct candidate: 27/31
+   [223s]
+   CHECK q7: 2524 prompts, original 2524, ids equal True, different 0 []
+q7: 0 of 2524 prompts to generate
+Step 7 replaced 2 answers: MBPP/209 MBPP/124
+Final dev accuracy: 24/31
+Wrote 600 rows to submission.csv; 0 without outputs.
+Total time of this run: 3.9 min
+   [234s]
+CSV identical to submission-v61.csv: True
