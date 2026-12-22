@@ -1,0 +1,7 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+step 5 changed code dev 4/124, test 47/2400; changed outputs dev 2/124, test 19/2400 (doc: dev 4/80, test 54/1536)
+dev 31: step1_15b 0 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 26 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 46; Qwen3.5 voted in 349 number / true-false tasks and 111 number-list tasks
+
+real	3m7.107s
+user	6m34.134s
+sys	2m1.646s

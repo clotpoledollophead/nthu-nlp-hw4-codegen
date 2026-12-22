@@ -17,6 +17,26 @@ TEST = list(g["questions"])     # 600, sample_submission order
 for r in TRAIN + DEV:
     r["inputs"] = g["assert_inputs"](r)  # call arguments only, never the expected values
 TASKS = DEV + TEST               # 631
+# V76 (HW4_SLOW=1): a program that returns nothing within the normal limits (2 s and 1e8 fuel for all calls of a task together)
+# is run once more with larger ones. Only the answers are submitted, so a slow but correct program is as good as a fast one.
+SLOW = bool(os.environ.get("HW4_SLOW"))
+BIG = dict(deadline_s=20.0, fuel=5_000_000_000, memory_bytes=512 * 1024 * 1024, output_bytes=512 * 1024)
+if SLOW:
+    _collect = g["collect_outputs"]
+
+    def collect_outputs(row, answer):
+        v = _collect(row, answer)
+        if v or not answer or not row["inputs"]:
+            return v
+        res = g["run_in_sandbox"](["-c", g["ANSWER_RUNNER"], json.dumps([answer, row["entry_point"], row["inputs"]], ensure_ascii=True)], **BIG)
+        if res.exit_code != 0 or res.trapped or res.truncated:
+            return []
+        try:
+            v = json.loads(res.stdout)
+        except (ValueError, RecursionError):
+            return []
+        return v if type(v) is list and len(v) == len(row["inputs"]) else []
+    g["collect_outputs"] = collect_outputs
 if os.environ.get("HW4_CLARIFY"):  # V69: general wording fixes on the task prompts (clarify69.py)
     LEVEL = int(os.environ["HW4_CLARIFY"])  # 1 = V69 (clarify69), 70 / 71 = V70 / V71 (clarify70)
     from clarify69 import clarify
@@ -155,6 +175,13 @@ def call_results(r, code):
         for l in (res.stdout or "").splitlines():
             try: lines.append(json.loads(l))
             except Exception: break
+        if SLOW and len(lines) < len(args) and not (lines and "load" in lines[0]):  # V76: larger limits here too
+            res = g["run_in_sandbox"](["-c", CALL_RUNNER, json.dumps([code, r["entry_point"], args])], **BIG)
+            more = []
+            for l in (res.stdout or "").splitlines():
+                try: more.append(json.loads(l))
+                except Exception: break
+            lines = more if len(more) > len(lines) else lines
     if lines and "load" in lines[0]:
         return "\n".join(f"{c} raises {cut(lines[0]['load'])}" for c in cl)
     out = []

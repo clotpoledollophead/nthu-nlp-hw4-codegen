@@ -5,7 +5,12 @@ test set each rule matches exactly one task. Used through common47 with HW4_CLAR
        "additions of A to itself" (218): how additions are counted
   V71  "by swapping one character from each string" (838): what one swap does
        "removed from either end and appended to form" (899): the procedure, step by step
-       "lucky sieve numbers" (907): the definition of the sieve"""
+       "lucky sieve numbers" (907): the definition of the sieve
+  V72  three wordings were still misread (218: terms counted instead of additions; 838: only one string seen as changing; 907:
+       always deleting by the first number), so they say more exactly what happens: where the count starts, an example of one
+       swap, and the sieve position by position
+  V74  838 and 907 were still misread, so they use the terms these problems are usually stated in: swapping any two characters
+       that belong to different strings, and the usual name of the sieve"""
 # Generative AI usage: written with help from Claude (Anthropic).
 import re
 from clarify69 import clarify as clarify69
@@ -31,9 +36,47 @@ _V71 = [
 ]
 
 
+_V70_2 = [  # V72's wording of 218; 652 as in V70
+    _V70[0],
+    (_V70[1][0], lambda m: f"additions of {m[1] + ' ' if m[1] else ''}{m[2]} to itself (start with {m[2]} alone, which is 0 "
+                           f"additions; {m[2]}+{m[2]} is 1 addition, {m[2]}+{m[2]}+{m[2]} is 2 additions)"),
+]
+_V72 = [
+    (_V71[0][0], ", where each swap exchanges one character of the first string with one character of the second string (at any "
+                 "two positions, so both strings change; for example, one swap turns '00' and '11' into '10' and '10')"),
+    _V71[1],
+    (_V71[2][0], "lucky sieve numbers (start with the odd numbers 1, 3, 5, 7, ...; then go through the list position by "
+                 "position, beginning at the 2nd position: take the number v at the current position, delete every v-th number "
+                 "still in the list, and move on to the next position; so first every 3rd number is deleted, then every 7th, "
+                 "and so on)"),
+]
+
+
+def _names(rest):
+    """The parameter names of the function's signature."""
+    m = re.search(r"def \w+\(([^)]*)\)", rest)
+    return [x.split(":")[0].split("=")[0].strip() for x in m[1].split(",")] if m else []
+
+
+def _V74(names):
+    a, b = (names + ["a", "b"])[:2]
+    return [
+        (_V71[0][0], f", where you can swap any two characters that belong to different strings, which means swapping {a}[i] and "
+                     f"{b}[j] for any i and j"),
+        _V71[1],
+        (_V71[2][0], "lucky numbers (Ulam's sieve, OEIS A000959: start with the odd numbers 1, 3, 5, 7, ...; then go through the "
+                     "list position by position, beginning at the 2nd position: take the number v at the current position, delete "
+                     "every v-th number still in the list, and move on to the next position)"),
+    ]
+
+
 def clarify(prompt, level=71):
     desc, sep, rest = clarify69(prompt).partition("\n\nImplement")
-    for rx, to in _V70 + (_V71 if level >= 71 else []):
+    if level >= 74:
+        for rx, to in _V70_2 + _V74(_names(rest)):
+            desc = re.sub(rx, to, desc)
+        return desc + sep + rest
+    for rx, to in (_V70_2 + _V72) if level >= 72 else _V70 + (_V71 if level >= 71 else []):
         desc = re.sub(rx, to, desc)
     return desc + sep + rest
 
@@ -42,6 +85,8 @@ if __name__ == "__main__":
     import json, sys
     for f in sys.argv[1:]:
         for r in map(json.loads, open(f)):
-            p = r.get("prompt", ""); a, b, c = clarify69(p), clarify(p, 70), clarify(p, 71)
-            if c != a:
-                print("V70" if b != a else "V71", r["task_id"], "|", c.split("\n\nImplement")[0])
+            p = r.get("prompt", ""); a = clarify69(p)
+            for v in (70, 71, 72, 74):
+                b = clarify(p, v)
+                if b != a:
+                    print(f"V{v}", r["task_id"], "|", b.split("\n\nImplement")[0]); a = b

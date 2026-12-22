@@ -4,3 +4,4 @@ Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
 step2 Qwen/Qwen2.5-Coder-7B-Instruct seed 2026 part 0/1: 5 tasks to do (0 done)
 [transformers] Passing `generation_config` together with generation-related arguments=({'num_return_sequences', 'temperature', 'top_p', 'max_new_tokens', 'do_sample'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
 1/5 0.1 min
+done 5 tasks in 0.5 min

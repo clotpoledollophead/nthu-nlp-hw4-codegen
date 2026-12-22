@@ -39,6 +39,10 @@ ap.add_argument("--rules64", action="store_true", help="V64: --rules61 plus sear
 ap.add_argument("--rules68", action="store_true", help="V68: --rules64 plus true_false_varies (group f)")
 ap.add_argument("--rules69", action="store_true", help="V69: --rules68 plus group g (plural_tuple_spec, no_unasked_strip, input_unchanged, individually_per_item)")
 ap.add_argument("--rules70", action="store_true", help="V70 / V71: --rules69 plus JSON set order for 'return distinct X' without a stated order")
+ap.add_argument("--rules73", action="store_true", help="V73: --rules70 plus group h (either_or_words, first_n_items)")
+ap.add_argument("--rules77", action="store_true", help="V77: --rules73 plus group i (to_camel_case)")
+ap.add_argument("--bf", help="V78: brute-force samples of bf77.py ({id, texts}) that also vote on their tasks (search tasks)")
+ap.add_argument("--bfw", type=float, default=20.0, help="V78: weight of each brute-force sample")
 ap.add_argument("--rules61", action="store_true", help="V61: --rules60 plus standalone_list_one")
 ap.add_argument("--rules60", action="store_true", help="V60: --rules58b plus add_x_to_y and subset_either_way")
 ap.add_argument("--rules58b", action="store_true", help="V58b: --rules58 plus the similar-indices rule")
@@ -50,9 +54,13 @@ ap.add_argument("--no-s1", action="store_true", help="V66: leave the 1.5B out of
 ap.add_argument("--num35", help="V66: Qwen3.5-9B step-4 output; its unrepaired samples vote (--num35w each) only on tasks "
                 "whose answer without them is all plain numbers / true-false, and only with such outputs")
 ap.add_argument("--num35w", type=float, default=10)
+ap.add_argument("--list35", action="store_true", help="V76: Qwen3.5-9B's samples (--num35) also vote where the answer is a (nested) list "
+                "of numbers, but only samples with exactly the same structure: they decide values, never the format")
 args = ap.parse_args()
-args.rules69 = args.rules69 or args.rules70; _r58.SET_ORDER = args.rules70
+args.rules73 = args.rules73 or args.rules77; args.rules70 = args.rules70 or args.rules73; args.rules69 = args.rules69 or args.rules70; _r58.SET_ORDER = args.rules70
 R58 = ("main", "b", "c", "d", "e", "f", "g") if args.rules69 else ("main", "b", "c", "d", "e", "f") if args.rules68 else ("main", "b", "c", "d", "e") if args.rules64 else ("main", "b", "c", "d") if args.rules61 else ("main", "b", "c") if args.rules60 else ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
+R58 = R58 + ("h",) if args.rules73 else R58
+R58 = R58 + ("i",) if args.rules77 else R58
 _sc.PLURAL_OK = args.rules69
 D = Path(args.dir)
 BY_ID = {r["task_id"]: r for r in TASKS}
@@ -132,6 +140,16 @@ if args.pred:
     import re as _re
     for x in map(json.loads, open(args.pred)):
         PRED[x["id"]] = _re.sub(r"<think>.*?</think>", "", x["texts"][0], flags=_re.S)
+
+
+def shape(v):
+    """V76: structure of an answer without its values (nesting and lengths); None if it holds anything but numbers / booleans."""
+    if isinstance(v, (bool, int, float)):
+        return "n"
+    if isinstance(v, list):
+        x = [shape(y) for y in v]
+        return None if None in x else [len(v), x if any(y != "n" for y in x) else "n"]
+    return None
 
 
 CUR_DESC, st_conv = [], []
@@ -223,6 +241,7 @@ elif args.cmd == "vote":
     st, ch = Counter(), Counter()
     DUMP = {}
     N35 = {x["id"]: x["texts"] for x in map(json.loads, open(args.num35))} if args.num35 else {}
+    BF = {x["id"]: x["texts"] for x in map(json.loads, open(args.bf))} if args.bf else {}
     if args.no_s1:
         S1 = {t: [] for t in S1}
     plain = lambda o: bool(o) and all(isinstance(v, (int, float, bool)) for v in o)
@@ -281,6 +300,17 @@ elif args.cmd == "vote":
                     outs = outs + [o if plain(o) and not (not args.no_veto and bad_by_rules(r, o)) else [] for o in o35]
                     if (args.rules68 or args.rules69) and any(outs[-len(c35):]):  # V68: the veto also counts Qwen3.5's passing samples
                         outs = [[] if o and bad_by_rules(r, o) else o for o in outs]
+                elif args.list35 and b is not None and None not in [shape(v) for v in outs[b]]:
+                    sh = [shape(v) for v in outs[b]]; st["list35"] += 1
+                    codes, ws = codes + c35, ws + [args.num35w] * len(c35)
+                    outs = outs + [o if o and [shape(v) for v in o] == sh and not (not args.no_veto and bad_by_rules(r, o)) else [] for o in o35]
+            if tid in BF and r["inputs"]:  # V78: exhaustive programs vote on tasks that ask for a best value, a count of ways, ...
+                cb = [g["clean_code"](t, r) for t in BF[tid]]; ob = [norm(r, o) for o in run_codes(r, cb)]; st["bf"] += 1
+                if not args.no_veto:
+                    ob = [[] if bad_by_rules(r, o) else o for o in ob]
+                    if any(ob):
+                        outs = [[] if o and bad_by_rules(r, o) else o for o in outs]
+                codes, outs, ws = codes + cb, outs + ob, ws + [args.bfw] * len(cb)
             pk = parse_pred(PRED[tid], len(r["inputs"])) if tid in PRED and r["inputs"] else None
             st["pred_parsed"] += bool(pk and any(p is not None for p in pk))
             ok = None
@@ -332,7 +362,9 @@ elif args.cmd == "vote":
           + (f"; preds parsed {st['pred_parsed']}" if PRED else "")
           + (f"; oracle agreed {st['oracle_agree']}, changed {st['oracle_flip']}" if ORC else "")
           + (f"; extra candidates in {st['extra_tasks']} tasks" if args.extra else "")
-          + (f"; Qwen3.5 voted in {st['num35']} number / true-false tasks" if N35 else ""))
+          + (f"; Qwen3.5 voted in {st['num35']} number / true-false tasks" if N35 else "")
+          + (f" and {st['list35']} number-list tasks" if args.list35 else "")
+          + (f"; brute-force samples voted in {st['bf']} tasks" if BF else ""))
 
 else:  # final
     V = {x["task_id"]: x for x in map(json.loads, open(D / "voted.jsonl"))}

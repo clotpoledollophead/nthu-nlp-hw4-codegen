@@ -1164,3 +1164,46 @@
 12-23 00:41 V69 checked: 600 rows, valid; differs from V61 on 9 tasks (8 better by description, 899 still wrong); error search + V71 idea checks logged in E201
 12-23 00:45 NB61 smoke done: SMOKE OK gpu
 12-23 00:56 V70/V71 start
+12-23 00:59 V69 public LB 0.9550 (new best; V61 0.9500)
+12-23 01:13 V70 done: dev 31: step1_15b 0 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 26 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 45; Qwen3.5 voted in 349 number / true-false tasks step 7 replaced dev 0, test 0:  (doc: test MBPP/138 684 906 218 452); replacements vetoed 1 dev 31: step6 24 | final 24 (doc final 25) 
+12-23 01:14 V71 done: dev 31: step1_15b 0 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 26 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 45; Qwen3.5 voted in 349 number / true-false tasks step 7 replaced dev 0, test 1: MBPP/218 (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
+12-23 01:14 V72 start
+12-23 01:22 N73L start (838, 907 with a 24,576-token thinking limit)
+12-23 01:25 V72 done: dev 31: step1_15b 0 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 26 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 45; Qwen3.5 voted in 349 number / true-false tasks step 7 replaced dev 0, test 0:  (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
+12-23 01:25 N73a start (many-shot: 134 solved train/dev tasks in the prompt; validation, then test without thinking)
+12-23 01:26 V70-V72 checked: valid files; V71 fixes 652 218 899 (490 likely) over V69; V72 = V71 except 907 (still wrong); logged in E202
+12-23 01:29 V73 voted (step-7 checks waiting for GPU 1): V73 changes MBPP/387 ["odd", "even", "odd"] -> ["Odd", "Even", "Odd"] 
+12-23 01:34 N73L Qwen3.5 done (838: 0 of 8 right, 907: 2 of 8), Qwen3-8B stopped and moved to the end of the queue
+12-23 01:34 N73L done
+12-23 01:35 N73a q3n val FAILED
+12-23 01:46 N73a c7 val done: 134 prompts, (EngineCore pid=751590) INFO 12-23 01:46:57 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+12-23 02:06 N73a q35n val done: 134 prompts, (EngineCore pid=756614) INFO 12-23 02:06:18 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+12-23 02:08 N73: many-shot without thinking gives no better samples on the validation set (7B 78.0% vs 77.9%, Qwen3.5 78.3%); test runs, plain-text runs and part C cancelled; Qwen3-8B many-shot validation run still going on GPU 0
+12-23 02:09 V75x start (automatic restatements of all 600 + 134 descriptions, solved by Qwen3-8B)
+12-23 02:09 N73a q3t val stopped at 02:09 (no finished chunk in 43 min); GPU 0 now runs V75x
+12-23 02:09 V74 start
+12-23 02:10 V73 done: step 7 replaced dev 0, test 0:  (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
+12-23 02:14 V75x restatements done: solve prompts 402 | unusable restatements 0 solve prompts 1799 | unusable restatements 1 
+12-23 02:22 V74 done: dev 31: step1_15b 0 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 26 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 46; Qwen3.5 voted in 349 number / true-false tasks step 7 replaced dev 0, test 0:  (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
+12-23 02:37 V77 queue start (V76 step 7, then brute-force samples)
+12-23 02:39 V75x part 1 paused after its first batch (V76 checks and brute-force samples go first)
+12-23 02:39 V75x part 1 FAILED
+12-23 02:42 V76 done: dev 31: step1_15b 0 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 26 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 46; Qwen3.5 voted in 349 number / true-false tasks and 111 number-list tasks step 7 replaced dev 0, test 0:  (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
+12-23 02:43 V76 checked: 600 rows valid, differs from V73 only on 907 (now right), from V69 on 652 907 490 218 387 899; best file so far
+12-23 02:51 V75x part 0 paused after the validation tasks (short plain-text runs go first)
+12-23 02:51 V75x part 0 FAILED
+12-23 02:51 V75x done
+12-23 02:54 V78x plain-text samples 7b validation done: 134 tasks
+12-23 02:59 V78x plain-text samples qwen3 validation done: 134 tasks
+12-23 03:05 V78x plain-text samples qwen3.5 validation done: 134 tasks
+12-23 03:08 V77 brute force (Qwen3.5-9B) FAILED
+12-23 03:09 GPU 0 lost at 03:08 (CUDA_ERROR_LAUNCH_FAILED during the Qwen3.5-9B brute-force job, then 'Unable to determine the device handle'): needs a reboot; queue q0 stopped. New CUDA processes cannot start on GPU 1 either; the running Qwen3-8B brute-force job goes on
+12-23 03:10 /dev/nvidia-uvm returns an input/output error: only a reboot (admin) helps; no new GPU jobs tonight
+12-23 03:12 V77 (V76 + camel-case rule) written on the CPU: 600 rows valid, differs from V76 only on 411; its 4 step-7 checks were not run (GPU), but the rule would veto a lower-case replacement
+12-23 03:13 V78 setting fixed before the second half of the brute-force samples is known: weight 20 per sample on the search tasks, accepted or rejected as a whole
+12-23 03:28 V77 brute force (Qwen3-8B, search tasks) done: 126 tasks
+12-23 03:28 V75x part 1 finished: 201 answers
+12-23 03:28 V77 brute force (Qwen3-8B, other validation tasks) done:  tasks
+12-23 03:28 V77 queue done
+12-23 03:29 note: 'V75x part 1 finished: 201 answers' and 'other validation tasks done' above were cancelled because of the GPU, not finished
+12-23 03:29 brute-force votes rejected: test changes only 838, from one wrong answer to another; no V78. Final file of the night: submission-v77.csv

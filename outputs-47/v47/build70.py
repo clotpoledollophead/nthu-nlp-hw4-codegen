@@ -6,7 +6,9 @@ for both versions (the V70 wording is the same at level 71); everything else is 
   prep5    (71) step-5 prompts for the new Qwen3 samples -> new/q5_in.jsonl
   merge V  (V)  DIR of version V: new samples for the tasks V rewords, V69's for the rest
   redo7 V  (V)  step-7 checks again for tasks whose voted program or prompt differs from V69's
-Usage: HW4_CLARIFY=70|71 python build70.py STAGE [V]"""
+V72 = V71 with clearer wording for 838 and 907: the same stages with BASE=../v71 BASELEVEL=71 NEWDIR=../v72/new HW4_CLARIFY=72.
+V74 = V72's samples with new wording for 838 and 907 and --rules73: BASE=../v72 BASELEVEL=72 NEWDIR=../v74/new HW4_CLARIFY=74.
+Usage: HW4_CLARIFY=70|71|72|74 python build70.py STAGE [V]"""
 # Generative AI usage: written with help from Claude (Anthropic).
 import json, os, sys
 from collections import Counter
@@ -14,12 +16,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import common47 as C
 from clarify69 import clarify as clarify69
-g, A, N = C.g, Path("../v69"), Path("../v71/new"); N.mkdir(parents=True, exist_ok=True)
+from clarify70 import clarify as clarify70
+g, A, N = C.g, Path(os.environ.get("BASE", "../v69")), Path(os.environ.get("NEWDIR", "../v71/new")); N.mkdir(parents=True, exist_ok=True)
+BL = int(os.environ.get("BASELEVEL", 1)); base_prompt = (lambda p: clarify70(p, BL)) if BL > 1 else clarify69
 J = lambda p: [json.loads(l) for l in open(p)]
 W = lambda p, xs: open(p, "w").write("".join(json.dumps(x) + "\n" for x in xs))
 BY = {r["task_id"]: r for r in C.TASKS}
 RAW = {r["task_id"]: r["prompt"] for f in ("dev", "test") for r in J(f"../../data/{f}.jsonl")}
-NEW = [t for t, r in BY.items() if r["prompt"] != clarify69(RAW[t])]
+NEW = [t for t, r in BY.items() if r["prompt"] != base_prompt(RAW[t])]
 T = lambda i: i.split("|")[0]
 cmd = sys.argv[1]
 if cmd == "ids":

@@ -240,6 +240,40 @@ def individually_per_item(desc, args, outs):
     return True
 
 
+_EITHER = r"\b(?:check|whether|determine|find|tell)\b[^.]*?\b(?:is|are)\s+(?:an?\s+)?(\w+)\s+or\s+(?!not\b)(?:an?\s+)?(\w+)\b"
+
+
+@rule(_EITHER, group="h")
+def either_or_words(desc, args, outs):
+    """V73: 'check whether X is A or B' -> an answer given as one of the two named words is capitalised ('Even', 'Odd').
+    Evidence: 22 of the 24 fixed answer strings that the test descriptions quote start with a capital letter. A description
+    that quotes the words itself is left alone."""
+    m = re.search(_EITHER, desc, re.I); words = {m.group(1).lower(), m.group(2).lower()}
+    if re.search(r"['\"]\w+['\"]", desc):
+        return True
+    return not any(isinstance(o, str) and o.lower() in words and o != o.capitalize() for o in outs)
+
+
+@rule(r"\breturn the first n\b(?!\s*(?:characters|letters|digits|items?|elements?|entries|rows|columns)\b)", group="h")
+def first_n_items(desc, args, outs):
+    """V73: 'return the first n <numbers>' -> the returned list has n items (n = the only argument)."""
+    for a, o in zip(args, outs):
+        if a is not None and len(a) == 1 and type(a[0]) is int and a[0] >= 0 and isinstance(o, list) and len(o) != a[0]:
+            return False
+    return True
+
+
+@rule(r"\bto\s+(?:an?\s+|the\s+)?camel[\s_-]?case\b", group="i")
+def to_camel_case(desc, args, outs):
+    """V77: converting 'to camel case' gives UpperCamelCase ('GooglePixel') unless the text says 'lower'.
+    Evidence from the test descriptions and inputs only: another task with the same signature, snake_to_camel(word), is
+    described as "convert lowercase snake_case to UpperCamelCase", and 5 of the 6 camel-case strings given as inputs of the two
+    camel_to_snake tasks start with a capital letter ('GoogleAssistant', 'ChromeCast', 'QuadCore', ...)."""
+    if re.search(r"\blower", desc, re.I):
+        return True
+    return not any(isinstance(o, str) and o[:1].islower() for o in outs)
+
+
 SET_ORDER = False  # V70: switched on by vote47 --rules70
 _DISTINCT = re.compile(r"\breturn (?:the |all )?distinct \w+", re.I)
 _STATED = re.compile(r"\border|\bsort|ascending|descending|increasing|decreasing|preserv|lexicograph|\boriginal\b|"
