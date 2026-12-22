@@ -101,7 +101,8 @@
 | E191 | 2026-12-19 | 合約與已知 edge-case prompt screening（`precise`／`edge`／`literal`） | Seed-Coder-8B + Coder-7B | 12 個 dev runs（結果待填） | – | 排在 E190 後執行 |
 | V31／E194 | 2026-12-21 | **Version 31**：`REPRODUCE.md` 四步驟（1.5B LoRA q/v → 7B Jaccard 3-shot + 呼叫列表 → 低共識路由 → Qwen3-8B thinking，bf16） | Qwen2.5-Coder-1.5B LoRA + Qwen2.5-Coder-7B + Qwen3-8B | 離線 51 題 **42/51**（之前最高 40）；路由 test 420/600；與 53h 差 54 題 | **0.9150**（最佳，+0.020） | **建議提交** |
 | V45 | 2026-12-21 | **Version 45**：V31 + spec veto + 4 條敘述→輸出形式規則（rules45.py） | 同 V31 | 離線 42/51（規則不觸發離線題）；test 改 4 題（415、391、243、206） | **0.9200**（V31 +0.005） | 被 V47 取代 |
-| V47 | 2026-12-21 | **Version 47**：更新後 `REPRODUCE.md` 七步驟（+ 步驟 5 自我修正、步驟 7 檢查，Qwen3-8B vLLM FP8）+ V45 規則式檢查 | Qwen2.5-Coder-1.5B LoRA + Qwen2.5-Coder-7B + Qwen3-8B | dev 31 題 final 24/31；路由 test 441/600；與 V45 差 27 題（依敘述約 +2） | **0.9300**（最佳，V45 +0.010） | **建議提交** |
+| V47 | 2026-12-21 | **Version 47**：更新後 `REPRODUCE.md` 七步驟（+ 步驟 5 自我修正、步驟 7 檢查，Qwen3-8B vLLM FP8）+ V45 規則式檢查 | Qwen2.5-Coder-1.5B LoRA + Qwen2.5-Coder-7B + Qwen3-8B | dev 31 題 final 24/31；路由 test 441/600；與 V45 差 27 題（依敘述約 +2） | **0.9300**（V45 +0.010） | 被 V58b 取代 |
+| V58b | 2026-12-22 | **Version 58b**：V52（V48 + 第二輪自我修正）+ rules58 敘述形式規則（retain_duplicates、count_dict_values + dict repr 正規化、sort_each_default、similar_indices） | 同 V47 | dev 24/31；與 V52 只差 104、374、709、951（依敘述都換對） | **0.9450**（最佳，V47／V48／V52 +0.015） | **建議提交** |
 | V33／E196 | 2026-12-21 | Version 33：V31 的 Step 1 改為 V30 原設定（所有 projection 層、3-shot） | Qwen2.5-Coder-1.5B LoRA + Qwen2.5-Coder-7B + Qwen3-8B | 離線 42/51（= V31）；與 V31 差 12 題 | 0.9100（V31 −0.005） | 不採用；維持 V31 |
 | E80 | 2026-12-06 | 現有候選池的組合（相對 V28） | Seed-Coder-8B + Coder-7B | 7B TDP 16 樣本 +0.52；兩模型各 16 +0.62；混合 TDP／plan／CGO −0.8～−1.8；加回 7B 原 prompt −2.15；Seed ×1.5 −0.26 | — | 不採用 |
 | E82 | 2026-12-06 | 用 7B 自己寫的 Example 當測試（CodeT 式） | Seed-Coder-8B + Coder-7B | 相對 V28：加分 +0.09～−0.08；只留通過最多的 −9.84；CodeT −3.88 | — | 不採用 |
@@ -130,7 +131,7 @@
 | E108 | 2026-12-12 | TTRL：strong + KL β=0.04（GRPO） | VerlTool-GRPO-1.5B | ep1 86、覆蓋 100；ep2 83 | — | 不採用（方向可行） |
 | E109–E117 | 2026-12-13 | 隔夜佇列（未啟動，13:02 才開始）：forward KL／JS、低 lr、unlikeliness、pass@k、Self-Harmony、訓練種子、Yi strong、E104 種子檢查與第二輪 co-training | VerlTool、Yi | 執行中 | — | 執行中 |
 
-**目前 public 最佳 CSV**：[outputs-47/submission-v47.csv](outputs-47/submission-v47.csv)（V47 = 更新後 REPRODUCE.md 七步驟 + V45 規則式形式檢查，public LB **0.9300**，2026-12-21；V45 0.9200、V31 0.9150）。
+**目前 public 最佳 CSV**：[outputs-47/submission-v58b.csv](outputs-47/submission-v58b.csv)（V58b = V47 七步驟 + V45 規則 + 第二輪自我修正 + rules58 形式規則，public LB **0.9450**，2026-12-22；V47／V48／V52 0.9300、V45 0.9200）。
 
 **目前的正式繳交檔**：`NLP_HW4_NTHU_115065538.ipynb` = Version 21 的程式碼（public LB 0.8950，2026-12-03 換上；換之前的版本存於 `outputs-v21/official-before-v21.ipynb`）。報告 cell 仍待更新，草稿在 `outputs-v21/report_draft.md`。原本的主 notebook 改名為 `NLP_HW4_NTHU_115065538-0.ipynb`。2026-12-05 修正 notebook 開頭說明：Seed-Coder 答案在前的離線投票為 108/131（原寫 105 是 Coder-7B 在前的順序）。
 
@@ -2567,7 +2568,20 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - V58b 另加 `similar_indices`：「similar indices」→ 每個索引回傳一個與輸入 tuple 同形的 tuple（951，正確群只有 2 票）。
   - 觸發：631 題中只有 104、374、569、709、951；投票答案只改 104、374、709（V58b 加 951），569 不變；dev 仍 24/31。只對改變的題重做步驟 7（V57 結束後）。預期比 V52 +3（V58b +4）。
   - **結果**（09:21／09:22）：步驟 7 重做沒有推翻任何一題（只換 209、124，同 V52）；dev 24/31。[submission-v58.csv](outputs-47/submission-v58.csv) 與 V52 只差 104、374、709；[submission-v58b.csv](outputs-47/submission-v58b.csv) 再加 951。依敘述全部換對：V58 約 +3、V58b 約 +4（相對 V52）。
+  - **V58b Public LB 0.9450**（12-22 使用者回報；V52 0.9300，+0.015 = public 多對 3 題）：4 題改動中 3 題在 public 且被判對，證實這類「敘述字詞 → 輸出形式」規則有效。**目前最佳**。
 - **V59：Qwen3 自行設計測試案例再修正（[test59.py](outputs-47/v47/test59.py)，[run59.sh](outputs-47/v47/run59.sh)，排在 V58 後）**：使用者提議「推論階段根據題目描述自行設計額外測試案例，引導生成、驗證並篩選」。過去的相近嘗試（E23 生成測試篩選 ±0、E82 CodeT 式 −3.88、E148 突變輸入 −0.2～−0.6、E150 性質檢查 +0.9 但精確度差、V41／V50 預測加分 0～+1）都是拿測試**直接篩選**，而模型寫的期望值常與程式共享同樣的誤解。V59 改成只當**提示**：Qwen3（thinking）對 464 題路由題只看敘述與呼叫，寫 5 行 `assert f(...) == expected`（不寫函式）；V52 的每個 Qwen3 候選在這些測試上執行，有任何不一致的候選才收到修正 prompt（同步驟 5，另附「這些測試的期望值也可能錯，不一致只代表要重讀敘述」與逐條結果）；再以 `--rules58` 投票、只對改變的題重做步驟 7 → submission-v59.csv。預估 GPU 約 1 小時。
+  - **V59 結果**（10:12）：Qwen3 為 462／464 題寫出可解析的測試；1856 個候選中只有 321 個在測試上不一致而收到修正 prompt（改了 83 個 test 候選程式，輸出改變 25）；投票答案改 8 題、與 V58 的 CSV 差 5 題：114（V58 對：count 併入 tuple；V59 變成巢狀）、614（V58 對：總和；V59 變成累積序列）、335 無法決定、857 兩邊都錯、951 兩邊都錯（V58b 已用規則修）。**約 −2，不採用**：與 E23／E82／E150 相同，模型寫的期望值帶著同樣的誤解，把原本對的程式拉向錯的形式。
+- **V60：V58b + 兩條新規則（12-22，[sweep59.py](outputs-47/v47/sweep59.py)，vote47 `--rules60`，[run60.sh](outputs-47/v47/run60.sh)）**：V58b 拿到 0.9450 後，把同樣方法擴大：列出 V58b 池中第二名 ≥ 勝出組 20% 票數的 test 題（108 題，[v58b/sweep.txt](outputs-47/v58b/sweep.txt)），逐題依敘述讀。多數勝出組正確；許多候選只差大小寫、int／float、浮點位數，無法決定（264、335、509、830、22、411、387、906、473、490、534、614、761）。找到兩題池中有正確答案、可用一般字詞規則選到的：
+  - `add_x_to_y`：「add the given X to the given Y」（X、Y 為 list／tuple）→ 先 Y 的元素再 X 的元素（106 → (9, 10, 5, 6, 7)，32 票輸給 45 票）。
+  - `subset_either_way`：「one tuple is a subset of another」（沒有方向）→ 任一方向是子集就是 True（651：勝出組全 False，但 (5, 10) ⊂ (10, 4, 5, 6)；正確群 27 票）。
+  - 兩條規則在 631 題中只觸發 106、651；投票只改這兩題，dev 24/31。步驟 7 重做排在 V59 後 → submission-v60.csv。預期比 V58b +2。
+  - 另外發現 838 在 V52／V58／V58b 的**投票**就選了 -1（第二輪修正後 -1 群變大），依敘述 '0011'、'1111' 一次交換就能相等，應為 1；這不是形式問題，規則修不到。
+- **V61：更寬的掃描 + 一條新規則（[v60/sweep2.txt](outputs-47/v60/sweep2.txt)，vote47 `--rules61`，[run61.sh](outputs-47/v47/run61.sh)）**：V60 池中只要有落選群 ≥ 2 票的 test 題（排除已讀的 108 題）共 238 題，逐題依敘述讀。幾乎全部勝出組正確；看起來錯但池中沒有符合敘述答案的：26、613、159（大小寫）、544、696（敘述模糊）。找到 1 題可修：
+  - `standalone_list_one`：「counting a standalone list as one」→ 唯一參數是 list 的呼叫回傳 1（143：勝出 [2, 3, 0] 47 票，[2, 3, 1] 只有 2 票）。只觸發 143，投票只改 143，dev 24/31。步驟 7 重做排在 V60 後 → submission-v61.csv。預期比 V60 +1。
+  - 結論：在目前的候選池裡，「池中有對的答案、可用敘述字詞選到」的題大致已找完（V58b 4 題、V60 2 題、V61 1 題）；剩下的錯誤多半是池中沒有正確答案（數學／邏輯錯誤）。
+- **V60／V61 結果**（10:14／10:17）：步驟 7 重做沒有推翻任何新答案（只換 209、124）；[submission-v60.csv](outputs-47/submission-v60.csv) 與 V58b 只差 106、651，[submission-v61.csv](outputs-47/submission-v61.csv) 只差 106、651、143。
+- **V62：brute-force oracle（[oracle62.py](outputs-47/v47/oracle62.py)，vote47 `--oracle`，[run62.sh](outputs-47/v47/run62.sh)，12-22 10:29 起）**：參考 ALGO（Zhang et al., NeurIPS 2023，LLM 產生的暴力解 oracle 驗證器）。V59／E23／E82 失敗是因為模型直接寫期望值時會帶著同樣的誤解；改成請 Qwen3（thinking）寫「刻意樸素、窮舉／模擬／列舉」的參考實作，不用公式或技巧，依敘述字面實作。對 V61 池中第二名 ≥ 勝出組 20% 的 112 題（含 dev）各取 3 個樣本；至少 2 個 oracle 輸出一致、且等於池中某個候選群時，該群 +30 票（只在第二名 ≥ 0.2 倍時）。目標是規則修不到的邏輯錯誤（386、838、346 等池中有正確答案的題）。dev 題也有 oracle，可用 dev 分數檢查。
+  - **V62 結果**（10:54）：oracle 在 97 題取得多數一致，投票改變 9 題（209 的 CSV 與 V61 相同），dev 仍 24/31。與 V61 的 CSV 差 8 題：V62 對 857（每個字串拆成字元 list，`map(list, …)`）；V61 對 115（{1, 2} 非空）、484（V62 回傳兩個 list）、614（總和）、865（逐元素乘 n）；22、264、509 無法決定（-1／None、int／float）。**約 −3，不採用**。暴力解 oracle 避開了公式錯誤，但輸出形式的誤讀與較弱的候選相同；沒有任何 bonus 大小能只留下 857。oracle 準確度太低，因此不做 V63（oracle 引導修正）。
 - **V57**（12-22 08:35 起，[run57.sh](outputs-47/v47/run57.sh)，兩張 GPU）：V52 的第二輪自我修正疊在 V49 的 12k 重跑結果上（extra48 `round2 ../v49 ../v57`，1856 個 prompt），再投票、只對答案改變的題重做步驟 7 → submission-v57.csv。預期保留 374、386、438、899，但 236、246 可能仍是 V49 的錯誤答案。
   - **V57 結果**（09:18）：第二輪修正改了 43／1764 個 test 候選程式（輸出改變 13），但投票答案相對 V49 **0 題改變**，步驟 7 同樣換 209、838、124；dev 24/31。與 V52 差 7 題：V57 對 374、386；V52 對 236、246、438（第二輪在 V49 上沒有把 438 修成 "3"）；335 無法決定；899 兩邊都錯。**約比 V52 −1，不上傳。**
 

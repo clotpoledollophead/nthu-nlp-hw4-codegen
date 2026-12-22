@@ -28,10 +28,14 @@ ap.add_argument("--pred"); ap.add_argument("--lam", type=float, default=2); ap.a
 # V51: step 7 may not switch to outputs with more sentinel values (-1 / None / False) than the voted answer
 ap.add_argument("--sentinel", action="store_true")
 ap.add_argument("--rules58", action="store_true", help="V58: rules58 shape rules + dict-repr normalization")
+ap.add_argument("--oracle", help="V62: q47 output of oracle62 prompts (ids = task ids)")
+ap.add_argument("--obonus", type=float, default=30); ap.add_argument("--oratio", type=float, default=0.2)
+ap.add_argument("--rules61", action="store_true", help="V61: --rules60 plus standalone_list_one")
+ap.add_argument("--rules60", action="store_true", help="V60: --rules58b plus add_x_to_y and subset_either_way")
 ap.add_argument("--rules58b", action="store_true", help="V58b: --rules58 plus the similar-indices rule")
 ap.add_argument("--q3w", type=float, default=10, help="V54: votes per repaired Qwen3 candidate")
 args = ap.parse_args()
-R58 = ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
+R58 = ("main", "b", "c", "d") if args.rules61 else ("main", "b", "c") if args.rules60 else ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
 D = Path(args.dir)
 BY_ID = {r["task_id"]: r for r in TASKS}
 IS_DEV = {r["task_id"] for r in DEV}
@@ -105,13 +109,14 @@ def parse_pred(text, n):
 
 
 PRED = {}
+ORC = {x["id"]: x["texts"] for x in map(json.loads, open(args.oracle))} if args.oracle else {}
 if args.pred:
     import re as _re
     for x in map(json.loads, open(args.pred)):
         PRED[x["id"]] = _re.sub(r"<think>.*?</think>", "", x["texts"][0], flags=_re.S)
 
 
-def winner(outs, ws, pk=None):
+def winner(outs, ws, pk=None, ok=None):
     """Step-6 vote: index of the answer (None if no candidate ran); pk = predicted keys per call (V50)."""
     c, first = Counter(), {}
     for i, (o, w) in enumerate(zip(outs, ws)):
@@ -125,6 +130,10 @@ def winner(outs, ws, pk=None):
         if top[1] >= args.pred_ratio * top[0]:
             for k in keep:
                 c[k] += args.lam * sum(p is not None and ckey(v) == p for v, p in zip(outs[first[k]], pk))
+    if ok and ok in keep and len(keep) > 1:  # V62: brute-force oracle majority matches a group
+        top = sorted((c[k] for k in keep), reverse=True)
+        if top[1] >= args.oratio * top[0]:
+            c[ok] += args.obonus
     return first[max(keep, key=lambda k: (c[k], -first[k]))]
 
 
@@ -192,7 +201,15 @@ elif args.cmd == "vote":
                     st["veto_dev" if dev else "veto_test"] += 1
             pk = parse_pred(PRED[tid], len(r["inputs"])) if tid in PRED and r["inputs"] else None
             st["pred_parsed"] += bool(pk and any(p is not None for p in pk))
-            w = winner(outs, ws, pk)
+            ok = None
+            if tid in ORC and r["inputs"]:
+                oo = [norm(r, o) for o in run_codes(r, [g["clean_code"](t, r) for t in ORC[tid]])]
+                cnt = Counter(key(o) for o in oo if o and not all_none(o))
+                if cnt and cnt.most_common(1)[0][1] >= 2:
+                    ok = cnt.most_common(1)[0][0]; st["oracle_agree"] += 1
+            w = winner(outs, ws, pk, ok)
+            if ok and w is not None and w != winner(outs, ws, pk):
+                st["oracle_flip"] += 1; print(f"  oracle changed {tid}")
             w0 = winner(outs[:len(texts)], ws[:len(texts)])  # steps 1-2 only (offline report)
             n2a = len(S2A[tid])
             rec = {"task_id": tid, "code": codes[w] if w is not None else "", "outs": outs[w] if w is not None else [],
@@ -212,7 +229,8 @@ elif args.cmd == "vote":
           f"{ch['dev_out']}/{ch['dev_n']}, test {ch['test_out']}/{ch['test_n']} (doc: dev 4/80, test 54/1536)")
     print(f"dev 31: " + " | ".join(f"{k} {st[k]}" for k in ("step1_15b", "step2_7b_s2026", "steps1-2", "step6", "cover"))
           + f" (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev {st['veto_dev']} test {st['veto_test']}"
-          + (f"; preds parsed {st['pred_parsed']}" if PRED else ""))
+          + (f"; preds parsed {st['pred_parsed']}" if PRED else "")
+          + (f"; oracle agreed {st['oracle_agree']}, changed {st['oracle_flip']}" if ORC else ""))
 
 else:  # final
     V = {x["task_id"]: x for x in map(json.loads, open(D / "voted.jsonl"))}

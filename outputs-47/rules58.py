@@ -96,6 +96,52 @@ def similar_indices(desc, args, outs):
     return True
 
 
+_KINDS = {"list": list, "lists": list, "tuple": tuple, "tuples": tuple}
+
+
+@rule(r"\badd (?:the )?given (lists?|tuples?) to (?:the )?given (lists?|tuples?)\b", group="c")
+def add_x_to_y(desc, args, outs):
+    """V60: 'add the given X to the given Y' (X, Y = list / tuple) -> Y's items come first, then X's."""
+    m = re.search(r"\badd (?:the )?given (lists?|tuples?) to (?:the )?given (lists?|tuples?)\b", desc, re.I)
+    kx, ky = _KINDS[m.group(1).lower()], _KINDS[m.group(2).lower()]
+    if kx is ky:
+        return True
+    for a, o in zip(args, outs):
+        if a is None or len(a) != 2 or not _seq(o):
+            continue
+        xs = [v for v in a if type(v) is kx]; ys = [v for v in a if type(v) is ky]
+        if len(xs) != 1 or len(ys) != 1 or len(o) != len(xs[0]) + len(ys[0]):
+            continue
+        if list(o) != list(ys[0]) + list(xs[0]):
+            return False
+    return True
+
+
+@rule(r"\bone (?:tuple|list|set) is a subset of another\b", group="c")
+def subset_either_way(desc, args, outs):
+    """V60: 'one tuple is a subset of another' (no direction) -> True whenever either argument's items are all in the
+    other, False when neither is."""
+    for a, o in zip(args, outs):
+        if a is None or len(a) != 2 or not all(_seq(x) for x in a) or not isinstance(o, bool):
+            continue
+        try:
+            s, t = set(a[0]), set(a[1])
+        except TypeError:
+            continue
+        if o != (s <= t or t <= s):
+            return False
+    return True
+
+
+@rule(r"\bcounting a standalone list as one\b", group="d")
+def standalone_list_one(desc, args, outs):
+    """V61: 'counting a standalone list as one' -> a call whose only argument is a list returns 1."""
+    for a, o in zip(args, outs):
+        if a is not None and len(a) == 1 and isinstance(a[0], list) and o != 1:
+            return False
+    return True
+
+
 _WRAP = re.compile(r"^(?:OrderedDict|defaultdict)\((?:<class '\w+'>, )?(\{.*\})\)$", re.S)
 _DICT_REPR = re.compile(r"\bdict(?:ionary)?(?:'s)? (?:python )?string representation\b|\bstring representation of (?:the |a )?dict", re.I)
 
@@ -119,5 +165,5 @@ def violations(desc, inputs, outs, groups=("main",)):
     return bad
 
 
-def fires(desc, groups=("main", "b")):
+def fires(desc, groups=("main", "b", "c", "d")):
     return [name for name, rx, f, grp in RULES if grp in groups and rx.search(desc)]

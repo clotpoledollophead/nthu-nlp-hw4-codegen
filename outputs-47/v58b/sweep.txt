@@ -1,0 +1,622 @@
+##### MBPP/328 | Write a function to rotate a list of length n left by m positions, wrapping around.
+CALLS ['([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3, 10)', '([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 2, 10)', '([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 5, 10)', '([1, 2, 3], 4, 3)', '([], 0, 0)']
+  WIN w42 [[4, 5, 6, 7, 8, 9, 10, 1, 2, 3], [3, 4, 5, 6, 7, 8, 9, 10, 1, 2], [6, 7, 8, 9, 10, 1, 2, 3, 4, 5], [2, 3, 1], []]
+  alt w15 [[4, 5, 6, 7, 8, 9, 10, 1, 2, 3], [3, 4, 5, 6, 7, 8, 9, 10, 1, 2], [6, 7, 8, 9, 10, 1, 2, 3, 4, 5], [1, 2, 3], []]
+  alt w1 [[[4, 5, 6, 7, 8, 9, 10, 1, 2, 3]], [[3, 4, 5, 6, 7, 8, 9, 10, 1, 2]], [[6, 7, 8, 9, 10, 1, 2, 3, 4, 5]], [[1, 2, 3]], [[]]]
+##### MBPP/709 | Write a function to count distinct first components for each second component in a list of pairs. Return the dictionary's Python string representation in first-seen key order.
+CALLS ['([(3, 4), (1, 2), (2, 4), (8, 2), (7, 2), (8, 1), (9, 1), (8, 4), (10, 4)],)', '([(4, 5), (2, 3), (3, 5), (9, 3), (8, 3), (9, 2), (10, 2), (9, 5), (11, 5)],)', '([(6, 5), (3, 4), (2, 6), (11, 1), (8, 22), (8, 11), (4, 3), (14, 3), (11, 6)],)']
+  WIN w20 ["{4: 4, 2: 3, 1: 2}", "{5: 4, 3: 3, 2: 2}", "{5: 1, 4: 1, 6: 2, 1: 1, 22: 1, 11: 1, 3: 2}"]
+  alt w29 ["{4: {8, 10, 2, 3}, 2: {8, 1, 7}, 1: {8, 9}}", "{5: {11, 9, 3, 4}, 3: {8, 9, 2}, 2: {9, 10}}", "{5: {6}, 4: {3}, 6: {2, 11}, 1: {11}, 22: {8}, 11: {8}, 3: {4, 14}}"]
+  alt w16 ["{4: [3, 2, 8, 10], 2: [1, 8, 7], 1: [8, 9]}", "{5: [4, 3, 9, 11], 3: [2, 9, 8], 2: [9, 10]}", "{5: [6], 4: [3], 6: [2, 11], 1: [11], 22: [8], 11: [8], 3: [4, 14]}"]
+  alt w6 [{"4": [2, 3, 8, 10], "2": [1, 7, 8], "1": [8, 9]}, {"5": [3, 4, 9, 11], "3": [2, 8, 9], "2": [9, 10]}, {"5": [6], "4": [3], "6": [2, 11], "1": [11], "22": [8], "11": [8], "3": [4, 14]}]
+##### MBPP/462 | Write a function to return all list subsets by increasing size and then original index combinations, preserving element order within each subset.
+CALLS ["(['orange', 'red', 'green', 'blue'],)", "(['red', 'green', 'blue', 'white', 'black', 'orange'],)", "(['red', 'green', 'black', 'orange'],)", '([1, 2],)']
+  WIN w45 [[[], ["orange"], ["red"], ["green"], ["blue"], ["orange", "red"], ["orange", "green"], ["orange", "blue"], ["red", "green"], ["red", "blue"], ["green", "blue"], ["orange", "red", "green"], ["orange", "red", "blue"], ["orange", "green", "blue"], ["red", "green", "blue"], ["orange", "red", "green", "
+  alt w32 [[["orange"], ["red"], ["green"], ["blue"], ["orange", "red"], ["orange", "green"], ["orange", "blue"], ["red", "green"], ["red", "blue"], ["green", "blue"], ["orange", "red", "green"], ["orange", "red", "blue"], ["orange", "green", "blue"], ["red", "green", "blue"], ["orange", "red", "green", "blue
+  alt w3 [[["blue"], ["green"], ["green", "blue"], ["orange"], ["orange", "blue"], ["orange", "green"], ["orange", "green", "blue"], ["orange", "red"], ["orange", "red", "blue"], ["orange", "red", "green"], ["orange", "red", "green", "blue"], ["red"], ["red", "blue"], ["red", "green"], ["red", "green", "blue
+  alt w1 [[[], [0], [1], [2], [3], [0, 1], [2, 0], [3, 0], [2, 1], [3, 1], [3, 2], [2, 0, 1], [3, 0, 1], [3, 2, 0], [3, 2, 1], [3, 2, 0, 1]], [[], [0], [1], [2], [3], [4], [5], [1, 0], [2, 0], [0, 3], [4, 0], [5, 0], [2, 1], [1, 3], [4, 1], [1, 5], [2, 3], [4, 2], [2, 5], [4, 3], [5, 3], [4, 5], [2, 1, 0], [
+##### MBPP/873 | Write a function to solve the fibonacci sequence using recursion.
+CALLS ['(7,)', '(8,)', '(9,)']
+  WIN w72 [13, 21, 34]
+  alt w16 [8, 13, 21]
+  alt w1 [0, 0, 0]
+##### MBPP/916 | Write a function to return values of the first index-ordered triple summing to the target among arr_size entries, or None if absent.
+CALLS ['([1, 4, 45, 6, 10, 8], 6, 22)', '([12, 3, 5, 2, 6, 9], 6, 24)', '([1, 2, 3, 4, 5], 5, 9)', '([1, 2, 3, 4], 4, 8)', '([1, 2, 3], 3, 20)']
+  WIN w48 [[4, 10, 8], [12, 3, 9], [1, 3, 5], [1, 3, 4], null]
+  alt w21 [[4, 8, 10], [3, 9, 12], [1, 3, 5], [1, 3, 4], null]
+  alt w11 [[1, 3, 4], [1, 4, 5], [0, 2, 4], [0, 2, 3], null]
+  alt w3 [true, true, true, true, false]
+##### MBPP/248 | Write a function to sum the reciprocals of integers 1 through n, inclusive.
+CALLS ['(7,)', '(4,)', '(19,)']
+  WIN w69 [2.5928571428571425, 2.083333333333333, 3.547739657143682]
+  alt w17 [2.592857142857143, 2.0833333333333335, 3.5477396571436817]
+  alt w1 [5041.94591, 25.38629, 1.21645100408832e+17]
+  alt w1 [28, 10, 190]
+##### MBPP/823 | Write a function to return 'string starts with the given substring' if the text starts with the supplied regex, otherwise 'string doesnt start with the given substring'.
+CALLS ["('dreams for dreams makes life fun', 'makes')", "('Hi there how are you Hi alex', 'Hi')", "('Its been a long day', 'been')"]
+  WIN w58 ["string doesnt start with the given substring", "string starts with the given substring", "string doesnt start with the given substring"]
+  alt w12 ["string doesn't start with the given substring", "string starts with the given substring", "string doesn't start with the given substring"]
+  alt w11 ["string does not start with the given substring", "string starts with the given substring", "string does not start with the given substring"]
+  alt w6 ["string starts with the given substring", "string starts with the given substring", "string starts with the given substring"]
+##### MBPP/160 | Write a function to solve a*x+b*y=n in nonnegative integers for positive a and b, choosing the smallest x. Return ('x = ', x, ', y = ', y), or 'No solution'.
+CALLS ['(2, 3, 7)', '(4, 2, 7)', '(1, 13, 17)']
+  WIN w40 [["x = ", 2, ", y = ", 1], "No solution", ["x = ", 4, ", y = ", 1]]
+  alt w26 ["x = 2, y = 1", "No solution", "x = 4, y = 1"]
+  alt w4 ["No solution", "No solution", "No solution"]
+  alt w2 ["x = 2, y = 1", "No solution", "No solution"]
+##### MBPP/311 | Write a function to set the most significant zero bit within a positive integer's existing binary representation, leaving all-ones values unchanged.
+CALLS ['(10,)', '(12,)', '(15,)']
+  WIN w40 [14, 14, 15]
+  alt w10 [26, 28, 31]
+  alt w8 [11, 13, 31]
+  alt w6 [10, 12, 15]
+##### MBPP/117 | Write a function to convert numeric strings in each tuple to floats and return the resulting list's Python string representation.
+CALLS ["([('3', '4'), ('1', '26.45'), ('7.32', '8'), ('4', '8')],)", "([('4', '4'), ('2', '27'), ('4.12', '9'), ('7', '11')],)", "([('6', '78'), ('5', '26.45'), ('1.33', '4'), ('82', '13')],)"]
+  WIN w62 ["[(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]", "[(4.0, 4.0), (2.0, 27.0), (4.12, 9.0), (7.0, 11.0)]", "[(6.0, 78.0), (5.0, 26.45), (1.33, 4.0), (82.0, 13.0)]"]
+  alt w17 ["[[3.0, 4.0], [1.0, 26.45], [7.32, 8.0], [4.0, 8.0]]", "[[4.0, 4.0], [2.0, 27.0], [4.12, 9.0], [7.0, 11.0]]", "[[6.0, 78.0], [5.0, 26.45], [1.33, 4.0], [82.0, 13.0]]"]
+  alt w1 ["['(3.0, 4.0)', '(1.0, 26.45)', '(7.32, 8.0)', '(4.0, 8.0)']", "['(4.0, 4.0)', '(2.0, 27.0)', '(4.12, 9.0)', '(7.0, 11.0)']", "['(6.0, 78.0)', '(5.0, 26.45)', '(1.33, 4.0)', '(82.0, 13.0)']"]
+##### MBPP/535 | Write a function to return one circular end's area for a cylinder of radius r, using pi=3.1415.
+CALLS ['(10,)', '(5,)', '(4,)']
+  WIN w50 [314.15000000000003, 78.53750000000001, 50.264]
+  alt w32 [628.3000000000001, 157.07500000000002, 100.528]
+  alt w6 [628.3185307179587, 157.07963267948966, 100.53096491487338]
+##### MBPP/138 | Write a function to check whether a positive integer is a sum of distinct powers 2**k with k>=1.
+CALLS ['(10,)', '(7,)', '(14,)']
+  WIN w40 [true, false, true]
+  alt w39 [false, false, false]
+  alt w6 [true, true, true]
+  alt w3 [false, true, false]
+##### MBPP/368 | Write a function to return a tuple containing N copies of the input tuple.
+CALLS ['((1, 3), 4)', '((1, 2), 3)', '((3, 4), 5)']
+  WIN w56 [[[1, 3], [1, 3], [1, 3], [1, 3]], [[1, 2], [1, 2], [1, 2]], [[3, 4], [3, 4], [3, 4], [3, 4], [3, 4]]]
+  alt w25 [[1, 3, 1, 3, 1, 3, 1, 3], [1, 2, 1, 2, 1, 2], [3, 4, 3, 4, 3, 4, 3, 4, 3, 4]]
+  alt w2 [[4, 12], [3, 6], [15, 20]]
+##### MBPP/953 | Write a function to return the minimum number of groups partitioning n array entries so each group contains distinct values.
+CALLS ['([1, 2, 3, 4], 4)', '([5, 6, 9, 3, 4, 3, 4], 7)', '([1, 2, 3], 3)']
+  WIN w57 [1, 2, 1]
+  alt w19 [4, 5, 3]
+  alt w8 [0, 2, 0]
+  alt w1 [15, 71, 7]
+##### MBPP/684 | Write a function to count the supplied character in the first ten characters of the nonempty string repeated indefinitely.
+CALLS ["('abcac', 'a')", "('abca', 'c')", "('aba', 'a')"]
+  WIN w44 [4, 2, 7]
+  alt w33 [2, 1, 2]
+  alt w4 [20, 10, 20]
+  alt w1 [6, 3, 6]
+##### MBPP/907 | Write a function to return the first n lucky sieve numbers in ascending order.
+CALLS ['(10,)', '(5,)', '(8,)']
+  WIN w10 [[1, 3, 5, 7, 9, 11, 13, 15, 17, 19], [1, 3, 5, 7, 9], [1, 3, 5, 7, 9, 11, 13, 15]]
+  alt w10 [[1, 3, 7, 13, 19, 27, 39, 49, 63, 79], [1, 3, 7, 13, 19], [1, 3, 7, 13, 19, 27, 39, 49]]
+  alt w4 [[], [], []]
+  alt w3 [[3, 5, 7, 11, 13, 17, 19, 23, 29, 31], [3, 5, 7, 11, 13], [3, 5, 7, 11, 13, 17, 19, 23]]
+##### MBPP/522 | Write a function to return the longest strictly increasing then strictly decreasing subsequence length, allowing either part to be empty.
+CALLS ['([0, 8, 4, 12, 2, 10, 6, 14, 1, 9, 5, 13, 3, 11, 7, 15],)', '([1, 11, 2, 10, 4, 5, 2, 1],)', '([80, 60, 30, 40, 20, 10],)']
+  WIN w53 [7, 6, 5]
+  alt w21 [3, 4, 4]
+  alt w4 [6, 5, 5]
+  alt w3 [6, 4, 2]
+##### MBPP/211 | Write a function to count n-bit binary numbers with both first and last bits set, for n>=1.
+CALLS ['(2,)', '(3,)', '(1,)']
+  WIN w40 [1, 2, 1]
+  alt w39 [1, 2, 0]
+  alt w5 [1, 2, 0.5]
+  alt w1 [2, 6, 0]
+##### MBPP/155 | Write a function to toggle one-based even bit positions within a positive integer's binary representation, counting from the least significant bit.
+CALLS ['(10,)', '(20,)', '(30,)']
+  WIN w50 [0, 30, 20]
+  alt w17 [2863311520, 2863311550, 2863311540]
+  alt w5 [1431655775, 1431655745, 1431655755]
+  alt w4 [10, 10, 10]
+##### MBPP/951 | Write a function to find the maximum of similar indices in two lists of tuples.
+CALLS ['([(2, 4), (6, 7), (5, 1)], [(5, 4), (8, 10), (8, 14)])', '([(3, 5), (7, 8), (6, 2)], [(6, 5), (9, 11), (9, 15)])', '([(4, 6), (8, 9), (7, 3)], [(7, 6), (10, 12), (10, 16)])']
+  WIN w2 [[[5, 4], [8, 10], [8, 14]], [[6, 5], [9, 11], [9, 15]], [[7, 6], [10, 12], [10, 16]]]
+  alt w33 [[8, 14], [9, 15], [10, 16]]
+  alt w30 [14, 15, 16]
+  alt w4 [[6, 7], [7, 8], [8, 9]]
+##### MBPP/264 | Write a function to convert human years to dog years, using 10.5 for each of the first two years and four for each later year.
+CALLS ['(12,)', '(15,)', '(24,)']
+  WIN w45 [61, 73, 109]
+  alt w44 [61.0, 73.0, 109.0]
+  alt w1 [54, 66, 102]
+##### MBPP/189 | Write a python function to find the first missing positive number.
+CALLS ['([1, 2, 3, -1, 5], 5)', '([0, -1, -2, 1, 5, 8], 6)', '([0, 1, 2, 5, -8], 5)']
+  WIN w59 [4, 2, 3]
+  alt w18 [6, 4, 3]
+  alt w1 [[4], [2, 3, 4, 6], [3, 4]]
+  alt w1 [5, 10, 15]
+##### MBPP/236 | Write a function to count side-K equilateral triangles of both orientations in a side-N triangular unit grid, or -1 if K>N.
+CALLS ['(4, 2)', '(4, 3)', '(1, 3)', '(4, 4)', '(3, 2)']
+  WIN w30 [7, 3, -1, 1, 3]
+  alt w15 [9, 4, -1, 1, 4]
+  alt w7 [7, 6, -1, 7, 4]
+  alt w6 [7, 3, -1, 4, 3]
+##### MBPP/91 | Write a function to check if a substring is present in a given list of string values.
+CALLS ["(['red', 'black', 'white', 'green', 'orange'], 'ack')", "(['red', 'black', 'white', 'green', 'orange'], 'abc')", "(['red', 'black', 'white', 'green', 'orange'], 'ange')"]
+  WIN w65 [true, false, true]
+  alt w13 [["black"], [], ["orange"]]
+  alt w6 [false, false, false]
+##### MBPP/490 | Write a function to return distinct pairs whose reverse also occurs, representing each pair with its smaller component first.
+CALLS ['([(6, 7), (2, 3), (7, 6), (9, 8), (10, 2), (8, 9)],)', '([(7, 8), (3, 4), (8, 7), (10, 9), (11, 3), (9, 10)],)', '([(8, 9), (4, 5), (9, 8), (11, 10), (12, 4), (10, 11)],)']
+  WIN w39 [[[6, 7], [8, 9]], [[7, 8], [9, 10]], [[8, 9], [10, 11]]]
+  alt w20 [[[6, 7], [8, 9]], [[9, 10], [7, 8]], [[8, 9], [10, 11]]]
+  alt w8 [[[6, 7], [8, 9]], [[7, 8], [9, 10]], [[10, 11], [8, 9]]]
+  alt w6 [[], [], []]
+##### MBPP/867 | Write a function to return the smallest positive integer to add so the sum of n entries is even.
+CALLS ['([1, 2, 3, 4, 5, 6, 7, 8, 9], 9)', '([1, 2, 3, 4, 5, 6, 7, 8], 8)', '([1, 2, 3], 3)']
+  WIN w53 [1, 2, 2]
+  alt w21 [1, 0, 0]
+  alt w4 [0, 1, 1]
+  alt w2 [true, false, false]
+##### MBPP/255 | Write a function to choose specified number of colours from three different colours and generate all the combinations with repetitions.
+CALLS ["(['Red', 'Green', 'Blue'], 1)", "(['Red', 'Green', 'Blue'], 2)", "(['Red', 'Green', 'Blue'], 3)"]
+  WIN w57 [[["Red"], ["Green"], ["Blue"]], [["Red", "Red"], ["Red", "Green"], ["Red", "Blue"], ["Green", "Green"], ["Green", "Blue"], ["Blue", "Blue"]], [["Red", "Red", "Red"], ["Red", "Red", "Green"], ["Red", "Red", "Blue"], ["Red", "Green", "Green"], ["Red", "Green", "Blue"], ["Red", "Blue", "Blue"], ["Gree
+  alt w18 [[["Red"], ["Green"], ["Blue"]], [["Red", "Red"], ["Red", "Green"], ["Red", "Blue"], ["Green", "Red"], ["Green", "Green"], ["Green", "Blue"], ["Blue", "Red"], ["Blue", "Green"], ["Blue", "Blue"]], [["Red", "Red", "Red"], ["Red", "Red", "Green"], ["Red", "Red", "Blue"], ["Red", "Green", "Red"], ["Red
+  alt w12 [["Red", "Green", "Blue"], ["RedRed", "RedGreen", "RedBlue", "GreenRed", "GreenGreen", "GreenBlue", "BlueRed", "BlueGreen", "BlueBlue"], ["RedRedRed", "RedRedGreen", "RedRedBlue", "RedGreenRed", "RedGreenGreen", "RedGreenBlue", "RedBlueRed", "RedBlueGreen", "RedBlueBlue", "GreenRedRed", "GreenRedGre
+  alt w1 [[], [], []]
+##### MBPP/25 | Write a function to multiply each distinct value once among n array entries.
+CALLS ['([1, 1, 2, 3], 4)', '([1, 2, 3, 1, 1], 5)', '([1, 1, 4, 5, 6], 5)', '([1, 1, 4, 5, 6, 5, 7, 1, 1, 3, 4], 11)']
+  WIN w64 [6, 6, 120, 2520]
+  alt w13 [6, 6, 120, 126]
+  alt w6 [6, 6, 120, 50400]
+  alt w1 [3, 2, 6, 4]
+##### MBPP/318 | Write a function to maximize cuboid volume with nonnegative integer side lengths summing to s.
+CALLS ['(8,)', '(4,)', '(1,)']
+  WIN w44 [18, 2, 0]
+  alt w10 [8, 1, 0]
+  alt w5 [6, 0, 2]
+  alt w3 [12, 0, 2]
+##### MBPP/346 | Write a function to find entringer number e(n, k).
+CALLS ['(4, 3)', '(4, 2)', '(3, 1)']
+  WIN w20 [4, 6, 3]
+  alt w20 [3, 3, 1]
+  alt w10 [8, 6, 2]
+  alt w10 [1, 3, 2]
+##### MBPP/871 | Write a python function to check whether the given strings are rotations of each other or not.
+CALLS ["('abc', 'cba')", "('abcd', 'cdba')", "('abacd', 'cdaba')"]
+  WIN w62 [false, false, true]
+  alt w20 [0, 0, 1]
+  alt w3 [0, 0, 0]
+  alt w1 [true, true, true]
+##### MBPP/114 | Write a function to append each distinct tuple's total count, preserving first occurrence order, and return the list's Python string representation.
+CALLS ['([(6, 5, 8), (2, 7), (6, 5, 8), (6, 5, 8), (9,), (2, 7)],)', '([(4, 2, 4), (7, 1), (4, 8), (4, 2, 4), (9, 2), (7, 1)],)', '([(11, 13, 10), (17, 21), (4, 2, 3), (17, 21), (9, 2), (4, 2, 3)],)']
+  WIN w36 ["[(6, 5, 8, 3), (2, 7, 2), (9, 1)]", "[(4, 2, 4, 2), (7, 1, 2), (4, 8, 1), (9, 2, 1)]", "[(11, 13, 10, 1), (17, 21, 2), (4, 2, 3, 2), (9, 2, 1)]"]
+  alt w21 ["[((6, 5, 8), 3), ((2, 7), 2), ((9,), 1)]", "[((4, 2, 4), 2), ((7, 1), 2), ((4, 8), 1), ((9, 2), 1)]", "[((11, 13, 10), 1), ((17, 21), 2), ((4, 2, 3), 2), ((9, 2), 1)]"]
+  alt w3 ["[(6, 5, 8), (2, 7), (9,)]", "[(4, 2, 4), (7, 1), (4, 8), (9, 2)]", "[(11, 13, 10), (17, 21), (4, 2, 3), (9, 2)]"]
+  alt w2 ["[(6, 5, 8, 1), (2, 7, 2), (9, 3)]", "[(4, 2, 4, 1), (7, 1, 2), (4, 8, 3), (9, 2, 4)]", "[(11, 13, 10, 1), (17, 21, 2), (4, 2, 3, 3), (9, 2, 4)]"]
+##### MBPP/707 | Write a python function to count the total set bits from 1 to n.
+CALLS ['(16,)', '(2,)', '(14,)']
+  WIN w57 [33, 2, 28]
+  alt w32 [1, 1, 3]
+##### MBPP/830 | Write a function to round up a number to specific digits.
+CALLS ['(123.01247, 0)', '(123.01247, 1)', '(123.01247, 2)']
+  WIN w54 [124.0, 123.1, 123.02]
+  alt w25 [124, 123.1, 123.02]
+  alt w5 [124, 123.10000000000001, 123.02]
+  alt w3 [124, 123, 123]
+##### MBPP/22 | Write a function to find the first duplicate element in a given array of integers.
+CALLS ['([1, 2, 3, 4, 4, 5],)', '([1, 2, 3, 4],)', '([1, 1, 2, 3, 3, 2, 2],)']
+  WIN w45 [4, -1, 1]
+  alt w38 [4, null, 1]
+##### MBPP/20 | Write a function to check whether an integer equals k*2**k-1 for some integer k>=1.
+CALLS ['(383,)', '(254,)', '(200,)', '(32212254719,)', '(32212254718,)', '(159,)']
+  WIN w54 [true, false, false, true, false, true]
+  alt w31 [false, false, false, false, false, false]
+  alt w2 [false, true, true, false, true, false]
+  alt w1 [false, true, false, false, false, false]
+##### MBPP/386 | Write a function to count minimum adjacent swaps to balance a string containing equal numbers of '[' and ']'.
+CALLS ["('[]][][',)", "('[[][]]',)", "('[[][]]][',)"]
+  WIN w37 [1, 0, 1]
+  alt w30 [2, 0, 1]
+  alt w3 [2, 5, 5]
+  alt w2 [4, 4, 4]
+##### MBPP/324 | Write a function to return (sum at odd zero-based positions, sum at even zero-based positions) for a tuple.
+CALLS ['((5, 6, 3, 6, 10, 34),)', '((1, 2, 3, 4, 5),)', '((6, 7, 8, 9, 4, 5),)']
+  WIN w60 [[46, 18], [6, 9], [21, 18]]
+  alt w28 [[18, 46], [9, 6], [18, 21]]
+  alt w1 [15, 10, 15]
+  alt w1 [-28, 3, -3]
+##### MBPP/182 | Write a function to return lists of uppercase ASCII letters, lowercase ASCII letters, digits and other characters, in that order and preserving occurrences.
+CALLS ["('ThisIsGeeksforGeeks',)", "('Hithere2',)", "('HeyFolks32',)"]
+  WIN w60 [[["T", "I", "G", "G"], ["h", "i", "s", "s", "e", "e", "k", "s", "f", "o", "r", "e", "e", "k", "s"], [], []], [["H"], ["i", "t", "h", "e", "r", "e"], ["2"], []], [["H", "F"], ["e", "y", "o", "l", "k", "s"], ["3", "2"], []]]
+  alt w22 [["T", "I", "G", "G", "h", "i", "s", "s", "e", "e", "k", "s", "f", "o", "r", "e", "e", "k", "s"], ["H", "i", "t", "h", "e", "r", "e", "2"], ["H", "F", "e", "y", "o", "l", "k", "s", "3", "2"]]
+  alt w2 [["TIGG", "hisseeksforeeks", "", ""], ["H", "ithere", "2", ""], ["HF", "eyolks", "32", ""]]
+  alt w1 [[["G", "I", "T"], ["e", "f", "h", "i", "k", "o", "r", "s"], [], []], [["H"], ["e", "h", "i", "r", "t"], ["2"], []], [["F", "H"], ["e", "k", "l", "o", "s", "y"], ["2", "3"], []]]
+##### MBPP/525 | Write a function to check whether line normal vectors are parallel, using the first two coefficients of each input.
+CALLS ['([2, 3, 4], [2, 3, 8])', '([2, 3, 4], [4, -3, 8])', '([3, 3], [5, 5])', '([1, 0, 3], [2, 0, 4])']
+  WIN w45 [true, false, true, true]
+  alt w26 [true, false, false, false]
+  alt w4 [false, false, false, false]
+##### MBPP/776 | Write a function to count nonvowel characters with at least one immediately adjacent lowercase vowel from 'aeiou'.
+CALLS ["('bestinstareels',)", "('partofthejourneyistheend',)", "('amazonprime',)", "('',)", "('b',)", "('ba',)"]
+  WIN w45 [7, 12, 5, 0, 0, 1]
+  alt w12 [4, 7, 4, 0, 0, 1]
+  alt w10 [4, 7, 4, 0, 0, 0]
+  alt w3 [0, 0, 0, 0, 0, 0]
+##### MBPP/349 | Write a function to return 'Yes' for a nonempty string of binary digits, otherwise 'No'.
+CALLS ["('01010101010',)", "('name0',)", "('101',)"]
+  WIN w68 ["Yes", "No", "Yes"]
+  alt w22 ["Yes", "Yes", "Yes"]
+##### MBPP/438 | Write a function to count index pairs i<j whose pairs are reverses of each other, returning a decimal string.
+CALLS ['([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)],)', '([(5, 6), (1, 3), (6, 5), (9, 1), (6, 5), (2, 1)],)', '([(5, 6), (1, 2), (6, 5), (9, 2), (6, 5), (2, 1)],)', '([(1, 2), (2, 1), (9, 2)],)']
+  WIN w39 ["3", "2", "3", "1"]
+  alt w20 ["3.0", "2.0", "3.0", "1.0"]
+  alt w7 ["6", "4", "6", "2"]
+  alt w5 ["5", "3", "5", "2"]
+##### MBPP/48 | Write a function to set one-based odd bit positions within a positive integer's binary representation, counting from the least significant bit.
+CALLS ['(10,)', '(20,)', '(30,)']
+  WIN w46 [15, 21, 31]
+  alt w18 [1431655775, 1431655765, 1431655775]
+  alt w10 [2863311530, 2863311550, 2863311550]
+  alt w5 [5, 21, 21]
+##### MBPP/906 | Write a function to return (year,month,day) string tuples matched by /YYYY/MM/DD/ URL paths.
+CALLS ["('https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/',)", "('https://www.indiatoday.in/movies/celebrities/story/wp/2020/11/03/odeof-sushant-singh-rajput-s-death-his-brother-in-law-shares-advice-for-fans-1749646/',)", "('https://economictimes.indiatimes.com/news/economy/2020/12/29/finance/pension-assets-under-pfrda-touch-rs-5-32-lakh-crore/articleshow/79736619.cms',)"]
+  WIN w46 [["2016", "09", "02"], ["2020", "11", "03"], ["2020", "12", "29"]]
+  alt w13 [[["2016", "09", "02"]], [["2020", "11", "03"]], [["2020", "12", "29"]]]
+  alt w1 [[[2016, 9, 2]], [[2020, 11, 3]], [[2020, 12, 29]]]
+  alt w1 [["http", ":/", "r/"], ["http", ":/", "6/"], ["http", ":/", "ms"]]
+##### MBPP/417 | Write a function to combine consecutive pairs sharing their first component into tuples containing that component followed by their second components.
+CALLS ["([('x', 'y'), ('x', 'z'), ('w', 't')],)", "([('a', 'b'), ('a', 'c'), ('d', 'e')],)", "([('f', 'g'), ('f', 'g'), ('h', 'i')],)"]
+  WIN w40 [[["x", "y", "z"], ["w", "t"]], [["a", "b", "c"], ["d", "e"]], [["f", "g", "g"], ["h", "i"]]]
+  alt w14 [[["x", ["y", "z"]], ["w", ["t"]]], [["a", ["b", "c"]], ["d", ["e"]]], [["f", ["g", "g"]], ["h", ["i"]]]]
+  alt w6 [[["x", "yz"], ["w", "t"]], [["a", "bc"], ["d", "e"]], [["f", "gg"], ["h", "i"]]]
+  alt w6 [[["w", "t"], ["x", "y", "z"]], [["a", "b", "c"], ["d", "e"]], [["f", "g", "g"], ["h", "i"]]]
+##### MBPP/609 | Write a function to minimize floor(A*x/B) over integers x>=max(B-1,N), for A>=0 and B>0.
+CALLS ['(10, 20, 30)', '(1, 2, 1)', '(11, 10, 9)']
+  WIN w45 [15, 0, 9]
+  alt w9 [0, 0, 1]
+  alt w4 [1, 1, 2]
+  alt w4 [0, 1, 1]
+##### MBPP/415 | Write a function to return the maximum-product pair in original order, choosing the earliest index pair on ties.
+CALLS ['([1, 2, 3, 4, 7, 0, 8, 4],)', '([0, -1, -2, -4, 5, 0, -6],)', '([1, 2, 3],)', '([-4, -6, 5],)']
+  WIN w25 [[7, 8], [-4, -6], [2, 3], [-4, -6]]
+  alt w51 [[4, 6], [3, 6], [1, 2], [0, 1]]
+  alt w2 [[8, 7], [5, 0], [3, 2], [5, -4]]
+  alt w2 [56, 24, 6, 24]
+##### MBPP/209 | Write a function to heapify the list, replace its minimum using heapq.heapreplace with the supplied value, and return the heap list.
+CALLS ['([25, 44, 68, 21, 39, 23, 89], 21)', '([25, 44, 68, 21, 39, 23, 89], 110)', '([25, 44, 68, 21, 39, 23, 89], 500)']
+  WIN w45 [[44, 21, 68, 21, 39, 23, 89], [44, 21, 68, 110, 39, 23, 89], [44, 21, 68, 500, 39, 23, 89]]
+  alt w40 [[21, 25, 23, 44, 39, 68, 89], [23, 25, 68, 44, 39, 110, 89], [23, 25, 68, 44, 39, 500, 89]]
+  alt w3 [25, 25, 25]
+  alt w1 [[21], [25], [25]]
+##### MBPP/915 | Write a function to sort nonnegative entries ascending followed by negative entries ascending.
+CALLS ['([-1, 2, -3, 5, 7, 8, 9, -10],)', '([10, 15, 14, 13, -18, 12, -20],)', '([-20, 20, -10, 10, -30, 30],)']
+  WIN w47 [[2, 5, 7, 8, 9, -10, -3, -1], [10, 12, 13, 14, 15, -20, -18], [10, 20, 30, -30, -20, -10]]
+  alt w37 [[-10, -3, -1, 2, 5, 7, 8, 9], [-20, -18, 10, 12, 13, 14, 15], [-30, -20, -10, 10, 20, 30]]
+  alt w2 [[2, 5, 7, 8, 9, -1, -3, -10], [10, 12, 13, 14, 15, -18, -20], [10, 20, 30, -10, -20, -30]]
+##### MBPP/374 | Write a function to return all string permutations lexicographically, retaining duplicates.
+CALLS ["('ab',)", "('abc',)", "('abcd',)", "('aa',)"]
+  WIN w40 [["ab", "ba"], ["abc", "acb", "bac", "bca", "cab", "cba"], ["abcd", "abdc", "acbd", "acdb", "adbc", "adcb", "bacd", "badc", "bcad", "bcda", "bdac", "bdca", "cabd", "cadb", "cbad", "cbda", "cdab", "cdba", "dabc", "dacb", "dbac", "dbca", "dcab", "dcba"], ["aa", "aa"]]
+  alt w45 [["ab", "ba"], ["abc", "acb", "bac", "bca", "cab", "cba"], ["abcd", "abdc", "acbd", "acdb", "adbc", "adcb", "bacd", "badc", "bcad", "bcda", "bdac", "bdca", "cabd", "cadb", "cbad", "cbda", "cdab", "cdba", "dabc", "dacb", "dbac", "dbca", "dcab", "dcba"], ["aa"]]
+  alt w1 [[["a", "b"], ["b", "a"]], [["a", "b", "c"], ["a", "c", "b"], ["b", "a", "c"], ["b", "c", "a"], ["c", "a", "b"], ["c", "b", "a"]], [["a", "b", "c", "d"], ["a", "b", "d", "c"], ["a", "c", "b", "d"], ["a", "c", "d", "b"], ["a", "d", "b", "c"], ["a", "d", "c", "b"], ["b", "a", "c", "d"], ["b", "a", "d"
+  alt w1 [[["a", "b"], ["b", "a"]], [["a", "b", "c"], ["a", "c", "b"], ["b", "a", "c"], ["b", "c", "a"], ["c", "a", "b"], ["c", "b", "a"]], [["a", "b", "c", "d"], ["a", "b", "d", "c"], ["a", "c", "b", "d"], ["a", "c", "d", "b"], ["a", "d", "b", "c"], ["a", "d", "c", "b"], ["b", "a", "c", "d"], ["b", "a", "d"
+##### MBPP/849 | Write a python function to find sum of all prime divisors of a given number.
+CALLS ['(60,)', '(39,)', '(40,)']
+  WIN w55 [10, 16, 7]
+  alt w22 [12, 16, 11]
+  alt w3 [107, 16, 49]
+  alt w1 [9, 7, 8]
+##### MBPP/509 | Write a python function to find the average of odd numbers till a given odd number.
+CALLS ['(9,)', '(5,)', '(11,)']
+  WIN w43 [5, 3, 6]
+  alt w38 [5.0, 3.0, 6.0]
+  alt w1 [25, 9, 36]
+  alt w1 [20, 6, 30]
+##### MBPP/275 | Write a function to return the last one-based position maximizing ceil(a[i]/m) among n positive entries.
+CALLS ['([2, 5, 4], 3, 2)', '([4, 3], 2, 2)', '([1, 2, 3, 4], 4, 1)']
+  WIN w47 [2, 2, 4]
+  alt w29 [2, 1, 4]
+  alt w4 [3, 2, 4]
+  alt w2 [1, 0, 3]
+##### MBPP/768 | Write a python function to check for odd parity of a given number.
+CALLS ['(13,)', '(21,)', '(18,)']
+  WIN w63 [true, true, false]
+  alt w26 [1, 1, 0]
+##### MBPP/651 | Write a function to check if one tuple is a subset of another tuple.
+CALLS ['((10, 4, 5, 6), (5, 10))', '((1, 2, 3, 4), (5, 6))', '((7, 8, 9, 10), (10, 8))']
+  WIN w61 [false, false, false]
+  alt w27 [true, false, true]
+  alt w2 [false, true, true]
+##### MBPP/104 | Write a function to sort each sublist of strings in a given list of lists using lambda function.
+CALLS ["((['green', 'orange'], ['black', 'white'], ['white', 'black', 'orange']),)", "(([' red ', 'green'], ['blue ', ' black'], [' orange', 'brown']),)", "((['zilver', 'gold'], ['magnesium', 'aluminium'], ['steel', 'bronze']),)"]
+  WIN w14 [[["green", "orange"], ["black", "white"], ["black", "orange", "white"]], [[" red ", "green"], [" black", "blue "], [" orange", "brown"]], [["gold", "zilver"], ["aluminium", "magnesium"], ["bronze", "steel"]]]
+  alt w17 [[["green", "orange"], ["black", "white"], ["black", "orange", "white"]], [["green", " red "], [" black", "blue "], ["brown", " orange"]], [["gold", "zilver"], ["aluminium", "magnesium"], ["bronze", "steel"]]]
+  alt w6 [[["white", "black", "orange"], ["black", "white"], ["green", "orange"]], [["blue ", " black"], [" orange", "brown"], [" red ", "green"]], [["magnesium", "aluminium"], ["steel", "bronze"], ["zilver", "gold"]]]
+  alt w1 [[[["green", "orange"]], [["black", "white"]], [["black", "orange", "white"]]], [[[" red ", "green"]], [[" black", "blue "]], [[" orange", "brown"]]], [[["gold", "zilver"]], [["aluminium", "magnesium"]], [["bronze", "steel"]]]]
+##### MBPP/529 | Write a function to find the nth jacobsthal-lucas number.
+CALLS ['(5,)', '(2,)', '(4,)']
+  WIN w61 [31, 5, 17]
+  alt w15 [53, 4, 22]
+  alt w4 [11, 3, 7]
+  alt w1 [66, 5, 34]
+##### MBPP/761 | Write a function to return arc length from diameter d and angle a in degrees, using pi=22/7, or None unless 0<=a<360.
+CALLS ['(9, 45)', '(9, 480)', '(5, 270)', '(2, -1)', '(2, 360)']
+  WIN w41 [3.5357142857142856, null, 11.785714285714286, null, null]
+  alt w36 [3.5357142857142856, null, 11.785714285714285, null, null]
+  alt w2 [3.535714285714285, null, 11.785714285714286, null, null]
+  alt w1 [7.0685834705770345, null, 23.561944901923447, null, null]
+##### MBPP/246 | Write a function for computing square roots using the babylonian method.
+CALLS ['(10,)', '(2,)', '(9,)']
+  WIN w42 [3.162277660168379, 1.414213562373095, 3.0]
+  alt w27 [3.162277660168379, 1.4142135623746899, 3.0000000000393214]
+  alt w8 [3.1622776604441363, 1.4142135623746899, 3.0000000000393214]
+  alt w6 [3.162277665175675, 1.4142135623746899, 3.000000001396984]
+##### MBPP/185 | Write a function to return the focus of y=a*x*x+b*x+c for nonzero a.
+CALLS ['(5, 3, 2)', '(9, 8, 4)', '(2, 4, 6)']
+  WIN w40 [[-0.3, 1.6], [-0.4444444444444444, 2.25], [-1.0, 4.125]]
+  alt w34 [[-0.3, -1.95], [-0.4444444444444444, -3.9722222222222223], [-1.0, -5.875]]
+  alt w3 [[-0.3, 1.55], [-0.4444444444444444, 2.2222222222222223], [-1.0, 4.0]]
+  alt w3 [-0.3, -0.4444444444444444, -1.0]
+##### MBPP/484 | Write a function to remove the matching tuples from the given two tuples.
+CALLS ["([('Hello', 'dude'), ('How', 'are'), ('you', '?')], [('Hello', 'dude'), ('How', 'are')])", "([('Part', 'of'), ('the', 'journey'), ('is ', 'end')], [('Journey', 'the'), ('is', 'end')])", "([('Its', 'been'), ('a', 'long'), ('day', 'without')], [('a', 'long'), ('my', 'friend')])"]
+  WIN w53 [[["you", "?"]], [["Part", "of"], ["the", "journey"], ["is ", "end"]], [["Its", "been"], ["day", "without"]]]
+  alt w30 [[[["you", "?"]], []], [[["Part", "of"], ["the", "journey"], ["is ", "end"]], [["Journey", "the"], ["is", "end"]]], [[["Its", "been"], ["day", "without"]], [["my", "friend"]]]]
+  alt w4 [[["you", "?"]], [["is ", "end"], ["the", "journey"], ["Part", "of"]], [["Its", "been"], ["day", "without"]]]
+  alt w1 [[["you", "?"], ["How", "are"], ["Hello", "dude"]], [["is", "end"], ["Journey", "the"], ["is ", "end"], ["the", "journey"], ["Part", "of"]], [["Its", "been"], ["my", "friend"], ["a", "long"], ["day", "without"]]]
+##### MBPP/5 | Write a function to find the number of ways to fill it with 2 x 1 dominoes for the given 3 x n board.
+CALLS ['(2,)', '(8,)', '(12,)']
+  WIN w40 [3, 153, 2131]
+  alt w21 [2, 34, 233]
+  alt w4 [3, 55, 377]
+  alt w4 [3, 171, 2731]
+##### MBPP/819 | Write a function to count the frequency of consecutive duplicate elements in a given list of numbers.
+CALLS ['([1, 2, 2, 2, 4, 4, 4, 5, 5, 5, 5],)', '([2, 2, 3, 1, 2, 6, 7, 9],)', '([2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12],)']
+  WIN w31 [[[1, 1], [2, 3], [4, 3], [5, 4]], [[2, 2], [3, 1], [1, 1], [2, 1], [6, 1], [7, 1], [9, 1]], [[2, 1], [1, 1], [5, 1], [6, 1], [8, 1], [3, 1], [4, 1], [9, 1], [10, 1], [11, 1], [8, 1], [12, 1]]]
+  alt w12 [7, 1, 0]
+  alt w11 [[3, 3, 4], [2], []]
+  alt w11 [3, 1, 0]
+##### MBPP/473 | Write a function to return the set intersection of two lists of tuples after sorting each tuple's elements.
+CALLS ['([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)])', '([(4, 1), (7, 4), (11, 13), (17, 14)], [(1, 4), (7, 4), (16, 12), (10, 13)])', '([(2, 1), (3, 2), (1, 3), (1, 4)], [(11, 2), (2, 3), (6, 2), (1, 3)])']
+  WIN w45 [[[3, 4], [4, 5], [5, 6]], [[1, 4], [4, 7]], [[1, 3], [2, 3]]]
+  alt w15 [[[4, 5], [3, 4], [5, 6]], [[4, 7], [1, 4]], [[2, 3], [1, 3]]]
+  alt w5 [[[3, 4]], [[7, 4]], [[1, 3]]]
+  alt w3 [[[3, 4]], [[1, 4]], [[2, 3], [1, 3]]]
+##### MBPP/134 | Write a function to return 'EVEN' or 'ODD' for the last entry after p simultaneous operations replacing each of n entries by the sum of the others.
+CALLS ['([5, 7, 10], 3, 1)', '([2, 3], 2, 3)', '([1, 2, 3], 3, 1)', '([1, 2], 2, 0)']
+  WIN w42 ["EVEN", "EVEN", "ODD", "EVEN"]
+  alt w9 ["EVEN", "ODD", "EVEN", "EVEN"]
+  alt w6 ["EVEN", "ODD", "EVEN", "ODD"]
+  alt w5 ["ODD", "ODD", "ODD", "ODD"]
+##### MBPP/214 | Write a function to convert radians to degrees.
+CALLS ['(90,)', '(60,)', '(120,)']
+  WIN w61 [5156.620156177409, 3437.746770784939, 6875.493541569878]
+  alt w26 [5156.620156177409, 3437.7467707849396, 6875.493541569879]
+  alt w1 [5156.6245117918, 3437.749674527867, 6875.499349055734]
+##### MBPP/472 | Write a function to check whether list values are distinct consecutive integers, regardless of input order.
+CALLS ['([1, 2, 3, 4, 5],)', '([1, 2, 3, 5, 6],)', '([1, 2, 1],)']
+  WIN w52 [true, false, false]
+  alt w31 [true, false, true]
+  alt w4 [false, false, false]
+  alt w2 [true, true, false]
+##### MBPP/534 | Write a function to search a literals string in a string and also find the location within the original string where the pattern occurs.
+CALLS ["('python', 'python programming language')", "('programming', 'python programming language')", "('language', 'python programming language')"]
+  WIN w41 [0, 7, 19]
+  alt w32 [["python", 0, 6], ["programming", 7, 18], ["language", 19, 27]]
+  alt w5 [[0, 6], [7, 18], [19, 27]]
+  alt w2 [[], [], []]
+##### MBPP/218 | Write a function to find the fewest additions of positive A to itself needed to reach a multiple of positive B.
+CALLS ['(2, 4)', '(4, 10)', '(1, 4)', '(6, 4)', '(3, 9)']
+  WIN w43 [2, 5, 4, 2, 3]
+  alt w17 [0, 0, 0, 0, 0]
+  alt w6 [2, 3, 4, 1, 3]
+  alt w5 [1, 1, 3, 0, 2]
+##### MBPP/375 | Write a function to round a number to the nearest multiple of a positive integer, choosing the smaller multiple on exact ties.
+CALLS ['(4722, 10)', '(1111, 5)', '(219, 2)']
+  WIN w49 [4720, 1110, 218]
+  alt w34 [4720, 1110, 220]
+  alt w5 [4730, 1115, 220]
+  alt w1 [4721, 1111, 218]
+##### MBPP/106 | Write a function to add the given list to the given tuples.
+CALLS ['([5, 6, 7], (9, 10))', '([6, 7, 8], (10, 11))', '([7, 8, 9], (11, 12))']
+  WIN w45 [[5, 6, 7, 9, 10], [6, 7, 8, 10, 11], [7, 8, 9, 11, 12]]
+  alt w32 [[9, 10, 5, 6, 7], [10, 11, 6, 7, 8], [11, 12, 7, 8, 9]]
+  alt w2 [[[9, 10], 5, 6, 7], [[10, 11], 6, 7, 8], [[11, 12], 7, 8, 9]]
+  alt w2 [[[5, 6, 7], 9, 10], [[6, 7, 8], 10, 11], [[7, 8, 9], 11, 12]]
+##### MBPP/219 | Write a function to return the k smallest and k largest tuple entries as one sorted tuple, including overlapping positions once.
+CALLS ['((5, 20, 3, 7, 6, 8), 2)', '((4, 5, 6, 1, 2, 7), 3)', '((2, 3, 4, 8, 9, 11, 7), 4)']
+  WIN w41 [[3, 5, 8, 20], [1, 2, 4, 5, 6, 7], [2, 3, 4, 7, 8, 9, 11]]
+  alt w37 [[3, 5, 8, 20], [1, 2, 4, 5, 6, 7], [2, 3, 4, 7, 7, 8, 9, 11]]
+  alt w3 [[5, 20, 6, 8], [4, 5, 6, 1, 2, 7], [2, 3, 4, 8, 7, 8, 9, 11]]
+  alt w1 [[[3, 8], [5, 20]], [[1, 5], [2, 6], [4, 7]], [[2, 7], [3, 8], [4, 9], [7, 11]]]
+##### MBPP/391 | Write a function to zip three lists into [{id:{name:value}},...] in input order.
+CALLS ["(['S001', 'S002', 'S003', 'S004'], ['Adina Park', 'Leyton Marsh', 'Duncan Boyle', 'Saim Richards'], [85, 98, 89, 92])", "(['abc', 'def', 'ghi', 'jkl'], ['python', 'program', 'language', 'programs'], [100, 200, 300, 400])", "(['A1', 'A2', 'A3', 'A4'], ['java', 'C', 'C++', 'DBMS'], [10, 20, 30, 40])"]
+  WIN w10 [[{"S001": {"Adina Park": 85}}, {"S002": {"Leyton Marsh": 98}}, {"S003": {"Duncan Boyle": 89}}, {"S004": {"Saim Richards": 92}}], [{"abc": {"python": 100}}, {"def": {"program": 200}}, {"ghi": {"language": 300}}, {"jkl": {"programs": 400}}], [{"A1": {"java": 10}}, {"A2": {"C": 20}}, {"A3": {"C++": 30
+  alt w50 [[{"id": "S001", "name": "Adina Park", "value": 85}, {"id": "S002", "name": "Leyton Marsh", "value": 98}, {"id": "S003", "name": "Duncan Boyle", "value": 89}, {"id": "S004", "name": "Saim Richards", "value": 92}], [{"id": "abc", "name": "python", "value": 100}, {"id": "def", "name": "program", "valu
+  alt w12 [[{"id": {"name": "Adina Park", "value": 85}}, {"id": {"name": "Leyton Marsh", "value": 98}}, {"id": {"name": "Duncan Boyle", "value": 89}}, {"id": {"name": "Saim Richards", "value": 92}}], [{"id": {"name": "python", "value": 100}}, {"id": {"name": "program", "value": 200}}, {"id": {"name": "languag
+  alt w5 [[{"id": {"S001": {"Adina Park": 85}}}, {"id": {"S002": {"Leyton Marsh": 98}}}, {"id": {"S003": {"Duncan Boyle": 89}}}, {"id": {"S004": {"Saim Richards": 92}}}], [{"id": {"abc": {"python": 100}}}, {"id": {"def": {"program": 200}}}, {"id": {"ghi": {"language": 300}}}, {"id": {"jkl": {"programs": 400}
+##### MBPP/115 | Write a function to check whether all dictionaries in a list are empty or not.
+CALLS ['([{}, {}, {}],)', '([{1, 2}, {}, {}],)', '({},)']
+  WIN w34 [true, false, true]
+  alt w20 [true, true, false]
+  alt w10 [true, true, true]
+  alt w10 [true, false, false]
+##### MBPP/475 | Write a function to return dictionary items by decreasing value, breaking ties by insertion order.
+CALLS ["({'Math': 81, 'Physics': 83, 'Chemistry': 87},)", "({'Math': 400, 'Physics': 300, 'Chemistry': 250},)", "({'Math': 900, 'Physics': 1000, 'Chemistry': 1250},)"]
+  WIN w52 [[["Chemistry", 87], ["Physics", 83], ["Math", 81]], [["Math", 400], ["Physics", 300], ["Chemistry", 250]], [["Chemistry", 1250], ["Physics", 1000], ["Math", 900]]]
+  alt w29 [{"Chemistry": 87, "Physics": 83, "Math": 81}, {"Math": 400, "Physics": 300, "Chemistry": 250}, {"Chemistry": 1250, "Physics": 1000, "Math": 900}]
+  alt w1 [{"Physics": 83, "Math": 81, "Chemistry": 87}, {"Physics": 300, "Math": 400, "Chemistry": 250}, {"Physics": 1000, "Math": 900, "Chemistry": 1250}]
+##### MBPP/289 | Write a function to return total days in Gregorian years 1 through year modulo seven.
+CALLS ['(100,)', '(50,)', '(75,)']
+  WIN w47 [5, 6, 2]
+  alt w14 [1, 1, 5]
+  alt w8 [3, 1, 5]
+  alt w4 [2, 1, 5]
+##### MBPP/857 | Write a function to list out the list of given strings individually using map function.
+CALLS ["(['Red', 'Blue', 'Black', 'White', 'Pink'],)", "(['python'],)", "([' red ', 'green', ' black', 'blue ', ' orange', 'brown'],)"]
+  WIN w26 [["Red", "Blue", "Black", "White", "Pink"], ["python"], [" red ", "green", " black", "blue ", " orange", "brown"]]
+  alt w26 [["Red", "Blue", "Black", "White", "Pink"], ["python"], ["red", "green", "black", "blue", "orange", "brown"]]
+  alt w20 [["R", "e", "d", "B", "l", "u", "e", "B", "l", "a", "c", "k", "W", "h", "i", "t", "e", "P", "i", "n", "k"], ["p", "y", "t", "h", "o", "n"], [" ", "r", "e", "d", " ", "g", "r", "e", "e", "n", " ", "b", "l", "a", "c", "k", "b", "l", "u", "e", " ", " ", "o", "r", "a", "n", "g", "e", "b", "r", "o", "w",
+  alt w10 [[["R", "e", "d"], ["B", "l", "u", "e"], ["B", "l", "a", "c", "k"], ["W", "h", "i", "t", "e"], ["P", "i", "n", "k"]], [["p", "y", "t", "h", "o", "n"]], [[" ", "r", "e", "d", " "], ["g", "r", "e", "e", "n"], [" ", "b", "l", "a", "c", "k"], ["b", "l", "u", "e", " "], [" ", "o", "r", "a", "n", "g", "e"
+##### MBPP/411 | Write a function to convert the given snake case string to camel case string by using regex.
+CALLS ["('android_tv',)", "('google_pixel',)", "('apple_watch',)"]
+  WIN w65 ["androidTv", "googlePixel", "appleWatch"]
+  alt w24 ["AndroidTv", "GooglePixel", "AppleWatch"]
+  alt w1 ["AaAnAdArAoAiAdAtAv", "GgGoGoGgGlGeGpGiGxGeGl", "AaApApAlAeAwAaAtAcAh"]
+##### MBPP/387 | Write a python function to check whether the hexadecimal number is even or odd.
+CALLS ["('AB3454D',)", "('ABC',)", "('AAD',)"]
+  WIN w42 ["odd", "even", "odd"]
+  alt w31 ["Odd", "Even", "Odd"]
+  alt w8 ["ODD", "EVEN", "ODD"]
+  alt w1 [false, false, false]
+##### MBPP/44 | Write a function to return 'Found a match!' if a regex word starts at index zero, otherwise 'Not matched!'.
+CALLS ["(' python',)", "('python',)", "('  lang',)", "('foo',)"]
+  WIN w68 ["Not matched!", "Found a match!", "Not matched!", "Found a match!"]
+  alt w16 ["Not matched!", "Found a match!", "Not matched!", "Not matched!"]
+  alt w2 ["Not matched!", "Not matched!", "Not matched!", "Not matched!"]
+  alt w1 ["Not matched!", "Matched!", "Not matched!", "Matched!"]
+##### MBPP/179 | Write a function to find if the given number is a keith number or not.
+CALLS ['(14,)', '(12,)', '(197,)']
+  WIN w59 [true, false, true]
+  alt w22 [false, false, false]
+  alt w3 [true, true, true]
+  alt w2 [false, true, false]
+##### MBPP/149 | Write a function to return longest subsequence length with absolute difference one between adjacent values.
+CALLS ['([1, 2, 3, 4, 5, 3, 2], 7)', '([10, 9, 4, 5, 4, 8, 6], 7)', '([1, 2, 3, 2, 3, 7, 2, 1], 8)']
+  WIN w55 [6, 3, 7]
+  alt w26 [5, 3, 5]
+  alt w2 [2, 2, 2]
+  alt w1 [5, 2, 6]
+##### MBPP/523 | Write a function to validate at least eight characters with uppercase, lowercase and a digit. Return missing-rule messages in uppercase, lowercase, digit, length order, or ['Valid string.']. Use messages 'String must have 1 upper case character.', 'String must have 1 lower case character.', 'String must have 1 number.', and 'String length should be atleast 8.'.
+CALLS ["('python',)", "('123python',)", "('123Python',)", "('123Abcd',)", "('123Abcde',)"]
+  WIN w41 [["String must have 1 upper case character.", "String must have 1 number.", "String length should be atleast 8."], ["String must have 1 upper case character."], ["Valid string."], ["String length should be atleast 8."], ["Valid string."]]
+  alt w11 [["STRING MUST HAVE 1 UPPER CASE CHARACTER.", "STRING MUST HAVE 1 NUMBER.", "STRING LENGTH SHOULD BE ATLEAST 8."], ["STRING MUST HAVE 1 UPPER CASE CHARACTER."], ["Valid string."], ["STRING LENGTH SHOULD BE ATLEAST 8."], ["Valid string."]]
+  alt w9 [["STRING MUST HAVE 1 UPPER CASE CHARACTER.", "STRING MUST HAVE 1 NUMBER.", "STRING LENGTH SHOULD BE ATLEAST 8."], ["STRING MUST HAVE 1 UPPER CASE CHARACTER."], ["VALID STRING."], ["STRING LENGTH SHOULD BE ATLEAST 8."], ["VALID STRING."]]
+  alt w3 [["String must have 1 number.", "String must have 1 upper case character.", "String length should be atleast 8."], ["String must have 1 upper case character."], ["Valid string."], ["String length should be atleast 8."], ["Valid string."]]
+##### MBPP/342 | Write a function to return the narrowest inclusive range containing a value from each sorted list, breaking ties by smaller lower endpoint.
+CALLS ['([[3, 6, 8, 10, 15], [1, 5, 12], [4, 8, 15, 16], [2, 6]],)', '([[2, 3, 4, 8, 10, 15], [1, 5, 12], [7, 8, 15, 16], [3, 6]],)', '([[4, 7, 9, 11, 16], [2, 6, 13], [5, 9, 16, 17], [3, 7]],)']
+  WIN w27 [[4, 6], [4, 7], [5, 7]]
+  alt w10 [[15, 15], [15, 15], [16, 16]]
+  alt w10 [[1, 4], [1, 7], [2, 5]]
+  alt w3 [[1, 16], [1, 16], [2, 17]]
+##### MBPP/838 | Write a function to find minimum swaps making equal-length binary strings equal by swapping one character from each string, or -1 if impossible.
+CALLS ["('0011', '1111')", "('00011', '01001')", "('111', '111')"]
+  WIN w38 [-1, 1, 0]
+  alt w14 [1, 1, 0]
+  alt w11 [-1, -1, -1]
+  alt w3 [1, 0, 0]
+##### MBPP/60 | Write a function to return the longest subsequence length with adjacent absolute differences at most one.
+CALLS ['([2, 5, 6, 3, 7, 6, 5, 8], 8)', '([-2, -1, 5, -1, 4, 0, 3], 7)', '([9, 11, 13, 15, 18], 5)']
+  WIN w51 [5, 4, 1]
+  alt w35 [3, 2, 1]
+  alt w1 [6, 2, 0]
+  alt w1 [3, 2, 2]
+##### MBPP/936 | Write a function to return the tuple matching each requested first-component key, preserving request order and repeats.
+CALLS ['([(4, 3), (1, 9), (2, 10), (3, 2)], [1, 4, 2, 3])', '([(5, 4), (2, 10), (3, 11), (4, 3)], [3, 4, 2, 3])', '([(6, 3), (3, 8), (5, 7), (2, 4)], [2, 5, 3, 6])']
+  WIN w41 [[[1, 9], [4, 3], [2, 10], [3, 2]], [[3, 11], [4, 3], [2, 10], [3, 11]], [[2, 4], [5, 7], [3, 8], [6, 3]]]
+  alt w14 [[[4, 3], [1, 9], [2, 10], [3, 2]], [[2, 10], [3, 11], [4, 3]], [[6, 3], [3, 8], [5, 7], [2, 4]]]
+  alt w11 [[[1, 9], [4, 3], [2, 10], [3, 2]], [[3, 11], [4, 3], [2, 10]], [[2, 4], [5, 7], [3, 8], [6, 3]]]
+  alt w1 [[[[4, 3], 1], [[1, 9], 4], [[2, 10], 2], [[3, 2], 3]], [[[5, 4], 3], [[2, 10], 4], [[3, 11], 2], [[4, 3], 3]], [[[6, 3], 2], [[3, 8], 5], [[5, 7], 3], [[2, 4], 6]]]
+##### MBPP/865 | Write a function to return n-times a list using map function.
+CALLS ['([1, 2, 3, 4, 5, 6, 7], 3)', '([1, 2, 3, 4, 5, 6, 7], 4)', '([1, 2, 3, 4, 5, 6, 7], 10)']
+  WIN w37 [[3, 6, 9, 12, 15, 18, 21], [4, 8, 12, 16, 20, 24, 28], [10, 20, 30, 40, 50, 60, 70]]
+  alt w31 [[1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 
+  alt w11 [[1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7], [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7], [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 
+  alt w1 [[[1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4], [5, 5, 5], [6, 6, 6], [7, 7, 7]], [[1, 1, 1, 1], [2, 2, 2, 2], [3, 3, 3, 3], [4, 4, 4, 4], [5, 5, 5, 5], [6, 6, 6, 6], [7, 7, 7, 7]], [[1, 1, 1, 1, 1, 1, 1, 1, 1, 1], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], [3, 3, 3, 3, 3, 3, 3, 3, 3, 3], [4, 4, 4, 4, 4, 4, 4, 4
+##### MBPP/429 | Write a function to extract the elementwise and tuples from the given two tuples.
+CALLS ['((10, 4, 6, 9), (5, 2, 3, 3))', '((1, 2, 3, 4), (5, 6, 7, 8))', '((8, 9, 11, 12), (7, 13, 14, 17))']
+  WIN w53 [[0, 0, 2, 1], [1, 2, 3, 0], [0, 9, 10, 0]]
+  alt w12 [[5, 2, 3, 3], [5, 6, 7, 8], [7, 13, 14, 17]]
+  alt w9 [[], [], []]
+  alt w5 [[[10, 5], [4, 2], [6, 3], [9, 3]], [[1, 5], [2, 6], [3, 7], [4, 8]], [[8, 7], [9, 13], [11, 14], [12, 17]]]
+##### MBPP/124 | Write a function to return the phase in radians of the complex number a+b.
+CALLS ['(0, 1j)', '(2, 1j)', '(0, 2j)']
+  WIN w46 [3.141592653589793, 0.0, 3.141592653589793]
+  alt w23 [1.5707963267948966, 0.4636476090008061, 1.5707963267948966]
+##### MBPP/198 | Write a function to find the largest triangle that can be inscribed in an ellipse.
+CALLS ['(4, 2)', '(5, 7)', '(9, 1)', '(2, 2)']
+  WIN w43 [10.392304845413264, 45.46633369868303, 11.691342951089922, 5.196152422706632]
+  alt w10 [4.0, 17.5, 4.5, 2.0]
+  alt w8 [6.928203230275509, 30.31088913245535, 7.794228634059947, 3.4641016151377544]
+  alt w7 [5.196152422706632, 32.47595264191645, 1.299038105676658, 5.196152422706632]
+##### MBPP/74 | Write a function to check whether two equal-length lists share an equality pattern under a bijection of values.
+CALLS ["(['red', 'green', 'green'], ['a', 'b', 'b'])", "(['red', 'green', 'greenn'], ['a', 'b', 'b'])", "(['red', 'green', 'greenn'], ['a', 'b'])"]
+  WIN w49 [true, false, false]
+  alt w23 [true, false, true]
+  alt w9 [false, false, false]
+  alt w1 [false, false, true]
+##### MBPP/9 | Write a function to return the smallest positive left-rotation distance restoring a nonempty string.
+CALLS ["('aaaa',)", "('ab',)", "('abc',)"]
+  WIN w47 [1, 2, 3]
+  alt w20 [4, 2, 3]
+  alt w5 [0, 0, 0]
+  alt w3 [-1, -1, -1]
+##### MBPP/614 | Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+CALLS ['([(1, 3), (5, 6, 7), (2, 6)],)', '([(2, 4), (6, 7, 8), (3, 7)],)', '([(3, 5), (7, 8, 9), (4, 8)],)']
+  WIN w30 [30, 37, 44]
+  alt w30 [[1, 4, 9, 15, 22, 24, 30], [2, 6, 12, 19, 27, 30, 37], [3, 8, 15, 23, 32, 36, 44]]
+  alt w10 [[4, 22, 30], [6, 27, 37], [8, 32, 44]]
+  alt w10 [[4, 18, 8], [6, 21, 10], [8, 24, 12]]
+##### MBPP/243 | Write a function to group pairs by key into (key,distinct_values...,count) tuples, preserving first-seen value order and sorting by decreasing count then first-key occurrence.
+CALLS ["([(1, 'Jake'), (2, 'Bob'), (1, 'Cara')],)", "([('b', 'ball'), ('a', 'arm'), ('b', 'b'), ('a', 'ant')],)", "([(2, 'Mark'), (3, 'Maze'), (2, 'Sara')],)", "([('a', 1), ('b', 2), ('b', 2)],)"]
+  WIN w10 [[[1, "Jake", "Cara", 2], [2, "Bob", 1]], [["b", "ball", "b", 2], ["a", "arm", "ant", 2]], [[2, "Mark", "Sara", 2], [3, "Maze", 1]], [["b", 2, 2], ["a", 1, 1]]]
+  alt w30 [[[1, ["Jake", "Cara"], 2], [2, ["Bob"], 1]], [["b", ["ball", "b"], 2], ["a", ["arm", "ant"], 2]], [[2, ["Mark", "Sara"], 2], [3, ["Maze"], 1]], [["b", [2], 2], ["a", [1], 1]]]
+  alt w5 [[[1, "Jake", "Cara", 2], [2, "Bob", 1]], [["b", "ball", "b", 2], ["a", "arm", "ant", 2]], [[2, "Mark", "Sara", 2], [3, "Maze", 1]], [["a", 1, 1], ["b", 2, 1]]]
+  alt w4 [[[1, "Cara", "Jake", 2], [2, "Bob", 1]], [["b", "b", "ball", 2], ["a", "ant", "arm", 2]], [[2, "Mark", "Sara", 2], [3, "Maze", 1]], [["a", 1, 1], ["b", 2, 1]]]
+##### MBPP/72 | Write a python function to check whether the given number can be represented as difference of two squares or not.
+CALLS ['(5,)', '(10,)', '(15,)']
+  WIN w54 [true, false, true]
+  alt w19 [true, true, true]
+  alt w4 [true, true, false]
+  alt w4 [false, true, false]
+##### MBPP/83 | Write a function to sum lowercase letter positions (a=1), wrap modulo 26 and return the corresponding lowercase letter.
+CALLS ["('abc',)", "('gfg',)", "('ab',)"]
+  WIN w56 ["f", "t", "c"]
+  alt w13 ["g", "u", "d"]
+  alt w4 ["bcd", "hgh", "bc"]
+  alt w2 ["b", "h", "b"]
+##### MBPP/206 | Write a function to perform the adjacent element concatenation in the given tuples.
+CALLS ["(('DSP ', 'IS ', 'BEST ', 'FOR ', 'ALL ', 'UTS'),)", "(('RES ', 'IS ', 'BEST ', 'FOR ', 'ALL ', 'QESR'),)", "(('MSAM', 'IS ', 'BEST ', 'FOR ', 'ALL ', 'SKD'),)"]
+  WIN w59 [["DSP IS ", "IS BEST ", "BEST FOR ", "FOR ALL ", "ALL UTS"], ["RES IS ", "IS BEST ", "BEST FOR ", "FOR ALL ", "ALL QESR"], ["MSAMIS ", "IS BEST ", "BEST FOR ", "FOR ALL ", "ALL SKD"]]
+  alt w21 ["DSP IS BEST FOR ALL UTS", "RES IS BEST FOR ALL QESR", "MSAMIS BEST FOR ALL SKD"]
+  alt w2 ["DSP IS IS BEST BEST FOR FOR ALL ALL UTS", "RES IS IS BEST BEST FOR FOR ALL ALL QESR", "MSAMIS IS BEST BEST FOR FOR ALL ALL SKD"]
+  alt w1 [[["DSP ", "IS "], ["IS ", "BEST "], ["BEST ", "FOR "], ["FOR ", "ALL "], ["ALL ", "UTS"]], [["RES ", "IS "], ["IS ", "BEST "], ["BEST ", "FOR "], ["FOR ", "ALL "], ["ALL ", "QESR"]], [["MSAM", "IS "], ["IS ", "BEST "], ["BEST ", "FOR "], ["FOR ", "ALL "], ["ALL ", "SKD"]]]
+##### MBPP/659 | Write a function to return distinct duplicated integers in their first-occurrence order.
+CALLS ['([10, 20, 30, 20, 20, 30, 40, 50, -20, 60, 60, -20, -20],)', '([-1, 1, -1, 8],)', '([1, 2, 3, 1, 2],)']
+  WIN w55 [[20, 30, -20, 60], [-1], [1, 2]]
+  alt w14 [[20, 30, 60, -20], [-1], [1, 2]]
+  alt w4 [[20, 20, 30, 60, -20, -20], [-1], [1, 2]]
+  alt w2 [[20, 30, 20, 20, 30, -20, 60, 60, -20, -20], [-1, -1], [1, 2, 1, 2]]
+##### MBPP/335 | Write a function to sum n arithmetic-progression terms with first term a and difference d.
+CALLS ['(1, 5, 2)', '(2, 6, 4)', '(1, 4, 5)']
+  WIN w51 [25, 72, 34]
+  alt w38 [25.0, 72.0, 34.0]
+  alt w1 [20, 72, 34]
+##### MBPP/125 | Write a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.
+CALLS ["('11000010001', 11)", "('10111', 5)", "('11011101100101', 14)"]
+  WIN w53 [6, 1, 2]
+  alt w18 [2, 3, 5]
+  alt w3 [4, 0, 0]
+  alt w2 [1, 3, 4]
+##### MBPP/71 | Write a function to sort a list of elements using comb sort.
+CALLS ['([5, 15, 37, 25, 79],)', '([41, 32, 15, 19, 22],)', '([99, 15, 13, 47],)']
+  WIN w46 [[5, 15, 25, 37, 79], [15, 19, 22, 32, 41], [13, 15, 47, 99]]
+  alt w10 [[5, 15, 37, 25, 79], [15, 19, 22, 32, 41], [13, 15, 47, 99]]
+  alt w1 [[5, 15, 37, 25, 79], [19, 22, 15, 41, 32], [47, 15, 13, 99]]
+##### MBPP/899 | Write a function to check whether all n entries can be removed from either end and appended to form a nondecreasing sequence.
+CALLS ['([3, 2, 1, 2, 3, 4], 6)', '([2, 1, 4, 5, 1], 5)', '([1, 2, 2, 1, 2, 3], 6)', '([2, 1, 3], 3)', '([1, 3, 2], 3)']
+  WIN w35 [false, false, false, false, false]
+  alt w23 [true, true, true, true, true]
+  alt w15 [false, false, true, true, true]
+  alt w6 [true, false, true, true, true]
+##### MBPP/570 | Write a function to remove whitespace-separated words containing any supplied substring from each input string, rejoining remaining words with single spaces.
+CALLS ["(['Red color', 'Orange#', 'Green', 'Orange @', 'White'], ['#', 'color', '@'])", "(['Red &', 'Orange+', 'Green', 'Orange @', 'White'], ['&', '+', '@'])", "(['Red &', 'Orange+', 'Green', 'Orange @', 'White'], ['@'])"]
+  WIN w43 [["Red", "", "Green", "Orange", "White"], ["Red", "", "Green", "Orange", "White"], ["Red &", "Orange+", "Green", "Orange", "White"]]
+  alt w12 ["Green White", "Green White", "Red & Orange+ Green White"]
+  alt w7 ["Red Green Orange White", "Red Green Orange White", "Red & Orange+ Green Orange White"]
+  alt w1 [["Red", "Orange#"], ["Orange+"], []]
+##### MBPP/547 | Write a python function to find the sum of hamming distances of all consecutive numbers from o to n.
+CALLS ['(4,)', '(2,)', '(5,)']
+  WIN w44 [7, 3, 8]
+  alt w13 [11, 2, 18]
+  alt w6 [22, 4, 36]
+  alt w4 [8, 1, 16]
+##### MBPP/536 | Write a function to return every nth list entry starting at zero-based index zero.
+CALLS ['([1, 2, 3, 4, 5, 6, 7, 8, 9], 2)', '([10, 15, 19, 17, 16, 18], 3)', '([14, 16, 19, 15, 17], 4)']
+  WIN w64 [[1, 3, 5, 7, 9], [10, 17], [14, 17]]
+  alt w19 [[3, 5, 7, 9], [17], [17]]
+  alt w6 [[2, 4, 6, 8], [19, 18], [15]]
+##### MBPP/506 | Write a function to calculate the permutation coefficient of given p(n, k).
+CALLS ['(10, 2)', '(10, 3)', '(10, 1)']
+  WIN w65 [90, 720, 10]
+  alt w22 [45, 120, 10]
+  alt w2 [45, 104, 10]
+  alt w1 [45.0, 120.0, 10.0]
