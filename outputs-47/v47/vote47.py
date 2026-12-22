@@ -15,13 +15,18 @@ from collections import Counter
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent)); sys.path.insert(0, str(Path(__file__).parent.parent))
 from common47 import g, DEV, TEST, TASKS, V47, chat_q3, chat_fix, has_program
-import spec_check as _sc, rules45 as _r45, rules58 as _r58
+import spec_check as _sc, rules45 as _r45, rules58 as _r58, conv64 as _cv
 
 ap = argparse.ArgumentParser(); ap.add_argument("cmd", choices=["route", "prep5", "vote", "final"])
 ap.add_argument("--dir", default=str(V47)); ap.add_argument("--canon", action="store_true",
                 help="group with the notebook's canonical() (3 == 3.0, float noise) as V31 did; default exact JSON")
 ap.add_argument("--no-veto", action="store_true", help="REPRODUCE.md as written (no V45 rule veto)")
 ap.add_argument("--csv"); ap.add_argument("--tag", default="")
+ap.add_argument("--dump", help="V64: write each task's vote groups [[outputs JSON, votes, first index], ...] here")
+ap.add_argument("--conv", action="store_true", help="V64: convention tie-break learned from the train/dev references")
+ap.add_argument("--cratio", type=float, default=0.5, help="V64: only when the runner-up has >= this share of the winner's votes")
+ap.add_argument("--cutw", type=float, default=1.0, help="V64 idea 5: vote multiplier for Qwen3 candidates whose step-4 reasoning hit the budget")
+ap.add_argument("--json", help="E-val: write every task's final {task_id: outputs} here")
 # V50 (= V41 on V47): Qwen3's predicted return values (q47 output of PRED prompts, ids = task ids) add LAM votes per
 # call a group matches, only where the runner-up has >= PRED_RATIO of the winner's votes
 ap.add_argument("--pred"); ap.add_argument("--lam", type=float, default=2); ap.add_argument("--pred-ratio", type=float, default=0.1)
@@ -30,12 +35,16 @@ ap.add_argument("--sentinel", action="store_true")
 ap.add_argument("--rules58", action="store_true", help="V58: rules58 shape rules + dict-repr normalization")
 ap.add_argument("--oracle", help="V62: q47 output of oracle62 prompts (ids = task ids)")
 ap.add_argument("--obonus", type=float, default=30); ap.add_argument("--oratio", type=float, default=0.2)
+ap.add_argument("--rules64", action="store_true", help="V64: --rules61 plus search_text_and_span (group e)")
 ap.add_argument("--rules61", action="store_true", help="V61: --rules60 plus standalone_list_one")
 ap.add_argument("--rules60", action="store_true", help="V60: --rules58b plus add_x_to_y and subset_either_way")
 ap.add_argument("--rules58b", action="store_true", help="V58b: --rules58 plus the similar-indices rule")
 ap.add_argument("--q3w", type=float, default=10, help="V54: votes per repaired Qwen3 candidate")
+ap.add_argument("--extra", help="V63: dir with x4_out.jsonl / x5_out.jsonl (gen63 extra Qwen3 candidates, repaired)")
+ap.add_argument("--xw", type=float, default=0, help="V63: votes per extra candidate; 0 = split the task's Qwen3 total "
+                "(q3w x its step-4 count) evenly over all its Qwen3 candidates")
 args = ap.parse_args()
-R58 = ("main", "b", "c", "d") if args.rules61 else ("main", "b", "c") if args.rules60 else ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
+R58 = ("main", "b", "c", "d", "e") if args.rules64 else ("main", "b", "c", "d") if args.rules61 else ("main", "b", "c") if args.rules60 else ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
 D = Path(args.dir)
 BY_ID = {r["task_id"]: r for r in TASKS}
 IS_DEV = {r["task_id"] for r in DEV}
@@ -116,6 +125,20 @@ if args.pred:
         PRED[x["id"]] = _re.sub(r"<think>.*?</think>", "", x["texts"][0], flags=_re.S)
 
 
+CUR_DESC, st_conv = [], []
+
+
+def _size(code):
+    """V64 idea 1: program size = number of AST nodes (smaller = more direct); huge if it does not parse."""
+    import ast, warnings
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return sum(1 for _ in ast.walk(ast.parse(code)))
+    except Exception:
+        return 10 ** 9
+
+
 def winner(outs, ws, pk=None, ok=None):
     """Step-6 vote: index of the answer (None if no candidate ran); pk = predicted keys per call (V50)."""
     c, first = Counter(), {}
@@ -134,7 +157,12 @@ def winner(outs, ws, pk=None, ok=None):
         top = sorted((c[k] for k in keep), reverse=True)
         if top[1] >= args.oratio * top[0]:
             c[ok] += args.obonus
-    return first[max(keep, key=lambda k: (c[k], -first[k]))]
+    best = max(keep, key=lambda k: (c[k], -first[k]))
+    if args.conv and CUR_DESC:  # V64: a runner-up that differs only by a convention the references settle wins
+        for k in sorted(keep, key=lambda k: (-c[k], first[k])):
+            if k != best and c[k] >= args.cratio * c[best] and _cv.prefer(CUR_DESC[0], json.loads(best), json.loads(k)):
+                st_conv.append(k); best = k; break
+    return first[best]
 
 
 def dev_ok(r, code):
@@ -174,7 +202,17 @@ elif args.cmd == "vote":
     S1, S2A, S2B = load("s1.jsonl"), load("s2_2026.jsonl"), load("s2_2027.jsonl")
     Q4 = load("q4_out.jsonl", "texts", "id")
     Q5 = {x["id"]: x["texts"][0] for x in map(json.loads, open(D / "q5_out.jsonl"))} if (D / "q5_out.jsonl").exists() else {}
+    X4, X5 = {}, {}
+    CUT4 = {}  # V64 idea 5: step-4 cut flags per task (in sample order), extra candidates appended
+    for x in map(json.loads, open(D / "q4_out.jsonl")) if (D / "q4_out.jsonl").exists() else []:
+        CUT4.setdefault(x["id"], []).extend(x.get("cut", [False] * len(x["texts"])))
+    XCUT = {}
+    if args.extra:
+        XCUT = {x["id"]: x.get("cut", [False] * len(x["texts"])) for x in map(json.loads, open(Path(args.extra) / "x4_out.jsonl"))}
+        X4 = {x["id"]: x["texts"] for x in map(json.loads, open(Path(args.extra) / "x4_out.jsonl"))}
+        X5 = {x["id"]: x["texts"][0] for x in map(json.loads, open(Path(args.extra) / "x5_out.jsonl"))}
     st, ch = Counter(), Counter()
+    DUMP = {}
     with open(D / "voted.jsonl", "w") as fv, open(D / "q7_in.jsonl", "w") as f7:
         for r in TASKS:
             tid = r["task_id"]; dev = tid in IS_DEV
@@ -190,8 +228,29 @@ elif args.cmd == "vote":
             ch["dev_out" if dev else "test_out"] += sum(key(a) != key(b) for a, b in zip(o4, o5))
             ch["dev_n" if dev else "test_n"] += len(q4)
             codes, outs = codes + q5, outs + o5
-            outs = [norm(r, o) for o in outs]
             ws = [1] * len(texts) + [args.q3w] * len(q5)
+            if args.extra:  # V63: extra repaired Qwen3 candidates (prompts A and B)
+                xq = []
+                for p in "AB":
+                    for j, t in enumerate(X4.get(f"{tid}|{p}", [])):
+                        c = g["clean_code"](t, r)
+                        ok, fixed = has_program(X5[f"{tid}|{p}|{j}"], r) if f"{tid}|{p}|{j}" in X5 else (False, "")
+                        xq.append(fixed if ok else c)
+                if xq:
+                    st["extra_tasks"] += 1
+                    codes, outs = codes + xq, outs + run_codes(r, xq)
+                    if args.xw > 0:
+                        ws = ws + [args.xw] * len(xq)
+                    else:
+                        per = args.q3w * max(len(q5), 1) / (len(q5) + len(xq))
+                        ws = [1] * len(texts) + [per] * (len(q5) + len(xq))
+            cq = list(CUT4.get(tid, []))[:len(q5)] + [False] * max(0, len(q5) - len(CUT4.get(tid, [])))
+            if args.extra:
+                cq += [c for p in "AB" for c in XCUT.get(f"{tid}|{p}", [])]
+            CUTQ = {j for j, c in enumerate(cq) if c}
+            if args.cutw != 1.0:
+                ws = [w * (args.cutw if i >= len(texts) and i - len(texts) in CUTQ else 1) for i, w in enumerate(ws)]
+            outs = [norm(r, o) for o in outs]
             vetoed = []
             if not args.no_veto:
                 bad = [bad_by_rules(r, o) for o in outs]
@@ -207,7 +266,23 @@ elif args.cmd == "vote":
                 cnt = Counter(key(o) for o in oo if o and not all_none(o))
                 if cnt and cnt.most_common(1)[0][1] >= 2:
                     ok = cnt.most_common(1)[0][0]; st["oracle_agree"] += 1
+            CUR_DESC[:] = [r["prompt"].split("\n\nImplement")[0]]; n_conv = len(st_conv)
             w = winner(outs, ws, pk, ok)
+            CUR_DESC[:] = []
+            if len(st_conv) > n_conv:
+                print(f"  convention tie-break changed {tid}")
+            if args.dump:
+                grp = {}
+                for i, (o, wt) in enumerate(zip(outs, ws)):
+                    if o:
+                        e = grp.setdefault(key(o), [key(o), 0, i, 10 ** 9, "", 0, 0])
+                        e[1] += wt
+                        n = _size(codes[i])
+                        if n < e[3]:
+                            e[3], e[4] = n, codes[i]
+                        e[5] += wt if (i >= len(texts) and i - len(texts) in CUTQ) else 0  # votes from cut Qwen3 samples
+                        e[6] += 1
+                DUMP[tid] = sorted(grp.values(), key=lambda x: (-x[1], x[2]))
             if ok and w is not None and w != winner(outs, ws, pk):
                 st["oracle_flip"] += 1; print(f"  oracle changed {tid}")
             w0 = winner(outs[:len(texts)], ws[:len(texts)])  # steps 1-2 only (offline report)
@@ -225,12 +300,15 @@ elif args.cmd == "vote":
                 m = chat_fix(r, codes[w])
                 for k in range(4):
                     f7.write(json.dumps({"id": f"{tid}|{k}", "messages": m, "n": 1}) + "\n")
+    if args.dump:
+        Path(args.dump).write_text(json.dumps(DUMP))
     print(f"step 5 changed code dev {ch['dev']}/{ch['dev_n']}, test {ch['test']}/{ch['test_n']}; changed outputs dev "
           f"{ch['dev_out']}/{ch['dev_n']}, test {ch['test_out']}/{ch['test_n']} (doc: dev 4/80, test 54/1536)")
     print(f"dev 31: " + " | ".join(f"{k} {st[k]}" for k in ("step1_15b", "step2_7b_s2026", "steps1-2", "step6", "cover"))
           + f" (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev {st['veto_dev']} test {st['veto_test']}"
           + (f"; preds parsed {st['pred_parsed']}" if PRED else "")
-          + (f"; oracle agreed {st['oracle_agree']}, changed {st['oracle_flip']}" if ORC else ""))
+          + (f"; oracle agreed {st['oracle_agree']}, changed {st['oracle_flip']}" if ORC else "")
+          + (f"; extra candidates in {st['extra_tasks']} tasks" if args.extra else ""))
 
 else:  # final
     V = {x["task_id"]: x for x in map(json.loads, open(D / "voted.jsonl"))}
@@ -270,6 +348,8 @@ else:  # final
     print(f"step 7 replaced dev {len(repl) - len(test_repl)}, test {len(test_repl)}: {' '.join(test_repl)} "
           f"(doc: test MBPP/138 684 906 218 452); replacements vetoed {st['replace_vetoed']}")
     print(f"dev 31: step6 {st['step6']} | final {st['final']} (doc final 25)")
+    if args.json:
+        Path(args.json).write_text(json.dumps({t: o for t, (_, o) in final.items()}))
     if args.csv:
         with open(args.csv, "w", newline="") as f:
             wr = csv.writer(f); wr.writerow(("task_id", "outputs"))

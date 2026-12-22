@@ -13,6 +13,7 @@ from common47 import g, TRAIN, DEV, chat_15b, vote_exact
 
 ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--epochs", type=int, default=5)
 ap.add_argument("--limit", type=int, default=0)
+ap.add_argument("--fold", default="", help="E-val: i/k = train on the train tasks whose index %% k != i")
 args = ap.parse_args()
 OUT = Path(args.out); OUT.mkdir(parents=True, exist_ok=True)
 
@@ -31,6 +32,10 @@ EOS = tok.eos_token_id
 GC = GenerationConfig(pad_token_id=tok.pad_token_id if tok.pad_token_id is not None else EOS, eos_token_id=EOS)
 
 train, dev = TRAIN, DEV
+if args.fold:  # E-val: leave fold i out, so its tasks can be sampled by an adapter that never saw them
+    fi, fk = map(int, args.fold.split("/"))
+    train = [t for j, t in enumerate(TRAIN) if j % fk != fi]
+    print(f"fold {args.fold}: training on {len(train)} train tasks", flush=True)
 if args.limit:
     train, dev = train[: args.limit], dev[: args.limit]
 

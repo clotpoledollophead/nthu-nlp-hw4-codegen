@@ -1124,3 +1124,28 @@
 12-22 10:29 V62 start (brute-force oracles, 112 contested tasks)
 12-22 10:54 V62 done:   oracle changed MBPP/264   oracle changed MBPP/22   oracle changed MBPP/209   oracle changed MBPP/509   oracle changed MBPP/484   oracle changed MBPP/115   oracle changed MBPP/857   oracle changed MBPP/865   oracle changed MBPP/614 step 5 changed code dev 4/92, test 42/1764; changed outputs dev 2/92, test 18/1764 (doc: dev 4/80, test 54/1536) dev 31: step1_15b 22 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 27 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 22; oracle agreed 97, changed 9 voted program changed in 9 tasks: MBPP/115 MBPP/209 MBPP/22 MBPP/264 MBPP/484 MBPP/509 MBPP/614 MBPP/857 MBPP/865 step 7 replaced dev 0, test 1: MBPP/124 (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
 2026-12-22T10:57:14+08:00 V62 vs V61 by description: -3 (857 better; 115/484/614/865 worse). Not adopted; V63 dropped. V61 remains the pick.
+2026-12-22T11:02:10+08:00 Unanimous read done: 254 unanimous test tasks, no clear V61 error found. V61 public LB 0.9500 (new best; V58b 0.9450). Final picks V61 + V58b.
+2026-12-22T11:18:32+08:00 Queue: run63.sh = V63 (V61 + 12 extra Qwen3 candidates on 112 contested tasks).
+12-22 11:18 V63 start (targeted resampling, 112 contested tasks x 12)
+2026-12-22T11:43:49+08:00 Queue: runval.sh = E-val test-style validation set (waits for V63 done).
+12-22 11:43 E-val start (rewrite 134 train/dev tasks + 5-fold LoRA + full V61 pipeline)
+12-22 11:44 E-val done:  |   File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/v47/score63v.py", line 8, in <module>   File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/v47/common47.py", line 66, in <module> 
+2026-12-22T12:47:21+08:00 Requeue: runval.sh (first start at 11:43 matched the queue line itself and failed with CUDA OOM; outputs moved to val63/failed-1143). Waits for the V63 completion line.
+12-22 13:35 V63 done: step 5 changed code dev 4/92, test 42/1764; changed outputs dev 2/92, test 18/1764 (doc: dev 4/80, test 54/1536) dev 31: step1_15b 22 | step2_7b_s2026 23 | steps1-2 25 | step6 24 | cover 27 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 23; extra candidates in 112 tasks voted program changed in 8 tasks: MBPP/22 MBPP/236 MBPP/346 MBPP/584 MBPP/761 MBPP/838 MBPP/857 MBPP/899 step 7 replaced dev 0, test 2: MBPP/209 MBPP/124 (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 24 | final 24 (doc final 25) 
+12-22 13:35 E-val start (rewrite 134 train/dev tasks + 5-fold LoRA + full V61 pipeline)
+2026-12-22T13:38:13+08:00 V63 vs V61 by description: about 0 (761 better; 236 worse; 22 undecidable; 346/838/899/857 both wrong). Not adopted; V61 remains the pick.
+2026-12-22T13:53:42+08:00 Queue: runp65.sh = P65 Qwen3.5-9B pilot (starts after the real E198 completion line).
+2026-12-22T13:55:43+08:00 Queue: runv65.sh = V65 (Qwen3.5-9B replaces Qwen3-8B in steps 4/5/7), then the P65 pilot; both start after the real E198 completion line.
+12-22 14:39 E-val done: routed dev 95/134, test 0/0 (doc: dev 20/31, test 384/600) dev 31: step1_15b 89 | step2_7b_s2026 110 | steps1-2 112 | step6 116 | cover 125 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 1 test 0 dev 31: step6 116 | final 116 (doc final 25)  | 134 tasks; reference without outputs: ['MBPP/737', 'MBPP/758', 'MBPP/787', 'MBPP/794', 'MBPP/803', 'MBPP/590'] ../val63/final_v61.json: 114/128 = 0.8906 
+12-22 14:39 V65 start (Qwen3.5-9B in steps 4, 5, 7)
+12-22 14:40 V65: q4_out has 0/464 after run 'prefix', retrying
+12-22 14:40 V65: q4_out has 0/464 after run '--no-prefix', retrying
+12-22 14:43 V65: q7_out has 0/2524 after run 'prefix', retrying
+12-22 14:43 V65: q7_out has 0/2524 after run '--no-prefix', retrying
+12-22 14:43 V65 done: step 5 changed code dev 0/0, test 0/0; changed outputs dev 0/0, test 0/0 (doc: dev 4/80, test 54/1536) dev 31: step1_15b 22 | step2_7b_s2026 23 | steps1-2 25 | step6 25 | cover 27 (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev 0 test 22 step 7 replaced dev 0, test 0:  (doc: test MBPP/138 684 906 218 452); replacements vetoed 0 dev 31: step6 25 | final 25 (doc final 25)  | vs V61: 70 test tasks differ
+12-22 14:43 P65 start (Qwen3.5-9B pilot vs Qwen3-8B, 165 prompts x 4)
+12-22 15:11 P65: Qwen3.5 gave 0/165 with prefix caching, retrying without
+12-22 15:11 P65 done: qwen3    E198 134 (test-style): asserts 450/536 = 84.0%, JSON 434/536 = 81.0%, cut 11.4%, think tokens 2846 qwen3    dev 31 (original): asserts 95/124 = 76.6%, JSON 97/124 = 78.2%, cut 12.1%, think tokens 2816 qwen3.5  E198 134 (test-style): asserts 0/1 = 0.0%, JSON 0/1 = 0.0%, cut 0.0%, think tokens 0 qwen3.5  dev 31 (original): asserts 0/1 = 0.0%, JSON 0/1 = 0.0%, cut 0.0%, think tokens 0 per task (JSON-correct samples of 4): qwen3.5 more on 0, fewer on 0, same on 0 
+12-22 16:58 V65 start (Qwen3.5-9B in steps 4, 5, 7)
+2026-12-22T16:58:39+08:00 V65 rerun: the 14:43 run failed (Qwen3.5 engine start uses spawn; q47.py had no __main__ guard), so submission-v65.csv from 14:43 had no Qwen3 candidates and is invalid. q47.py fixed (main guard), smoke test OK; runv65.sh restarted, then P65.
+2026-12-22T17:12:14+08:00 Queue: run64s7.sh = V64 step-7 checks for MBPP/534 (after the second P65 completion line). Preliminary submission-v64.csv written without them.

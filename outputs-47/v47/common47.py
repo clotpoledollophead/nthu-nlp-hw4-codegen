@@ -58,11 +58,27 @@ def with_calls(r):
 WORDS = lambda s: set(re.findall(r"[a-z]+", s.lower()))
 _POOL_TEST = TRAIN + DEV  # train in file order, then dev
 
+# E-val (12-22): test-style validation set. HW4_VAL=rewrites.json (task_id -> one-sentence description, written by
+# Qwen3-8B from the provided train/dev data only) turns the 103 train + 31 dev tasks, with rewritten descriptions and
+# their own asserts, into the task list (as DEV, so every script scores them with passes_dev); TEST is empty.
+VAL_MODE = bool(os.environ.get("HW4_VAL"))
+if VAL_MODE:
+    _rw = json.loads(Path(os.environ["HW4_VAL"]).read_text())
+    _val = []
+    for _r in TRAIN + DEV:
+        if _r["task_id"] in _rw:
+            _v = dict(_r)
+            _v["orig_prompt"] = _r["prompt"]
+            _v["prompt"] = _rw[_r["task_id"]].strip() + "\n\nImplement this Python function:" + _r["prompt"].split("Implement this Python function:", 1)[1]
+            _val.append(_v)
+    DEV, TEST = _val, []
+    TASKS = DEV
+
 
 def shots(r):
     """Jaccard 3 shots: dev tasks from train only, test tasks from train + dev; never the task itself; ties keep pool
     order; most similar first."""
-    pool = TRAIN if r in DEV else _POOL_TEST
+    pool = _POOL_TEST if VAL_MODE else (TRAIN if r in DEV else _POOL_TEST)  # E-val: original-wording pool, minus self
     w = WORDS(r["prompt"])
     sc = [(len(w & WORDS(t["prompt"])) / max(len(w | WORDS(t["prompt"])), 1), i, t)
           for i, t in enumerate(pool) if t["task_id"] != r["task_id"]]

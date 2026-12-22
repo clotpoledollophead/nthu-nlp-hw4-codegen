@@ -142,6 +142,21 @@ def standalone_list_one(desc, args, outs):
     return True
 
 
+@rule(r"\bsearch\b.*\bstring\b.*\b(?:location|position)s?\b", group="e")
+def search_text_and_span(desc, args, outs):
+    """V64 (12-22): 'search a ... string ... find the location/position' -> each found match is reported as
+    (matched text, start, end). Both training references of this family return that form (MBPP/607 'return the
+    matching substring, a start index and an end index'; MBPP/773 occurrence and position -> (substring, start, end)),
+    and E198 lost 773 by dropping the text. None stays allowed for a call without a match."""
+    for o in outs:
+        if o is None:
+            continue
+        if not (isinstance(o, list) and len(o) == 3 and isinstance(o[0], str)
+                and all(type(v) is int for v in o[1:])):
+            return False
+    return True
+
+
 _WRAP = re.compile(r"^(?:OrderedDict|defaultdict)\((?:<class '\w+'>, )?(\{.*\})\)$", re.S)
 _DICT_REPR = re.compile(r"\bdict(?:ionary)?(?:'s)? (?:python )?string representation\b|\bstring representation of (?:the |a )?dict", re.I)
 
@@ -165,5 +180,5 @@ def violations(desc, inputs, outs, groups=("main",)):
     return bad
 
 
-def fires(desc, groups=("main", "b", "c", "d")):
+def fires(desc, groups=("main", "b", "c", "d", "e")):
     return [name for name, rx, f, grp in RULES if grp in groups and rx.search(desc)]

@@ -1,0 +1,762 @@
+MBPP/361 | remove empty lists from a given list of lists.
+  in ["([[], [], [], 'Red', 'Green', [1, 2], 'Blue', [], []],)", "([[], [], [], [], [], 'Green', [1, 2], 'Blue', [], []],)", "([[], [], [], 'Python', [], [], 'programming', 'language', [], [], [], [], []],)"]
+  out [["Red", "Green", [1, 2], "Blue"], ["Green", [1, 2], "Blue"], ["Python", "programming", "language"]]
+MBPP/464 | check whether every dictionary value equals the supplied value n.
+  in ["({'Cierra Vega': 12, 'Alden Cantrell': 12, 'Kierra Gentry': 12, 'Pierre Cox': 12}, 10)", "({'Cierra Vega': 12, 'Alden Cantrell': 12, 'Kierra Gentry': 12, 'Pierre Cox': 12}, 12)", "({'Cierra Vega': 12, 'Alden Cantrell':
+  out [false, true, false]
+MBPP/63 | return the largest absolute difference within any pair in a list of pairs.
+  in ['([(3, 5), (1, 7), (10, 3), (1, 2)],)', '([(4, 6), (2, 17), (9, 13), (11, 12)],)', '([(12, 35), (21, 27), (13, 23), (41, 22)],)']
+  out [7, 15, 23]
+MBPP/178 | return 'Matched!' if any supplied regex matches the text, otherwise 'Not Matched!'.
+  in ["(['language'], 'python language')", "(['program'], 'python language')", "(['python'], 'programming language')", "(['absent', 'cat'], 'a cat')"]
+  out ["Matched!", "Not Matched!", "Not Matched!", "Matched!"]
+MBPP/184 | check whether every list value is strictly greater than the supplied number.
+  in ['([220, 330, 500], 200)', '([12, 17, 21], 20)', '([1, 2, 3, 4], 10)']
+  out [true, false, false]
+MBPP/16 | return 'Found a match!' if the entire string consists of two nonempty lowercase ASCII words joined by one underscore, otherwise 'Not matched!'.
+  in ["('aab_cbbbc',)", "('aab_Abbbc',)", "('Aaab_abbbc',)", "('aab-cbbbc',)"]
+  out ["Found a match!", "Not matched!", "Not matched!", "Not matched!"]
+MBPP/398 | sum decimal digits in the string representations of input list elements, ignoring other characters.
+  in ['([10, 2, 56],)', "([[10, 20, 4, 5, 'b', 70, 'a']],)", '([10, 20, -4, 5, -70],)']
+  out [14, 19, 19]
+MBPP/19 | find whether a given array of integers contains any duplicate element.
+  in ['([1, 2, 3, 4, 5],)', '([1, 2, 3, 4, 4],)', '([1, 1, 2, 2, 3, 3, 4, 4, 5],)']
+  out [false, true, true]
+MBPP/605 | check if the given integer is a prime number.
+  in ['(13,)', '(7,)', '(-1010,)']
+  out [true, true, false]
+MBPP/230 | replace blank spaces with any character in a string.
+  in ["('hello people', '@')", "('python program language', '$')", "('blank space', '-')"]
+  out ["hello@people", "python$program$language", "blank-space"]
+MBPP/33 | return a nonnegative integer's binary digits as a decimal integer, without a prefix.
+  in ['(10,)', '(1,)', '(20,)']
+  out [1010, 1, 10100]
+MBPP/891 | check whether the given two numbers have same number of digits or not.
+  in ['(12, 1)', '(2, 2)', '(10, 20)']
+  out [false, true, true]
+MBPP/332 | count character frequency of a given string.
+  in ["('python',)", "('program',)", "('language',)"]
+  out [{"p": 1, "y": 1, "t": 1, "h": 1, "o": 1, "n": 1}, {"p": 1, "r": 2, "o": 1, "g": 1, "a": 1, "m": 1}, {"l": 1, "a": 2, "n": 1, "g": 2, "u": 1, "e": 1}]
+MBPP/567 | check whether a list is sorted in nondecreasing order.
+  in ['([1, 2, 4, 6, 8, 10, 12, 14, 16, 17],)', '([1, 2, 4, 6, 8, 10, 12, 14, 20, 17],)', '([1, 2, 4, 6, 8, 10, 15, 14, 20],)']
+  out [true, false, false]
+MBPP/959 | find the average of a list.
+  in ['([15, 9, 55, 41, 35, 20, 62, 49],)', '([4, 5, 1, 2, 9, 7, 10, 8],)', '([1, 2, 3],)']
+  out [35.75, 5.75, 2.0]
+MBPP/424 | extract only the rear index element of each string in the given tuple.
+  in ["(('Mers', 'for', 'Vers'),)", "(('Avenge', 'for', 'People'),)", "(('Gotta', 'get', 'go'),)"]
+  out [["s", "r", "s"], ["e", "r", "e"], ["a", "t", "o"]]
+MBPP/839 | sort the tuples alphabetically by the first item of each tuple.
+  in ["([('Amana', 28), ('Zenat', 30), ('Abhishek', 29), ('Nikhil', 21), ('B', 'C')],)", "([('aaaa', 28), ('aa', 30), ('bab', 29), ('bb', 21), ('csa', 'C')],)", "([('Sarala', 28), ('Ayesha', 30), ('Suman', 29), ('Sai', 21), (
+  out [[["Abhishek", 29], ["Amana", 28], ["B", "C"], ["Nikhil", 21], ["Zenat", 30]], [["aa", 30], ["aaaa", 28], ["bab", 29], ["bb", 21], ["csa", "C"]], [["Ayesha", 30], ["G", "H"], ["Sai", 21], ["Sarala", 28], ["Suman", 29]]]
+MBPP/487 | sort a list of tuples in increasing order by the last element in each tuple.
+  in ['([(1, 3), (3, 2), (2, 1)],)', '([(2, 4), (3, 3), (1, 1)],)', '([(3, 9), (6, 7), (4, 3)],)']
+  out [[[2, 1], [3, 2], [1, 3]], [[1, 1], [3, 3], [2, 4]], [[4, 3], [6, 7], [3, 9]]]
+MBPP/194 | interpret an integer's decimal digits as octal digits and return the decimal value.
+  in ['(25,)', '(30,)', '(40,)']
+  out [21, 24, 32]
+MBPP/483 | return the smallest positive integer whose factorial is divisible by positive x.
+  in ['(10,)', '(15,)', '(5,)', '(1,)', '(6,)']
+  out [5, 5, 5, 1, 3]
+MBPP/58 | check whether the given two integers have opposite sign or not.
+  in ['(1, -2)', '(3, 2)', '(-10, -10)']
+  out [true, false, false]
+MBPP/377 | remove all occurrences of a character in a given string.
+  in ["('aba', 'a')", "('toggle', 'g')", "('aabbc', 'b')"]
+  out ["b", "tole", "aac"]
+MBPP/877 | sort the given string.
+  in ["('cba',)", "('data',)", "('zxy',)"]
+  out ["abc", "aadt", "xyz"]
+MBPP/270 | sum even-valued entries at even zero-based indices among n list elements.
+  in ['([5, 6, 12, 1, 18, 8], 6)', '([3, 20, 17, 9, 2, 10, 18, 13, 6, 18], 10)', '([5, 6, 12, 1], 4)']
+  out [30, 26, 12]
+MBPP/443 | return the largest negative list value, or None if absent.
+  in ['([1, 2, 3, -4, -6],)', '([1, 2, 3, -8, -9],)', '([1, 2, 3, 4, -1],)', '([1, -4, -6],)', '([1, 2],)']
+  out [-4, -8, -1, -4, null]
+MBPP/966 | remove an empty tuple from a list of tuples.
+  in ["([(), (), ('',), ('a', 'b'), ('a', 'b', 'c'), 'd'],)", "([(), (), ('',), 'python', 'program'],)", "([(), (), ('',), 'java'],)"]
+  out [[[""], ["a", "b"], ["a", "b", "c"], "d"], [[""], "python", "program"], [[""], "java"]]
+MBPP/197 | perform the exponentiation of the given two tuples.
+  in ['((10, 4, 5, 6), (5, 6, 7, 5))', '((11, 5, 6, 7), (6, 7, 8, 6))', '((12, 6, 7, 8), (7, 8, 9, 7))']
+  out [[100000, 4096, 78125, 7776], [1771561, 78125, 1679616, 117649], [35831808, 1679616, 40353607, 2097152]]
+MBPP/889 | reverse each list in a given list of lists.
+  in ['([[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]],)', '([[1, 2], [2, 3], [3, 4]],)', '([[10, 20], [30, 40]],)']
+  out [[[4, 3, 2, 1], [8, 7, 6, 5], [12, 11, 10, 9], [16, 15, 14, 13]], [[2, 1], [3, 2], [4, 3]], [[20, 10], [40, 30]]]
+MBPP/292 | return the integer quotient of two positive integers.
+  in ['(10, 3)', '(4, 2)', '(20, 5)']
+  out [3, 2, 4]
+MBPP/64 | stably sort (subject, mark) tuples by increasing mark using a lambda.
+  in ["([('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)],)", "([('Telugu', 49), ('Hindhi', 54), ('Social', 33)],)", "([('Physics', 96), ('Chemistry', 97), ('Biology', 45)],)"]
+  out [[["Social sciences", 82], ["English", 88], ["Science", 90], ["Maths", 97]], [["Social", 33], ["Telugu", 49], ["Hindhi", 54]], [["Biology", 45], ["Physics", 96], ["Chemistry", 97]]]
+MBPP/458 | find the area of a rectangle.
+  in ['(10, 20)', '(10, 5)', '(4, 2)']
+  out [200, 50, 8]
+MBPP/459 | remove uppercase substrings from a given string by using regex.
+  in ["('cAstyoUrFavoRitETVshoWs',)", "('wAtchTheinTernEtrAdIo',)", "('VoicESeaRchAndreComMendaTionS',)"]
+  out ["cstyoravoitshos", "wtchheinerntrdo", "oiceachndreomendaion"]
+MBPP/900 | check whether a string starts with '5'.
+  in ["('5-2345861',)", "('6-2345861',)", "('78910',)"]
+  out [true, false, false]
+MBPP/205 | return the bitwise complement of each integer in a tuple.
+  in ['((7, 8, 9, 1, 10, 7),)', '((2, 4, 5, 6, 1, 7),)', '((8, 9, 11, 14, 12, 13),)']
+  out [[-8, -9, -10, -2, -11, -8], [-3, -5, -6, -7, -2, -8], [-9, -10, -12, -15, -13, -14]]
+MBPP/461 | count uppercase ASCII letters in a string.
+  in ["('PYthon',)", "('BigData',)", "('program',)", "('ABCd',)", "('',)"]
+  out [2, 2, 0, 3, 0]
+MBPP/229 | partition n entries by scanning left to right and swapping each negative with the next unfilled front position. Return the array.
+  in ['([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9)', '([12, -14, -26, 13, 15], 5)', '([10, 24, 36, -42, -39, -78, 85], 7)']
+  out [[-1, -3, -7, 4, 5, 6, 2, 8, 9], [-14, -26, 12, 13, 15], [-42, -39, -78, 10, 24, 36, 85]]
+MBPP/418 | return the first longest sublist.
+  in ["([['A'], ['A', 'B'], ['A', 'B', 'C']],)", '([[1], [1, 2], [1, 2, 3]],)', '([[1, 1], [1, 2, 3], [1, 5, 6, 1]],)']
+  out [["A", "B", "C"], [1, 2, 3], [1, 5, 6, 1]]
+MBPP/847 | return a shallow copy of a list.
+  in ['([1, 2, 3],)', '([4, 8, 2, 10, 15, 18],)', '([4, 5, 6],)']
+  out [[1, 2, 3], [4, 8, 2, 10, 15, 18], [4, 5, 6]]
+MBPP/282 | substaract two lists using map and lambda function.
+  in ['([1, 2, 3], [4, 5, 6])', '([1, 2], [3, 4])', '([90, 120], [50, 70])']
+  out [[-3, -3, -3], [-2, -2], [40, 50]]
+MBPP/116 | concatenate a tuple of decimal digits into an integer.
+  in ['((1, 2, 3),)', '((4, 5, 6),)', '((5, 6, 7),)']
+  out [123, 456, 567]
+MBPP/941 | count the elements in a list until an element is a tuple.
+  in ['([10, 20, 30, (10, 20), 40],)', '([10, (20, 30), (10, 20), 40],)', '([(10, (20, 30, (10, 20), 40))],)']
+  out [3, 1, 0]
+MBPP/137 | return the fraction of zero list entries, rounded to two decimal places.
+  in ['([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8],)', '([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8],)', '([2, 4, -6, -9, 11, -12, 14, -5, 17],)']
+  out [0.15, 0.0, 0.0]
+MBPP/693 | remove multiple spaces in a string by using regex.
+  in ["('Google      Assistant',)", "('Quad      Core',)", "('ChromeCast      Built-in',)"]
+  out ["Google Assistant", "Quad Core", "ChromeCast Built-in"]
+MBPP/366 | find the largest product of the pair of adjacent elements from a given list of integers.
+  in ['([1, 2, 3, 4, 5, 6],)', '([1, 2, 3, 4, 5],)', '([2, 3],)']
+  out [30, 20, 6]
+MBPP/687 | find the greatest common divisor (gcd) of two integers by using recursion.
+  in ['(12, 14)', '(13, 17)', '(9, 3)']
+  out [2, 1, 3]
+MBPP/961 | convert a roman numeral to an integer.
+  in ["('MMMCMLXXXVI',)", "('MMMM',)", "('C',)"]
+  out [3986, 4000, 100]
+MBPP/444 | remove k entries from both ends of each tuple and return the resulting list's Python string representation.
+  in ['([(5, 3, 2, 1, 4), (3, 4, 9, 2, 1), (9, 1, 2, 3, 5), (4, 8, 2, 1, 7)], 2)', '([(5, 3, 2, 1, 4), (3, 4, 9, 2, 1), (9, 1, 2, 3, 5), (4, 8, 2, 1, 7)], 1)', '([(7, 8, 4, 9), (11, 8, 12, 4), (4, 1, 7, 8), (3, 6, 9, 7)], 1)'
+  out ["[(2,), (9,), (2,), (2,)]", "[(3, 2, 1), (4, 9, 2), (1, 2, 3), (8, 2, 1)]", "[(8, 4), (8, 12), (1, 7), (6, 9)]"]
+MBPP/407 | return the next greater integer formed from the same digits, or False if absent.
+  in ['(12,)', '(10,)', '(102,)']
+  out [21, false, 120]
+MBPP/66 | count positive numbers in a list.
+  in ['([1, -2, 3, -4],)', '([3, 4, 5, -1],)', '([1, 2, 3, 4],)']
+  out [2, 3, 4]
+MBPP/133 | calculate the sum of the negative numbers of a given list of numbers using lambda function.
+  in ['([2, 4, -6, -9, 11, -12, 14, -5, 17],)', '([10, 15, -14, 13, -18, 12, -20],)', '([19, -65, 57, 39, 152, -639, 121, 44, 90, -190],)']
+  out [-32, -52, -894]
+MBPP/384 | find the frequency of the smallest value in a given array.
+  in ['(5, [1, 2, 3, 4, 3])', '(7, [3, 1, 2, 5, 6, 2, 3])', '(7, [3, 3, 6, 3, 7, 4, 9])']
+  out [1, 1, 3]
+MBPP/667 | count characters belonging to the supplied vowel string.
+  in ["('corner', 'AaEeIiOoUu')", "('valid', 'AaEeIiOoUu')", "('true', 'AaEeIiOoUu')"]
+  out [2, 2, 2]
+MBPP/96 | find the number of divisors of a given integer.
+  in ['(15,)', '(12,)', '(9,)']
+  out [4, 6, 3]
+MBPP/677 | check whether three positive angles sum to 180 degrees.
+  in ['(60, 50, 90)', '(45, 75, 60)', '(30, 50, 100)']
+  out [false, true, true]
+MBPP/315 | return the first longest even-length whitespace-separated word, or the string '-1' if absent.
+  in ["('python language',)", "('maximum even length',)", "('eve',)"]
+  out ["language", "length", "-1"]
+MBPP/221 | find the first even number in a given list of numbers.
+  in ['([1, 3, 5, 7, 4, 1, 6, 8],)', '([2, 3, 4],)', '([5, 6, 7],)']
+  out [4, 2, 6]
+MBPP/284 | check whether all items of a list are equal to a given string.
+  in ["(['green', 'orange', 'black', 'white'], 'blue')", '([1, 2, 3, 4], 7)', "(['green', 'green', 'green', 'green'], 'green')"]
+  out [false, false, true]
+MBPP/814 | find a rhombus's area from its diagonal lengths.
+  in ['(10, 20)', '(10, 5)', '(4, 2)']
+  out [100.0, 25.0, 4.0]
+MBPP/294 | return the largest integer in a mixed list, ignoring nonintegers.
+  in ["(['Python', 3, 2, 4, 5, 'version'],)", "(['Python', 15, 20, 25],)", "(['Python', 30, 20, 40, 50, 'version'],)"]
+  out [5, 25, 50]
+MBPP/65 | Write a function of recursion list sum.
+  in ['([1, 2, [3, 4], [5, 6]],)', '([7, 10, [15, 14], [19, 41]],)', '([10, 20, [30, 40], [50, 60]],)']
+  out [21, 106, 210]
+MBPP/113 | check if a string represents an integer or not.
+  in ["('python',)", "('1',)", "('12345',)"]
+  out [false, true, true]
+MBPP/396 | return 'Valid' if a nonempty string begins and ends with the same character, otherwise 'Invalid'.
+  in ["('abba',)", "('a',)", "('abcd',)"]
+  out ["Valid", "Valid", "Invalid"]
+MBPP/171 | find a regular pentagon's perimeter from its side length.
+  in ['(5,)', '(10,)', '(15,)']
+  out [25, 50, 75]
+MBPP/54 | sort the given array by using counting sort.
+  in ['([1, 23, 4, 5, 6, 7, 8],)', '([12, 9, 28, 33, 69, 45],)', '([8, 4, 14, 3, 2, 1],)']
+  out [[1, 4, 5, 6, 7, 8, 23], [9, 12, 28, 33, 45, 69], [1, 2, 3, 4, 8, 14]]
+MBPP/68 | check whether the given array is monotonic or not.
+  in ['([6, 5, 4, 4],)', '([1, 2, 2, 3],)', '([1, 3, 2],)']
+  out [true, true, false]
+MBPP/380 | return a rows-by-columns matrix with value i*j at zero-based position (i,j).
+  in ['(3, 4)', '(5, 7)', '(10, 15)']
+  out [[[0, 0, 0, 0], [0, 1, 2, 3], [0, 2, 4, 6]], [[0, 0, 0, 0, 0, 0, 0], [0, 1, 2, 3, 4, 5, 6], [0, 2, 4, 6, 8, 10, 12], [0, 3, 6, 9, 12, 15, 18], [0, 4, 8, 12, 16, 20, 24]], [[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [
+MBPP/224 | count set bits of a given number.
+  in ['(2,)', '(4,)', '(6,)']
+  out [1, 1, 2]
+MBPP/456 | reverse strings in a given list of string values.
+  in ["(['Red', 'Green', 'Blue', 'White', 'Black'],)", "(['john', 'amal', 'joel', 'george'],)", "(['jack', 'john', 'mary'],)"]
+  out [["deR", "neerG", "eulB", "etihW", "kcalB"], ["nhoj", "lama", "leoj", "egroeg"], ["kcaj", "nhoj", "yram"]]
+MBPP/908 | return the first zero-based index i with arr[i]==i among n entries, or -1 if absent.
+  in ['([-10, -1, 0, 3, 10, 11, 30, 50, 100], 9)', '([1, 2, 3, 4, 5, 6, 7, 8], 8)', '([0, 2, 5, 8, 17], 5)']
+  out [3, -1, 0]
+MBPP/70 | return 'All tuples have same length' if each tuple has the supplied length, otherwise 'All tuples do not have same length'.
+  in ['([(11, 22, 33), (44, 55, 66)], 3)', '([(1, 2, 3), (4, 5, 6, 7)], 3)', '([(1, 2), (3, 4)], 2)']
+  out ["All tuples have same length", "All tuples do not have same length", "All tuples have same length"]
+MBPP/478 | remove lowercase substrings from a given string.
+  in ["('PYTHon',)", "('FInD',)", "('STRinG',)"]
+  out ["PYTH", "FID", "STRG"]
+MBPP/370 | stably sort tuples by decreasing numeric value of their second string element.
+  in ["([('item1', '12.20'), ('item2', '15.10'), ('item3', '24.5')],)", "([('item1', '15'), ('item2', '10'), ('item3', '20')],)", "([('item1', '5'), ('item2', '10'), ('item3', '14')],)"]
+  out [[["item3", "24.5"], ["item2", "15.10"], ["item1", "12.20"]], [["item3", "20"], ["item1", "15"], ["item2", "10"]], [["item3", "14"], ["item2", "10"], ["item1", "5"]]]
+MBPP/277 | keep dictionary entries whose values meet or exceed the threshold.
+  in ["({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}, 170)", "({'Cierra Vega': 175, 'Alden Cantrell': 180, 'Kierra Gentry': 165, 'Pierre Cox': 190}, 180)", "({'Cierra Vega': 175, 'Alden
+  out [{"Cierra Vega": 175, "Alden Cantrell": 180, "Pierre Cox": 190}, {"Alden Cantrell": 180, "Pierre Cox": 190}, {"Pierre Cox": 190}]
+MBPP/943 | combine two given sorted lists using heapq module.
+  in ['([1, 3, 5, 7, 9, 11], [0, 2, 4, 6, 8, 10])', '([1, 3, 5, 6, 8, 9], [2, 5, 7, 11])', '([1, 3, 7], [2, 4, 6])']
+  out [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [1, 2, 3, 5, 5, 6, 7, 8, 9, 11], [1, 2, 3, 4, 6, 7]]
+MBPP/204 | count the occurrence of a given character in a string.
+  in ["('abcc', 'c')", "('ababca', 'a')", "('mnmm0pm', 'm')"]
+  out [2, 3, 4]
+MBPP/325 | find the minimum number of squares whose sum is equal to a given number.
+  in ['(6,)', '(2,)', '(4,)']
+  out [3, 2, 1]
+MBPP/894 | convert the given string of float type into tuple.
+  in ["('1.2, 1.3, 2.3, 2.4, 6.5',)", "('2.3, 2.4, 5.6, 5.4, 8.9',)", "('0.3, 0.5, 7.8, 9.4',)"]
+  out [[1.2, 1.3, 2.3, 2.4, 6.5], [2.3, 2.4, 5.6, 5.4, 8.9], [0.3, 0.5, 7.8, 9.4]]
+MBPP/710 | access the initial and last data of the given tuple record.
+  in ['((10, 4, 5, 6, 7),)', '((1, 2, 3, 4, 5),)', '((6, 7, 8, 9, 10),)']
+  out [[10, 7], [1, 5], [6, 10]]
+MBPP/921 | split a tuple into consecutive size-n chunks, keeping a shorter final chunk.
+  in ['((10, 4, 5, 6, 7, 6, 8, 3, 4), 3)', '((1, 2, 3, 4, 5, 6, 7, 8, 9), 2)', '((11, 14, 16, 17, 19, 21, 22, 25), 4)']
+  out [[[10, 4, 5], [6, 7, 6], [8, 3, 4]], [[1, 2], [3, 4], [5, 6], [7, 8], [9]], [[11, 14, 16, 17], [19, 21, 22, 25]]]
+MBPP/319 | return all five-character regex words in occurrence order.
+  in ["('Please move back to strem',)", "('4K Ultra HD streaming player',)", "('Streaming Media Player',)"]
+  out [["strem"], ["Ultra"], ["Media"]]
+MBPP/665 | shift first element to the end of given list.
+  in ['([1, 2, 3, 4],)', '([2, 3, 4, 1, 5, 0],)', '([5, 4, 3, 2, 1],)']
+  out [[2, 3, 4, 1], [3, 4, 1, 5, 0, 2], [4, 3, 2, 1, 5]]
+MBPP/203 | find the hamming distance between given two integers.
+  in ['(4, 8)', '(2, 4)', '(1, 2)']
+  out [2, 2, 2]
+MBPP/161 | remove all elements from a given list present in another list.
+  in ['([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [2, 4, 6, 8])', '([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [1, 3, 5, 7])', '([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [5, 7])']
+  out [[1, 3, 5, 7, 9, 10], [2, 4, 6, 8, 9, 10], [1, 2, 3, 4, 6, 8, 9, 10]]
+MBPP/649 | sum list values between inclusive zero-based indices.
+  in ['([2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12], 8, 10)', '([1, 2, 3, 4, 5], 1, 2)', '([1, 0, 1, 2, 5, 6], 4, 5)']
+  out [29, 5, 11]
+MBPP/196 | remove all the tuples with length k.
+  in ['([(4, 5), (4,), (8, 6, 7), (1,), (3, 4, 6, 7)], 1)', '([(4, 5), (4, 5), (6, 7), (1, 2, 3), (3, 4, 6, 7)], 2)', '([(1, 4, 4), (4, 3), (8, 6, 7), (1,), (3, 6, 7)], 3)']
+  out [[[4, 5], [8, 6, 7], [3, 4, 6, 7]], [[1, 2, 3], [3, 4, 6, 7]], [[4, 3], [1]]]
+MBPP/918 | count unordered combinations of unlimited coins totaling the target, using the first m positive denominations.
+  in ['([1, 2, 3], 3, 4)', '([4, 5, 6, 7, 8, 9], 6, 9)', '([4, 5, 6, 7, 8, 9], 6, 4)']
+  out [4, 2, 1]
+MBPP/157 | encode consecutive runs as [count, value] lists.
+  in ['([1, 1, 2, 3, 4, 4.3, 5, 1],)', "('automatically',)", "('python',)"]
+  out [[[2, 1], [1, 2], [1, 3], [1, 4], [1, 4.3], [1, 5], [1, 1]], [[1, "a"], [1, "u"], [1, "t"], [1, "o"], [1, "m"], [1, "a"], [1, "t"], [1, "i"], [1, "c"], [1, "a"], [2, "l"], [1, "y"]], [[1, "p"], [1, "y"], [1, "t"], [1, "h
+MBPP/29 | find the element occurring odd number of times.
+  in ['([1, 2, 3, 1, 2, 3, 1], 7)', '([1, 2, 3, 2, 3, 1, 3], 7)', '([2, 3, 5, 4, 5, 2, 4, 3, 5, 2, 4, 4, 2], 13)']
+  out [1, 3, 5]
+MBPP/217 | return the first character encountered for a second time, or the null character '\0' if absent.
+  in ["('Google',)", "('data',)", "('python',)"]
+  out ["o", "a", "\u0000"]
+MBPP/419 | round each list value using Python round and return their sum multiplied by list length.
+  in ['([22.4, 4.0, -16.22, -9.1, 11.0, -12.22, 14.2, -5.2, 17.5],)', '([5, 2, 9, 24.3, 29],)', '([25.0, 56.7, 89.2],)']
+  out [243, 345, 513]
+MBPP/778 | pack consecutive duplicates of a given list elements into sublists.
+  in ['([0, 0, 1, 2, 3, 4, 4, 5, 6, 6, 6, 7, 8, 9, 4, 4],)', '([10, 10, 15, 19, 18, 18, 17, 26, 26, 17, 18, 10],)', "(['a', 'a', 'b', 'c', 'd', 'd'],)"]
+  out [[[0, 0], [1], [2], [3], [4, 4], [5], [6, 6, 6], [7], [8], [9], [4, 4]], [[10, 10], [15], [19], [18, 18], [17], [26, 26], [17], [18], [10]], [["a", "a"], ["b"], ["c"], ["d", "d"]]]
+MBPP/546 | return a character's last one-based string position, or None if absent.
+  in ["('hello world', 'l')", "('language', 'g')", "('little', 'y')"]
+  out [10, 7, null]
+MBPP/864 | find palindromes in a given list of strings using lambda function.
+  in ["(['php', 'res', 'Python', 'abcd', 'Java', 'aaa'],)", "(['abcd', 'Python', 'abba', 'aba'],)", "(['abcd', 'abbccbba', 'abba', 'aba'],)"]
+  out [["php", "aaa"], ["abba", "aba"], ["abbccbba", "abba", "aba"]]
+MBPP/896 | sort a list in increasing order by the last element in each tuple from a given list of non-empty tuples.
+  in ['([(2, 5), (1, 2), (4, 4), (2, 3), (2, 1)],)', '([(9, 8), (4, 7), (3, 5), (7, 9), (1, 2)],)', '([(20, 50), (10, 20), (40, 40)],)']
+  out [[[2, 1], [1, 2], [2, 3], [4, 4], [2, 5]], [[1, 2], [3, 5], [4, 7], [9, 8], [7, 9]], [[10, 20], [40, 40], [20, 50]]]
+MBPP/201 | check whether the elements in a list are same or not.
+  in ["(['one', 'one', 'one'],)", "(['one', 'Two', 'Three'],)", "(['bigdata', 'python', 'Django'],)"]
+  out [true, false, false]
+MBPP/2 | return the sorted distinct values common to two tuples, as a tuple.
+  in ['((3, 4, 5, 6), (5, 7, 4, 10))', '((1, 2, 3, 4), (5, 4, 3, 7))', '((11, 12, 14, 13), (17, 15, 14, 13))', '((3, 1, 2), (2, 1))']
+  out [[4, 5], [3, 4], [13, 14], [1, 2]]
+MBPP/127 | multiply two integers without using the * operator in python.
+  in ['(10, 20)', '(5, 10)', '(4, 8)']
+  out [200, 50, 32]
+MBPP/262 | split a given list into two parts where the length of the first part of the list is given.
+  in ['([1, 1, 2, 3, 4, 4, 5, 1], 3)', "(['a', 'b', 'c', 'd'], 2)", "(['p', 'y', 't', 'h', 'o', 'n'], 4)"]
+  out [[[1, 1, 2], [3, 4, 4, 5, 1]], [["a", "b"], ["c", "d"]], [["p", "y", "t", "h"], ["o", "n"]]]
+MBPP/3 | identify non-prime numbers.
+  in ['(2,)', '(10,)', '(35,)']
+  out [false, true, true]
+MBPP/541 | find if the given number is abundant or not.
+  in ['(12,)', '(15,)', '(18,)']
+  out [true, false, true]
+MBPP/82 | find the volume of a sphere.
+  in ['(10,)', '(25,)', '(20,)']
+  out [4188.790204786391, 65449.84694978735, 33510.32163829113]
+MBPP/878 | check whether every tuple value belongs to the allowed-value list.
+  in ['((3, 5, 6, 5, 3, 6), [3, 6, 5])', '((4, 5, 6, 4, 6, 5), [4, 5, 6])', '((9, 8, 7, 6, 8, 9), [9, 8, 1])']
+  out [true, true, false]
+MBPP/513 | convert tuple into list by adding the given string after every element.
+  in ["((5, 6, 7, 4, 9), 'FDF')", "((7, 8, 9, 10), 'PF')", "((11, 14, 12, 1, 4), 'JH')"]
+  out [[5, "FDF", 6, "FDF", 7, "FDF", 4, "FDF", 9, "FDF"], [7, "PF", 8, "PF", 9, "PF", 10, "PF"], [11, "JH", 14, "JH", 12, "JH", 1, "JH", 4, "JH"]]
+MBPP/919 | multiply all items in the list.
+  in ['([1, -2, 3],)', '([1, 2, 3, 4],)', '([3, 1, 2, 3],)']
+  out [-6, 24, 18]
+MBPP/308 | return n largest cross-list products decreasingly, counting repeated products separately.
+  in ['([1, 2, 3, 4, 5, 6], [3, 6, 8, 9, 10, 6], 3)', '([1, 2, 3, 4, 5, 6], [3, 6, 8, 9, 10, 6], 4)', '([1, 2, 3, 4, 5, 6], [3, 6, 8, 9, 10, 6], 5)']
+  out [[60, 54, 50], [60, 54, 50, 48], [60, 54, 50, 48, 45]]
+MBPP/191 | check whether the given month name contains 30 days or not.
+  in ["('February',)", "('June',)", "('April',)"]
+  out [false, true, true]
+MBPP/4 | find the largest integers from a given list of numbers using heap queue algorithm.
+  in ['([25, 35, 22, 85, 14, 65, 75, 22, 58], 3)', '([25, 35, 22, 85, 14, 65, 75, 22, 58], 2)', '([25, 35, 22, 85, 14, 65, 75, 22, 58], 5)']
+  out [[85, 75, 65], [85, 75], [85, 75, 65, 58, 35]]
+MBPP/156 | convert strings to integers in a nested tuple, preserving its shape.
+  in ["((('333', '33'), ('1416', '55')),)", "((('999', '99'), ('1000', '500')),)", "((('666', '66'), ('1500', '555')),)"]
+  out [[[333, 33], [1416, 55]], [[999, 99], [1000, 500]], [[666, 66], [1500, 555]]]
+MBPP/858 | count number of lists in a given list of lists and square the count.
+  in ['([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]],)', '([[1, 3], [5, 7], [9, 11], [13, 15, 17]],)', '([[2, 4], [[6, 8], [4, 5, 8]], [10, 12, 14]],)']
+  out [25, 16, 9]
+MBPP/257 | swap two numbers.
+  in ['(10, 20)', '(15, 17)', '(100, 200)']
+  out [[20, 10], [17, 15], [200, 100]]
+MBPP/181 | return the longest common prefix of the first n strings.
+  in ["(['tablets', 'tables', 'taxi', 'tamarind'], 4)", "(['apples', 'ape', 'april'], 3)", "(['teens', 'teenager', 'teenmar'], 3)"]
+  out ["ta", "ap", "teen"]
+MBPP/78 | count integers from zero through n inclusive with an odd number of set bits.
+  in ['(5,)', '(10,)', '(15,)']
+  out [3, 5, 8]
+MBPP/818 | count lower case letters in a given string.
+  in ["('abc',)", "('string',)", "('Python',)"]
+  out [3, 6, 5]
+MBPP/600 | check whether the given number is even or not using bitwise operator.
+  in ['(1,)', '(2,)', '(3,)']
+  out [false, true, false]
+MBPP/451 | remove all whitespaces from the given string using regex.
+  in ["(' Google    Flutter ',)", "(' Google    Dart ',)", "(' iOS    Swift ',)"]
+  out ["GoogleFlutter", "GoogleDart", "iOSSwift"]
+MBPP/53 | check whether the first and last characters of a given string are equal or not.
+  in ["('abcda',)", "('ab',)", "('mad',)"]
+  out [true, false, false]
+MBPP/421 | join tuple values converted to strings with '-'.
+  in ["(('ID', 'is', 4, 'UTS'),)", "(('QWE', 'is', 4, 'RTY'),)", "(('ZEN', 'is', 4, 'OP'),)"]
+  out ["ID-is-4-UTS", "QWE-is-4-RTY", "ZEN-is-4-OP"]
+MBPP/263 | merge two dictionaries.
+  in ["({'a': 100, 'b': 200}, {'x': 300, 'y': 200})", "({'a': 900, 'b': 900, 'd': 900}, {'a': 900, 'b': 900, 'd': 900})", "({'a': 10, 'b': 20}, {'x': 30, 'y': 40})"]
+  out [{"a": 100, "b": 200, "x": 300, "y": 200}, {"a": 900, "b": 900, "d": 900}, {"a": 10, "b": 20, "x": 30, "y": 40}]
+MBPP/686 | find the frequency of each element in the given list.
+  in ['((4, 5, 4, 5, 6, 6, 5, 5, 4),)', '((7, 8, 8, 9, 4, 7, 6, 5, 4),)', '((1, 4, 3, 1, 4, 5, 2, 6, 2, 7),)']
+  out [{"4": 3, "5": 4, "6": 2}, {"7": 2, "8": 2, "9": 1, "4": 2, "6": 1, "5": 1}, {"1": 2, "4": 2, "3": 1, "5": 1, "2": 2, "6": 1, "7": 1}]
+MBPP/825 | return list elements at supplied zero-based indices, in index-list order.
+  in ['([2, 3, 8, 4, 7, 9], [0, 3, 5])', '([1, 2, 3, 4, 5], [1, 2])', '([1, 0, 2, 3], [0, 1])']
+  out [[2, 4, 9], [2, 3], [1, 0]]
+MBPP/666 | count occurrence of a character in a string.
+  in ["('Python', 'o')", "('little', 't')", "('assert', 's')"]
+  out [1, 2, 2]
+MBPP/254 | return complete ASCII words starting with lowercase 'a' or 'e', in occurrence order.
+  in ["('python programe',)", "('python programe language',)", "('assert statement',)"]
+  out [[], [], ["assert"]]
+MBPP/18 | remove characters from the first string which are present in the second string.
+  in ["('probasscurve', 'pros')", "('digitalindia', 'talent')", "('exoticmiles', 'toxic')"]
+  out ["bacuve", "digiidi", "emles"]
+MBPP/299 | return (label,total) for the largest label-aggregated total, breaking ties by first label occurrence.
+  in ["([('Juan Whelan', 90), ('Sabah Colley', 88), ('Peter Nichols', 7), ('Juan Whelan', 122), ('Sabah Colley', 84)],)", "([('Juan Whelan', 50), ('Sabah Colley', 48), ('Peter Nichols', 37), ('Juan Whelan', 22), ('Sabah Colle
+  out [["Juan Whelan", 212], ["Juan Whelan", 72], ["Sabah Colley", 70]]
+MBPP/392 | return f(n)=max(n,f(n//2)+f(n//3)+f(n//4)+f(n//5)), with f(0)=0.
+  in ['(60,)', '(10,)', '(2,)']
+  out [106, 12, 2]
+MBPP/708 | split a string at literal spaces, preserving empty pieces.
+  in ["('python program',)", "('Data Analysis',)", "('Hadoop Training',)"]
+  out [["python", "program"], ["Data", "Analysis"], ["Hadoop", "Training"]]
+MBPP/718 | return list elements at even zero-based indices.
+  in ["(['red', 'black', 'white', 'green', 'orange'],)", '([2, 0, 3, 4, 0, 2, 8, 3, 4, 2],)', '([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],)']
+  out [["red", "white", "orange"], [2, 3, 0, 8, 4], [1, 3, 5, 7, 9]]
+MBPP/557 | toggle characters case in a string.
+  in ["('Python',)", "('Pangram',)", "('LIttLE',)"]
+  out ["pYTHON", "pANGRAM", "liTTle"]
+MBPP/843 | find the nth super ugly number from a given prime list of size k using heap queue algorithm.
+  in ['(12, [2, 7, 13, 19])', '(10, [2, 7, 13, 19])', '(100, [2, 7, 13, 19])']
+  out [32, 26, 5408]
+MBPP/925 | calculate the product of all the numbers of a given tuple.
+  in ['((4, 3, 2, 2, -1, 18),)', '((1, 2, 3),)', '((-2, -4, -6),)']
+  out [-864, 6, -48]
+MBPP/128 | return whitespace-separated words longer than n characters from the string.
+  in ["(3, 'python is a programming language')", "(2, 'writing a program')", "(5, 'sorting list')"]
+  out ["python programming language", "writing program", "sorting"]
+MBPP/163 | find a regular n-sided polygon's area from its side length.
+  in ['(4, 20)', '(10, 15)', '(9, 7)']
+  out [400.00000000000006, 1731.1969896610804, 302.90938549487214]
+MBPP/45 | find the gcd of the given array elements.
+  in ['([2, 4, 6, 8, 16],)', '([1, 2, 3],)', '([2, 4, 6, 8],)']
+  out [2, 1, 2]
+MBPP/727 | remove all characters except letters and numbers using regex
+  in ["('123abcjw:, .@! eiw',)", "('Hello1234:, ! Howare33u',)", "('Cool543Triks@:, Make@987Trips',)"]
+  out ["123abcjweiw", "Hello1234Howare33u", "Cool543TriksMake987Trips"]
+MBPP/942 | check if any list element is present in the given list.
+  in ['((4, 5, 7, 9, 3), [6, 7, 10, 11])', '((1, 2, 3, 4), [4, 6, 7, 8, 9])', '((3, 2, 1, 4, 5), [9, 8, 7, 6])']
+  out [true, true, false]
+MBPP/703 | check whether the given key is present in the dictionary or not.
+  in ['({1: 10, 2: 20, 3: 30, 4: 40, 5: 50, 6: 60}, 5)', '({1: 10, 2: 20, 3: 30, 4: 40, 5: 50, 6: 60}, 6)', '({1: 10, 2: 20, 3: 30, 4: 40, 5: 50, 6: 60}, 10)']
+  out [true, true, false]
+MBPP/892 | remove multiple spaces in a string.
+  in ["('python  program',)", "('python   programming    language',)", "('python                     program',)"]
+  out ["python program", "python programming language", "python program"]
+MBPP/356 | find the third angle of a triangle using two angles.
+  in ['(47, 89)', '(45, 95)', '(50, 40)']
+  out [44, 40, 90]
+MBPP/365 | count the number of digits of a given number.
+  in ['(12345,)', '(11223305,)', '(4123459,)']
+  out [5, 8, 7]
+MBPP/724 | calculate the sum of all digits of the base to the specified power.
+  in ['(2, 100)', '(8, 10)', '(8, 15)']
+  out [115, 37, 62]
+MBPP/153 | find the vertex of a parabola.
+  in ['(5, 3, 2)', '(9, 8, 4)', '(2, 4, 6)']
+  out [[-0.3, 1.55], [-0.4444444444444444, 2.2222222222222223], [-1.0, 4.0]]
+MBPP/939 | stably sort dictionaries by ascending 'color' string using a lambda.
+  in ["([{'make': 'Nokia', 'model': 216, 'color': 'Black'}, {'make': 'Mi Max', 'model': 2, 'color': 'Gold'}, {'make': 'Samsung', 'model': 7, 'color': 'Blue'}],)", "([{'make': 'Vivo', 'model': 20, 'color': 'Blue'}, {'make': 'o
+  out [[{"make": "Nokia", "model": 216, "color": "Black"}, {"make": "Samsung", "model": 7, "color": "Blue"}, {"make": "Mi Max", "model": 2, "color": "Gold"}], [{"make": "Vivo", "model": 20, "color": "Blue"}, {"make": "oppo", "
+MBPP/815 | sort the given array without using any sorting algorithm. the given array consists of only 0, 1, and 2.
+  in ['([1, 2, 0, 1, 0, 1, 2, 1, 1], 9)', '([1, 0, 0, 1, 2, 1, 2, 2, 1, 0], 10)', '([2, 2, 1, 0, 0, 0, 1, 1, 2, 1], 10)']
+  out [[0, 0, 1, 1, 1, 1, 1, 2, 2], [0, 0, 0, 1, 1, 1, 1, 2, 2, 2], [0, 0, 0, 1, 1, 1, 1, 2, 2, 2]]
+MBPP/880 | return '2 solutions', '1 solution' or 'No solutions' for the real roots of a nondegenerate quadratic.
+  in ['(2, 5, 2)', '(1, 1, 1)', '(1, 2, 1)']
+  out ["2 solutions", "No solutions", "1 solution"]
+MBPP/260 | return S(n), with S(1)=1, S(2)=3 and S(n)=2*S(n-1)+S(n-2).
+  in ['(3,)', '(4,)', '(5,)']
+  out [7, 17, 41]
+MBPP/166 | count the pairs with xor as an even number.
+  in ['([5, 4, 7, 2, 1], 5)', '([7, 2, 8, 1, 0, 5, 11], 7)', '([1, 2, 3], 3)']
+  out [4, 9, 1]
+MBPP/89 | return the integer immediately below n.
+  in ['(11,)', '(7,)', '(12,)']
+  out [10, 6, 11]
+MBPP/554 | find odd numbers from a mixed list.
+  in ['([1, 2, 3, 4, 5, 6],)', '([10, 11, 12, 13],)', '([7, 8, 9, 1],)']
+  out [[1, 3, 5], [11, 13], [7, 9, 1]]
+MBPP/200 | find all index positions of the maximum values in a given list.
+  in ['([12, 33, 23, 10, 67, 89, 45, 667, 23, 12, 11, 10, 54],)', '([1, 2, 2, 2, 4, 4, 4, 5, 5, 5, 5],)', '([2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12],)']
+  out [[7], [7, 8, 9, 10], [11]]
+MBPP/105 | count true booleans in the given list.
+  in ['([True, False, True],)', '([False, False],)', '([True, True, True],)']
+  out [2, 0, 3]
+MBPP/352 | check whether all the characters in a given string are unique.
+  in ["('aba',)", "('abc',)", "('abab',)"]
+  out [false, true, false]
+MBPP/897 | check whether the word is present in a given sentence or not.
+  in ["('machine learning', 'machine')", "('easy', 'fun')", "('python language', 'code')"]
+  out [true, false, false]
+MBPP/202 | remove one-based even-position string characters.
+  in ["('python',)", "('program',)", "('language',)"]
+  out ["pto", "porm", "lnug"]
+MBPP/929 | count repeated items of a tuple.
+  in ['((2, 4, 5, 6, 2, 3, 4, 4, 7), 4)', '((2, 4, 5, 6, 2, 3, 4, 4, 7), 2)', '((2, 4, 7, 7, 7, 3, 4, 4, 7), 7)']
+  out [3, 2, 4]
+MBPP/52 | caluclate area of a parallelogram.
+  in ['(10, 20)', '(15, 20)', '(8, 9)']
+  out [200, 300, 72]
+MBPP/910 | validate a Gregorian date from (month,day,year), accepting integers or decimal strings.
+  in ['(11, 11, 2002)', '(13, 11, 2002)', "('11', '11', '2002')"]
+  out [true, false, true]
+MBPP/231 | return a maximum top-to-bottom path sum in an n-row triangle, moving down or down-right.
+  in ['([[1], [2, 1], [3, 3, 2]], 3)', '([[1], [1, 2], [4, 1, 12]], 3)', '([[2], [3, 2], [13, 23, 12]], 3)']
+  out [6, 15, 28]
+MBPP/28 | find binomial co-efficient.
+  in ['(5, 2)', '(4, 3)', '(3, 2)', '(14, 6)']
+  out [10, 4, 3, 3003]
+MBPP/532 | check if the two given strings are permutations of each other.
+  in ["('abc', 'cba')", "('test', 'ttew')", "('xxyz', 'yxzx')"]
+  out [true, false, true]
+MBPP/341 | convert an integer set into an ascending tuple.
+  in ['({1, 2, 3, 4, 5},)', '({6, 7, 8, 9, 10, 11},)', '({12, 13, 14, 15, 16},)']
+  out [[1, 2, 3, 4, 5], [6, 7, 8, 9, 10, 11], [12, 13, 14, 15, 16]]
+MBPP/465 | remove dictionary entries whose values are None.
+  in ["({'c1': 'Red', 'c2': 'Green', 'c3': None},)", "({'c1': 'Red', 'c2': None, 'c3': None},)", "({'c1': None, 'c2': 'Green', 'c3': None},)"]
+  out [{"c1": "Red", "c2": "Green"}, {"c1": "Red"}, {"c2": "Green"}]
+MBPP/500 | join string list elements with single spaces, without extra leading or trailing spaces.
+  in ["(['hello', 'there', 'have', 'a', 'rocky', 'day'],)", "(['Hi', 'there', 'How', 'are', 'you'],)", "(['Part', 'of', 'the', 'journey', 'is', 'end'],)", "(['a', 'b'],)"]
+  out ["hello there have a rocky day", "Hi there How are you", "Part of the journey is end", "a b"]
+MBPP/62 | find smallest number in a list.
+  in ['([10, 20, 1, 45, 99],)', '([1, 2, 3],)', '([45, 46, 50, 60],)']
+  out [1, 1, 45]
+MBPP/431 | return True if two lists share any value, otherwise False.
+  in ['([1, 2, 3, 4, 5], [5, 6, 7, 8, 9])', '([1, 2, 3, 4, 5], [6, 7, 8, 9])', "(['a', 'b', 'c'], ['d', 'b', 'e'])", '([1], [2])']
+  out [true, false, true, false]
+MBPP/288 | count a*a % p == 1 among n array entries, for modulus p>1.
+  in ['([1, 6, 4, 5], 4, 7)', '([1, 3, 8, 12, 12], 5, 13)', '([2, 3, 4, 5], 4, 6)']
+  out [2, 3, 1]
+MBPP/854 | return Python heapq.heapify's list representation for the input list.
+  in ['([25, 44, 68, 21, 39, 23, 89],)', '([25, 35, 22, 85, 14, 65, 75, 25, 58],)', '([4, 5, 6, 2],)']
+  out [[21, 25, 23, 44, 39, 68, 89], [14, 25, 22, 25, 35, 65, 75, 85, 58], [2, 4, 6, 5]]
+MBPP/502 | find remainder of two numbers.
+  in ['(3, 3)', '(10, 3)', '(16, 5)']
+  out [0, 1, 1]
+MBPP/172 | count nonoverlapping occurrences of 'std'.
+  in ["('letstdlenstdporstd',)", "('truststdsolensporsd',)", "('makestdsostdworthit',)"]
+  out [3, 1, 2]
+MBPP/333 | sort a list according to the second element in sublist.
+  in ["([['a', 10], ['b', 5], ['c', 20], ['d', 15]],)", "([['452', 10], ['256', 5], ['100', 20], ['135', 15]],)", "([['rishi', 10], ['akhil', 5], ['ramya', 20], ['gaur', 15]],)"]
+  out [[["b", 5], ["a", 10], ["d", 15], ["c", 20]], [["256", 5], ["452", 10], ["135", 15], ["100", 20]], [["akhil", 5], ["rishi", 10], ["gaur", 15], ["ramya", 20]]]
+MBPP/12 | sort a given matrix in ascending order according to the sum of its rows.
+  in ['([[1, 2, 3], [2, 4, 5], [1, 1, 1]],)', '([[1, 2, 3], [-2, 4, -5], [1, -1, 1]],)', '([[5, 8, 9], [6, 4, 3], [2, 1, 4]],)']
+  out [[[1, 1, 1], [1, 2, 3], [2, 4, 5]], [[-2, 4, -5], [1, -1, 1], [1, 2, 3]], [[2, 1, 4], [6, 4, 3], [5, 8, 9]]]
+MBPP/186 | return 'Matched!' if any supplied regex occurs in the text, otherwise 'Not Matched!'.
+  in ["('The quick brown fox jumps over the lazy dog.', ['fox'])", "('The quick brown fox jumps over the lazy dog.', ['horse'])", "('The quick brown fox jumps over the lazy dog.', ['lazy'])", "('a cat', ['absent', 'cat'])"]
+  out ["Matched!", "Not Matched!", "Matched!", "Matched!"]
+MBPP/755 | return the second-smallest distinct list value, or None if fewer than two exist.
+  in ['([1, 2, -8, -2, 0, -2],)', '([1, 1, -0.5, 0, 2, -2, -2],)', '([2, 2],)']
+  out [-2, -0.5, null]
+MBPP/93 | calculate the value of 'a' to the power 'b'.
+  in ['(3, 4)', '(2, 3)', '(5, 5)']
+  out [81, 8, 3125]
+MBPP/913 | check for a number at the end of a string.
+  in ["('abcdef',)", "('abcdef7',)", "('abc',)"]
+  out [false, true, false]
+MBPP/50 | return (length,sublist) for the first shortest sublist.
+  in ['([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]],)', '([[1, 2, 3, 4, 5], [1, 2, 3, 4], [1, 2, 3], [1, 2], [1]],)', '([[3, 4, 5], [6, 7, 8, 9], [10, 11, 12], [1, 2]],)']
+  out [[1, [0]], [1, [1]], [2, [1, 2]]]
+MBPP/827 | sum a specific column of a list in a given list of lists.
+  in ['([[1, 2, 3, 2], [4, 5, 6, 2], [7, 8, 9, 5]], 0)', '([[1, 2, 3, 2], [4, 5, 6, 2], [7, 8, 9, 5]], 1)', '([[1, 2, 3, 2], [4, 5, 6, 2], [7, 8, 9, 5]], 3)']
+  out [12, 15, 9]
+MBPP/476 | find the sum of the largest and smallest value in a given array.
+  in ['([1, 2, 3],)', '([-1, 2, 3, 4],)', '([2, 3, 6],)']
+  out [4, 3, 8]
+MBPP/168 | find the frequency of a number in a given array.
+  in ['([1, 2, 3], 4)', '([1, 2, 2, 3, 3, 3, 4], 3)', '([0, 1, 2, 3, 1, 2], 1)']
+  out [0, 3, 2]
+MBPP/428 | sort the given array by using shell sort.
+  in ['([12, 23, 4, 5, 3, 2, 12, 81, 56, 95],)', '([24, 22, 39, 34, 87, 73, 68],)', '([32, 30, 16, 96, 82, 83, 74],)']
+  out [[2, 3, 4, 5, 12, 12, 23, 56, 81, 95], [22, 24, 34, 39, 68, 73, 87], [16, 30, 32, 74, 82, 83, 96]]
+MBPP/945 | convert the given tuples into set.
+  in ["(('x', 'y', 'z'),)", "(('a', 'b', 'c'),)", "(('z', 'd', 'e'),)"]
+  out [["x", "y", "z"], ["a", "b", "c"], ["d", "e", "z"]]
+MBPP/566 | get the sum of a non-negative integer.
+  in ['(345,)', '(12,)', '(97,)']
+  out [12, 3, 16]
+MBPP/7 | find all words which are at least 4 characters long in a string by using regex.
+  in ["('Please move back to stream',)", "('Jing Eco and Tech',)", "('Jhingai wulu road Zone 3',)"]
+  out [["Please", "move", "back", "stream"], ["Jing", "Tech"], ["Jhingai", "wulu", "road", "Zone"]]
+MBPP/460 | get the first element of each sublist.
+  in ['([[1, 2], [3, 4, 5], [6, 7, 8, 9]],)', '([[1, 2, 3], [4, 5]],)', '([[9, 8, 1], [1, 2]],)']
+  out [[1, 3, 6], [1, 4], [9, 1]]
+MBPP/931 | calculate the sum of series 1³+2³+3³+….+n³.
+  in ['(7,)', '(5,)', '(15,)']
+  out [784, 225, 14400]
+MBPP/888 | substract the elements of the given nested tuples.
+  in ['(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3)))', '(((13, 4), (14, 6), (13, 10), (12, 11)), ((19, 8), (14, 10), (12, 2), (18, 4)))', '(((19, 5), (18, 7), (19, 11), (17, 12)), ((12, 9), (17, 11), (
+  out [[[-5, -4], [1, -4], [1, 8], [-6, 7]], [[-6, -4], [0, -4], [1, 8], [-6, 7]], [[7, -4], [1, -4], [6, 8], [-2, 7]]]
+MBPP/540 | find the difference between highest and least frequencies in a given array.
+  in ['([1, 1, 2, 2, 7, 8, 4, 5, 1, 4], 10)', '([1, 7, 9, 2, 3, 3, 1, 3, 3], 9)', '([1, 2, 1, 2], 4)']
+  out [2, 3, 0]
+MBPP/947 | find the length of the shortest word.
+  in ["(['win', 'lose', 'great'],)", "(['a', 'ab', 'abc'],)", "(['12', '12', '1234'],)"]
+  out [3, 1, 2]
+MBPP/436 | return negative list values in input order.
+  in ['([-1, 4, 5, -6],)', '([-1, -2, 3, 4],)', '([-7, -6, 8, 9],)', '([-1, 3, -2],)']
+  out [[-1, -6], [-1, -2], [-7, -6], [-1, -2]]
+MBPP/868 | find the length of the last word in a given string.
+  in ["('python language',)", "('PHP',)", "('',)"]
+  out [8, 3, 0]
+MBPP/222 | check if all the elements in tuple have same data type or not.
+  in ['((5, 6, 7, 3, 5, 6),)', "((1, 2, '4'),)", '((3, 2, 1, 4, 5),)']
+  out [true, false, true]
+MBPP/678 | remove spaces from a given string.
+  in ["('a b c',)", "('1 2 3',)", "(' b c',)"]
+  out ["abc", "123", "bc"]
+MBPP/266 | find the lateral surface area of a cube.
+  in ['(5,)', '(9,)', '(10,)']
+  out [100, 324, 400]
+MBPP/394 | check if given tuple is distinct or not.
+  in ['((1, 4, 5, 6, 1, 4),)', '((1, 4, 5, 6),)', '((2, 3, 4, 5, 6),)']
+  out [false, true, true]
+MBPP/95 | find the minimum length of sublist.
+  in ['([[1], [1, 2]],)', '([[1, 2], [1, 2, 3], [1, 2, 3, 4]],)', '([[3, 3, 3], [4, 4, 4, 4]],)']
+  out [1, 2, 3]
+MBPP/381 | sort a list of lists by a given index of the inner list.
+  in ["([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)], 0)", "([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)]
+  out [[["Beau Turnbull", 94, 98], ["Brady Kent", 97, 96], ["Greyson Fulton", 98, 99], ["Wyatt Knott", 91, 94]], [["Wyatt Knott", 91, 94], ["Beau Turnbull", 94, 98], ["Brady Kent", 97, 96], ["Greyson Fulton", 98, 99]], [["Wyat
+MBPP/208 | check whether an entire string is unsigned decimal digits optionally followed by a decimal point and one or two digits.
+  in ["('123.11',)", "('0.21',)", "('123.1214',)"]
+  out [true, true, false]
+MBPP/17 | find the perimeter of a square.
+  in ['(10,)', '(5,)', '(4,)']
+  out [40, 20, 16]
+MBPP/281 | check if the elements of a given list are unique or not.
+  in ['([1, 2, 3],)', '([1, 2, 1, 2],)', '([1, 2, 3, 4, 5],)']
+  out [true, false, true]
+MBPP/296 | count inversions in an array.
+  in ['([1, 20, 6, 4, 5], 5)', '([1, 2, 1], 3)', '([1, 2, 5, 6, 1], 5)']
+  out [5, 1, 3]
+MBPP/400 | count distinct tuples after sorting the values within each tuple.
+  in ['([(3, 4), (1, 2), (4, 3), (5, 6)],)', '([(4, 15), (2, 3), (5, 4), (6, 7)],)', '([(5, 16), (2, 3), (6, 5), (6, 9)],)']
+  out [3, 4, 4]
+MBPP/215 | decode a list where [count,value] expands into repeated values and other entries stay unchanged.
+  in ['([[2, 1], 2, 3, [2, 4], 5, 1],)', "(['a', 'u', 't', 'o', 'm', 'a', 't', 'i', 'c', 'a', [2, 'l'], 'y'],)", "(['p', 'y', 't', 'h', 'o', 'n'],)"]
+  out [[1, 1, 2, 3, 4, 4, 5, 1], ["a", "u", "t", "o", "m", "a", "t", "i", "c", "a", "l", "l", "y"], ["p", "y", "t", "h", "o", "n"]]
+MBPP/423 | maximize gold from any left-column cell to the right column, moving right, up-right or down-right in an m-by-n grid.
+  in ['([[1, 3, 1, 5], [2, 2, 4, 1], [5, 0, 2, 3], [0, 6, 1, 2]], 4, 4)', '([[10, 20], [30, 40]], 2, 2)', '([[4, 9], [3, 7]], 2, 2)']
+  out [16, 70, 13]
+MBPP/717 | calculate sample standard deviation with denominator n-1, returning 0.0 for at most one observation.
+  in ['([4, 2, 5, 8, 6],)', '([1, 2, 3, 4, 5, 6, 7],)', '([5, 9, 10, 15, 6, 4],)']
+  out [2.23606797749979, 2.160246899469287, 4.070217029430577]
+MBPP/774 | return 'Valid Email' if the whole string matches [a-z0-9]+[._]?[a-z0-9]+@\w+\.\w{2,3}, otherwise 'Invalid Email'.
+  in ["('ankitrai326@gmail.com',)", "('my.ownsite@ourearth.org',)", "('ankitaoie326.com',)"]
+  out ["Valid Email", "Valid Email", "Invalid Email"]
+MBPP/904 | return true if the given number is even else return false.
+  in ['(13.5,)', '(0,)', '(-9,)']
+  out [false, true, false]
+MBPP/23 | find the maximum sum of elements of list in a list of lists.
+  in ['([[1, 2, 3], [4, 5, 6], [10, 11, 12], [7, 8, 9]],)', '([[0, 1, 1], [1, 1, 2], [3, 2, 1]],)', '([[0, 1, 3], [1, 2, 1], [9, 8, 2], [0, 1, 0], [6, 4, 8]],)', '([[0, -1, -1], [-1, -1, -2], [-3, -2, -1]],)']
+  out [33, 6, 19, -2]
+MBPP/269 | find the ascii value of a character.
+  in ["('A',)", "('R',)", "('S',)"]
+  out [65, 82, 83]
+MBPP/280 | return (True,first zero-based index) if sequential search finds a value, otherwise (False,-1).
+  in ['([11, 23, 58, 31, 56, 77, 43, 12, 65, 19], 31)', '([12, 32, 45, 62, 35, 47, 44, 61], 61)', '([9, 10, 17, 19, 22, 39, 48, 56], 48)']
+  out [[true, 3], [true, 7], [true, 6]]
+MBPP/136 | bill electricity at 2.60 for the first 50 units, 3.25 for the next 50, 5.26 for the next 100 and 8.45 thereafter, plus 25 surcharge below 50 units, 35 through 100, 45 through 200 and 75 thereafter.
+  in ['(75,)', '(265,)', '(100,)']
+  out [246.25, 1442.75, 327.5]
+MBPP/507 | remove specific words from a given list.
+  in ["(['red', 'green', 'blue', 'white', 'black', 'orange'], ['white', 'orange'])", "(['red', 'green', 'blue', 'white', 'black', 'orange'], ['black', 'orange'])", "(['red', 'green', 'blue', 'white', 'black', 'orange'], ['blu
+  out [["red", "green", "blue", "black"], ["red", "green", "blue", "white"], ["red", "green", "black", "orange"]]
+MBPP/700 | count list values within an inclusive supplied range.
+  in ['([10, 20, 30, 40, 40, 40, 70, 80, 99], 40, 100)', "(['a', 'b', 'c', 'd', 'e', 'f'], 'a', 'e')", '([7, 8, 9, 15, 17, 19, 45], 15, 20)']
+  out [6, 5, 3]
+MBPP/434 | return 'Found a match!' if regex ab+ occurs, otherwise 'Not matched!'.
+  in ["('ac',)", "('dc',)", "('abba',)"]
+  out ["Not matched!", "Not matched!", "Found a match!"]
+MBPP/273 | substract the contents of one tuple with corresponding index of other tuple.
+  in ['((10, 4, 5), (2, 5, 18))', '((11, 2, 3), (24, 45, 16))', '((7, 18, 9), (10, 11, 12))']
+  out [[8, -1, -13], [-13, -43, -13], [-3, 7, -3]]
+MBPP/817 | find numbers divisible by m or n from a list of numbers using lambda function.
+  in ['([19, 65, 57, 39, 152, 639, 121, 44, 90, 190], 19, 13)', '([1, 2, 3, 5, 7, 8, 10], 2, 5)', '([10, 15, 14, 13, 18, 12, 20], 10, 5)']
+  out [[19, 65, 57, 39, 152, 190], [2, 5, 8, 10], [10, 15, 20]]
+MBPP/146 | return the sum of ASCII values of all string characters.
+  in ["('python',)", "('Program',)", "('Language',)", "('AB',)"]
+  out [674, 728, 804, 131]
+MBPP/8 | find squares of individual elements in a list using lambda function.
+  in ['([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],)', '([10, 20, 30],)', '([12, 15],)']
+  out [[1, 4, 9, 16, 25, 36, 49, 64, 81, 100], [100, 400, 900], [144, 225]]
+MBPP/543 | return the decimal digit count of two integers' sum.
+  in ['(9875, 10)', '(98759853034, 100)', '(1234567, 500)']
+  out [4, 11, 7]
+MBPP/250 | count the occcurences of an element in a tuple.
+  in ['((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2), 4)', '((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2), 10)', '((10, 8, 5, 2, 10, 15, 10, 8, 5, 8, 8, 2), 8)']
+  out [0, 3, 4]
+MBPP/860 | return 'Accept' if a string ends with an ASCII letter or digit, otherwise 'Discard'.
+  in ["('dawood@',)", "('skdmsam326',)", "('cooltricks@',)", "('abc[',)", "('abc1',)"]
+  out ["Discard", "Accept", "Discard", "Discard", "Accept"]
+MBPP/681 | find the smallest prime divisor of a number.
+  in ['(10,)', '(25,)', '(31,)']
+  out [2, 5, 31]
+MBPP/498 | find gcd of two positive integers.
+  in ['(12, 17)', '(4, 6)', '(2, 9)']
+  out [1, 2, 1]
+MBPP/41 | filter even numbers using lambda function.
+  in ['([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],)', '([10, 20, 45, 67, 84, 93],)', '([5, 7, 9, 8, 6, 4, 3],)']
+  out [[2, 4, 6, 8, 10], [10, 20, 84], [8, 6, 4]]
+MBPP/924 | find maximum of two numbers.
+  in ['(10, 20)', '(19, 15)', '(-10, -20)']
+  out [20, 19, -10]
+MBPP/258 | find number of odd elements in the given list using lambda function.
+  in ['([1, 2, 3, 5, 7, 8, 10],)', '([10, 15, 14, 13, -18, 12, -20],)', '([1, 2, 4, 8, 9],)']
+  out [4, 2, 2]
+MBPP/413 | extract the nth element from a given list of tuples.
+  in ["([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)], 0)", "([('Greyson Fulton', 98, 99), ('Brady Kent', 97, 96), ('Wyatt Knott', 91, 94), ('Beau Turnbull', 94, 98)]
+  out [["Greyson Fulton", "Brady Kent", "Wyatt Knott", "Beau Turnbull"], [99, 96, 94, 98], [98, 97, 91, 94]]
+MBPP/126 | find the sum of common divisors of two given numbers.
+  in ['(10, 15)', '(100, 150)', '(4, 6)']
+  out [6, 93, 3]
+MBPP/242 | count total characters in a string.
+  in ["('python programming',)", "('language',)", "('words',)"]
+  out [18, 8, 5]
+MBPP/77 | return even decimal digits' sum minus odd decimal digits' sum for a nonnegative integer.
+  in ['(12345,)', '(1212112,)', '(1212,)', '(0,)']
+  out [-3, 2, 2, 0]
+MBPP/705 | sort a list of lists by length and value.
+  in ['([[2], [0], [1, 3], [0, 7], [9, 11], [13, 15, 17]],)', '([[1], [2, 3], [4, 5, 6], [7], [10, 11]],)', "([['python'], ['java', 'C', 'C++'], ['DBMS'], ['SQL', 'HTML']],)"]
+  out [[[0], [2], [0, 7], [1, 3], [9, 11], [13, 15, 17]], [[1], [7], [2, 3], [10, 11], [4, 5, 6]], [["DBMS"], ["python"], ["SQL", "HTML"], ["java", "C", "C++"]]]
+MBPP/912 | return (2*m+1)*comb(2*n,n+m)//(n+m+1), for 0<=m<=n.
+  in ['(5, 3)', '(3, 2)', '(4, 2)']
+  out [35, 5, 20]
+MBPP/130 | return (value,frequency) for the most frequent item, breaking ties by first occurrence.
+  in ['([2, 3, 8, 4, 7, 9, 8, 2, 6, 5, 1, 6, 1, 2, 3, 2, 4, 6, 9, 1, 2],)', '([2, 3, 8, 4, 7, 9, 8, 7, 9, 15, 14, 10, 12, 13, 16, 16, 18],)', '([10, 20, 20, 30, 40, 90, 80, 50, 30, 20, 50, 10],)']
+  out [[2, 5], [8, 2], [20, 3]]
+MBPP/98 | multiply all the numbers in a list and divide with the length of the list.
+  in ['((8, 2, 3, -1, 7),)', '((-10, -20, -30),)', '((19, 15, 18),)']
+  out [-67.2, -2000.0, 1710.0]
+MBPP/309 | find the maximum of two numbers.
+  in ['(5, 10)', '(-1, -2)', '(9, 7)']
+  out [10, -1, 9]
+MBPP/442 | return the fraction of strictly positive list entries, rounded to two decimal places.
+  in ['([0, 1, 2, -1, -5, 6, 0, -3, -2, 3, 4, 6, 8],)', '([2, 1, 2, -1, -5, 6, 4, -3, -2, 3, 4, 6, 8],)', '([2, 4, -6, -9, 11, -12, 14, -5, 17],)']
+  out [0.54, 0.69, 0.56]
+MBPP/167 | find smallest power of 2 greater than or equal to n.
+  in ['(0,)', '(5,)', '(17,)']
+  out [1, 8, 32]
+MBPP/715 | convert the given string of integers into a tuple.
+  in ["('1, -5, 4, 6, 7',)", "('1, 2, 3, 4, 5',)", "('4, 6, 9, 11, 13, 14',)"]
+  out [[1, -5, 4, 6, 7], [1, 2, 3, 4, 5], [4, 6, 9, 11, 13, 14]]
+MBPP/813 | find length of the string.
+  in ["('python',)", "('program',)", "('language',)"]
+  out [6, 7, 8]
+MBPP/646 | count axis-aligned side-K cube placements with integer-coordinate corners inside a side-N cube.
+  in ['(2, 1)', '(5, 2)', '(1, 1)']
+  out [8, 64, 1]
+MBPP/833 | get dictionary keys as a list.
+  in ["({1: 'python', 2: 'java'},)", "({10: 'red', 20: 'blue', 30: 'black'},)", "({27: 'language', 39: 'java', 44: 'little'},)"]
+  out [[1, 2], [10, 20, 30], [27, 39, 44]]
+MBPP/511 | sum prime factors of n counted with multiplicity.
+  in ['(12,)', '(105,)', '(2,)']
+  out [7, 15, 2]
+MBPP/812 | replace whole-word 'Road' with 'Rd.'.
+  in ["('ravipadu Road',)", "('palnadu Road',)", "('eshwar enclave Road',)"]
+  out ["ravipadu Rd.", "palnadu Rd.", "eshwar enclave Rd."]
+MBPP/412 | remove odd numbers from a given list.
+  in ['([1, 2, 3],)', '([2, 4, 6],)', '([10, 20, 3],)']
+  out [[2], [2, 4, 6], [10, 20]]
+MBPP/358 | find modulo division of two lists using map and lambda function.
+  in ['([4, 5, 6], [1, 2, 3])', '([3, 2], [1, 4])', '([90, 120], [50, 70])']
+  out [[0, 1, 0], [0, 2], [40, 50]]
+MBPP/712 | remove duplicate list elements, preserving first occurrences.
+  in ['([[10, 20], [40], [30, 56, 25], [10, 20], [33], [40]],)', "(['a', 'b', 'a', 'c', 'c'],)", '([1, 3, 5, 6, 3, 5, 6, 1],)', '([[1], [2], [1]],)']
+  out [[[10, 20], [40], [30, 56, 25], [33]], ["a", "b", "c"], [1, 3, 5, 6], [[1], [2]]]
+MBPP/852 | remove negative numbers from a list.
+  in ['([1, -2, 3, -4],)', '([1, 2, 3, -4],)', '([4, 5, -6, 7, -8],)']
+  out [[1, 3], [1, 2, 3], [4, 5, 7]]
+MBPP/240 | replace a list's last entry with all entries of another list.
+  in ['([1, 3, 5, 7, 9, 10], [2, 4, 6, 8])', '([1, 2, 3, 4, 5], [5, 6, 7, 8])', "(['red', 'blue', 'green'], ['yellow'])"]
+  out [[1, 3, 5, 7, 9, 2, 4, 6, 8], [1, 2, 3, 4, 5, 6, 7, 8], ["red", "blue", "yellow"]]
+MBPP/676 | remove everything except alphanumeric characters from the given string by using regex.
+  in ["('**//Google Android// - 12. ',)", "('****//Google Flutter//*** - 36. ',)", "('**//Google Firebase// - 478. ',)"]
+  out ["GoogleAndroid12", "GoogleFlutter36", "GoogleFirebase478"]
+MBPP/621 | add k to digit-only strings, returning decimal strings and preserving other entries.
+  in ["(['MSM', '234', 'is', '98', '123', 'best', '4'], 6)", "(['Dart', '356', 'is', '88', '169', 'Super', '6'], 12)", "(['Flutter', '451', 'is', '44', '96', 'Magnificent', '12'], 33)"]
+  out [["MSM", "240", "is", "104", "129", "best", "10"], ["Dart", "368", "is", "100", "181", "Super", "18"], ["Flutter", "484", "is", "77", "129", "Magnificent", "45"]]
+MBPP/685 | find sum of prime numbers between 1 to n.
+  in ['(10,)', '(20,)', '(5,)']
+  out [17, 77, 10]
+MBPP/363 | add the k elements to each element in the tuple.
+  in ['([(1, 3, 4), (2, 4, 6), (3, 8, 1)], 4)', '([(1, 2, 3), (4, 5, 6), (7, 8, 9)], 8)', '([(11, 12, 13), (14, 15, 16), (17, 18, 19)], 9)']
+  out [[[5, 7, 8], [6, 8, 10], [7, 12, 5]], [[9, 10, 11], [12, 13, 14], [15, 16, 17]], [[20, 21, 22], [23, 24, 25], [26, 27, 28]]]
+MBPP/397 | find the median of three specific numbers.
+  in ['(25, 55, 65)', '(20, 10, 30)', '(15, 45, 75)']
+  out [55, 20, 45]
+MBPP/548 | find the length of the longest increasing subsequence of the given sequence.
+  in ['([10, 22, 9, 33, 21, 50, 41, 60],)', '([3, 10, 2, 1, 20],)', '([50, 3, 10, 7, 40, 80],)']
+  out [5, 3, 4]
+MBPP/427 | convert a date of yyyy-mm-dd format to dd-mm-yyyy format by using regex.
+  in ["('2026-01-02',)", "('2020-11-13',)", "('2021-04-26',)"]
+  out ["02-01-2026", "13-11-2020", "26-04-2021"]
+MBPP/24 | interpret an integer's decimal digits as binary and return its decimal value.
+  in ['(100,)', '(1011,)', '(1101101,)']
+  out [4, 11, 109]

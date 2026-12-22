@@ -15,10 +15,14 @@ ap = argparse.ArgumentParser(); ap.add_argument("step", choices=["step1", "step2
 ap.add_argument("--seed", type=int, required=True); ap.add_argument("--adapter")
 ap.add_argument("--part", default="0/1"); ap.add_argument("--limit", type=int, default=0)
 ap.add_argument("--dry", action="store_true")
+ap.add_argument("--ids", help="E-val: only the task ids listed in this file (one per line)")
 args = ap.parse_args()
 
 i, k = map(int, args.part.split("/"))
 rows = TASKS[i::k] if k > 1 else TASKS
+if args.ids:
+    keep = set(Path(args.ids).read_text().split())
+    rows = [r for r in rows if r["task_id"] in keep]
 rows = rows[: args.limit] if args.limit else rows
 done = {json.loads(l)["task_id"] for l in open(args.out)} if Path(args.out).exists() else set()
 rows = [r for r in rows if r["task_id"] not in done]
