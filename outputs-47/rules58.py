@@ -7,6 +7,7 @@ SIMILAR_INDICES (V58b only) is kept separate because it is narrower.
 """
 # Generative AI usage: written with help from Claude (Anthropic).
 import ast
+import json
 import re
 
 from rules45 import _args, _seq
@@ -209,6 +210,33 @@ def no_unasked_strip(desc, args, outs):
             t = s.strip()
             if t and t != s and s not in got and t in got and t not in given:
                 return False
+    return True
+
+
+def _plain_json(v):
+    """The value as JSON shows it (tuples and lists look the same); None when it has no JSON form."""
+    try:
+        return json.dumps(v)
+    except TypeError:
+        return None
+
+
+@rule(r"^(?!.*\b(?:cop(?:y|ies)|clone|convert\w*|cast|unchanged|as is)\b)", group="g")
+def input_unchanged(desc, args, outs):
+    """V69: a function that hands its only argument back unchanged on every call (3 or more) does nothing, so that answer
+    loses to one that does something. Train/dev references: 1 of 128 does it (MBPP/587, 'convert a list to a tuple',
+    where JSON hides the change); descriptions that ask for a copy or a conversion are left alone."""
+    if len(outs) < 3 or any(a is None or len(a) != 1 for a in args):
+        return True
+    return not all(_plain_json(a[0]) is not None and _plain_json(a[0]) == _plain_json(o) for a, o in zip(args, outs))
+
+
+@rule(r"\bindividual(?:ly)?\b", group="g")
+def individually_per_item(desc, args, outs):
+    """V69: a list handled 'individually' / by 'individual elements' -> a returned list has one item per input item."""
+    for a, o in zip(args, outs):
+        if a is not None and len(a) == 1 and _seq(a[0]) and _seq(o) and len(o) != len(a[0]):
+            return False
     return True
 
 

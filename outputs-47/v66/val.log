@@ -1,0 +1,8 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+validation tasks 128, number/true-false 69, with Qwen3.5 128
+V61 vote: right 114  gained []  lost []
+V61 without 1.5B: right 113  gained []  lost ['MBPP/638']
+V66 (number/bool, x10): right 114  gained []  lost []
+V66 with x20: right 114  gained []  lost []
+Qwen3.5 on every task x10: right 116  gained ['MBPP/754', 'MBPP/773']  lost []
+Qwen3.5 replaces Qwen3: right 115  gained ['MBPP/754', 'MBPP/773']  lost ['MBPP/631']

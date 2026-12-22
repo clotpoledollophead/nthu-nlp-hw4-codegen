@@ -1,0 +1,8 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+qwen3    E198 134 (test-style): asserts 450/536 = 84.0%, JSON 434/536 = 81.0%, cut 11.4%, think tokens 2846
+qwen3    dev 31 (original): asserts 95/124 = 76.6%, JSON 97/124 = 78.2%, cut 12.1%, think tokens 2816
+qwen3.5  E198 134 (test-style): asserts 458/536 = 85.4%, JSON 444/536 = 82.8%, cut 35.6%, think tokens 4158
+qwen3.5  dev 31 (original): asserts 97/124 = 78.2%, JSON 99/124 = 79.8%, cut 50.8%, think tokens 4708
+per task (JSON-correct samples of 4): qwen3.5 more on 11, fewer on 11, same on 143
+  more:  D|MBPP/569(1->4) D|MBPP/581(0->1) V|MBPP/569(1->4) V|MBPP/635(2->4) V|MBPP/638(0->1) V|MBPP/740(0->4) V|MBPP/747(3->4) V|MBPP/754(0->4) V|MBPP/773(0->4) V|MBPP/782(3->4) V|MBPP/788(2->4)
+  fewer: D|MBPP/596(4->3) D|MBPP/597(4->3) V|MBPP/597(4->3) V|MBPP/610(4->3) V|MBPP/630(4->3) V|MBPP/631(4->3) V|MBPP/641(4->0) V|MBPP/725(2->1) V|MBPP/745(4->3) V|MBPP/757(4->3) V|MBPP/780(4->3)

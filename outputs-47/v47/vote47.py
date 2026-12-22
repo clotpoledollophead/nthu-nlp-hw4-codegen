@@ -37,7 +37,7 @@ ap.add_argument("--oracle", help="V62: q47 output of oracle62 prompts (ids = tas
 ap.add_argument("--obonus", type=float, default=30); ap.add_argument("--oratio", type=float, default=0.2)
 ap.add_argument("--rules64", action="store_true", help="V64: --rules61 plus search_text_and_span (group e)")
 ap.add_argument("--rules68", action="store_true", help="V68: --rules64 plus true_false_varies (group f)")
-ap.add_argument("--rules69", action="store_true", help="V69: --rules68 plus plural_tuple_spec and no_unasked_strip (group g)")
+ap.add_argument("--rules69", action="store_true", help="V69: --rules68 plus group g (plural_tuple_spec, no_unasked_strip, input_unchanged, individually_per_item)")
 ap.add_argument("--rules61", action="store_true", help="V61: --rules60 plus standalone_list_one")
 ap.add_argument("--rules60", action="store_true", help="V60: --rules58b plus add_x_to_y and subset_either_way")
 ap.add_argument("--rules58b", action="store_true", help="V58b: --rules58 plus the similar-indices rule")

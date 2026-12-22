@@ -1,0 +1,17 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+prompt changed: MBPP/241 MBPP/128 MBPP/452
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+MBPP/241 7B again: [('[[["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"]], [["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"]], [["*"], ["*"], ["*"], ["*"], ["*"], ["*"]]]', 7), ('[[[["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"]], [["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"]], [["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*", "*"]]], [[["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"]], [["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"]], [["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"]], [["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"], ["*", "*", "*", "*", "*"]]], [[["*"], ["*"]], [["*"], ["*"]], [["*"], ["*"]]]]', 5)]
+MBPP/128 7B again: [('[["python", "programming", "language"], ["writing", "program"], ["sorting"]]', 40)]
+MBPP/452 7B again: [('[null, 100, 3000]', 40)]
+q4_new_in.jsonl 169 tasks MBPP/560 MBPP/562 MBPP/565 MBPP/568 MBPP/582 MBPP/588 MBPP/596 MBPP/598 MBPP/361 MBPP/464 MBPP/63 MBPP/178 MBPP/184 MBPP/19 MBPP/605 MBPP/230 MBPP/891 MBPP/332 MBPP/567 MBPP/959 MBPP/839 MBPP/487 MBPP/966 MBPP/197 MBPP/889 MBPP/292 MBPP/458 MBPP/459 MBPP/900 MBPP/205 MBPP/461 MBPP/418 MBPP/847 MBPP/282 MBPP/116 MBPP/137 MBPP/693 MBPP/366 MBPP/687 MBPP/66 MBPP/96 MBPP/677 MBPP/221 MBPP/284 MBPP/113 MBPP/210 MBPP/293 MBPP/171 MBPP/54 MBPP/380 MBPP/224 MBPP/456 MBPP/908 MBPP/70 MBPP/478 MBPP/277 MBPP/204 MBPP/710 MBPP/319 MBPP/203
+q35_new_in.jsonl 169 tasks MBPP/560 MBPP/562 MBPP/565 MBPP/568 MBPP/582 MBPP/588 MBPP/596 MBPP/598 MBPP/361 MBPP/464 MBPP/63 MBPP/178 MBPP/184 MBPP/19 MBPP/605 MBPP/230 MBPP/891 MBPP/332 MBPP/567 MBPP/959 MBPP/839 MBPP/487 MBPP/966 MBPP/197 MBPP/889 MBPP/292 MBPP/458 MBPP/459 MBPP/900 MBPP/205 MBPP/461 MBPP/418 MBPP/847 MBPP/282 MBPP/116 MBPP/137 MBPP/693 MBPP/366 MBPP/687 MBPP/66 MBPP/96 MBPP/677 MBPP/221 MBPP/284 MBPP/113 MBPP/210 MBPP/293 MBPP/171 MBPP/54 MBPP/380 MBPP/224 MBPP/456 MBPP/908 MBPP/70 MBPP/478 MBPP/277 MBPP/204 MBPP/710 MBPP/319 MBPP/203
+routed 631 of 631
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+q4_out.jsonl 631 tasks
+step-5 prompts 676
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+q35.jsonl 631 tasks
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+checks again for 14: MBPP/124 MBPP/128 MBPP/209 MBPP/241 MBPP/26 MBPP/346 MBPP/386 MBPP/387 MBPP/452 MBPP/509 MBPP/534 MBPP/857 MBPP/899 MBPP/906

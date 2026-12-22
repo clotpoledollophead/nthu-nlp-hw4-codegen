@@ -17,6 +17,10 @@ TEST = list(g["questions"])     # 600, sample_submission order
 for r in TRAIN + DEV:
     r["inputs"] = g["assert_inputs"](r)  # call arguments only, never the expected values
 TASKS = DEV + TEST               # 631
+if os.environ.get("HW4_CLARIFY"):  # V69: general wording fixes on the task prompts (clarify69.py)
+    from clarify69 import clarify
+    for r in TEST + DEV:
+        r["clarified"] = clarify(r["prompt"]) != r["prompt"]; r["prompt"] = clarify(r["prompt"])
 
 SYSTEM = ("Return only concise Python source. Define the requested function with its exact name. Include any "
           "required standard-library imports. Follow all rules and edge cases. Do not include a docstring, test or "
