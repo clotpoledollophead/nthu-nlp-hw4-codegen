@@ -1,0 +1,25 @@
+== MBPP/462  top new/same: 4 checks 2/2 | 8 checks 6/2 | 12 checks 9/3
+  Write a function to return all list subsets by increasing size and then original index combinations, preserving element order within each subset.
+  in   ["(['orange', 'red', 'green', 'blue'],)", "(['red', 'green', 'blue', 'white', 'black', 'orange'],)", "(['red', 'green', 'black', 'orange'],)", '([1, 2],)']
+  now  [[[], ["orange"], ["red"], ["green"], ["blue"], ["orange", "red"], ["orange", "green"], ["orange", "blue"], ["red", "green"], ["red", "blue"], ["green", "blue"], ["orange", "red", "green"], ["orange",
+  new  [[[], ["blue"], ["green"], ["orange"], ["red"], ["green", "blue"], ["orange", "blue"], ["orange", "green"], ["orange", "red"], ["red", "blue"], ["red", "green"], ["orange", "green", "blue"], ["orange"
+== MBPP/209  top new/same: 4 checks 3/1 | 8 checks 7/1 | 12 checks 11/1
+  Write a function to heapify the list, replace its minimum using heapq.heapreplace with the supplied value, and return the heap list.
+  in   ['([25, 44, 68, 21, 39, 23, 89], 21)', '([25, 44, 68, 21, 39, 23, 89], 110)', '([25, 44, 68, 21, 39, 23, 89], 500)']
+  now  [[44, 21, 68, 21, 39, 23, 89], [44, 21, 68, 110, 39, 23, 89], [44, 21, 68, 500, 39, 23, 89]]
+  new  [[21, 25, 23, 44, 39, 68, 89], [23, 25, 68, 44, 39, 110, 89], [23, 25, 68, 44, 39, 500, 89]]
+== MBPP/104  top new/same: 4 checks 2/2 | 8 checks 5/3 | 12 checks 9/3
+  Write a function to sort each sublist of strings in a given list of lists using lambda function.
+  in   ["((['green', 'orange'], ['black', 'white'], ['white', 'black', 'orange']),)", "(([' red ', 'green'], ['blue ', ' black'], [' orange', 'brown']),)", "((['zilver
+  now  [[["green", "orange"], ["black", "white"], ["black", "orange", "white"]], [["green", " red "], [" black", "blue "], ["brown", " orange"]], [["gold", "zilver"], ["aluminium", "magnesium"], ["bronze", "
+  new  [[["green", "orange"], ["black", "white"], ["black", "orange", "white"]], [[" red ", "green"], [" black", "blue "], [" orange", "brown"]], [["gold", "zilver"], ["aluminium", "magnesium"], ["bronze", "
+== MBPP/838  top new/same: 4 checks 3/1 | 8 checks 4/4 | 12 checks 5/6
+  Write a function to find minimum swaps making equal-length binary strings equal by swapping one character from each string, or -1 if impossible.
+  in   ["('0011', '1111')", "('00011', '01001')", "('111', '111')"]
+  now  [1, 1, 0]
+  new  [-1, 1, 0]
+== MBPP/899  top new/same: 4 checks 2/2 | 8 checks 6/2 | 12 checks 8/4
+  Write a function to check whether all n entries can be removed from either end and appended to form a nondecreasing sequence.
+  in   ['([3, 2, 1, 2, 3, 4], 6)', '([2, 1, 4, 5, 1], 5)', '([1, 2, 2, 1, 2, 3], 6)', '([2, 1, 3], 3)', '([1, 3, 2], 3)']
+  now  [false, false, false, false, false]
+  new  [true, true, true, true, true]

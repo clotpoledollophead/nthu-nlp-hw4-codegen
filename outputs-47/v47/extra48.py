@@ -76,3 +76,70 @@ elif cmd == "pred":
         out.append({"id": tid, "messages": [{"role": "system", "content": PROMPT},
                                             {"role": "user", "content": desc + "\n\nCalls:\n" + "\n".join(cl)}], "n": 1})
     W(DST / "pred_in.jsonl", out); print(f"pred prompts {len(out)}")
+
+elif cmd == "round2":  # V52: a second self-repair round on step 5's results (same prompt, the repaired program's results)
+    from common47 import has_program, fence
+    q5 = {x["id"]: x["texts"][0] for x in J(SRC / "q5_out.jsonl")}
+    rows, prompts = [], []
+    for x in J(SRC / "q4_out.jsonl"):
+        r = BY_ID[x["id"]]; texts = []
+        for j, t in enumerate(x["texts"]):
+            code = g["clean_code"](t, r)
+            ok, fixed = has_program(q5[f"{x['id']}|{j}"], r) if f"{x['id']}|{j}" in q5 else (False, "")
+            code = fixed if ok else code
+            texts.append(fence(code) if code else t)
+            if code and r["inputs"]:
+                prompts.append({"id": f"{x['id']}|{j}", "messages": chat_fix(r, code), "n": 1})
+        rows.append(dict(x, texts=texts))
+    W(DST / "q4_out.jsonl", rows); W(DST / "q5_in.jsonl", prompts); print(f"round-2 prompts {len(prompts)}")
+
+elif cmd == "addseed":  # V54/V56: DST = SRC + another step-4/5 sampling (dirs[1] holds its q4_out/q5_out); ids j shift
+    EXTRA = Path(dirs[1]); DST = Path(dirs[2])
+    base = {x["id"]: x for x in J(SRC / "q4_out.jsonl")}
+    more = {x["id"]: x for x in J(EXTRA / "q4_out.jsonl")}
+    rows = []
+    for tid, x in base.items():
+        y = more.get(tid, {"texts": [], "cut": [], "think_tokens": []})
+        rows.append({"id": tid, "texts": x["texts"] + y["texts"], "cut": x["cut"] + y["cut"],
+                     "think_tokens": x.get("think_tokens", []) + y.get("think_tokens", [])})
+    q5 = J(SRC / "q5_out.jsonl")
+    off = {tid: len(x["texts"]) for tid, x in base.items()}
+    for x in J(EXTRA / "q5_out.jsonl"):
+        tid, j = x["id"].split("|"); q5.append(dict(x, id=f"{tid}|{int(j) + off[tid]}"))
+    DST.mkdir(exist_ok=True); W(DST / "q4_out.jsonl", rows); W(DST / "q5_out.jsonl", q5)
+    print(f"merged: {sum(len(r['texts']) for r in rows)} step-4 samples, {len(q5)} step-5 answers")
+
+elif cmd == "verify2":  # V55 prompts: 4 step-7 checks of each of the two top groups' programs in close votes
+    rows = J(DST / "close.jsonl"); out = []
+    for x in rows:
+        r = BY_ID[x["task_id"]]
+        for side in "AB":
+            m = chat_fix(r, x[side.lower() + "_code"])
+            out += [{"id": f"{x['task_id']}|{side}|{k}", "messages": m, "n": 1} for k in range(4)]
+    W(DST / "v_in.jsonl", out); print(f"verify prompts {len(out)} for {len(rows)} close tasks")
+
+elif cmd == "verify2_final":  # V55: switch A -> B where B's program is kept by more checks than A's and by >= 3 of 4
+    import csv
+    from common47 import has_program
+    res = {x["id"]: x["texts"][0] for x in J(DST / "v_out.jsonl")}
+    key = lambda o: json.dumps(o, sort_keys=True)
+    sub = {row["task_id"]: row["outputs"] for row in csv.DictReader(open(SRC))}
+    sw = []
+    for x in J(DST / "close.jsonl"):
+        r = BY_ID[x["task_id"]]; kept = {}
+        for side in "AB":
+            n = 0
+            for k in range(4):
+                t = res.get(f"{x['task_id']}|{side}|{k}")
+                if t is None: continue
+                ok, c = has_program(t, r); c = c if ok else g["clean_code"](t, r)
+                o = g["collect_outputs"](r, c) if c else []
+                n += bool(o) and key(o) == key(x[side.lower() + "_outs"])
+            kept[side] = n
+        print(f"{x['task_id']} votes {x['votes']} kept A {kept['A']} B {kept['B']}")
+        cur = json.loads(sub[x["task_id"]])
+        if kept["B"] > kept["A"] and kept["B"] >= 3 and key(cur) == key(x["a_outs"]):
+            sub[x["task_id"]] = json.dumps(x["b_outs"], ensure_ascii=True, allow_nan=False); sw.append(x["task_id"])
+    with open(DST / "submission.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(("task_id", "outputs")); w.writerows(sub.items())
+    print(f"switched {len(sw)}: {' '.join(sw)}")

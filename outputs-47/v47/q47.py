@@ -13,6 +13,7 @@ from pathlib import Path
 ap = argparse.ArgumentParser(); ap.add_argument("inp"); ap.add_argument("out")
 ap.add_argument("--long", action="store_true"); ap.add_argument("--part", default="0/1")
 ap.add_argument("--limit", type=int, default=0); ap.add_argument("--think", type=int, default=6144)
+ap.add_argument("--seed", type=int, default=2026, help="V53: other seeds for extra step-7 checks")
 args = ap.parse_args()
 
 i, k = map(int, args.part.split("/"))
@@ -29,7 +30,7 @@ from vllm.inputs import TokensPrompt
 
 HUB, REV = "Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218"
 llm = LLM(model=HUB, revision=REV, tokenizer_revision=REV, dtype="bfloat16", quantization="fp8",
-          gpu_memory_utilization=0.92, enable_prefix_caching=True, seed=2026,
+          gpu_memory_utilization=0.92, enable_prefix_caching=True, seed=args.seed,
           max_model_len=args.think + 1024 + (4096 if args.long else 2048))  # V49: --think 12288 for cut samples
 tok = llm.get_tokenizer()
 THINK_END = tok.convert_tokens_to_ids("</think>")

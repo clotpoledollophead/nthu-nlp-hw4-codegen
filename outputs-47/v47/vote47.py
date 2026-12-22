@@ -27,6 +27,7 @@ ap.add_argument("--csv"); ap.add_argument("--tag", default="")
 ap.add_argument("--pred"); ap.add_argument("--lam", type=float, default=2); ap.add_argument("--pred-ratio", type=float, default=0.1)
 # V51: step 7 may not switch to outputs with more sentinel values (-1 / None / False) than the voted answer
 ap.add_argument("--sentinel", action="store_true")
+ap.add_argument("--q3w", type=float, default=10, help="V54: votes per repaired Qwen3 candidate")
 args = ap.parse_args()
 D = Path(args.dir)
 BY_ID = {r["task_id"]: r for r in TASKS}
@@ -171,7 +172,7 @@ elif args.cmd == "vote":
             ch["dev_out" if dev else "test_out"] += sum(key(a) != key(b) for a, b in zip(o4, o5))
             ch["dev_n" if dev else "test_n"] += len(q4)
             codes, outs = codes + q5, outs + o5
-            ws = [1] * len(texts) + [10] * len(q5)
+            ws = [1] * len(texts) + [args.q3w] * len(q5)
             vetoed = []
             if not args.no_veto:
                 bad = [bad_by_rules(r, o) for o in outs]
