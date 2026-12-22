@@ -1,0 +1,6 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 17370.69it/s]
+step4: Qwen/Qwen3-8B adapter=None seed=2026 15 tasks to do (0 done), 4 samples, batch 1
+1/15 tasks, 4.1 min
+2/15 tasks, 7.5 min

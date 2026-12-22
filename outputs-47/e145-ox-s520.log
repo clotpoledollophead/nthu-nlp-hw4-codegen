@@ -1,0 +1,10 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights: 100%|██████████| 760/760 [00:00<00:00, 17860.20it/s]
+nominal size 9.0B, counted 9,409,813,744 parameters
+e145-ox-s520: /workspace/hf_cache/models/OxCoder-9B 9,409,813,744 params, eos [248044, 248046]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+e145-ox-s520: greedy 90/131 vote 94/131 coverage 105/131 pass@1 57.7% | dev vote 22/31 | 16.6 min

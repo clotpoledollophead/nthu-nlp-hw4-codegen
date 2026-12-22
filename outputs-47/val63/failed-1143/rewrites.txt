@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/v47/rewrite63v.py", line 61, in <module>
+    out = {x["id"]: x["texts"][0] for x in map(json.loads, open(sys.argv[2]))}
+                                                           ^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../val63/rw_out.jsonl'

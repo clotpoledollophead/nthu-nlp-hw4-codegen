@@ -1,0 +1,235 @@
+== MBPP/709 votes 29 vs 20 (answer = A)
+  Write a function to count distinct first components for each second component in a list of pairs. Return the dictionary's Python string representation in first-seen key order.
+  in  ['([(3, 4), (1, 2), (2, 4), (8, 2), (7, 2), (8, 1), (9, 1), (8, 4), (10, 4)],)', '([(4, 5), (2, 3), (3, 5), (9, 3), (8, 3), (9, 2), (10, 2), (9, 5), (11, 5)],)', '([(6, 5), (3, 4), (2, 6), (11, 1), (8, 22), (8, 11), (4, 3), (14, 3), (11, 6)],)']
+  A   ["{4: {8, 10, 2, 3}, 2: {8, 1, 7}, 1: {8, 9}}", "{5: {11, 9, 3, 4}, 3: {8, 9, 2}, 2: {9, 10}}", "{5: {6}, 4: {3}, 6: {2, 11}, 1: {11}, 22: {8}, 11: {8}, 3: {4, 14}}"]
+  B   ["OrderedDict({4: 4, 2: 3, 1: 2})", "OrderedDict({5: 4, 3: 3, 2: 2})", "OrderedDict({5: 1, 4: 1, 6: 2, 1: 1, 22: 1, 11: 1, 3: 2})"]
+== MBPP/462 votes 45 vs 32 (answer = A)
+  Write a function to return all list subsets by increasing size and then original index combinations, preserving element order within each subset.
+  in  ["(['orange', 'red', 'green', 'blue'],)", "(['red', 'green', 'blue', 'white', 'black', 'orange'],)", "(['red', 'green', 'black', 'orange'],)", '([1, 2],)']
+  A   [[[], ["orange"], ["red"], ["green"], ["blue"], ["orange", "red"], ["orange", "green"], ["orange", "blue"], ["red", "green"], ["red", "blue"], ["green", "blue"], ["orange", "red", "green"], ["orange", "red", "blue"], ["orange", "green", "blue"], ["red", "green", "blue"], ["orange", "red", "green", "
+  B   [[["orange"], ["red"], ["green"], ["blue"], ["orange", "red"], ["orange", "green"], ["orange", "blue"], ["red", "green"], ["red", "blue"], ["green", "blue"], ["orange", "red", "green"], ["orange", "red", "blue"], ["orange", "green", "blue"], ["red", "green", "blue"], ["orange", "red", "green", "blue
+== MBPP/160 votes 40 vs 26 (answer = A)
+  Write a function to solve a*x+b*y=n in nonnegative integers for positive a and b, choosing the smallest x. Return ('x = ', x, ', y = ', y), or 'No solution'.
+  in  ['(2, 3, 7)', '(4, 2, 7)', '(1, 13, 17)']
+  A   [["x = ", 2, ", y = ", 1], "No solution", ["x = ", 4, ", y = ", 1]]
+  B   ["x = 2, y = 1", "No solution", "x = 4, y = 1"]
+== MBPP/535 votes 50 vs 32 (answer = A)
+  Write a function to return one circular end's area for a cylinder of radius r, using pi=3.1415.
+  in  ['(10,)', '(5,)', '(4,)']
+  A   [314.15000000000003, 78.53750000000001, 50.264]
+  B   [628.3000000000001, 157.07500000000002, 100.528]
+== MBPP/138 votes 40 vs 39 (answer = A)
+  Write a function to check whether a positive integer is a sum of distinct powers 2**k with k>=1.
+  in  ['(10,)', '(7,)', '(14,)']
+  A   [true, false, true]
+  B   [false, false, false]
+== MBPP/684 votes 44 vs 33 (answer = A)
+  Write a function to count the supplied character in the first ten characters of the nonempty string repeated indefinitely.
+  in  ["('abcac', 'a')", "('abca', 'c')", "('aba', 'a')"]
+  A   [4, 2, 7]
+  B   [2, 1, 2]
+== MBPP/907 votes 10 vs 10 (answer = A)
+  Write a function to return the first n lucky sieve numbers in ascending order.
+  in  ['(10,)', '(5,)', '(8,)']
+  A   [[1, 3, 5, 7, 9, 11, 13, 15, 17, 19], [1, 3, 5, 7, 9], [1, 3, 5, 7, 9, 11, 13, 15]]
+  B   [[1, 3, 189, 283, 423, 489, 633, 733, 909, 949], [1, 3, 423, 633, 949], [1, 3, 283, 423, 633, 733, 949]]
+== MBPP/211 votes 40 vs 39 (answer = A)
+  Write a function to count n-bit binary numbers with both first and last bits set, for n>=1.
+  in  ['(2,)', '(3,)', '(1,)']
+  A   [1, 2, 1]
+  B   [1, 2, 0]
+== MBPP/951 votes 33 vs 30 (answer = A)
+  Write a function to find the maximum of similar indices in two lists of tuples.
+  in  ['([(2, 4), (6, 7), (5, 1)], [(5, 4), (8, 10), (8, 14)])', '([(3, 5), (7, 8), (6, 2)], [(6, 5), (9, 11), (9, 15)])', '([(4, 6), (8, 9), (7, 3)], [(7, 6), (10, 12), (10, 16)])']
+  A   [[8, 14], [9, 15], [10, 16]]
+  B   [14, 15, 16]
+== MBPP/264 votes 45 vs 44 (answer = A)
+  Write a function to convert human years to dog years, using 10.5 for each of the first two years and four for each later year.
+  in  ['(12,)', '(15,)', '(24,)']
+  A   [61, 73, 109]
+  B   [61.0, 73.0, 109.0]
+== MBPP/236 votes 30 vs 15 (answer = A)
+  Write a function to count side-K equilateral triangles of both orientations in a side-N triangular unit grid, or -1 if K>N.
+  in  ['(4, 2)', '(4, 3)', '(1, 3)', '(4, 4)', '(3, 2)']
+  A   [7, 3, -1, 1, 3]
+  B   [9, 4, -1, 1, 4]
+== MBPP/490 votes 39 vs 20 (answer = A)
+  Write a function to return distinct pairs whose reverse also occurs, representing each pair with its smaller component first.
+  in  ['([(6, 7), (2, 3), (7, 6), (9, 8), (10, 2), (8, 9)],)', '([(7, 8), (3, 4), (8, 7), (10, 9), (11, 3), (9, 10)],)', '([(8, 9), (4, 5), (9, 8), (11, 10), (12, 4), (10, 11)],)']
+  A   [[[6, 7], [8, 9]], [[7, 8], [9, 10]], [[8, 9], [10, 11]]]
+  B   [[[6, 7], [8, 9]], [[9, 10], [7, 8]], [[8, 9], [10, 11]]]
+== MBPP/346 votes 20 vs 20 (answer = A)
+  Write a function to find entringer number e(n, k).
+  in  ['(4, 3)', '(4, 2)', '(3, 1)']
+  A   [4, 6, 3]
+  B   [3, 3, 1]
+== MBPP/114 votes 36 vs 21 (answer = A)
+  Write a function to append each distinct tuple's total count, preserving first occurrence order, and return the list's Python string representation.
+  in  ['([(6, 5, 8), (2, 7), (6, 5, 8), (6, 5, 8), (9,), (2, 7)],)', '([(4, 2, 4), (7, 1), (4, 8), (4, 2, 4), (9, 2), (7, 1)],)', '([(11, 13, 10), (17, 21), (4, 2, 3), (17, 21), (9, 2), (4, 2, 3)],)']
+  A   ["[(6, 5, 8, 3), (2, 7, 2), (9, 1)]", "[(4, 2, 4, 2), (7, 1, 2), (4, 8, 1), (9, 2, 1)]", "[(11, 13, 10, 1), (17, 21, 2), (4, 2, 3, 2), (9, 2, 1)]"]
+  B   ["[((6, 5, 8), 3), ((2, 7), 2), ((9,), 1)]", "[((4, 2, 4), 2), ((7, 1), 2), ((4, 8), 1), ((9, 2), 1)]", "[((11, 13, 10), 1), ((17, 21), 2), ((4, 2, 3), 2), ((9, 2), 1)]"]
+== MBPP/707 votes 57 vs 32 (answer = A)
+  Write a python function to count the total set bits from 1 to n.
+  in  ['(16,)', '(2,)', '(14,)']
+  A   [33, 2, 28]
+  B   [1, 1, 3]
+== MBPP/22 votes 45 vs 38 (answer = A)
+  Write a function to find the first duplicate element in a given array of integers.
+  in  ['([1, 2, 3, 4, 4, 5],)', '([1, 2, 3, 4],)', '([1, 1, 2, 3, 3, 2, 2],)']
+  A   [4, -1, 1]
+  B   [4, null, 1]
+== MBPP/20 votes 54 vs 31 (answer = A)
+  Write a function to check whether an integer equals k*2**k-1 for some integer k>=1.
+  in  ['(383,)', '(254,)', '(200,)', '(32212254719,)', '(32212254718,)', '(159,)']
+  A   [true, false, false, true, false, true]
+  B   [false, false, false, false, false, false]
+== MBPP/386 votes 37 vs 30 (answer = A)
+  Write a function to count minimum adjacent swaps to balance a string containing equal numbers of '[' and ']'.
+  in  ["('[]][][',)", "('[[][]]',)", "('[[][]]][',)"]
+  A   [1, 0, 1]
+  B   [2, 0, 1]
+== MBPP/525 votes 45 vs 26 (answer = A)
+  Write a function to check whether line normal vectors are parallel, using the first two coefficients of each input.
+  in  ['([2, 3, 4], [2, 3, 8])', '([2, 3, 4], [4, -3, 8])', '([3, 3], [5, 5])', '([1, 0, 3], [2, 0, 4])']
+  A   [true, false, true, true]
+  B   [true, false, false, false]
+== MBPP/438 votes 30 vs 29 (answer = A)
+  Write a function to count index pairs i<j whose pairs are reverses of each other, returning a decimal string.
+  in  ['([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)],)', '([(5, 6), (1, 3), (6, 5), (9, 1), (6, 5), (2, 1)],)', '([(5, 6), (1, 2), (6, 5), (9, 2), (6, 5), (2, 1)],)', '([(1, 2), (2, 1), (9, 2)],)']
+  A   ["3.0", "2.0", "3.0", "1.0"]
+  B   ["3", "2", "3", "1"]
+== MBPP/209 votes 45 vs 40 (answer = A)
+  Write a function to heapify the list, replace its minimum using heapq.heapreplace with the supplied value, and return the heap list.
+  in  ['([25, 44, 68, 21, 39, 23, 89], 21)', '([25, 44, 68, 21, 39, 23, 89], 110)', '([25, 44, 68, 21, 39, 23, 89], 500)']
+  A   [[44, 21, 68, 21, 39, 23, 89], [44, 21, 68, 110, 39, 23, 89], [44, 21, 68, 500, 39, 23, 89]]
+  B   [[21, 25, 23, 44, 39, 68, 89], [23, 25, 68, 44, 39, 110, 89], [23, 25, 68, 44, 39, 500, 89]]
+== MBPP/915 votes 47 vs 37 (answer = A)
+  Write a function to sort nonnegative entries ascending followed by negative entries ascending.
+  in  ['([-1, 2, -3, 5, 7, 8, 9, -10],)', '([10, 15, 14, 13, -18, 12, -20],)', '([-20, 20, -10, 10, -30, 30],)']
+  A   [[2, 5, 7, 8, 9, -10, -3, -1], [10, 12, 13, 14, 15, -20, -18], [10, 20, 30, -30, -20, -10]]
+  B   [[-10, -3, -1, 2, 5, 7, 8, 9], [-20, -18, 10, 12, 13, 14, 15], [-30, -20, -10, 10, 20, 30]]
+== MBPP/374 votes 45 vs 40 (answer = A)
+  Write a function to return all string permutations lexicographically, retaining duplicates.
+  in  ["('ab',)", "('abc',)", "('abcd',)", "('aa',)"]
+  A   [["ab", "ba"], ["abc", "acb", "bac", "bca", "cab", "cba"], ["abcd", "abdc", "acbd", "acdb", "adbc", "adcb", "bacd", "badc", "bcad", "bcda", "bdac", "bdca", "cabd", "cadb", "cbad", "cbda", "cdab", "cdba", "dabc", "dacb", "dbac", "dbca", "dcab", "dcba"], ["aa"]]
+  B   [["ab", "ba"], ["abc", "acb", "bac", "bca", "cab", "cba"], ["abcd", "abdc", "acbd", "acdb", "adbc", "adcb", "bacd", "badc", "bcad", "bcda", "bdac", "bdca", "cabd", "cadb", "cbad", "cbda", "cdab", "cdba", "dabc", "dacb", "dbac", "dbca", "dcab", "dcba"], ["aa", "aa"]]
+== MBPP/509 votes 43 vs 38 (answer = A)
+  Write a python function to find the average of odd numbers till a given odd number.
+  in  ['(9,)', '(5,)', '(11,)']
+  A   [5, 3, 6]
+  B   [5.0, 3.0, 6.0]
+== MBPP/275 votes 47 vs 29 (answer = A)
+  Write a function to return the last one-based position maximizing ceil(a[i]/m) among n positive entries.
+  in  ['([2, 5, 4], 3, 2)', '([4, 3], 2, 2)', '([1, 2, 3, 4], 4, 1)']
+  A   [2, 2, 4]
+  B   [2, 1, 4]
+== MBPP/104 votes 17 vs 14 (answer = A)
+  Write a function to sort each sublist of strings in a given list of lists using lambda function.
+  in  ["((['green', 'orange'], ['black', 'white'], ['white', 'black', 'orange']),)", "(([' red ', 'green'], ['blue ', ' black'], [' orange', 'brown']),)", "((['zilver', 'gold'], ['magnesium', 'aluminium'], ['steel', 'bronze']),)"]
+  A   [[["green", "orange"], ["black", "white"], ["black", "orange", "white"]], [["green", " red "], [" black", "blue "], ["brown", " orange"]], [["gold", "zilver"], ["aluminium", "magnesium"], ["bronze", "steel"]]]
+  B   [[["green", "orange"], ["black", "white"], ["black", "orange", "white"]], [[" red ", "green"], [" black", "blue "], [" orange", "brown"]], [["gold", "zilver"], ["aluminium", "magnesium"], ["bronze", "steel"]]]
+== MBPP/761 votes 41 vs 36 (answer = A)
+  Write a function to return arc length from diameter d and angle a in degrees, using pi=22/7, or None unless 0<=a<360.
+  in  ['(9, 45)', '(9, 480)', '(5, 270)', '(2, -1)', '(2, 360)']
+  A   [3.5357142857142856, null, 11.785714285714286, null, null]
+  B   [3.5357142857142856, null, 11.785714285714285, null, null]
+== MBPP/246 votes 42 vs 27 (answer = A)
+  Write a function for computing square roots using the babylonian method.
+  in  ['(10,)', '(2,)', '(9,)']
+  A   [3.162277660168379, 1.414213562373095, 3.0]
+  B   [3.162277660168379, 1.4142135623746899, 3.0000000000393214]
+== MBPP/185 votes 40 vs 34 (answer = A)
+  Write a function to return the focus of y=a*x*x+b*x+c for nonzero a.
+  in  ['(5, 3, 2)', '(9, 8, 4)', '(2, 4, 6)']
+  A   [[-0.3, 1.6], [-0.4444444444444444, 2.25], [-1.0, 4.125]]
+  B   [[-0.3, -1.95], [-0.4444444444444444, -3.9722222222222223], [-1.0, -5.875]]
+== MBPP/484 votes 53 vs 30 (answer = A)
+  Write a function to remove the matching tuples from the given two tuples.
+  in  ["([('Hello', 'dude'), ('How', 'are'), ('you', '?')], [('Hello', 'dude'), ('How', 'are')])", "([('Part', 'of'), ('the', 'journey'), ('is ', 'end')], [('Journey', 'the'), ('is', 'end')])", "([('Its', 'been'), ('a', 'long'), ('day', 'without')], [('a', 'long'), ('my', 'friend')])"]
+  A   [[["you", "?"]], [["Part", "of"], ["the", "journey"], ["is ", "end"]], [["Its", "been"], ["day", "without"]]]
+  B   [[[["you", "?"]], []], [[["Part", "of"], ["the", "journey"], ["is ", "end"]], [["Journey", "the"], ["is", "end"]]], [[["Its", "been"], ["day", "without"]], [["my", "friend"]]]]
+== MBPP/5 votes 40 vs 21 (answer = A)
+  Write a function to find the number of ways to fill it with 2 x 1 dominoes for the given 3 x n board.
+  in  ['(2,)', '(8,)', '(12,)']
+  A   [3, 153, 2131]
+  B   [2, 34, 233]
+== MBPP/472 votes 52 vs 31 (answer = A)
+  Write a function to check whether list values are distinct consecutive integers, regardless of input order.
+  in  ['([1, 2, 3, 4, 5],)', '([1, 2, 3, 5, 6],)', '([1, 2, 1],)']
+  A   [true, false, false]
+  B   [true, false, true]
+== MBPP/534 votes 41 vs 32 (answer = A)
+  Write a function to search a literals string in a string and also find the location within the original string where the pattern occurs.
+  in  ["('python', 'python programming language')", "('programming', 'python programming language')", "('language', 'python programming language')"]
+  A   [0, 7, 19]
+  B   [["python", 0, 6], ["programming", 7, 18], ["language", 19, 27]]
+== MBPP/375 votes 49 vs 34 (answer = A)
+  Write a function to round a number to the nearest multiple of a positive integer, choosing the smaller multiple on exact ties.
+  in  ['(4722, 10)', '(1111, 5)', '(219, 2)']
+  A   [4720, 1110, 218]
+  B   [4720, 1110, 220]
+== MBPP/106 votes 45 vs 32 (answer = A)
+  Write a function to add the given list to the given tuples.
+  in  ['([5, 6, 7], (9, 10))', '([6, 7, 8], (10, 11))', '([7, 8, 9], (11, 12))']
+  A   [[5, 6, 7, 9, 10], [6, 7, 8, 10, 11], [7, 8, 9, 11, 12]]
+  B   [[9, 10, 5, 6, 7], [10, 11, 6, 7, 8], [11, 12, 7, 8, 9]]
+== MBPP/115 votes 34 vs 20 (answer = A)
+  Write a function to check whether all dictionaries in a list are empty or not.
+  in  ['([{}, {}, {}],)', '([{1, 2}, {}, {}],)', '({},)']
+  A   [true, false, true]
+  B   [true, true, false]
+== MBPP/475 votes 52 vs 30 (answer = A)
+  Write a function to return dictionary items by decreasing value, breaking ties by insertion order.
+  in  ["({'Math': 81, 'Physics': 83, 'Chemistry': 87},)", "({'Math': 400, 'Physics': 300, 'Chemistry': 250},)", "({'Math': 900, 'Physics': 1000, 'Chemistry': 1250},)"]
+  A   [[["Chemistry", 87], ["Physics", 83], ["Math", 81]], [["Math", 400], ["Physics", 300], ["Chemistry", 250]], [["Chemistry", 1250], ["Physics", 1000], ["Math", 900]]]
+  B   [{"Chemistry": 87, "Math": 81, "Physics": 83}, {"Chemistry": 250, "Math": 400, "Physics": 300}, {"Chemistry": 1250, "Math": 900, "Physics": 1000}]
+== MBPP/857 votes 26 vs 26 (answer = A)
+  Write a function to list out the list of given strings individually using map function.
+  in  ["(['Red', 'Blue', 'Black', 'White', 'Pink'],)", "(['python'],)", "([' red ', 'green', ' black', 'blue ', ' orange', 'brown'],)"]
+  A   [["Red", "Blue", "Black", "White", "Pink"], ["python"], [" red ", "green", " black", "blue ", " orange", "brown"]]
+  B   [["Red", "Blue", "Black", "White", "Pink"], ["python"], ["red", "green", "black", "blue", "orange", "brown"]]
+== MBPP/387 votes 42 vs 31 (answer = A)
+  Write a python function to check whether the hexadecimal number is even or odd.
+  in  ["('AB3454D',)", "('ABC',)", "('AAD',)"]
+  A   ["odd", "even", "odd"]
+  B   ["Odd", "Even", "Odd"]
+== MBPP/838 votes 24 vs 18 (answer = A)
+  Write a function to find minimum swaps making equal-length binary strings equal by swapping one character from each string, or -1 if impossible.
+  in  ["('0011', '1111')", "('00011', '01001')", "('111', '111')"]
+  A   [1, 1, 0]
+  B   [-1, 1, 0]
+== MBPP/60 votes 51 vs 35 (answer = A)
+  Write a function to return the longest subsequence length with adjacent absolute differences at most one.
+  in  ['([2, 5, 6, 3, 7, 6, 5, 8], 8)', '([-2, -1, 5, -1, 4, 0, 3], 7)', '([9, 11, 13, 15, 18], 5)']
+  A   [5, 4, 1]
+  B   [3, 2, 1]
+== MBPP/865 votes 37 vs 31 (answer = A)
+  Write a function to return n-times a list using map function.
+  in  ['([1, 2, 3, 4, 5, 6, 7], 3)', '([1, 2, 3, 4, 5, 6, 7], 4)', '([1, 2, 3, 4, 5, 6, 7], 10)']
+  A   [[3, 6, 9, 12, 15, 18, 21], [4, 8, 12, 16, 20, 24, 28], [10, 20, 30, 40, 50, 60, 70]]
+  B   [[1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7], [1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 
+== MBPP/614 votes 30 vs 30 (answer = A)
+  Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+  in  ['([(1, 3), (5, 6, 7), (2, 6)],)', '([(2, 4), (6, 7, 8), (3, 7)],)', '([(3, 5), (7, 8, 9), (4, 8)],)']
+  A   [30, 37, 44]
+  B   [[1, 4, 9, 15, 22, 24, 30], [2, 6, 12, 19, 27, 30, 37], [3, 8, 15, 23, 32, 36, 44]]
+== MBPP/243 votes 10 vs 5 (answer = A)
+  Write a function to group pairs by key into (key,distinct_values...,count) tuples, preserving first-seen value order and sorting by decreasing count then first-key occurrence.
+  in  ["([(1, 'Jake'), (2, 'Bob'), (1, 'Cara')],)", "([('b', 'ball'), ('a', 'arm'), ('b', 'b'), ('a', 'ant')],)", "([(2, 'Mark'), (3, 'Maze'), (2, 'Sara')],)", "([('a', 1), ('b', 2), ('b', 2)],)"]
+  A   [[[1, "Jake", "Cara", 2], [2, "Bob", 1]], [["b", "ball", "b", 2], ["a", "arm", "ant", 2]], [[2, "Mark", "Sara", 2], [3, "Maze", 1]], [["b", 2, 2], ["a", 1, 1]]]
+  B   [[[1, "Jake", "Cara", 2], [2, "Bob", 1]], [["b", "ball", "b", 2], ["a", "arm", "ant", 2]], [[2, "Mark", "Sara", 2], [3, "Maze", 1]], [["a", 1, 1], ["b", 2, 1]]]
+== MBPP/659 votes 45 vs 24 (answer = A)
+  Write a function to return distinct duplicated integers in their first-occurrence order.
+  in  ['([10, 20, 30, 20, 20, 30, 40, 50, -20, 60, 60, -20, -20],)', '([-1, 1, -1, 8],)', '([1, 2, 3, 1, 2],)']
+  A   [[20, 30, -20, 60], [-1], [1, 2]]
+  B   [[20, 30, 60, -20], [-1], [1, 2]]
+== MBPP/335 votes 51 vs 38 (answer = A)
+  Write a function to sum n arithmetic-progression terms with first term a and difference d.
+  in  ['(1, 5, 2)', '(2, 6, 4)', '(1, 4, 5)']
+  A   [25, 72, 34]
+  B   [25.0, 72.0, 34.0]
+== MBPP/899 votes 45 vs 23 (answer = A)
+  Write a function to check whether all n entries can be removed from either end and appended to form a nondecreasing sequence.
+  in  ['([3, 2, 1, 2, 3, 4], 6)', '([2, 1, 4, 5, 1], 5)', '([1, 2, 2, 1, 2, 3], 6)', '([2, 1, 3], 3)', '([1, 3, 2], 3)']
+  A   [false, false, false, false, false]
+  B   [true, true, true, true, true]

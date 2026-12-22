@@ -1,0 +1,4 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 12809.86it/s]
+pred c7b: 2313 calls in 18.5 min

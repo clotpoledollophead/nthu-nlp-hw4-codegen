@@ -1,0 +1,5 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+candidates 1179, with traced helpers 569, helpers 596 (4s)
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 14330.90it/s]
+helper prompts 493, generated (261s)
+E131 consensus: helpers 596, replaced 65, candidates changed 65; wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-21/raw-21_c7-funcon-rwD-s0.jsonl (281s)

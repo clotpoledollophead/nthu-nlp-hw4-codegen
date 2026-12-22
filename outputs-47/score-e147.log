@@ -1,0 +1,15 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 {'V21': 104, '44f': 105, 'gr alone': 101, 'Seed+gr': 103, '44f Seed+gr': 104, 'gr+7B': 103, '44f gr+7B': 105, 'gr+Seed': 102, '44f gr+Seed': 103, 'V21+gr': 105, '44f+gr': 107}
+520 {'V21': 101, '44f': 102, 'gr alone': 97, 'Seed+gr': 104, '44f Seed+gr': 105, 'gr+7B': 98, '44f gr+7B': 99, 'gr+Seed': 102, '44f gr+Seed': 103, 'V21+gr': 101, '44f+gr': 103}
+666 {'V21': 102, '44f': 103, 'gr alone': 100, 'Seed+gr': 102, '44f Seed+gr': 103, 'gr+7B': 99, '44f gr+7B': 101, 'gr+Seed': 101, '44f gr+Seed': 102, 'V21+gr': 102, '44f+gr': 103}
+AVG V21 [104, 101, 102] 102.33 vs V21 +0.00 | vs 44f -1.00 w/l vs 44f 0 3
+AVG 44f [105, 102, 103] 103.33 vs V21 +1.00 | vs 44f +0.00 w/l vs 44f 0 0
+AVG gr alone [101, 97, 100] 99.33 vs V21 -3.00 | vs 44f -4.00 w/l vs 44f 0 3
+AVG Seed+gr [103, 104, 102] 103.0 vs V21 +0.67 | vs 44f -0.33 w/l vs 44f 1 2
+AVG 44f Seed+gr [104, 105, 103] 104.0 vs V21 +1.67 | vs 44f +0.67 w/l vs 44f 1 1
+AVG gr+7B [103, 98, 99] 100.0 vs V21 -2.33 | vs 44f -3.33 w/l vs 44f 0 3
+AVG 44f gr+7B [105, 99, 101] 101.67 vs V21 -0.67 | vs 44f -1.67 w/l vs 44f 0 2
+AVG gr+Seed [102, 102, 101] 101.67 vs V21 -0.67 | vs 44f -1.67 w/l vs 44f 0 2
+AVG 44f gr+Seed [103, 103, 102] 102.67 vs V21 +0.33 | vs 44f -0.67 w/l vs 44f 1 2
+AVG V21+gr [105, 101, 102] 102.67 vs V21 +0.33 | vs 44f -0.67 w/l vs 44f 0 2
+AVG 44f+gr [107, 103, 103] 104.33 vs V21 +2.00 | vs 44f +1.00 w/l vs 44f 2 0

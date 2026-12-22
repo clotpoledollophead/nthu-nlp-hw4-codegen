@@ -18,7 +18,11 @@ for r in TRAIN + DEV:
     r["inputs"] = g["assert_inputs"](r)  # call arguments only, never the expected values
 TASKS = DEV + TEST               # 631
 if os.environ.get("HW4_CLARIFY"):  # V69: general wording fixes on the task prompts (clarify69.py)
+    LEVEL = int(os.environ["HW4_CLARIFY"])  # 1 = V69 (clarify69), 70 / 71 = V70 / V71 (clarify70)
     from clarify69 import clarify
+    if LEVEL > 1:
+        from functools import partial
+        from clarify70 import clarify; clarify = partial(clarify, level=LEVEL)
     for r in TEST + DEV:
         r["clarified"] = clarify(r["prompt"]) != r["prompt"]; r["prompt"] = clarify(r["prompt"])
 

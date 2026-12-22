@@ -1,0 +1,13 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 15330.29it/s]
+lp c7b s42: 2024 new codes in 186s
+lp c7b s520: 1707 new codes in 161s
+lp c7b s666: 1594 new codes in 151s
+lp c7b s168: 1528 new codes in 146s
+lp c7b s9487: 1475 new codes in 140s
+lp c7b s5566: 1460 new codes in 139s
+lp c7b s1314: 1437 new codes in 137s
+lp c7b s888: 1432 new codes in 136s
+lp c7b s9527: 1381 new codes in 133s
+lp c7b s1337: 1368 new codes in 131s

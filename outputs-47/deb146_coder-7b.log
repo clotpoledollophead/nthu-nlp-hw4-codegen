@@ -1,0 +1,11 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 4544.93it/s]
+coder-7b s42: 35 disagreeing tasks (24 s)
+coder-7b s42: wrote 35 tasks in 2.6 min
+coder-7b s520: 38 disagreeing tasks (23 s)
+coder-7b s520: wrote 38 tasks in 3.1 min
+coder-7b s666: 42 disagreeing tasks (24 s)
+coder-7b s666: wrote 42 tasks in 3.3 min
+coder-7b stest: 124 disagreeing tasks (107 s)
+coder-7b stest: wrote 124 tasks in 10.8 min

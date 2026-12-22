@@ -1,0 +1,14 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Traceback (most recent call last):
+  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/v47/vote47.py", line 17, in <module>
+    from common47 import g, DEV, TEST, TASKS, V47, chat_q3, chat_fix, has_program
+  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/v47/common47.py", line 66, in <module>
+    _rw = json.loads(Path(os.environ["HW4_VAL"]).read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/S115065538/.local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/val63/rewrites.json'

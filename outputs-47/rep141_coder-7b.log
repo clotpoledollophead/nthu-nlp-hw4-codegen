@@ -1,0 +1,15 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 12162.39it/s]
+coder-7b s42: 803 distinct failing codes (569 crash) in 66 s
+  round 1: 803 sent, 570 done
+  round 2: 233 sent, 233 done
+coder-7b s42: wrote 334 tasks in 15.5 min
+coder-7b s520: 812 distinct failing codes (580 crash) in 60 s
+  round 1: 812 sent, 552 done
+  round 2: 260 sent, 260 done
+coder-7b s520: wrote 324 tasks in 14.2 min
+coder-7b s666: 804 distinct failing codes (573 crash) in 52 s
+  round 1: 804 sent, 554 done
+  round 2: 250 sent, 250 done
+coder-7b s666: wrote 319 tasks in 13.5 min

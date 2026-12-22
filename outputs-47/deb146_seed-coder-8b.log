@@ -1,0 +1,11 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  64%|██████▎   | 185/291 [00:00<00:00, 1827.00it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1806.96it/s]
+seed-coder-8b s42: 35 disagreeing tasks (26 s)
+seed-coder-8b s42: wrote 35 tasks in 5.7 min
+seed-coder-8b s520: 38 disagreeing tasks (25 s)
+seed-coder-8b s520: wrote 38 tasks in 6.0 min
+seed-coder-8b s666: 42 disagreeing tasks (25 s)
+seed-coder-8b s666: wrote 42 tasks in 6.6 min
+seed-coder-8b stest: 124 disagreeing tasks (113 s)
+seed-coder-8b stest: wrote 124 tasks in 23.1 min

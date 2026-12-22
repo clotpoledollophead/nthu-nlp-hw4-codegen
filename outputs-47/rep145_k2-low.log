@@ -1,0 +1,18 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+[ERROR] `cache_position` is part of K2HorizonModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/hf_cache/modules/transformers_modules/K2_hyphen_Horizon_hyphen_7B/4496642168b0f513/modeling_k2_horizon.py.
+[ERROR] `cache_position` is part of K2HorizonForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/hf_cache/modules/transformers_modules/K2_hyphen_Horizon_hyphen_7B/4496642168b0f513/modeling_k2_horizon.py.
+Loading weights:   0%|          | 0/327 [00:00<?, ?it/s]Loading weights: 100%|██████████| 327/327 [00:00<00:00, 13256.05it/s]
+k2-low s42: 361 distinct failing codes (281 crash) in 14 s
+[transformers] The remote code model you are currently using seems to expect `cache_position`. This arg has been removed from the Transformers library, and will stop being created in `generate` even for remote code models in a future release. Please open a PR on the remote code hub repo to remove any usage of `cache_position`.
+  round 1: 361 sent, 274 done
+  round 2: 87 sent, 87 done
+k2-low s42: wrote 108 tasks in 12.5 min
+k2-low s520: 380 distinct failing codes (289 crash) in 15 s
+  round 1: 380 sent, 289 done
+  round 2: 91 sent, 91 done
+k2-low s520: wrote 112 tasks in 12.9 min
+k2-low s666: 356 distinct failing codes (271 crash) in 13 s
+  round 1: 356 sent, 266 done
+  round 2: 90 sent, 90 done
+k2-low s666: wrote 107 tasks in 12.8 min

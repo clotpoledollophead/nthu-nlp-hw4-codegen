@@ -1,0 +1,19 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/760 [00:00<?, ?it/s]Loading weights: 100%|██████████| 760/760 [00:00<00:00, 19789.86it/s]
+ox s42: 173 distinct failing codes (112 crash) in 10 s
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  round 1: 173 sent, 113 done
+  round 2: 60 sent, 60 done
+ox s42: wrote 58 tasks in 8.4 min
+ox s520: 170 distinct failing codes (109 crash) in 10 s
+  round 1: 170 sent, 120 done
+  round 2: 50 sent, 50 done
+ox s520: wrote 61 tasks in 8.2 min
+ox s666: 173 distinct failing codes (113 crash) in 10 s
+  round 1: 173 sent, 113 done
+  round 2: 60 sent, 60 done
+ox s666: wrote 60 tasks in 10.2 min

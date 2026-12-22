@@ -38,6 +38,7 @@ ap.add_argument("--obonus", type=float, default=30); ap.add_argument("--oratio",
 ap.add_argument("--rules64", action="store_true", help="V64: --rules61 plus search_text_and_span (group e)")
 ap.add_argument("--rules68", action="store_true", help="V68: --rules64 plus true_false_varies (group f)")
 ap.add_argument("--rules69", action="store_true", help="V69: --rules68 plus group g (plural_tuple_spec, no_unasked_strip, input_unchanged, individually_per_item)")
+ap.add_argument("--rules70", action="store_true", help="V70 / V71: --rules69 plus JSON set order for 'return distinct X' without a stated order")
 ap.add_argument("--rules61", action="store_true", help="V61: --rules60 plus standalone_list_one")
 ap.add_argument("--rules60", action="store_true", help="V60: --rules58b plus add_x_to_y and subset_either_way")
 ap.add_argument("--rules58b", action="store_true", help="V58b: --rules58 plus the similar-indices rule")
@@ -50,6 +51,7 @@ ap.add_argument("--num35", help="V66: Qwen3.5-9B step-4 output; its unrepaired s
                 "whose answer without them is all plain numbers / true-false, and only with such outputs")
 ap.add_argument("--num35w", type=float, default=10)
 args = ap.parse_args()
+args.rules69 = args.rules69 or args.rules70; _r58.SET_ORDER = args.rules70
 R58 = ("main", "b", "c", "d", "e", "f", "g") if args.rules69 else ("main", "b", "c", "d", "e", "f") if args.rules68 else ("main", "b", "c", "d", "e") if args.rules64 else ("main", "b", "c", "d") if args.rules61 else ("main", "b", "c") if args.rules60 else ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
 _sc.PLURAL_OK = args.rules69
 D = Path(args.dir)

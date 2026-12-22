@@ -1,0 +1,14 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 20548.99it/s]
+trainable params: 1,089,536 || all params: 1,544,803,840 || trainable%: 0.0705
+fold 2/5: training on 82 train tasks
+[transformers] Passing `generation_config` together with generation-related arguments=({'do_sample', 'top_p', 'max_new_tokens', 'temperature', 'num_return_sequences'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+epoch 1: loss 0.7257 dev 20/31 (0.6 min)
+epoch 2: loss 0.6130 dev 20/31 (1.2 min)
+epoch 3: loss 0.5643 dev 21/31 (1.8 min)
+epoch 4: loss 0.5211 dev 23/31 (2.5 min)
+epoch 5: loss 0.4928 dev 21/31 (3.2 min)
+best epoch 4 dev 23/31

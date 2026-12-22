@@ -1,0 +1,16 @@
+{
+ "tag": "smoke",
+ "hub_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+ "adapter": "../outputs-47/repro-step1/adapter-epoch5",
+ "counted_params": 1543714304,
+ "generation_min": 0.2,
+ "dev": {
+  "greedy": 1,
+  "vote": 1,
+  "coverage": 2
+ },
+ "test_failed": 0,
+ "test_vote_changed_greedy": 1,
+ "test_same_as_v3": 1,
+ "n_test": 2
+}

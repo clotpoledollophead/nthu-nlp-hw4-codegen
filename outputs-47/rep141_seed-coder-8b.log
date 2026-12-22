@@ -1,0 +1,15 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 14438.31it/s]
+seed-coder-8b s42: 673 distinct failing codes (427 crash) in 58 s
+  round 1: 673 sent, 453 done
+  round 2: 220 sent, 220 done
+seed-coder-8b s42: wrote 284 tasks in 18.9 min
+seed-coder-8b s520: 661 distinct failing codes (415 crash) in 65 s
+  round 1: 661 sent, 462 done
+  round 2: 199 sent, 199 done
+seed-coder-8b s520: wrote 286 tasks in 18.6 min
+seed-coder-8b s666: 627 distinct failing codes (410 crash) in 59 s
+  round 1: 627 sent, 425 done
+  round 2: 202 sent, 202 done
+seed-coder-8b s666: wrote 267 tasks in 17.3 min

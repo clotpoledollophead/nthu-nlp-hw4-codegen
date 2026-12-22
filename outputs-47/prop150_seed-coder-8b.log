@@ -1,0 +1,14 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 10840.50it/s]
+8/731 11s
+88/731 137s
+168/731 271s
+248/731 409s
+328/731 534s
+408/731 680s
+488/731 827s
+568/731 966s
+648/731 1106s
+728/731 1233s
+wrote /home/S115065538/nthu-nlp-hw4-codegen/outputs-47/prop150_sc.json (731/731 with prop_check) in 20.8 min

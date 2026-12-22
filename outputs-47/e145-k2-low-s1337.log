@@ -1,0 +1,9 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+[ERROR] `cache_position` is part of K2HorizonModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/hf_cache/modules/transformers_modules/K2_hyphen_Horizon_hyphen_7B/4496642168b0f513/modeling_k2_horizon.py.
+[ERROR] `cache_position` is part of K2HorizonForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/hf_cache/modules/transformers_modules/K2_hyphen_Horizon_hyphen_7B/4496642168b0f513/modeling_k2_horizon.py.
+Loading weights:   0%|          | 0/327 [00:00<?, ?it/s]Loading weights: 100%|██████████| 327/327 [00:00<00:00, 16872.98it/s]
+nominal size 7.0B, counted 8,999,178,240 parameters
+e145-k2-low-s1337: /workspace/hf_cache/models/K2-Horizon-7B 8,999,178,240 params, eos [1, 250019, 250024]
+[transformers] The remote code model you are currently using seems to expect `cache_position`. This arg has been removed from the Transformers library, and will stop being created in `generate` even for remote code models in a future release. Please open a PR on the remote code hub repo to remove any usage of `cache_position`.
+e145-k2-low-s1337: greedy 83/131 vote 83/131 coverage 97/131 pass@1 42.4% | dev vote 20/31 | 18.9 min

@@ -1,0 +1,8 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 {'V21': 104, 'filter': 105, 'rep-degen': 104, 'rep-all': 104} test changed {'filter': 7, 'rep-degen': 6, 'rep-all': 13}
+520 {'V21': 101, 'filter': 102, 'rep-degen': 101, 'rep-all': 101} test changed {'filter': 8, 'rep-degen': 6, 'rep-all': 16}
+666 {'V21': 102, 'filter': 103, 'rep-degen': 102, 'rep-all': 101} test changed {'filter': 13, 'rep-degen': 11, 'rep-all': 19}
+AVG V21 [104, 101, 102] 102.33 vs V21 +0.00 wins 0 losses 0 test changed None
+AVG filter [105, 102, 103] 103.33 vs V21 +1.00 wins 3 losses 0 test changed [7, 8, 13]
+AVG rep-degen [104, 101, 102] 102.33 vs V21 +0.00 wins 0 losses 0 test changed [6, 6, 11]
+AVG rep-all [104, 101, 101] 102.0 vs V21 -0.33 wins 0 losses 1 test changed [13, 16, 19]

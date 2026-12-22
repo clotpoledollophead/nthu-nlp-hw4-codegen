@@ -1,0 +1,57 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+Loaded 4 training, 2 dev and 2 test tasks.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  76%|███████▋  | 258/338 [00:00<00:00, 2575.41it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2624.55it/s]
+[transformers] Passing `generation_config` together with generation-related arguments=({'temperature', 'max_new_tokens', 'do_sample', 'num_return_sequences', 'top_p'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-Coder-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+Loaded Qwen/Qwen2.5-Coder-1.5B-Instruct: 1,543,714,304 parameters
+trainable params: 1,089,536 || all params: 1,544,803,840 || trainable%: 0.0705
+epoch 1: train loss 0.7803, dev 1/2
+best epoch: 1
+s1.jsonl: 4 of 4 tasks to generate
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 16773.44it/s]
+Loaded Qwen/Qwen2.5-Coder-1.5B-Instruct: 1,543,714,304 parameters
+s2_2026.jsonl: 4 of 4 tasks to generate
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 15067.92it/s]
+Loaded Qwen/Qwen2.5-Coder-7B-Instruct: 7,615,616,512 parameters
+s2_2027.jsonl: 4 of 4 tasks to generate
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 15851.56it/s]
+Loaded Qwen/Qwen2.5-Coder-7B-Instruct: 7,615,616,512 parameters
+Routed to Qwen3-8B: dev 2/2, test 1/2
+q4: 3 of 3 prompts to generate
+Step 4: reasoning reached the limit in 0/12 samples
+q5a: 12 of 12 prompts to generate
+q5a: changed 0/12 programs
+q5b: 12 of 12 prompts to generate
+q5b: changed 0/12 programs
+string_representation        matches   0 test descriptions
+items_are_strings            matches   0 test descriptions
+distinct_items               matches   1 test descriptions
+overlap_once                 matches   0 test descriptions
+sorted_by_digit_count        matches   0 test descriptions
+one_of_two_quoted_strings    matches   0 test descriptions
+ascending_order              matches   0 test descriptions
+adjacent_pairs               matches   0 test descriptions
+literal_nested_dicts         matches   0 test descriptions
+flat_tuple_spec              matches   0 test descriptions
+pair_of_input_values         matches   0 test descriptions
+retain_duplicates            matches   0 test descriptions
+count_dict_values            matches   0 test descriptions
+sort_each_default            matches   0 test descriptions
+similar_indices              matches   0 test descriptions
+add_x_to_y                   matches   0 test descriptions
+subset_either_way            matches   0 test descriptions
+standalone_list_one          matches   0 test descriptions
+Rules removed candidates in 0 tasks
+dev, 1.5B LoRA: 1/2
+dev, 7B in-context (40): 2/2
+dev, 1.5B + 7B: 2/2
+dev, 1.5B + 7B + Qwen3: 2/2
+dev, at least one correct candidate: 2/2
+q7: 16 of 16 prompts to generate
+Step 7 replaced 0 answers: 
+Final dev accuracy: 2/2
+Wrote 2 rows to submission.csv; 0 without outputs.
+Total time of this run: 5.5 min
+SMOKE OK gpu

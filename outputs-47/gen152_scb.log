@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 9408.91it/s]
+gen scb s42: 131 tasks in 7.6 min
+gen scb s520: 131 tasks in 7.3 min
+gen scb s666: 131 tasks in 7.8 min

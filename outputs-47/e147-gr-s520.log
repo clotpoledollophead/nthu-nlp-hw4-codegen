@@ -1,0 +1,6 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+system: base | shots: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights: 100%|██████████| 363/363 [00:00<00:00, 14384.00it/s]
+nominal size 8.0B, counted 8,380,551,168 parameters
+e147-gr-s520: /workspace/hf_cache/models/granite-4.1-8b 8,380,551,168 params, eos [100257]
+e147-gr-s520: greedy 95/131 vote 97/131 coverage 109/131 pass@1 68.5% | dev vote 22/31 | 9.0 min

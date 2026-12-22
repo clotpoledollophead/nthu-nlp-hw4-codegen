@@ -1,0 +1,10 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 {'44f': 103, '44f+ox': 102, 'debate add': 100, 'debate add w2': 99, 'debate replace': 99, 'n disagree': 35}
+520 {'44f': 100, '44f+ox': 100, 'debate add': 102, 'debate add w2': 101, 'debate replace': 99, 'n disagree': 38}
+666 {'44f': 101, '44f+ox': 103, 'debate add': 101, 'debate add w2': 97, 'debate replace': 96, 'n disagree': 42}
+AVG 44f [103, 100, 101] 101.33 vs 44f +0.00
+AVG 44f+ox [102, 100, 103] 101.67 vs 44f +0.33
+AVG debate add [100, 102, 101] 101.0 vs 44f -0.33
+AVG debate add w2 [99, 101, 97] 99.0 vs 44f -2.33
+AVG debate replace [99, 99, 96] 98.0 vs 44f -3.33
+AVG n disagree [35, 38, 42] 38.33 vs 44f -63.00

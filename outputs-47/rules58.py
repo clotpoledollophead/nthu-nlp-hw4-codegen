@@ -240,7 +240,21 @@ def individually_per_item(desc, args, outs):
     return True
 
 
+SET_ORDER = False  # V70: switched on by vote47 --rules70
+_DISTINCT = re.compile(r"\breturn (?:the |all )?distinct \w+", re.I)
+_STATED = re.compile(r"\border|\bsort|ascending|descending|increasing|decreasing|preserv|lexicograph|\boriginal\b|"
+                     r"\bfirst[- ](?:occur|seen|appear)", re.I)
+
+
+def unordered_distinct(desc):
+    """V70: "return distinct X" without a stated order describes a set, and the output format lists a set's items sorted by
+    their JSON text ([10, 11] before [8, 9])."""
+    return bool(_DISTINCT.search(desc)) and not _STATED.search(desc)
+
+
 def normalize(desc, outs):
+    if outs and SET_ORDER and unordered_distinct(desc):
+        outs = [sorted(o, key=lambda v: json.dumps(v, sort_keys=True)) if isinstance(o, list) else o for o in outs]
     if not outs or not _DICT_REPR.search(desc):
         return outs
     return [(_WRAP.match(o).group(1) if isinstance(o, str) and _WRAP.match(o) else o) for o in outs]

@@ -1,0 +1,7 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+Few-shot examples: ['MBPP/623', 'MBPP/728', 'MBPP/757']
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 14163.74it/s]
+gen c7b s1314: 131 tasks in 6.4 min
+gen c7b s888: 131 tasks in 6.3 min
+gen c7b s9527: 131 tasks in 6.5 min
+gen c7b s1337: 131 tasks in 6.3 min

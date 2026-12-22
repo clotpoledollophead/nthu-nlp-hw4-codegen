@@ -1,0 +1,15 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+42 {'53c': 109, '53c nb': 105, 'swap': 105, 'swap nb': 107, 'add0.5': 107, 'add0.5 nb': 109, 'add1.0': 108, 'add1.0 nb': 109, '7B greedy': 86, '7B-pa greedy': 95, 'Seed greedy': 100}
+520 {'53c': 107, '53c nb': 102, 'swap': 103, 'swap nb': 108, 'add0.5': 105, 'add0.5 nb': 105, 'add1.0': 106, 'add1.0 nb': 106, '7B greedy': 86, '7B-pa greedy': 95, 'Seed greedy': 100}
+666 {'53c': 109, '53c nb': 103, 'swap': 104, 'swap nb': 106, 'add0.5': 108, 'add0.5 nb': 105, 'add1.0': 109, 'add1.0 nb': 106, '7B greedy': 86, '7B-pa greedy': 95, 'Seed greedy': 100}
+AVG 53c [109, 107, 109] 108.33 vs 53c +0.00 w/l 0 0
+AVG 53c nb [105, 102, 103] 103.33 vs 53c -5.00 w/l 0 3
+AVG swap [105, 103, 104] 104.0 vs 53c -4.33 w/l 0 3
+AVG swap nb [107, 108, 106] 107.0 vs 53c -1.33 w/l 1 2
+AVG add0.5 [107, 105, 108] 106.67 vs 53c -1.67 w/l 0 3
+AVG add0.5 nb [109, 105, 105] 106.33 vs 53c -2.00 w/l 0 2
+AVG add1.0 [108, 106, 109] 107.67 vs 53c -0.67 w/l 0 2
+AVG add1.0 nb [109, 106, 106] 107.0 vs 53c -1.33 w/l 0 2
+AVG 7B greedy [86, 86, 86] 86.0 vs 53c -22.33 w/l 0 3
+AVG 7B-pa greedy [95, 95, 95] 95.0 vs 53c -13.33 w/l 0 3
+AVG Seed greedy [100, 100, 100] 100.0 vs 53c -8.33 w/l 0 3

@@ -1,0 +1,134 @@
+{"id": "MBPP/603", "texts": ["Write a function to get all lucid numbers smaller than or equal to a given integer as a list."], "cut": [false], "think_tokens": [1511]}
+{"id": "MBPP/604", "texts": ["Write a function to return a string with words in reversed order, separated by spaces."], "cut": [false], "think_tokens": [2605]}
+{"id": "MBPP/606", "texts": ["Write a function to convert degrees to radians, returning the equivalent value in radians as a float."], "cut": [false], "think_tokens": [1027]}
+{"id": "MBPP/607", "texts": ["Write a function to search a string for a regex pattern and return the pattern, start index, and end index of the first match."], "cut": [false], "think_tokens": [1210]}
+{"id": "MBPP/608", "texts": ["Write a python function to find nth bell number."], "cut": [false], "think_tokens": [332]}
+{"id": "MBPP/610", "texts": ["Write a function to remove the k-th element from a list, returning a new list with the same elements."], "cut": [false], "think_tokens": [2435]}
+{"id": "MBPP/611", "texts": ["Write a function to return the maximum value of the nth column in a matrix."], "cut": [false], "think_tokens": [716]}
+{"id": "MBPP/612", "texts": ["Write a function to return two lists of first and second elements from each sublist."], "cut": [false], "think_tokens": [858]}
+{"id": "MBPP/615", "texts": ["Write a function that takes a tuple of tuples and returns a list of averages for each position across all tuples."], "cut": [false], "think_tokens": [2112]}
+{"id": "MBPP/616", "texts": ["Write a function that takes two tuples of the same length and returns a tuple of their element-wise modulo results."], "cut": [false], "think_tokens": [918]}
+{"id": "MBPP/617", "texts": ["Write a function to compute the minimum number of jumps of given lengths to reach (d, 0) from origin, returning a float for non-integer counts."], "cut": [false], "think_tokens": [1263]}
+{"id": "MBPP/618", "texts": ["Write a function to divide two lists element-wise and return a list of floating-point results."], "cut": [false], "think_tokens": [2007]}
+{"id": "MBPP/619", "texts": ["Write a function to move all numbers to the end of the string, preserving their original order."], "cut": [false], "think_tokens": [754]}
+{"id": "MBPP/620", "texts": ["Write a function to find the size of the largest subset of a list of numbers so that every pair is divisible."], "cut": [false], "think_tokens": [1027]}
+{"id": "MBPP/622", "texts": ["Write a function to find the median of two sorted lists of equal length, returning the average of the middle two elements as a float."], "cut": [false], "think_tokens": [1062]}
+{"id": "MBPP/623", "texts": ["Write a function to raise each number in a list to the n-th power, returning a new list of results."], "cut": [false], "think_tokens": [474]}
+{"id": "MBPP/624", "texts": ["Write a python function to return the uppercase version of a given string."], "cut": [false], "think_tokens": [887]}
+{"id": "MBPP/625", "texts": ["Write a python function to interchange the first and last element in a given list."], "cut": [false], "think_tokens": [1353]}
+{"id": "MBPP/626", "texts": ["Write a python function to compute the area of the largest inscribed triangle in a semicircle with given radius."], "cut": [false], "think_tokens": [391]}
+{"id": "MBPP/627", "texts": ["Write a python function to find the smallest missing number from a sorted list of natural numbers."], "cut": [false], "think_tokens": [853]}
+{"id": "MBPP/628", "texts": ["Write a function to replace all spaces in a string with '%20'."], "cut": [false], "think_tokens": [831]}
+{"id": "MBPP/629", "texts": ["Write a python function to find even numbers from a list of numbers."], "cut": [false], "think_tokens": [916]}
+{"id": "MBPP/630", "texts": ["Write a function to return all coordinates in the 3x3 grid centered at the given coordinate tuple."], "cut": [false], "think_tokens": [1862]}
+{"id": "MBPP/631", "texts": ["Write a function to replace spaces with underscores and underscores with spaces in a given string."], "cut": [false], "think_tokens": [509]}
+{"id": "MBPP/632", "texts": ["Write a python function to move all zeroes to the end of the given list, preserving the order of non-zero elements."], "cut": [false], "think_tokens": [864]}
+{"id": "MBPP/633", "texts": ["Write a python function to compute the sum of XOR values for all unique pairs in the input list."], "cut": [false], "think_tokens": [478]}
+{"id": "MBPP/635", "texts": ["Write a function to return a sorted list in ascending order."], "cut": [false], "think_tokens": [1339]}
+{"id": "MBPP/637", "texts": ["Write a function to return True if sale amount equals actual cost, else False."], "cut": [false], "think_tokens": [519]}
+{"id": "MBPP/638", "texts": ["Write a function to calculate the wind chill index rounded to the next integer given wind velocity in km/h and temperature in celsius."], "cut": [false], "think_tokens": [1681]}
+{"id": "MBPP/639", "texts": ["Write a function to sum the lengths of names that start with an uppercase letter and have the rest lowercase letters."], "cut": [false], "think_tokens": [548]}
+{"id": "MBPP/640", "texts": ["Write a function to remove parentheses and their contents from a string."], "cut": [false], "think_tokens": [2420]}
+{"id": "MBPP/641", "texts": ["Write a function to return the nth nonagonal number."], "cut": [false], "think_tokens": [241]}
+{"id": "MBPP/643", "texts": ["Write a function to check if a string contains the letter 'z' not at the start or end of any word, returning True if found."], "cut": [false], "think_tokens": [896]}
+{"id": "MBPP/644", "texts": ["Write a python function to reverse an array up to a given 1-based position, leaving the rest unchanged."], "cut": [false], "think_tokens": [506]}
+{"id": "MBPP/720", "texts": ["Write a function to append a dictionary as an element to a tuple, returning the new tuple."], "cut": [false], "think_tokens": [575]}
+{"id": "MBPP/721", "texts": ["Given a square matrix, find the maximum average of a path from top-left to bottom-right moving only right or down."], "cut": [false], "think_tokens": [774]}
+{"id": "MBPP/722", "texts": ["The function returns a dictionary of students with height and weight at least the specified minimums."], "cut": [false], "think_tokens": [646]}
+{"id": "MBPP/723", "texts": ["The function counts the number of positions where two equal-length lists have matching elements."], "cut": [false], "think_tokens": [434]}
+{"id": "MBPP/725", "texts": ["Write a function to extract values between quotation marks \" \" of the given string."], "cut": [false], "think_tokens": [1745]}
+{"id": "MBPP/726", "texts": ["Write a function that returns a tuple of consecutive element products from the input tuple."], "cut": [false], "think_tokens": [1419]}
+{"id": "MBPP/728", "texts": ["Write a function to return a list of sums of corresponding elements from two input lists."], "cut": [false], "think_tokens": [469]}
+{"id": "MBPP/731", "texts": ["Write a function to find the lateral surface area of a cone given radius r and the height h."], "cut": [false], "think_tokens": [1036]}
+{"id": "MBPP/732", "texts": ["Write a function to replace all occurrences of spaces, commas, or dots with a colon."], "cut": [false], "think_tokens": [717]}
+{"id": "MBPP/734", "texts": ["Write a python function to compute the sum of products of all possible contiguous sublists in a list."], "cut": [false], "think_tokens": [1228]}
+{"id": "MBPP/735", "texts": ["Write a python function to toggle bits of the number except the first and the last bit."], "cut": [false], "think_tokens": [1332]}
+{"id": "MBPP/736", "texts": ["Write a function to locate the left insertion point for a specified value in sorted order."], "cut": [false], "think_tokens": [795]}
+{"id": "MBPP/737", "texts": ["Write a function to check whether the given string starts with a vowel using regex, returning a match object or None."], "cut": [false], "think_tokens": [1864]}
+{"id": "MBPP/738", "texts": ["Write a function to compute the sum of the geometric series 1/(2^k) for k from 0 to n."], "cut": [false], "think_tokens": [1921]}
+{"id": "MBPP/739", "texts": ["Write a python function to find the 1-based index of the smallest triangular number with exactly n digits."], "cut": [false], "think_tokens": [415]}
+{"id": "MBPP/740", "texts": ["Write a function to convert a tuple into a dictionary with consecutive pairs as key-value entries."], "cut": [false], "think_tokens": [695]}
+{"id": "MBPP/741", "texts": ["Write a python function to check if all characters in a string are the same."], "cut": [false], "think_tokens": [1192]}
+{"id": "MBPP/742", "texts": ["Write a function to calculate the surface area of a regular tetrahedron given its side length."], "cut": [false], "think_tokens": [1262]}
+{"id": "MBPP/744", "texts": ["Write a function to return True if the tuple contains any None value, otherwise False."], "cut": [false], "think_tokens": [1809]}
+{"id": "MBPP/745", "texts": ["Write a function to return a list of numbers in a range where each number is divisible by all its digits."], "cut": [false], "think_tokens": [1066]}
+{"id": "MBPP/746", "texts": ["Write a function to calculate the area of a sector, returning None if the angle exceeds 360 degrees."], "cut": [false], "think_tokens": [434]}
+{"id": "MBPP/747", "texts": ["Write a function to find the length of the longest common subsequence among three given strings."], "cut": [false], "think_tokens": [322]}
+{"id": "MBPP/748", "texts": ["Write a function to insert spaces between words starting with capital letters in a given string."], "cut": [false], "think_tokens": [2574]}
+{"id": "MBPP/749", "texts": ["Write a function to sort a list of numeric strings into a numerically ordered list of integers."], "cut": [false], "think_tokens": [436]}
+{"id": "MBPP/750", "texts": ["Write a function to append the elements of a tuple to a list and return the updated list."], "cut": [false], "think_tokens": [1748]}
+{"id": "MBPP/751", "texts": ["Write a function to check if a given array represents a min heap, returning True or False."], "cut": [false], "think_tokens": [924]}
+{"id": "MBPP/752", "texts": ["Write a function to return the nth Jacobsthal number in the sequence starting with 0, 1, 1, 3, 5, 11, ..."], "cut": [false], "think_tokens": [788]}
+{"id": "MBPP/753", "texts": ["Write a function to return the k smallest tuples from a list based on their second element, sorted in ascending order."], "cut": [false], "think_tokens": [898]}
+{"id": "MBPP/754", "texts": ["We return a list of elements that are present at the same index in all three input lists."], "cut": [false], "think_tokens": [574]}
+{"id": "MBPP/756", "texts": ["Write a function to return True if the string contains 'a' followed by one or more 'b's, otherwise False."], "cut": [false], "think_tokens": [567]}
+{"id": "MBPP/757", "texts": ["Write a function to count the number of pairs of reverse strings in the given list."], "cut": [false], "think_tokens": [472]}
+{"id": "MBPP/758", "texts": ["Write a function to count sublist occurrences as tuples in a list, returning a dictionary mapping each tuple to its count."], "cut": [false], "think_tokens": [848]}
+{"id": "MBPP/759", "texts": ["Write a function to check if a string represents a decimal number with up to two decimal places."], "cut": [false], "think_tokens": [2013]}
+{"id": "MBPP/760", "texts": ["Write a python function to check whether a list of numbers contains only one distinct element or not."], "cut": [false], "think_tokens": [2187]}
+{"id": "MBPP/762", "texts": ["Write a function to check whether the given month number has exactly 30 days, returning True or False."], "cut": [false], "think_tokens": [1331]}
+{"id": "MBPP/764", "texts": ["Write a python function to count number of digits in a given string."], "cut": [false], "think_tokens": [940]}
+{"id": "MBPP/765", "texts": ["Write a function to return the nth polite number, which is a number that can be expressed as the sum of two or more consecutive positive integers."], "cut": [false], "think_tokens": [1939]}
+{"id": "MBPP/766", "texts": ["Write a function to return a list of consecutive element pairs as tuples from a given list."], "cut": [false], "think_tokens": [1596]}
+{"id": "MBPP/767", "texts": ["Write a python function to count the number of pairs in a list that sum to a given value."], "cut": [false], "think_tokens": [1582]}
+{"id": "MBPP/769", "texts": ["Write a python function to return a list containing elements that are present in either of the two lists but not in both."], "cut": [false], "think_tokens": [1548]}
+{"id": "MBPP/770", "texts": ["Write a python function to calculate the sum of fourth powers of the first n odd natural numbers."], "cut": [false], "think_tokens": [579]}
+{"id": "MBPP/772", "texts": ["Write a function to remove words of length k from the given string."], "cut": [false], "think_tokens": [943]}
+{"id": "MBPP/773", "texts": ["Write a function to find the first occurrence's substring and its start/end positions, returning None if no match is found."], "cut": [false], "think_tokens": [854]}
+{"id": "MBPP/775", "texts": ["Write a python function to check if all elements at odd indices in a list are odd numbers."], "cut": [false], "think_tokens": [1649]}
+{"id": "MBPP/777", "texts": ["Write a python function to find the sum of non-repeated elements in a given list."], "cut": [false], "think_tokens": [3359]}
+{"id": "MBPP/780", "texts": ["Write a function to return all pairwise element-wise sums of tuples in the input list as a list of tuples."], "cut": [false], "think_tokens": [696]}
+{"id": "MBPP/781", "texts": ["Write a python function to check whether the number of divisors is even, returning True if the count is even and False otherwise."], "cut": [false], "think_tokens": [859]}
+{"id": "MBPP/782", "texts": ["Write a python function to calculate the sum of all odd-length subarrays of a given list."], "cut": [false], "think_tokens": [310]}
+{"id": "MBPP/783", "texts": ["Write a function to convert RGB color to HSV color, returning a tuple of hue, saturation, and value as floats."], "cut": [false], "think_tokens": [1851]}
+{"id": "MBPP/784", "texts": ["Write a function to return the product of the first even and first odd numbers in a list."], "cut": [false], "think_tokens": [1750]}
+{"id": "MBPP/785", "texts": ["Write a function to convert a tuple string to a tuple of integers."], "cut": [false], "think_tokens": [810]}
+{"id": "MBPP/786", "texts": ["Write a function to return the right insertion index for a value in a sorted list."], "cut": [false], "think_tokens": [612]}
+{"id": "MBPP/787", "texts": ["Write a function that matches a string containing an 'a' followed by exactly three 'b's."], "cut": [false], "think_tokens": [1888]}
+{"id": "MBPP/788", "texts": ["Write a function to create a new tuple from the given string and list."], "cut": [false], "think_tokens": [892]}
+{"id": "MBPP/791", "texts": ["Write a function to remove elements that are tuples from a given tuple, returning a new tuple with non-tuple elements."], "cut": [false], "think_tokens": [1822]}
+{"id": "MBPP/792", "texts": ["Write a python function to count the number of sublists in a given list of lists."], "cut": [false], "think_tokens": [482]}
+{"id": "MBPP/794", "texts": ["Write a function that returns True if the string starts with 'a' and ends with 'b', with any characters in between, otherwise False."], "cut": [false], "think_tokens": [2449]}
+{"id": "MBPP/796", "texts": ["Write a function to return the sum of all values in the given dictionary."], "cut": [false], "think_tokens": [368]}
+{"id": "MBPP/797", "texts": ["Write a python function to compute the sum of all odd natural numbers in the inclusive range from l to r."], "cut": [false], "think_tokens": [997]}
+{"id": "MBPP/798", "texts": ["Write a python function to find the sum of an array."], "cut": [false], "think_tokens": [864]}
+{"id": "MBPP/799", "texts": ["Write a function to rotate left the bits of a 32-bit integer by d bits, returning the resulting integer."], "cut": [false], "think_tokens": [1089]}
+{"id": "MBPP/800", "texts": ["Write a function to remove all whitespace characters from a string."], "cut": [false], "think_tokens": [688]}
+{"id": "MBPP/801", "texts": ["Write a python function to count the number of equal numbers from three given integers."], "cut": [false], "think_tokens": [1036]}
+{"id": "MBPP/802", "texts": ["Write a python function to count the number of rotations required to generate a sorted array."], "cut": [false], "think_tokens": [1070]}
+{"id": "MBPP/803", "texts": ["Write a function to check if a number is a perfect square, returning True or False."], "cut": [false], "think_tokens": [467]}
+{"id": "MBPP/804", "texts": ["Write a function to return True if the product of numbers in a list is even, False otherwise."], "cut": [false], "think_tokens": [960]}
+{"id": "MBPP/805", "texts": ["Write a function to return the list with the highest element sum from a list of lists."], "cut": [false], "think_tokens": [539]}
+{"id": "MBPP/808", "texts": ["Write a function to check if the given tuple contains the value K, returning True if present, False otherwise."], "cut": [false], "think_tokens": [1298]}
+{"id": "MBPP/809", "texts": ["Write a function to check if each element of the second tuple is smaller than the corresponding element in the first tuple."], "cut": [false], "think_tokens": [1511]}
+{"id": "MBPP/555", "texts": ["Write a python function to compute the difference between the sum of cubes and the sum of the first n natural numbers."], "cut": [false], "think_tokens": [1309]}
+{"id": "MBPP/556", "texts": ["Write a python function to count the number of pairs with an odd XOR value."], "cut": [false], "think_tokens": [351]}
+{"id": "MBPP/558", "texts": ["Write a python function to find the sum of the per-digit difference between two integers."], "cut": [false], "think_tokens": [670]}
+{"id": "MBPP/559", "texts": ["Write a function to return the maximum sum of any contiguous subarray in the given list."], "cut": [false], "think_tokens": [925]}
+{"id": "MBPP/560", "texts": ["Write a function to return the sorted union of two tuples as a tuple."], "cut": [false], "think_tokens": [1631]}
+{"id": "MBPP/562", "texts": ["Write a python function to return the length of the longest sublist in a list of sublists."], "cut": [false], "think_tokens": [539]}
+{"id": "MBPP/564", "texts": ["Write a function to count the number of unordered pairs with distinct elements in a list of integers."], "cut": [false], "think_tokens": [864]}
+{"id": "MBPP/565", "texts": ["Write a python function to return a list of characters from a string."], "cut": [false], "think_tokens": [776]}
+{"id": "MBPP/568", "texts": ["Write a function to return a list of N empty dictionaries."], "cut": [false], "think_tokens": [576]}
+{"id": "MBPP/569", "texts": ["Write a function to sort each sublist of strings in a given list of lists."], "cut": [false], "think_tokens": [1289]}
+{"id": "MBPP/572", "texts": ["Write a python function to return a list of elements that appear exactly once in the input list, preserving their original order."], "cut": [false], "think_tokens": [794]}
+{"id": "MBPP/573", "texts": ["Write a python function to calculate the product of the unique numbers in a given list."], "cut": [false], "think_tokens": [1535]}
+{"id": "MBPP/574", "texts": ["Write a function to calculate the surface area of a cylinder and return the total as a float."], "cut": [false], "think_tokens": [1498]}
+{"id": "MBPP/576", "texts": ["Write a python function to check if one list is a sublist of another, returning True if it is, False otherwise."], "cut": [false], "think_tokens": [1833]}
+{"id": "MBPP/577", "texts": ["Write a python function to return the last digit of the factorial of a given number."], "cut": [false], "think_tokens": [333]}
+{"id": "MBPP/578", "texts": ["Write a function to interleave three lists of the same length into a single flat list by alternating elements from each list."], "cut": [false], "think_tokens": [1103]}
+{"id": "MBPP/580", "texts": ["Write a function to return a tuple with even elements, recursively filtering nested tuples and preserving their structure."], "cut": [false], "think_tokens": [412]}
+{"id": "MBPP/581", "texts": ["Write a python function to calculate the total surface area of a square pyramid given its base edge and height."], "cut": [false], "think_tokens": [302]}
+{"id": "MBPP/582", "texts": ["Write a function to check if a dictionary is empty, returning True if it is and False otherwise."], "cut": [false], "think_tokens": [549]}
+{"id": "MBPP/584", "texts": ["Write a function to return the first adverb ending with 'ly' and its start-end positions in the string as a formatted string."], "cut": [false], "think_tokens": [1445]}
+{"id": "MBPP/585", "texts": ["Write a function to return the n most expensive items in a dataset, sorted in descending order of price."], "cut": [false], "think_tokens": [1127]}
+{"id": "MBPP/587", "texts": ["Write a function to return a tuple representation of the input list."], "cut": [false], "think_tokens": [1437]}
+{"id": "MBPP/588", "texts": ["Write a python function to find the difference between largest and smallest value in a given list."], "cut": [false], "think_tokens": [863]}
+{"id": "MBPP/589", "texts": ["Write a function to return a list of perfect squares between two given numbers, inclusive of both endpoints."], "cut": [false], "think_tokens": [386]}
+{"id": "MBPP/590", "texts": ["Write a function to convert polar coordinates (r, \u03b8) to rectangular coordinates (x, y)."], "cut": [false], "think_tokens": [2119]}
+{"id": "MBPP/592", "texts": ["Write a python function to find the sum of the product of consecutive binomial coefficients."], "cut": [false], "think_tokens": [1320]}
+{"id": "MBPP/593", "texts": ["Write a function to remove leading zeroes from an ip address."], "cut": [false], "think_tokens": [641]}
+{"id": "MBPP/595", "texts": ["Write a python function to compute the minimum swaps needed to convert one binary string to another, returning an integer or 'Not Possible' if odd differing bits exist."], "cut": [false], "think_tokens": [357]}
+{"id": "MBPP/596", "texts": ["Write a function to return the size in bytes of the given tuple."], "cut": [false], "think_tokens": [416]}
+{"id": "MBPP/597", "texts": ["Write a function to find the kth (1-based) element from the merged sorted arrays."], "cut": [false], "think_tokens": [894]}
+{"id": "MBPP/598", "texts": ["Write a function to check if a number is an Armstrong number, returning True or False."], "cut": [false], "think_tokens": [603]}
