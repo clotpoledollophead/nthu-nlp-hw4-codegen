@@ -35,6 +35,9 @@ def rule(pat, flags=re.I):
     return deco
 
 
+PLURAL_OK = False  # set by vote47 --rules69; off = the V45-V68 behaviour
+
+
 @rule(r"python string representation|string representation of")
 def string_repr(m, desc, args, outs):
     return all(isinstance(o, str) for o in outs)
@@ -42,6 +45,9 @@ def string_repr(m, desc, args, outs):
 
 @rule(r"\bstring tuples?\b|\btuples? of strings\b|\bas strings\b")
 def string_items(m, desc, args, outs):
+    if PLURAL_OK and re.search(r"\bstring tuples\b", desc, re.I):  # V69: 'string tuples' may also be a list of them
+        flat = lambda v: isinstance(v, (list, tuple)) and all(isinstance(x, str) for x in v)
+        return all(flat(o) or (isinstance(o, (list, tuple)) and all(flat(t) for t in o)) for o in outs if o is not None)
     return all(isinstance(o, (list, tuple)) and all(isinstance(x, str) for x in o) for o in outs if o is not None)
 
 

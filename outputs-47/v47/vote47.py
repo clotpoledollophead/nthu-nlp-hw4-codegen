@@ -36,6 +36,8 @@ ap.add_argument("--rules58", action="store_true", help="V58: rules58 shape rules
 ap.add_argument("--oracle", help="V62: q47 output of oracle62 prompts (ids = task ids)")
 ap.add_argument("--obonus", type=float, default=30); ap.add_argument("--oratio", type=float, default=0.2)
 ap.add_argument("--rules64", action="store_true", help="V64: --rules61 plus search_text_and_span (group e)")
+ap.add_argument("--rules68", action="store_true", help="V68: --rules64 plus true_false_varies (group f)")
+ap.add_argument("--rules69", action="store_true", help="V69: --rules68 plus plural_tuple_spec and no_unasked_strip (group g)")
 ap.add_argument("--rules61", action="store_true", help="V61: --rules60 plus standalone_list_one")
 ap.add_argument("--rules60", action="store_true", help="V60: --rules58b plus add_x_to_y and subset_either_way")
 ap.add_argument("--rules58b", action="store_true", help="V58b: --rules58 plus the similar-indices rule")
@@ -43,8 +45,13 @@ ap.add_argument("--q3w", type=float, default=10, help="V54: votes per repaired Q
 ap.add_argument("--extra", help="V63: dir with x4_out.jsonl / x5_out.jsonl (gen63 extra Qwen3 candidates, repaired)")
 ap.add_argument("--xw", type=float, default=0, help="V63: votes per extra candidate; 0 = split the task's Qwen3 total "
                 "(q3w x its step-4 count) evenly over all its Qwen3 candidates")
+ap.add_argument("--no-s1", action="store_true", help="V66: leave the 1.5B out of the vote (keeps the pipeline at 3 models)")
+ap.add_argument("--num35", help="V66: Qwen3.5-9B step-4 output; its unrepaired samples vote (--num35w each) only on tasks "
+                "whose answer without them is all plain numbers / true-false, and only with such outputs")
+ap.add_argument("--num35w", type=float, default=10)
 args = ap.parse_args()
-R58 = ("main", "b", "c", "d", "e") if args.rules64 else ("main", "b", "c", "d") if args.rules61 else ("main", "b", "c") if args.rules60 else ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
+R58 = ("main", "b", "c", "d", "e", "f", "g") if args.rules69 else ("main", "b", "c", "d", "e", "f") if args.rules68 else ("main", "b", "c", "d", "e") if args.rules64 else ("main", "b", "c", "d") if args.rules61 else ("main", "b", "c") if args.rules60 else ("main", "b") if args.rules58b else ("main",) if args.rules58 else ()
+_sc.PLURAL_OK = args.rules69
 D = Path(args.dir)
 BY_ID = {r["task_id"]: r for r in TASKS}
 IS_DEV = {r["task_id"] for r in DEV}
@@ -213,6 +220,10 @@ elif args.cmd == "vote":
         X5 = {x["id"]: x["texts"][0] for x in map(json.loads, open(Path(args.extra) / "x5_out.jsonl"))}
     st, ch = Counter(), Counter()
     DUMP = {}
+    N35 = {x["id"]: x["texts"] for x in map(json.loads, open(args.num35))} if args.num35 else {}
+    if args.no_s1:
+        S1 = {t: [] for t in S1}
+    plain = lambda o: bool(o) and all(isinstance(v, (int, float, bool)) for v in o)
     with open(D / "voted.jsonl", "w") as fv, open(D / "q7_in.jsonl", "w") as f7:
         for r in TASKS:
             tid = r["task_id"]; dev = tid in IS_DEV
@@ -251,6 +262,8 @@ elif args.cmd == "vote":
             if args.cutw != 1.0:
                 ws = [w * (args.cutw if i >= len(texts) and i - len(texts) in CUTQ else 1) for i, w in enumerate(ws)]
             outs = [norm(r, o) for o in outs]
+            c35 = [g["clean_code"](t, r) for t in N35.get(tid, [])]
+            o35 = [norm(r, o) for o in run_codes(r, c35)] if c35 else []
             vetoed = []
             if not args.no_veto:
                 bad = [bad_by_rules(r, o) for o in outs]
@@ -258,6 +271,14 @@ elif args.cmd == "vote":
                     vetoed = [i for i, b in enumerate(bad) if b]
                     outs = [[] if b else o for o, b in zip(outs, bad)]
                     st["veto_dev" if dev else "veto_test"] += 1
+            if c35:  # V66: numbers and booleans have no format to misread, so only there the stronger reasoner votes
+                b = winner(outs, ws)
+                if b is not None and plain(outs[b]):
+                    st["num35"] += 1
+                    codes, ws = codes + c35, ws + [args.num35w] * len(c35)
+                    outs = outs + [o if plain(o) and not (not args.no_veto and bad_by_rules(r, o)) else [] for o in o35]
+                    if (args.rules68 or args.rules69) and any(outs[-len(c35):]):  # V68: the veto also counts Qwen3.5's passing samples
+                        outs = [[] if o and bad_by_rules(r, o) else o for o in outs]
             pk = parse_pred(PRED[tid], len(r["inputs"])) if tid in PRED and r["inputs"] else None
             st["pred_parsed"] += bool(pk and any(p is not None for p in pk))
             ok = None
@@ -308,7 +329,8 @@ elif args.cmd == "vote":
           + f" (doc: 1.5B 22, 7B 26, 7B+1.5B 26, final 25); veto dev {st['veto_dev']} test {st['veto_test']}"
           + (f"; preds parsed {st['pred_parsed']}" if PRED else "")
           + (f"; oracle agreed {st['oracle_agree']}, changed {st['oracle_flip']}" if ORC else "")
-          + (f"; extra candidates in {st['extra_tasks']} tasks" if args.extra else ""))
+          + (f"; extra candidates in {st['extra_tasks']} tasks" if args.extra else "")
+          + (f"; Qwen3.5 voted in {st['num35']} number / true-false tasks" if N35 else ""))
 
 else:  # final
     V = {x["task_id"]: x for x in map(json.loads, open(D / "voted.jsonl"))}

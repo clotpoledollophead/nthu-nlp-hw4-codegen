@@ -2649,6 +2649,23 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - 注意：這個分工是看過 V65 在 test 上的改變後想到的，所以必須用驗證集的真實答案確認（128 題中 69 題是數字或布林值）。標準：驗證集不低於 V61。
   - 若採用，正式 notebook 與報告必須改寫：1.5B LoRA 不再是最後系統的一部分。
 
+## E201：第二次重讀 600 題與 V67–V69（12-22 晚，進行中）
+
+- **V67** = V66 + `--rules64`（`search_text_and_span`，534 改為 [文字, 起點, 終點]）。
+- **V68** = V67 + `--rules68`（[rules58.py](outputs-47/rules58.py) `true_false_varies`）：對每個呼叫（≥ 3 個）都回傳同一個布林值的答案，輸給有變化的答案。
+  - 證據（[constbool.py](outputs-47/v47/constbool.py)）：train/dev 的 17 題 true/false 參考程式沒有一題是固定值；test 的 71 題中只有 26、899 固定。
+  - 步驟 6 投票結果：26 → [true, true, false, false]（依敘述正確）；899 → [false, false, true, true, true]（依敘述應為 [false, false, false, false, true]，改前改後都錯）。驗證集沒有固定值的答案，所以無法驗證這條規則。
+- **第二次重讀全部 600 題**（[v66/dump.py](outputs-47/v66/dump.py)，只依敘述判斷），新發現：
+  - **906**：敘述是「string tuples」（複數），應為 tuple 的 list；7B 有 13 票是這個形式，但被我們自己的 `string_items` 規則排除（規則沒有區分單複數）。
+  - **452**：敘述寫「from arguments (sale,cost)」，signature 卻是 `(actual_cost, sale_amount)`，模型照 signature 的名稱寫，角色相反。應為 [null, 100, 3000]，池中只有 4 票。
+  - **128**：「return whitespace-separated words」被讀成輸出格式（用空白接起來的字串）；同樣的詞在 315、326、570 都是指輸入的切法，所以應為 list。池中沒有任何 list 版本。
+  - **857**：拿掉 1.5B 後改為去掉空白的版本，但敘述沒有提到空白。
+- **V69（建置中）** = V68 + `--rules69` + 敘述用詞釐清（[clarify69.py](outputs-47/v47/clarify69.py)）：
+  - 規則 `plural_tuple_spec`（「(a,b,c) … tuples」複數 → list）與 `no_unasked_strip`（敘述沒提空白 → 不去空白）。已測試：V68 的 600 個答案中只有 906、857 違反；預設關閉時 `string_items` 行為不變。
+  - 釐清：signature 的參數名稱改用敘述「from arguments (…)」的名稱（452、241）；「return whitespace-separated words」改寫為「return words (split at whitespace)」（128）。這 3 題需重新生成。
+  - 限制：train/dev 沒有符合這些用詞的題，證據只有敘述本身，無法用驗證集確認。
+- **規則問題：V66–V68 的路由仍用到 1.5B**。作業規定語言模型總數 ≤ 3；V66–V68 投票不用 1.5B，但「哪些題交給 Qwen3」沿用 V61 的路由，而它是用 1.5B 的樣本算的，等於用了 4 個模型。最終版本必須改成只用 7B 的路由（[route7b.py](outputs-47/v47/route7b.py)），在那之前 V66–V68 不能當最終提交。
+
 ## V29／E190：Version 29 = queue91（`REPRODUCE.md` 可重現流程 + E191 prompt screening）（12-19，排在 Q90 後）
 
 - **來源**：[REPRODUCE.md](REPRODUCE.md)。這是重現說明，不是可直接執行的單一腳本；本次用 [reproduce_runner.sh](outputs-47/reproduce_runner.sh) 串接 repo 中已有的元件。

@@ -1,0 +1,7 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+references with mixed answer types: 5 of 128
+   ('MBPP/612', ['list[list[num]]', 'list[list[str]]'], 'Write a function to return two lists of first and second elements from each sublist.', "[[['x', 'a', 'm'], ['y', 'b', 'n']], [[1, 3, 5, 7], [2, 4, 6, 8]], [['x', 'a', 'm'], ['y', 'b', 'n'], ['z', 'c', 'o']]]")
+   ('MBPP/626', ['null', 'num'], 'Write a python function to compute the area of the largest inscribed triangle in a semicircle with given radiu', '[None, 0, 4]')
+   ('MBPP/746', ['null', 'num'], 'Write a function to calculate the area of a sector, returning None if the angle exceeds 360 degrees.', '[6.283185307179586, 31.808625617596654, None]')
+   ('MBPP/773', ['list[num|str]', 'null'], "Write a function to find the first occurrence's substring and its start/end positions, returning None if no ma", "[['python', 0, 6], ['programming', 7, 18], ['language', 31, 39], None]")
+   ('MBPP/595', ['num', 'str'], 'Write a python function to compute the minimum swaps needed to convert one binary string to another, returning', "[1, 'Not Possible', 'Not Possible']")

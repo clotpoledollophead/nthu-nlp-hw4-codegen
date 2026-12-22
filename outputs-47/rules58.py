@@ -161,6 +161,57 @@ _WRAP = re.compile(r"^(?:OrderedDict|defaultdict)\((?:<class '\w+'>, )?(\{.*\})\
 _DICT_REPR = re.compile(r"\bdict(?:ionary)?(?:'s)? (?:python )?string representation\b|\bstring representation of (?:the |a )?dict", re.I)
 
 
+@rule(r"\b(?:check|whether|verify|validate|determine|test)\b", group="f")
+def true_false_varies(desc, args, outs):
+    """V68, from the train/dev references: 17 of 17 true/false tasks (3-6 calls each) return both True and False across
+    their calls, so an answer that is the same for every call loses to one that varies."""
+    return not (len(outs) >= 3 and all(isinstance(o, bool) for o in outs) and len(set(outs)) == 1)
+
+
+_NAMES = r"\((\w+(?:\.\.\.)?(?:\s*,\s*\w+(?:\.\.\.)?)+)\)"
+
+
+@rule(r"\b(?:return|sort|into)\b[^.()]*" + _NAMES + r"\s+(?:\w+\s+)?(?:tuples|pairs|triples)\b", group="g")
+def plural_tuple_spec(desc, args, outs):
+    """V69: 'return (a,b,c) ... tuples' (plural) -> a sequence of such tuples, not one flat tuple. The other test
+    descriptions with this wording ('(word, count) pairs', '(subject, mark) tuples') all name several tuples, and a
+    single one is written without the noun ('return (label,total) for the largest')."""
+    names = re.search(_NAMES + r"\s+(?:\w+\s+)?(?:tuples|pairs|triples)\b", desc, re.I).group(1)
+    n = None if "..." in names else names.count(",") + 1
+    for o in outs:
+        if o is None or isinstance(o, str):
+            continue
+        if not _seq(o) or any(not _seq(t) or (n and len(t) != n) for t in o):
+            return False
+    return True
+
+
+def _strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for k, v in x.items():
+            yield from _strings(k); yield from _strings(v)
+    elif isinstance(x, (list, tuple, set)):
+        for v in x:
+            yield from _strings(v)
+
+
+@rule(r"^(?!.*(?:space|strip|trim|blank|clean))", group="g")
+def no_unasked_strip(desc, args, outs):
+    """V69: the description says nothing about spaces -> input strings are returned as given, not trimmed. (No train/dev
+    reference has padded input strings, so this rests on the description alone.)"""
+    for a, o in zip(args, outs):
+        if a is None:
+            continue
+        given = set(_strings(a)); got = set(_strings(o))
+        for s in given:
+            t = s.strip()
+            if t and t != s and s not in got and t in got and t not in given:
+                return False
+    return True
+
+
 def normalize(desc, outs):
     if not outs or not _DICT_REPR.search(desc):
         return outs
@@ -180,5 +231,5 @@ def violations(desc, inputs, outs, groups=("main",)):
     return bad
 
 
-def fires(desc, groups=("main", "b", "c", "d", "e")):
+def fires(desc, groups=("main", "b", "c", "d", "e", "f", "g")):
     return [name for name, rx, f, grp in RULES if grp in groups and rx.search(desc)]

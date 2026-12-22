@@ -1,0 +1,20 @@
+Loaded 600 test tasks, 31 dev tasks and 103 training tasks.
+test tasks 600, V61 answer number/true-false: 332
+V61 vote: differs from V61's CSV on 2: ['209', '124']
+V61 without 1.5B: differs from V61's CSV on 2: ['857', '124']
+V66 (number/bool, x10): differs from V61's CSV on 3: ['346', '386', '857']
+V66 with x20: differs from V61's CSV on 4: ['302', '346', '386', '857']
+Qwen3.5 on every task x10: differs from V61's CSV on 7: ['346', '22', '386', '819', '475', '387', '865']
+Qwen3.5 replaces Qwen3: differs from V61's CSV on 17: ['462', '302', '368', '346', '114', '22', '386', '513', '209', '39', '819', '213', '475', '387', '159', '124', '243']
+## MBPP/346 Write a function to find entringer number e(n, k).
+   calls ['(4, 3)', '(4, 2)', '(3, 1)']
+   V61 [4, 6, 3]
+   V66 [5, 4, 1]
+## MBPP/386 Write a function to count minimum adjacent swaps to balance a string containing equal numbers of '[' and ']'.
+   calls ["('[]][][',)", "('[[][]]',)", "('[[][]]][',)"]
+   V61 [1, 0, 1]
+   V66 [2, 0, 1]
+## MBPP/857 Write a function to list out the list of given strings individually using map function.
+   calls ["(['Red', 'Blue', 'Black', 'White', 'Pink'],)", "(['python'],)", "([' red ', 'green', ' black', 'blue ', ' orange', 'brown'],)"]
+   V61 [["Red", "Blue", "Black", "White", "Pink"], ["python"], [" red ", "green", " black", "blue ", " orange", "brown"]]
+   V66 [["Red", "Blue", "Black", "White", "Pink"], ["python"], ["red", "green", "black", "blue", "orange", "brown"]]
