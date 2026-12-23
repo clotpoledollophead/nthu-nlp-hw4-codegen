@@ -2885,13 +2885,26 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - 穩定性檢查（08:35–08:48，[x80.sh](outputs-47/v47/x80.sh)，用途在看結果之前就寫好）：同樣的提示各跑 8 個程式，(A) Qwen3.5-9B：838 8/8、595 8/8、689 8/8、218 8/8、386 6/8；(B) Qwen3-8B 換 seed 2027：838 6/8、595 6/8、689 7/8、218 7/8、386 7/8。**兩次產生的檔案都與 V80 完全相同**。158 三次都是 0/8（只加不減的狀態沒有盡頭，無法證明「無法達成」），9 最多 1/8（迴圈不會再次檢查起點），所以這兩題維持投票結果。
   - V80 notebook 草稿檢查（09:01–09:10，[fill80.py](outputs-47/v80/fill80.py)）：用 V77 存下的回答，只重新產生搜尋步驟（兩張 GPU，7 題 × 8 個程式），submission.csv 與 submission-v80.csv 逐位元相同，dev 24/31 不變。**但這次 838 只有 4/8 一致，剛好達到門檻**。Qwen3-8B 三次合計 16/24（6、6、4），所以從頭重跑時大約有 9% 的機率達不到 4/8、838 會變回 V77 的答案；Qwen3.5-9B 是 8/8。notebook 使用存下的回答時不受影響。
   - [submission-v81.csv](outputs-47/submission-v81.csv) = V76 + 搜尋步驟，與 V77 差 411、838。
-  - 模型仍是 3 個。Public 尚未提交。
+  - 模型仍是 3 個。
+- **V80 LB**（12-23 早上使用者回報）：public **0.9700**，與 V77 相同。兩版只差 838，所以 838 幾乎可以確定在 private 部分（否則分數應該是 0.9750 或 0.9650；只有兩個答案都錯時才會相同）。依敘述 838 的新答案是對的，private 預期比 V77 多 1 題（+0.0025）。V80 仍是主要選擇。
 - **V78 不建議提交**：
   - 22：7B 的 40 個樣本有 35 個回傳 −1；這題是原始敘述，7B 在這種一致度下 17/21 對。V77 的 −1 比 None 可能。
   - 159：另一題沒有加引號的固定字詞（950）照抄了回傳的形式（"Rat"），所以敘述寫的小寫 "winter" 比較可能就是答案。
 - **V79**（[submission-v79.csv](outputs-47/submission-v79.csv)，[run_cpu.sh](outputs-47/v47/run_cpu.sh) `79 "--rules79"`）：V76 + 固定字詞大寫，不含 `to_camel_case` 與「找不到」的值。600 列、格式正確、dev 24/31。與 V77 只差 411（"androidTv"）與 159（"Winter"）；159 沒有步驟 7 檢查。預期不會比 V77 好。如果最後可以選兩個檔案，第二個選 V76（只差 411）比 V78、V79 合理。
 - **GPU 恢復後**：在 tmux 執行 [after79.sh](outputs-47/v47/after79.sh)：測試兩張 GPU → 補上 V77 沒有存下的 32 個回答並比對 CSV（[fill79.py](outputs-47/v47/fill79.py)）→ 用真的模型做 notebook smoke test。fill79.py 已在 CPU 上試跑：600 個答案與 V77 完全相同。
   - **結果（12-23 08:48–09:00）**：V77 的 notebook 用真的模型補完所有缺少的回答後，600 個答案與 submission-v77.csv 完全相同（0 題不同，dev 24/31，[fill79.py](outputs-47/v47/fill79.py)，6.6 分鐘）；真模型 smoke test（2 題 test + 2 題 dev，從頭產生）也通過。正式 notebook 沒有改。
+- **正式 notebook 改成 V80（12-23 09:48，使用者同意）**：`NLP_HW4_NTHU_115065538.ipynb` = [final.ipynb](outputs-47/v80nb/final.ipynb)。新增步驟 6（搜尋），原本的最後檢查變成步驟 7。用存下的回答在 CPU 上執行 3 分鐘，CSV 與 submission-v80.csv 逐位元相同，9 項檢查（[verify80.py](outputs-47/v80nb/verify80.py)）全部通過，報告範本沒有改動，private 分數留白。
+  - 存下的回答：V77 的部分用補完後的 `v77nb/run_fill`（沒有缺少的 prompt）；搜尋步驟用提交時的 `v80/q3.jsonl`，dev 595 用 `v80/run_fill80`。
+  - 報告由 [edit_report.py](outputs-47/v80nb/edit_report.py) 從 V77 的文字改寫：說明這一步是看到 838 答錯後才設計、只符合 test 6 題、只改變 1 題、public 分數無法確認它。
+  - V77 版保留在 git 與 `outputs-47/v77nb/final.ipynb`。
+
+## E206：V80 之後的新想法（12-23 09:12 起）
+
+- **每個詞都有用（clause82）**：驗證題 617 的敘述寫「returning a float for non-integer counts」，但 V77 的讀法不可能出現小數，所以「有一個詞沒有作用」可能表示讀錯題目。
+  - 人工：重讀 test 的 245 題改寫過的敘述，並重算大部分數值答案，V77 的讀法中每個詞都有作用，沒有發現新的錯誤。剩下的錯誤應該在原始敘述的題目。
+  - 模型：[clause82.py](outputs-47/v47/clause82.py)，Qwen3.5-9B 思考模式，提示要求找出「每個詞都有用」的讀法；95 題驗證 + 245 題 test，每題 2 個。09:13 開始，兩張 GPU。
+- **Ornith-1.5-9B**（[ornith-ai/Ornith-1.5-9B](https://huggingface.co/ornith-ai/Ornith-1.5-9B)，2026-08，MIT，9.65B 參數，由 Qwen3.5 訓練的程式模型；沒有 10B 以下的 Qwen4）：[ornith82.sh](outputs-47/v47/ornith82.sh)，用 Qwen3.5-9B 在 134 題驗證題上的同一份提示，每題 4 個，思考模式。
+  - **採用條件（看結果之前寫好）**：取代三個模型之一後，驗證集至少 118/128（V77 為 115），才產生 test 的回答。
 
 ## V29／E190：Version 29 = queue91（`REPRODUCE.md` 可重現流程 + E191 prompt screening）（12-19，排在 Q90 後）
 
