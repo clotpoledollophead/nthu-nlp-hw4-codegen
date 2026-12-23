@@ -1,0 +1,58 @@
+Loaded 4 training, 2 dev and 2 test tasks.
+Reworded 0 of 8 descriptions: 
+coder_2026.jsonl: 4 of 4 tasks to generate
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:  70%|██████▉   | 237/339 [00:00<00:00, 2346.79it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 2337.03it/s]
+[transformers] Passing `generation_config` together with generation-related arguments=({'num_return_sequences', 'temperature', 'max_new_tokens', 'top_p', 'do_sample'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+Loaded Qwen/Qwen2.5-Coder-7B-Instruct: 7,615,616,512 parameters
+coder_2027.jsonl: 4 of 4 tasks to generate
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 17247.11it/s]
+Loaded Qwen/Qwen2.5-Coder-7B-Instruct: 7,615,616,512 parameters
+qwen3: 4 of 4 prompts to generate
+qwen3: reasoning reached the limit in 0/16 samples
+repair1: 16 of 16 prompts to generate
+repair1: changed 0 of 16 programs
+Uncertain tasks: dev 0/2, test 0/2
+repair2: 0 of 0 prompts to generate
+repair2: changed 0 of 0 programs
+qwen35: 4 of 4 prompts to generate
+qwen35: reasoning reached the limit in 3/16 samples
+string_representation        matches   0 test descriptions
+items_are_strings            matches   0 test descriptions
+distinct_items               matches   1 test descriptions
+overlap_once                 matches   0 test descriptions
+sorted_by_digit_count        matches   0 test descriptions
+one_of_two_quoted_strings    matches   0 test descriptions
+ascending_order              matches   0 test descriptions
+adjacent_pairs               matches   0 test descriptions
+literal_nested_dicts         matches   0 test descriptions
+flat_tuple_spec              matches   0 test descriptions
+pair_of_input_values         matches   0 test descriptions
+retain_duplicates            matches   0 test descriptions
+count_dict_values            matches   0 test descriptions
+sort_each_default            matches   0 test descriptions
+similar_indices              matches   0 test descriptions
+add_x_to_y                   matches   0 test descriptions
+subset_either_way            matches   0 test descriptions
+standalone_list_one          matches   0 test descriptions
+text_and_span                matches   0 test descriptions
+true_false_varies            matches   0 test descriptions
+plural_tuple_spec            matches   0 test descriptions
+no_unasked_strip             matches   2 test descriptions
+input_unchanged              matches   2 test descriptions
+individually_per_item        matches   0 test descriptions
+either_or_words              matches   0 test descriptions
+first_n_items                matches   0 test descriptions
+to_camel_case                matches   0 test descriptions
+1 of 27 rules match exactly one test description
+Rules removed candidates in 0 tasks; Qwen3.5-9B took part in 3 of 4 tasks
+dev, 7B in-context (40): 2/2
+dev, Qwen3-8B (4): 2/2
+dev, 7B + Qwen3-8B: 2/2
+dev, all three models: 2/2
+dev, at least one correct candidate: 2/2
+check: 16 of 16 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 2/2
+Wrote 2 rows to submission.csv; 0 without outputs.
+Total time of this run: 5.6 min
+SMOKE OK gpu

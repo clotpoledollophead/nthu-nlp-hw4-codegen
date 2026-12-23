@@ -1210,3 +1210,19 @@
 12-23 06:31 V77 public LB 0.9700 (new best; V69 0.9550)
 12-23 07:00 V78 (V77 + usual not-found value + capital first letter for named fixed words; CPU only) written: 600 rows valid, differs from V77 only on 22 and 159, both close to coin flips; logged in E204
 12-23 07:03 V77 notebook installed as the official file (executed with saved answers, CSV identical to submission-v77.csv; real-model test waits for the GPUs); logged in E203
+12-23 07:19 CPU 迴圈（GPU 等重開機）：想法 A–J 都測過，沒有一個支持改動 V77；7B 對 22 的 40 個樣本 35 個是 -1，不支持 V78 的改動
+12-23 07:29 V79 完成（CPU）：與 V77 只差 411、159；E205 已寫入；after79.sh 等 GPU 恢復後執行
+12-23 07:45 CPU 迴圈：其他模型的存檔答案（panel79）、Seed-Coder 取代 Qwen3.5-9B、推理長度、第二提交、邊界條件（mutate79）都測過，沒有一個支持改動 V77；已寫入 E205
+12-23 07:57 新方法「搜尋步驟」：固定的廣度優先搜尋迴圈 + 模型寫四個小函式；CPU 上的 7B 已能答對 838（原本 0/40，現在 2/8）；search80.py 在 CPU 上跑第二次試驗，search80.sh 等 GPU 恢復後執行（V80）
+12-23 07:57 after80: GPU 0 not ready, nothing started
+12-23 08:16 搜尋步驟 CPU 結果：7B 838 為 0/4，修正介面後 1/4，未達 4/8，沒有新的提交檔（與 V77 相同）；V77 仍是最好的版本；CPU 迴圈結束，沒有程式在執行，可以重開機；重開機後執行 after80.sh
+12-23 08:23 after80: GPU 0 works; building V80 (search step with Qwen3-8B)
+12-23 08:35 after80 V80: exit 0 | rows 600 | replaced 1 -> ../submission-v80.csv rows 600 | replaced 1 -> ../submission-v81.csv rows 600 | ids in template order True | answers per call right True | empty 0 changed: 1 
+12-23 08:35 x80: search step with Qwen3.5-9B on GPU 1 (fallback V82), then Qwen3-8B with seed 2027 on GPU 0
+12-23 08:38 V80 完成：與 V77 只差 838（[-1,1,0] → [1,2,0]，6/8 一致）；修正迴圈後 dev 595 也 5/8 答對，V80 不變；建議提交 V80，第二個選 V81
+12-23 08:43 x80 q35: exit 0 | rows 600 | replaced 1 -> ../v80/q35.csv
+12-23 08:48 x80 q3b: exit 0 | rows 600 | replaced 1 -> ../v80/q3b.csv
+12-23 08:48 x80 done
+12-23 08:48 after79: both GPUs work; generating the missing answers of V77
+12-23 08:54 after79 fill: exit 0 | FILL DONE in 396 s: 600 rows, 0 answers differ from submission-v77.csv
+12-23 09:00 after79 smoke test: exit 0 | SMOKE OK gpu

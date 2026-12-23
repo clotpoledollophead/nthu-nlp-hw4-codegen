@@ -1,0 +1,7 @@
+MBPP/386: 6 of 8 agree on [2.0, 0.0, 1.0] | v77 [2, 0, 1] -> same
+MBPP/158: 0 of 8 agree on None | v77 [0, -1, 24] -> unchanged (no majority)
+MBPP/689: 8 of 8 agree on [3.0, 3.0, 10.0] | v77 [3, 3, 10] -> same
+MBPP/218: 8 of 8 agree on [1.0, 4.0, 3.0, 1.0, 2.0] | v77 [1, 4, 3, 1, 2] -> same
+MBPP/838: 8 of 8 agree on [1.0, 2.0, 0.0] | v77 [-1, 1, 0] -> REPLACED
+MBPP/9: 0 of 8 agree on None | v77 [1, 2, 3] -> unchanged (no majority)
+rows 600 | replaced 1 -> ../v80/q35.csv

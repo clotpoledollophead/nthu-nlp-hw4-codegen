@@ -1,0 +1,4 @@
+12-23 08:35 x80: search step with Qwen3.5-9B on GPU 1 (fallback V82), then Qwen3-8B with seed 2027 on GPU 0
+12-23 08:43 x80 q35: exit 0 | rows 600 | replaced 1 -> ../v80/q35.csv
+12-23 08:48 x80 q3b: exit 0 | rows 600 | replaced 1 -> ../v80/q3b.csv
+12-23 08:48 x80 done

@@ -1,0 +1,10 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/cuda/__init__.py:716: UserWarning: Can't initialize NVML
+  warnings.warn("Can't initialize NVML")
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/torch/cuda/__init__.py:905: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:108.)
+  r = torch._C._cuda_getDeviceCount() if nvml_count < 0 else nvml_count
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+AssertionError
+12-23 07:57 after80: GPU 0 not ready, nothing started
+12-23 08:23 after80: GPU 0 works; building V80 (search step with Qwen3-8B)
+12-23 08:35 after80 V80: exit 0 | rows 600 | replaced 1 -> ../submission-v80.csv rows 600 | replaced 1 -> ../submission-v81.csv rows 600 | ids in template order True | answers per call right True | empty 0 changed: 1 
