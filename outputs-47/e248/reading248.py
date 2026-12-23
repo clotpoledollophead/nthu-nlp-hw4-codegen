@@ -1,0 +1,6 @@
+"""E248: what do changed answers do on the rewritten disputed test tasks, measured with the blind reading? CHANGES = {rule: {task: outputs}} or {task: outputs}. Changes on tasks that were not read (unanimous tasks
+or the collection's own wording) are listed separately. Usage: reading248.py CHANGES.json. Written with Claude."""
+import os, sys; P8 = os.path.abspath(sys.argv[1]); sys.argv = sys.argv[:1]; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from eval248 import *
+C = json.load(open(P8)); C = C if all(isinstance(v, dict) for v in C.values()) else {"all": C}; SP = json.load(open(f"{O8}/e247/split247lm.json")); a = read(f"{O8}/submission-v87.csv"); base = right(a); num5 = lambda L: " ".join(sorted((t[5:] for t in L), key=int)) or "-"
+for r, d in C.items():
+    rw = {t: o for t, o in d.items() if SP["test"][t] < SP["cut"]}; n = right({**a, **rw}); print(f"{r}: {len(d)} changes, {len(rw)} on rewritten tasks | reading {len(base)} -> {len(n)}: better {num5(n - base)} | worse {num5(base - n)} | read, but no fitting option or still wrong {num5(t for t in rw if t in KEY and t not in n and t not in base)} | not in the reading list {num5(t for t in rw if t not in KEY)} | own wording (not used) {num5(t for t in d if t not in rw)}")

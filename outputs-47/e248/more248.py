@@ -1,0 +1,3 @@
+"""E248, second part: the disputed test tasks that the final wording classifier (the 7B, E247) calls rewritten and that were not read before. Same form as make248.py. Writes read248b.txt and key248b.json. Written with Claude."""
+src = open("make248.py").read().replace('S["test"][t] < S["cut"]]', 'S["test"][t] < S["cut"] and t not in OLD]').replace("e247/split247.json", "e247/split247lm.json").replace("random.Random(248)", "random.Random(2480)").replace("read248.txt", "read248b.txt").replace("key248.json", "key248b.json").replace('js = lambda', 'OLD = json.load(open(H / "key248.json"))\njs = lambda', 1)
+exec(compile(src.replace("OLD = json.load(open(H / \"key248b.json\"))", "OLD = json.load(open(H / \"key248.json\"))"), "more248", "exec"))

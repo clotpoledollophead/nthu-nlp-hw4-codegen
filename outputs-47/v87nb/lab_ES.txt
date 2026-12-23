@@ -1,0 +1,14 @@
+labelled 59 tasks; vote now 115
+settings 54 best 116 median 114 worst 111
+116 {'w7': 1, 'plain': 10, 'new35': 5, 'new3': 0, 'wc': 0, 'need': None} 
+116 {'w7': 1, 'plain': 5, 'new35': 5, 'new3': 0, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 10, 'new35': 10, 'new3': 5, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 10, 'new35': 10, 'new3': 0, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 10, 'new35': 0, 'new3': 10, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 10, 'new35': 0, 'new3': 5, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 5, 'new35': 10, 'new3': 10, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 5, 'new35': 10, 'new3': 5, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 5, 'new35': 10, 'new3': 0, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 5, 'new35': 5, 'new3': 5, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 5, 'new35': 0, 'new3': 10, 'wc': 0, 'need': None} 
+115 {'w7': 1, 'plain': 5, 'new35': 0, 'new3': 5, 'wc': 0, 'need': None} 

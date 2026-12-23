@@ -1,0 +1,40 @@
+lora: AUC 0.756 | accuracy at 0.5: right programs accepted 78%, wrong ones rejected 60% | highest score = right result in 34 of 66 tasks with several results
+
+all three models, no checker: labelled 115/128 (dev 27/30), affected 2/24, other test answers changed 0
+   1 check the 7B's programs        best on labelled 115 (dev 27), affected 2, others changed 0 | {'c1': 0.2} | all settings: labelled [115, 115, 115, 115] affected [2, 2, 2, 2]
+   2 check the reasoners' answers   best on labelled 115 (dev 27), affected 2, others changed 0 | {'c2': 0.3} | all settings: labelled [115, 115, 115, 115] affected [2, 2, 2, 2]
+   3 check the self-repair          best on labelled 115 (dev 27), affected 2, others changed 0 | {'c3': True} | all settings: labelled [115] affected [2]
+   4 check the vote                 best on labelled 112 (dev 27), affected 4, others changed 15 | {'c4': 0.7} | all settings: labelled [108, 109, 111, 112] affected [6, 5, 4, 4]
+   score as a vote                  best on labelled 114 (dev 27), affected 2, others changed 0 | {'w': 5} | all settings: labelled [114, 114, 114, 114, 114] affected [2, 2, 2, 2, 5]
+   all four checks                  best on labelled 112 (dev 27), affected 4, others changed 15 | {'c1': 0.3, 'c2': 0.3, 'c3': True, 'c4': 0.7} | all settings: labelled [109, 111, 112, 109, 111, 112, 109, 111, 112, 109, 111, 112] affected [5, 4, 4, 5, 4, 4, 5, 4, 4, 5, 4, 4]
+
+without the 7B, no checker: labelled 110/128 (dev 26/30), affected 1/24, other test answers changed 7
+   1 check the 7B's programs        best on labelled 110 (dev 26), affected 1, others changed 7 | {'c1': 0.1} | all settings: labelled [110, 110, 110, 110] affected [1, 1, 1, 1]
+   2 check the reasoners' answers   best on labelled 111 (dev 26), affected 1, others changed 5 | {'c2': 0.1} | all settings: labelled [111, 111, 111, 111] affected [1, 1, 1, 1]
+   3 check the self-repair          best on labelled 110 (dev 26), affected 2, others changed 7 | {'c3': True} | all settings: labelled [110] affected [2]
+   4 check the vote                 best on labelled 112 (dev 26), affected 3, others changed 8 | {'c4': 0.3} | all settings: labelled [112, 112, 111, 111] affected [3, 3, 3, 3]
+   score as a vote                  best on labelled 111 (dev 26), affected 2, others changed 7 | {'w': 20} | all settings: labelled [110, 110, 111, 111, 111] affected [2, 2, 2, 3, 3]
+   all four checks                  best on labelled 112 (dev 26), affected 3, others changed 9 | {'c1': 0.1, 'c2': 0.1, 'c3': True, 'c4': 0.3} | all settings: labelled [112, 111, 111, 112, 111, 111, 112, 111, 111, 112, 111, 111] affected [3, 3, 4, 3, 3, 3, 3, 3, 4, 3, 3, 3]
+
+without Qwen3-8B, no checker: labelled 116/128 (dev 27/30), affected 7/24, other test answers changed 11
+   1 check the 7B's programs        best on labelled 116 (dev 27), affected 6, others changed 12 | {'c1': 0.1} | all settings: labelled [116, 116, 116, 116] affected [6, 6, 6, 7]
+   2 check the reasoners' answers   best on labelled 115 (dev 27), affected 7, others changed 10 | {'c2': 0.5} | all settings: labelled [115, 115, 115, 115] affected [7, 7, 7, 7]
+   4 check the vote                 best on labelled 113 (dev 27), affected 9, others changed 25 | {'c4': 0.7} | all settings: labelled [109, 110, 112, 113] affected [9, 9, 9, 9]
+   score as a vote                  best on labelled 116 (dev 27), affected 7, others changed 12 | {'w': 5} | all settings: labelled [116, 116, 116, 116, 109] affected [7, 7, 7, 8, 8]
+   all four checks                  best on labelled 112 (dev 27), affected 8, others changed 25 | {'c1': 0.1, 'c2': 0.1, 'c3': True, 'c4': 0.7} | all settings: labelled [110, 111, 112, 110, 111, 112, 110, 111, 112, 110, 111, 112] affected [9, 8, 8, 9, 8, 8, 9, 8, 8, 9, 8, 8]
+
+without Qwen3.5-9B, no checker: labelled 113/128 (dev 27/30), affected 1/24, other test answers changed 5
+   1 check the 7B's programs        best on labelled 113 (dev 27), affected 1, others changed 3 | {'c1': 0.1} | all settings: labelled [113, 113, 113, 113] affected [1, 1, 1, 1]
+   2 check the reasoners' answers   best on labelled 113 (dev 27), affected 1, others changed 3 | {'c2': 0.3} | all settings: labelled [113, 113, 113, 113] affected [1, 1, 1, 1]
+   3 check the self-repair          best on labelled 113 (dev 27), affected 1, others changed 5 | {'c3': True} | all settings: labelled [113] affected [1]
+   4 check the vote                 best on labelled 110 (dev 27), affected 3, others changed 18 | {'c4': 0.7} | all settings: labelled [107, 108, 109, 110] affected [5, 4, 3, 3]
+   score as a vote                  best on labelled 114 (dev 28), affected 2, others changed 15 | {'w': 40} | all settings: labelled [112, 113, 113, 114, 107] affected [1, 1, 1, 2, 4]
+   all four checks                  best on labelled 110 (dev 27), affected 3, others changed 18 | {'c1': 0.1, 'c2': 0.3, 'c3': True, 'c4': 0.7} | all settings: labelled [108, 109, 110, 108, 109, 110, 108, 109, 110, 108, 109, 110] affected [4, 3, 3, 4, 3, 3, 4, 3, 3, 4, 3, 3]
+
+better than the same models without the checker: [('c7', "2 check the reasoners' answers"), ('c7', '4 check the vote'), ('c7', 'score as a vote'), ('c7', 'all four checks'), ('q35', 'score as a vote')]
+   without the 7B, 2 check the reasoners' answers: 6 of 40 shuffled runs are as good
+   without the 7B, 4 check the vote: 0 of 40 shuffled runs are as good
+   without the 7B, score as a vote: 13 of 40 shuffled runs are as good
+   without the 7B, all four checks: 0 of 40 shuffled runs are as good
+   without Qwen3.5-9B, score as a vote: 10 of 40 shuffled runs are as good
+rule (one model replaced, labelled >= 116, affected >= 3, better than without the checker, not reached by luck): nothing passes

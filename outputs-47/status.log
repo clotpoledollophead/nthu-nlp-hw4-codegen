@@ -1229,3 +1229,248 @@
 12-23 09:10 V80 notebook 草稿檢查通過：與 submission-v80.csv 完全相同（838 這次 4/8，剛好達到門檻）；GPU 空閒，等 V80 的 public 分數
 12-23 09:17 V80 public LB 0.9700（與 V77 相同）；838 應該在 private 部分
 12-23 09:48 正式 notebook 與報告改成 V80（CSV 與 submission-v80.csv 相同，檢查全部通過）
+12-23 10:00 clause82 generation done: 340 prompts
+12-23 10:02 finish82: exit 0 | (EngineCore pid=181409) INFO 12-23 10:02:40 [core.py:1797] [shutdown] EngineCore
+12-23 10:02 ornith82: starting Ornith-1.5-9B on the validation tasks
+12-23 10:03 clause82 結果：驗證 76/89（V77 77/89）；test 16 題不同，人工檢查沒有一題比 V80 好 → 不採用
+12-23 10:08 CPU 檢查（cpu82、kinds82、hedge82）：沒有新的錯誤或規則；第二個最終提交的避險最多約 +0.001
+12-23 10:14 使用者確認 Kaggle 可選兩個最終提交：V80 + 備用（目前 V81）
+12-23 10:16 ornith82: generation done, 134 of 134 prompts
+12-23 10:16 ornith82 eval: exit 0 | 134 tasks, 16 of 536 samples failed
+12-23 10:17 ornith82t: Ornith-1.5-9B on 631 dev + test tasks started
+12-23 10:38 CPU 檢查（args82、unused82）：沒有新的錯誤
+12-23 10:58 人工檢查 V80：600 題沒有明確錯誤；17 題敘述允許多種答案
+12-23 11:03 ornith82t: 631 answers of 631 prompts
+12-23 11:06 ornith82t: notebook exit 0
+12-23 11:15 run83: started
+12-23 11:16 V82 = V80（0 題不同；重算投票只有 346 會改錯）→ 不提交，備用仍是 V81
+12-23 11:17 run83: started
+12-23 11:17 run83: 313 vague titles
+12-23 11:27 run83: 7B done, 313 tasks
+12-23 11:38 run83: Qwen3.5-9B first part done, 64 tasks
+12-23 11:47 E208: leaderboard-based guess for 819/206 and V83 rejected (against our rules); CSV renamed ILLEGAL, rule removed
+12-23 11:58 run209: started, waiting for E207's second batches
+12-23 12:01 run83: Qwen3.5-9B done, 128 tasks
+12-23 12:01 run209: GPU 1 free, E207 stopped at 128 tasks
+12-23 12:03 V84 (backup candidate) built: V81 + 'nothing found' rule; differs from V80 only in 22 and 411
+12-23 12:11 run209: 7B done, 621 prompts
+12-23 12:14 run83: Qwen3-8B done, 128 tasks
+12-23 12:14 run83: all done
+12-23 12:14 run209: GPU 0 free, E207 stopped at 128 tasks
+12-23 12:16 E207 finished (128 tasks per thinking model): no change to V80; supports None for 22, which V84 (backup candidate) has
+12-23 12:20 deadline extended to Sunday 2026-12-27 (user); E209 continues, uploads can wait
+12-23 12:29 run210: waiting for the downloads and for E209
+12-23 12:29 run211: waiting for E209 and E210
+12-23 12:55 E209 rule 1 failed on all 64 vague titles (24 right without, 26 with examples; needed +6): stopping the runs with examples, only L0 (103 prompts, no examples) continues
+12-23 12:55 run209b: 103 prompts without examples
+12-23 13:02 final model rule (user): at most 3 differently named models in the whole pipeline; settings, prompts and resampling don't count. V77/V80/V84 comply
+12-23 13:23 run211 cancelled while still waiting: the user asked to confirm the methods first (no hard-coded algorithms written after reading the test)
+12-23 13:28 run209b: qwen3 exit 0, 167 answers in total
+12-23 13:29 V85 started: user approved making the search step and the three answer-computing voting rules prompt-only
+12-23 13:30 run210 put on hold while waiting; V85's new answers come first
+12-23 13:31 gen85: started on GPU 0
+12-23 13:31 run209b: qwen3.5 exit 0, 167 answers in total
+12-23 13:31 run209: all done
+12-23 13:31 run210: waiting for the downloads and for E209
+12-23 13:31 run210: twil starts on GPU 1
+12-23 13:52 user asked to replace more rules by prompts: V85 now has no output-form rules and no rewrites; 13 tasks get new prompts (gen85b waits for gen85)
+12-23 13:55 gen85: notebook exit 0
+12-23 13:55 run210: vibe starts on GPU 0
+12-23 13:55 gen85b: started on GPU 0
+12-23 13:55 gen85b: exit 1
+12-23 13:55 V85 first run: 600/600 same as V80, dev 24/31 (search loop and rules 106/143/651 replaced by prompts; 838 8 of 8). Second run without any rule started
+12-23 13:55 run210: vibe exit 143,  of 262 prompts | Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3
+12-23 13:55 run210: vibe scored | Traceback (most recent call last):
+12-23 13:55 stopped my VibeThinker trial on GPU 0 (started too early by a tmux name match); it runs again after V85/V86
+12-23 13:56 gen85b: started on GPU 0
+12-23 14:20 gen85b: exit 0
+12-23 14:20 pass2: started on GPU 0
+12-23 14:21 V85 without any rule: 599/600 same as V80 (only 22 -> None), dev 24/31; third pass for the wording of 391 and 104 running
+12-23 14:30 pass2: exit 0
+12-23 14:30 pass86: V86 started on GPU 0
+12-23 14:31 V85 final (submission-v85.csv): 599/600 same as V80, only 22 -> None; dev 24/31; new wording: 391 now 39/4/4, 104 now 31/4/4 of 40/4/4 programs with the final answer
+12-23 14:31 pass86: V86 exit 0
+12-23 14:31 stab85: search prompt with seed 2027 started on GPU 0
+12-23 14:31 V86 final (submission-v86.csv): V85 without the camel-case explanation
+12-23 14:34 user asked whether V85 reproduces V80: 599/600 equal, 600/600 with the agreement rule off (same80.py); 584 tasks reuse V80's saved answers, 16 were answered again; the run from scratch (E211) follows after E210
+12-23 14:35 run211b: waiting for: v85e e210
+12-23 14:35 V85 notebook executed with the saved answers: CSV byte-identical to submission-v85.csv, all checks passed; report numbers of the search repeat still open
+12-23 14:38 user: check results when the full run (E211) finishes
+12-23 14:40 run211b: waiting for: v85e
+12-23 14:40 run211c: E211 now starts as soon as GPU 0 is free (step 1 needs only one GPU), TwIL may finish on GPU 1 meanwhile
+12-23 14:50 NEW RULE (user): we cannot manually change the test dataset, but one of the 3 models may change it. V85/V86 (and V69-V84) reword test descriptions with a hand-written list, so they are no longer allowed as final picks. E211 (full run of V85) cancelled before it started. Next: V87, descriptions clarified by one of the three models
+12-23 14:54 NEW RULE (user): nothing task-specific, only general fixes. E213 started: one reading guide for all tasks, in the solver prompt and for a model that rewrites the descriptions; first on the 24 tasks V85 had explained by hand
+12-23 15:00 stab85: exit 143
+12-23 15:00 stab85: all done
+12-23 15:00 stopped my repeat of V85's search prompt (stab85, no output yet): V85 is no longer a candidate, GPU 0 goes to E213
+12-23 15:00 e213: in1.jsonl with q35 on GPU 0
+12-23 15:02 E214 queued: Qwen3.5-9B and Qwen3-8B choose between the candidates' results (general prompt, 24 known + 59 labelled tasks)
+12-23 15:14 e213: in1.jsonl with q3 on GPU 1
+12-23 15:14 run210: twil exit 0, 262 of 262 prompts | (EngineCore pid=490643) INFO 12-23 15:14:20 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+12-23 15:14 run210: twil scored | 128 tasks | V77's vote 115 | alone: majority right 114 | right at least once 114
+12-23 15:14 run210: all done
+12-23 15:15 TwIL-8B: labelled 114 alone (best single model), 116 in the place of Qwen3-8B; vague 64: fails the old rule. New test on the 24 original descriptions queued
+12-23 15:21 E215 queued: new seed / T 1.0 / T 0.3 for both Qwen models, T 0.4 / 1.2 for the 7B, 83 tasks (24 known + 59 labelled)
+12-23 15:28 e213: in1.jsonl with q35 exit 0, 48 prompts
+12-23 15:28 e214: k with q35 on GPU 0
+12-23 15:31 e213: in1.jsonl with q3 exit 0, 48 prompts
+12-23 15:31 e213: in1.jsonl done
+12-23 15:31 e214: k with q3 on GPU 1
+12-23 15:31 E213, Qwen3.5-9B: guide 7/24 (plain 5/24), reasoning cut in 87 of 96 samples; rewriting repeats the model's own misreadings, not used. E216 queued: similar solved tasks as convention examples and a shorter guide
+12-23 15:32 E213, Qwen3-8B: guide 5/24 (plain 2/24). Both models together 12 (plain 7). Rewriting by the models not used
+12-23 15:41 E214 partial (Qwen3.5-9B, 16 of 23 tasks): choice equals V85 on 8, the vote on 2. E214b (choice prompt with similar solved tasks and short guide) queued after E216
+12-23 15:41 e214: k with q35 exit 0, 92 answers
+12-23 15:41 e214: v with q35 on GPU 0
+12-23 15:41 e214a closed after k; v with q35 moved behind E216
+12-23 15:41 gpuq: 01_e216_q35 on GPU 0
+12-23 15:46 e214: k with q3 exit 0, 92 answers
+12-23 15:46 e214: v with q3 on GPU 1
+12-23 15:46 e214b closed after k; v with q3 moved behind E216
+12-23 15:46 gpuq: 02_e216_q3 on GPU 1
+12-23 15:47 E214, 23 known tasks: Qwen3.5-9B chooses V85's answer on 10, Qwen3-8B on 5, both together 7, vote 2
+12-23 15:51 E217 queued (user: try other methods for the affected tasks): M = write a program after seeing the different results, D = name the deciding words, K = options with programs, C = longer general guide
+12-23 15:55 E218 (user's idea, saved answers): Qwen3.5-9B instead of Qwen3-8B = +5 of the 24 affected tasks, but about 8 of 11 other changes are worse; a second coder in the free slot (Seed-Coder-8B, DeepSeek, Granite, Yi-1.5B) does not help. Not used
+12-23 15:57 E218b: LoRA fine-tuned Qwen2.5-Coder-1.5B in the free slot: known 6/24 (7 without), labelled 114-115 (116 without). Not used
+12-23 16:11 E219: 1.5B checker (LoRA) queued as 03a_checker
+12-23 16:13 gpuq: 01_e216_q35 exit 0
+12-23 16:13 gpuq: 03a_checker on GPU 0
+12-23 16:15 gpuq: 03a_checker exit 1
+12-23 16:15 gpuq: 03b_M_q35 on GPU 0
+12-23 16:16 E219: first run stopped (GPU memory, long questions batched together); fixed and queued again as 01_checker2
+12-23 16:16 gpuq: 02_e216_q3 exit 0
+12-23 16:16 gpuq: 01_checker2 on GPU 1
+12-23 16:16 E216: kind ES passes on the known tasks, labelled test queued
+12-23 16:18 gpuq: 01_checker2 exit 1
+12-23 16:18 gpuq: 03aa_lab_q3 on GPU 1
+12-23 16:19 E219: second run also stopped (GPU memory); now with gradient checkpointing, queued as 01_checker3
+12-23 16:23 gpuq: 03b_M_q35 exit 1
+12-23 16:23 gpuq: 01_checker3 on GPU 0
+12-23 16:24 E217 M (Qwen3.5-9B) stopped: a prompt was longer than the context; contexts of 6 jobs raised, M queued again as 03b_M2_q35; E220 (verdict on each result, user's idea) queued
+12-23 16:40 gpuq: 03aa_lab_q3 exit 0
+12-23 16:40 gpuq: 03aa_lab_q35 on GPU 1
+12-23 17:05 gpuq: 03aa_lab_q35 exit 0
+12-23 17:05 gpuq: 01a_V_q35 on GPU 1
+12-23 17:05 V87: second look (ES) does not pass on the labelled tasks (114/128)
+12-23 17:10 gpuq: 01_checker3 exit 0
+12-23 17:10 gpuq: 01b_V_q3 on GPU 0
+12-23 17:11 E219: checker does not pass (trained AUC 0.756; best replacement 112 / 116 / 114, vote check hurts 115 -> 112)
+12-23 17:14 checked: V87 changes 0 of 600 descriptions and inputs; V77/V80 changed 8 descriptions, V85 24, V86 23; test.jsonl unchanged since download
+12-23 17:31 gpuq: 01b_V_q3 exit 0
+12-23 17:31 gpuq: 02a_base87 on GPU 0
+12-23 17:32 gpuq: 01a_V_q35 exit 0
+12-23 17:32 gpuq: 01c_orig_ES_q3 on GPU 1
+12-23 17:33 E220: verdicts on outputs do not pass (Qwen3.5-9B 8/23, Qwen3-8B 5/23, both 7/23; needed 11)
+12-23 17:34 E222: learned vote weights, rule written before the new signals; queued 02c_vb_q35
+12-23 17:48 queue: 10_search_base_q3 and 12_base_q35 set aside (V87's own run already made these answers)
+12-23 17:51 gpuq: 02a_base87 exit 0
+12-23 17:51 gpuq: 01c_orig_ES_q35 on GPU 0
+12-23 17:55 V87 finished (19.8 min): outputs-47/submission-v87.csv, equal to V80 on 577, V77 578, V85 578, V31 579; dev 24/31; search step removed from the notebook (changes nothing)
+12-23 17:56 E223 queued: longer reasoning (16,384) for the choice and the second look
+12-23 17:58 V87 notebook executed with saved answers: CSV identical, all code checks pass; report waits for tonight's tests
+12-23 18:01 gpuq: 01c_orig_ES_q3 exit 0
+12-23 18:01 gpuq: 02b_orig_kb_q35 on GPU 1
+12-23 18:23 gpuq: 01c_orig_ES_q35 exit 0
+12-23 18:23 gpuq: 02c_vb_q35 on GPU 0
+12-23 18:40 gpuq: 02b_orig_kb_q35 exit 0
+12-23 18:40 gpuq: 02ca_probe_q35 on GPU 1
+12-23 18:57 gpuq: 02ca_probe_q35 exit 0
+12-23 18:57 gpuq: 02cb_probe_q3 on GPU 1
+12-23 19:01 gpuq: 02c_vb_q35 exit 0
+12-23 19:01 gpuq: 02cc_probe_7b on GPU 0
+12-23 19:10 gpuq: 02cb_probe_q3 exit 0
+12-23 19:10 gpuq: 02ea_many_q3 on GPU 1
+12-23 19:14 gpuq: 02cc_probe_7b exit 0
+12-23 19:14 gpuq: 02eb1_rev_7b on GPU 0
+12-23 19:18 gpuq: 02eb1_rev_7b exit 0
+12-23 19:18 gpuq: 02eb2_rev_q3 on GPU 0
+12-23 19:18 gpuq: 02ea_many_q3 exit 0
+12-23 19:18 gpuq: 02eb_many_7b on GPU 1
+12-23 19:22 gpuq: 02eb2_rev_q3 exit 0
+12-23 19:22 gpuq: 02eb3_raw_7b on GPU 0
+12-23 19:22 gpuq: 02eb3_raw_7b exit 1
+12-23 19:22 gpuq: 02eb4_raw_q3 on GPU 0
+12-23 19:23 gpuq: 02eb4_raw_q3 exit 1
+12-23 19:23 gpuq: 02eb5_raw_q35 on GPU 0
+12-23 19:24 gpuq: 02eb5_raw_q35 exit 1
+12-23 19:24 gpuq: 02ec_many_q35 on GPU 0
+12-23 19:25 gpuq: 02eb_many_7b exit 0
+12-23 19:25 gpuq: 02eb6_raw_7b on GPU 1
+12-23 19:27 E233 crashed (vLLM allows 4 stop strings, 7 given); fixed and queued again as 02eb6/02eb7/02eb8
+12-23 19:30 plan: V88 = learned vote with the quick signals for the second final slot (better of two counts); test versions queued as 02eb9a to 02eb9h
+12-23 19:35 E235: Seed-Coder-8B as third model of the learned vote looks promising on saved answers (102 vs 100 of 125, loss -0.057 +- 0.029); labelled run queued as 02c1_seed_lab
+12-23 19:36 V87 notebook finished (16 checks OK, CSV identical); it is now the main NLP_HW4_NTHU_115065538.ipynb, V80's kept as NLP_HW4_NTHU_115065538-80.ipynb
+12-23 19:37 gpuq: 02eb6_raw_7b exit 0
+12-23 19:37 gpuq: 02c1_seed_lab on GPU 1
+12-23 19:37 gpuq: 02ec_many_q35 exit 0
+12-23 19:37 gpuq: 02d_k16_q35 on GPU 0
+12-23 19:46 gpuq: 02c1_seed_lab exit 0
+12-23 19:46 gpuq: 02c2_raw_seed on GPU 1
+12-23 19:49 E235 Seed-Coder as third model: 218/220 of 256 (bar 223), not better; all signals of the three models: 218-221, ceiling; V88 for the second slot = votes + plain completions + quick signals
+12-23 19:58 E240 queued: other forms of the 7B's plain completions (new seed, docstring, many examples); bar >223 in the nested check
+12-23 19:59 gpuq: 02c2_raw_seed exit 0
+12-23 19:59 gpuq: 02c4a_W_test_q35 on GPU 1
+12-23 20:01 E236 Seed-Coder plain completions: 222 (bar 224) not a replacement, but real signal; E241 rule written: which models' plain completions, at most three names
+12-23 20:04 queue: plain completions of Qwen3-8B, Qwen3.5-9B, base 7B, Seed-Coder base first; M/MS test runs on hold until the definition is final
+12-23 20:06 gpuq: 02c4a_W_test_q35 exit 0
+12-23 20:06 gpuq: 02c4b_W_test_q3 on GPU 1
+12-23 20:07 gpuq: 02d_k16_q35 exit 0
+12-23 20:07 gpuq: 02c4c_W_test_7b on GPU 0
+12-23 20:10 E223 longer reasoning for the choice: 9 of 23 (6,144 tokens: 10; bar 12), rejected. Missing standard imports added to plain completions: V88's vote 223 -> 225 of 256
+12-23 20:10 gpuq: 02c4b_W_test_q3 exit 0
+12-23 20:10 gpuq: 02c5_raw_test_7b on GPU 1
+12-23 20:11 V88 defined (before any test result): votes + the 7B's plain completions with imports + option letters after all solved picks (MS prompt); labelled 107 + 117 = 224 of 256
+12-23 20:12 gpuq: 02c4c_W_test_7b exit 0
+12-23 20:12 gpuq: 02c6d2_MS_test_q35 on GPU 0
+12-23 20:21 gpuq: 02c6d2_MS_test_q35 exit 0
+12-23 20:21 gpuq: 02c6d3_MS_test_q3 on GPU 0
+12-23 20:27 gpuq: 02c6d3_MS_test_q3 exit 0
+12-23 20:27 gpuq: 02c6d4_MS_test_7b on GPU 0
+12-23 20:33 gpuq: 02c6d4_MS_test_7b exit 0
+12-23 20:33 gpuq: 02c6d5_MSx_q35 on GPU 0
+12-23 20:34 gpuq: 02c6d5_MSx_q35 exit 0
+12-23 20:34 gpuq: 02c6d6_MSx_q3 on GPU 0
+12-23 20:34 gpuq: 02c5_raw_test_7b exit 0
+12-23 20:34 gpuq: 02c6d7_MSx_7b on GPU 1
+12-23 20:34 gpuq: 02c6d6_MSx_q3 exit 0
+12-23 20:34 gpuq: 02c6d_raw_q3 on GPU 0
+12-23 20:35 gpuq: 02c6d7_MSx_7b exit 0
+12-23 20:35 gpuq: 02c6e_raw_q35 on GPU 1
+12-23 20:51 gpuq: 02c6d_raw_q3 exit 0
+12-23 20:51 gpuq: 02c6f_raw_base7b on GPU 0
+12-23 20:55 V88 on the test: 18 answers change, reading by description 3 clearly better, 9 clearly worse, 6 undecided -> rejected as a whole. E242 (plain completions propose, reasoning models veto) queued on labelled and test tasks.
+12-23 20:55 gpuq: 02c6e_raw_q35 exit 0
+12-23 20:55 gpuq: 02c6e1_V_lab_q35 on GPU 1
+12-23 20:58 E241 part 1: plain completions of Qwen3-8B / Qwen3.5-9B do not improve the learned vote (nested 224, bar >225); model set unchanged. Their favourites added to E242 as challengers.
+12-23 21:05 gpuq: 02c6f_raw_base7b exit 0
+12-23 21:05 gpuq: 02c6e2_V_lab_q3 on GPU 0
+12-23 21:15 user's ideas queued: E244 (Qwen3.5-9B checks and fixes the winner after step 6), E243 (small LoRA model as a judge between two results, in the place of Qwen3.5-9B); rules in EXPERIMENTS.md.
+12-23 21:16 E243b queued: untrained Qwen3.5-2B with thinking on the judge questions.
+12-23 21:22 E243c queued: search over 24 LoRA settings of Qwen3.5-2B (nested choice), after tonight's other jobs.
+12-23 21:25 error analysis of V87's 25 labelled errors and paper findings logged; agreement of the plain completions alone is not reliable (27 cases of two models: 5 right, V87 13).
+12-23 21:28 E245: 802 extra pairs from 262 test tasks on which the 7B and Qwen3-8B agree (no answers used) added as an option of the settings search E243c.
+12-23 21:34 E242/E244 rules changed before any test result: labelled only non-inferior (>=218, 103/114), test by blind reading (better >= worse + 4 and >= 3x); E242 test moved forward.
+12-23 21:35 E246 queued: second answers (prompt ES) of both reasoning models on the 260 disputed test tasks, merged in way A, blind reading.
+12-23 21:41 E247: test descriptions split into the collection's own wording (309) and rewritten ones (291) by a semi-supervised classifier; draft of V89 = learned vote only on the own wording, V87 + reading-based fixes on the rest.
+12-23 21:49 E248: blind reading of the 151 disputed test tasks with rewritten descriptions (used only to compare methods): V87 141 of 149, V88 134; 9 other vote variants 137-140. Test jobs of E242/E244/E246 cut to the rewritten tasks.
+12-23 21:53 logged: who has the right answer on the affected tasks, overruling unanimity, base-7B plain completions (nested 222, not passed). E242c queued: veto question without hidden reasoning (rule fixed first).
+12-23 21:54 gpuq: 02c6e1_V_lab_q35 exit 0
+12-23 21:54 gpuq: 02c6e1z_word_7b on GPU 1
+12-23 21:55 queue reordered: double check of the 151 disputed rewritten test tasks first, then the three LoRA judges, second answers, veto with reasoning, labelled double check.
+12-23 21:55 gpuq: 02c6e1z_word_7b exit 0
+12-23 21:55 gpuq: 02c6e1zz_short_q3 on GPU 1
+12-23 21:56 E247 result: the 7B's log-probabilities separate the wordings better (AUC 0.773 vs 0.701) -> 7B version used, 254 test tasks in the own wording; V89 draft changes 5 answers (104 387 534 22 5).
+12-23 21:58 E249 queued: phrase-by-phrase check of V87's program against its real results (two wordings, both reasoning models, no hidden reasoning); rule fixed first.
+12-23 21:59 gpuq: 02c6e1zz_short_q3 exit 0
+12-23 21:59 gpuq: 02c6e1zz_short_q35 on GPU 1
+12-23 22:00 E248 list extended to the 7B's grouping (23 more disputed tasks read before any test result); queued jobs of E244/E246/E249 extended accordingly.
+12-23 22:01 E242 test part cancelled: only 3 of its pairs on rewritten tasks have a right challenger, so +4 is impossible. Reading list now 170 tasks, V87 160.
+12-23 22:01 E246b queued: Qwen3-8B with the five solved examples only (prompt E) on the 186 disputed test tasks; three merging ways fixed first.
+12-23 22:05 gpuq: 02c6e2_V_lab_q3 exit 0
+12-23 22:05 gpuq: 02c6e1zzv_chk_test_q3 on GPU 0
+12-23 22:05 E242 result (labelled): 218/219/218 vs V87 219, verdicts at chance level (51% / 44%) -> rejected; its remaining jobs removed.
+12-23 22:06 gpuq: 02c6e1zz_short_q35 exit 0
+12-23 22:06 gpuq: 02c6e1zzv_chk_test_q35 on GPU 1
+12-23 22:07 E250 queued: checklist written from the description before any result is shown, then answered for every result (both reasoning models); rule fixed first.
+12-23 22:08 E242c: Qwen3.5-9B's short verdicts separate right from wrong challengers on rewritten tasks (AUC 0.94, Qwen3-8B 0.63); second part queued with 302 more pairs, limit 0.25 fixed first.
+12-23 22:27 gpuq: 02c6e1zzv_chk_test_q3 exit 0
+12-23 22:27 gpuq: 02c6e1zzvz_shortall_q35 on GPU 0

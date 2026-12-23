@@ -1,0 +1,139 @@
+--- 857: Write a function to list out the list of given strings individually using map function. | listify_list(list1)
+  ([' red ', 'green', ' black', 'blue ', ' orange', 'brown'],)
+    1: [" red ", "green", " black", "blue ", " orange", "brown"]
+    2: [[" ", "r", "e", "d", " "], ["g", "r", "e", "e", "n"], [" ", "b", "l", "a", "c", .. "], ["b", "r", "o", "w", "n"]]
+    3: [["red"], ["green"], ["black"], ["blue"], ["orange"], ["brown"]]
+    4: ["red", "green", "black", "blue", "orange", "brown"]
+    5: [" ", "r", "e", "d", " ", "g", "r", "e", "e", "n", " ", "b", "l", "a", "c", "k", ..  "e", "b", "r", "o", "w", "n"]
+--- 899: Write a function to check whether all n entries can be removed from either end and appended to form a nondecreasing sequence. | check(arr, n)
+  ([3, 2, 1, 2, 3, 4], 6)
+    1: false
+    2: true
+    3: true
+    4: true
+    5: false
+    6: false
+  ([1, 2, 2, 1, 2, 3], 6)
+    1: false
+    2: false
+    3: true
+    4: true
+    5: true
+    6: false
+  ([1, 3, 2], 3)
+    1: false
+    2: true
+    3: true
+    4: true
+    5: true
+    6: true
+--- 199: Write a python function to find highest power of 2 less than or equal to given number. | highest_Power_of_2(n)
+  (10,)
+    1: 3
+    2: 8
+--- 837: Write a function to sum cubes of the first n positive odd integers. | cube_Sum(n)
+  (2,)
+    1: 9
+    2: 28
+--- 525: Write a function to check whether line normal vectors are parallel, using the first two coefficients of each input. | parallel_lines(line1, line2)
+  ([3, 3], [5, 5])
+    1: false
+    2: false
+    3: true
+  ([2, 3, 4], [2, 3, 8])
+    1: true
+    2: false
+    3: true
+--- 54: Write a function to sort the given array by using counting sort. | counting_sort(my_list)
+  ([1, 23, 4, 5, 6, 7, 8],)
+    1: [1, 4, 6, 0, 7, 8, 23]
+    2: [1, 4, 5, 6, 7, 8, 23]
+--- 932: Write a function to remove duplicate words from a given list of strings. | remove_duplic_list(l)
+  (['Python', 'Exercises', 'Practice', 'Solution', 'Exercises'],)
+    1: ["Python", "Exercises", "Practice", "Solution"]
+    2: ["Solution", "Exercises", "Practice", "Python"]
+--- 253: Write a function to count integer elements in a mixed list, excluding booleans. | count_integer(list1)
+  ([1, True, 2.0, '3'],)
+    1: 2
+    2: 1
+--- 544: Write a function to flatten the tuple list to a string. | flatten_tuple(test_list)
+  ([('1', '4', '6'), ('5', '8'), ('2', '9'), ('1', '10')],)
+    1: "1 4 6 5 8 2 9 1 10"
+    2: "1465829110"
+--- 129: Write a function to check whether all rows, columns and both diagonals of a square matrix have the same sum. | magic_square_test(my_matrix)
+  ([[1, 1], [1, 1]],)
+    1: true
+    2: false
+--- 895: Write a function to find the maximum sum of subsequences of given array with no adjacent elements. | max_sum_subseq(A)
+  ([1, 2, 9, 4, 5, 0, 4, 11, 6],)
+    1: 25
+    2: 26
+--- 501: Write a function to count common positive divisors of two positive integers. | num_comm_div(x, y)
+  (12, 24)
+    1: 12
+    2: 3
+    3: 6
+    4: 4
+--- 885: Write a function to check whether two strings have the same equality pattern under a character bijection. | is_Isomorphic(str1, str2)
+  ('paper', 'title')
+    1: false
+    2: true
+--- 74: Write a function to check whether two equal-length lists share an equality pattern under a bijection of values. | is_samepatterns(colors, patterns)
+  (['red', 'green', 'greenn'], ['a', 'b'])
+    1: true
+    2: false
+    3: false
+    4: false
+  (['red', 'green', 'green'], ['a', 'b', 'b'])
+    1: true
+    2: true
+    3: false
+    4: true
+  (['red', 'green', 'greenn'], ['a', 'b', 'b'])
+    1: false
+    2: true
+    3: false
+    4: false
+--- 668: Write a python function to replace multiple occurence of character by single. | replace(string, char)
+  ('peep', 'e')
+    1: "peep"
+    2: "pp"
+    3: "pep"
+--- 218: Write a function to find the fewest additions of positive A to itself needed to reach a multiple of positive B. | min_Operations(A, B)
+  (4, 10)
+    1: 0
+    2: 4
+    3: 6
+    4: 3
+    5: 5
+    6: 1
+--- 372: Write a function to sort a given list of elements in ascending order using heap queue algorithm. | heap_assending(nums)
+  ([1, 3, 5, 7, 9, 2, 4, 6, 8, 0],)
+    1: [0, 1, 2, 6, 3, 5, 4, 7, 8, 9]
+    2: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+--- 648: Write a function to swap consecutive disjoint pairs in a list, retaining an unpaired final element. | exchange_elements(lst)
+  ([0, 1, 2, 3, 4, 5],)
+    1: [1, 0, 3, 2, 4, 5]
+    2: [1, 0, 3, 2, 5, 4]
+    3: [0, 1, 2, 3, 4, 5]
+--- 843: Write a function to find the nth super ugly number from a given prime list of size k using heap queue algorithm. | nth_super_ugly_number(n, primes)
+  (12, [2, 7, 13, 19])
+    1: 16
+    2: 26
+    3: 32
+--- 208: Write a function to check whether an entire string is unsigned decimal digits optionally followed by a decimal point and one or two digits. | is_decimal(num)
+  ('0.21',)
+    1: true
+    2: false
+--- 861: Write a function to find all anagrams of a string in a given list of strings using lambda function. | anagram_lambda(texts, str)
+  ([' keep', ' abcdef', ' xyz'], ' peek')
+    1: []
+    2: [" keep"]
+--- 806: Write a function to find maximum run of uppercase characters in the given string. | max_run_uppercase(test_str)
+  ('GooGLEFluTTER',)
+    1: 4
+    2: 2
+--- 674: Write a function to remove duplicate words from a given string using collections module. | remove_duplicate(string)
+  ('Python Exercises Practice Solution Python',)
+    1: "Python Exercises Practice Solution"
+    2: "Exercises Practice Solution"

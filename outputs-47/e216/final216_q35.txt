@@ -1,0 +1,33 @@
+Loaded 103 training, 31 dev and 600 test tasks.
+23 of 23 wording fixes match exactly one test description
+Reworded 24 of 734 descriptions: MBPP/709 MBPP/652 MBPP/907 MBPP/951 MBPP/490 MBPP/241 MBPP/906 MBPP/374 MBPP/26 MBPP/651 MBPP/104 MBPP/128 MBPP/534 MBPP/218 MBPP/143 MBPP/106 MBPP/391 MBPP/857 MBPP/411 MBPP/387 MBPP/452 MBPP/838 MBPP/243 MBPP/899
+task     plain   guide 1         E         S        ES
+ 106      0/4       1/4       0/4       0/4       1/4 
+ 143      0/4       1/4       0/4       1/4       1/4 
+ 651      4/4*      2/4*      1/4       2/4*      1/4 
+ 709      1/4       3/4*      3/4*      2/4       4/4*
+ 951      0/4       0/4       1/4       0/4       0/4 
+ 490      0/4       0/4       0/4       0/4       0/4 
+ 906      0/4       4/4*      0/4       2/4*      2/4 
+ 374      4/4*      4/4*      4/4*      4/4*      4/4*
+  26      2/4*      0/4       0/4       0/4       0/4 
+ 104      4/4*      4/4*      4/4*      4/4*      4/4*
+ 534      0/4       0/4       4/4*      0/4       4/4*
+ 391      0/4       1/4       0/4       1/4       2/4*
+ 857      0/4       0/4       0/4       0/4       0/4 
+ 411      0/4       0/4       0/4       0/4       0/4 
+ 387      1/4       0/4       0/4       0/4       0/4 
+ 243      0/4       0/4       0/4       0/4       0/4 
+ 652      0/4       0/4       0/4       0/4       1/4 
+ 218      2/4       3/4*      2/4*      1/4       2/4*
+ 899      2/4       1/4*      2/4*      1/4       3/4*
+ 838      0/4       0/4       0/4       0/4       0/4 
+ 907      0/4       0/4       0/4       0/4       0/4 
+ 128      0/0       4/4*      0/4       3/4*      0/4 
+ 241      2/4*      4/4*      4/4*      4/4*      4/4*
+ 452      0/4       2/4       0/4       0/4       0/4 
+plain    samples 22/92, majority 5 of 24, reasoning cut 0/0
+guide 1  samples 34/96, majority 9 of 24, reasoning cut 87/96
+E        samples 25/96, majority 7 of 24, reasoning cut 46/96
+S        samples 25/96, majority 6 of 24, reasoning cut 67/96
+ES       samples 33/96, majority 8 of 24, reasoning cut 57/96

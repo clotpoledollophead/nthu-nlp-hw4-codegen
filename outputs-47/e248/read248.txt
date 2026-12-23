@@ -1,0 +1,1029 @@
+--- 143: Write a function to count list entries in a tuple, counting a standalone list as one. | find_lists(Input)
+  ([9, 8, 7, 6, 5, 4, 3, 2, 1],)
+    1: 0
+    2: 1
+--- 761: Write a function to return arc length from diameter d and angle a in degrees, using pi=22/7, or None unless 0<=a<360. | arc_length(d, a)
+  (9, 45)
+    1: 3.5357142857142856
+    2: 3.535714285714285
+    3: 3.5357142857142856
+  (5, 270)
+    1: 11.785714285714286
+    2: 11.785714285714286
+    3: 11.785714285714285
+--- 439: Write a function to concatenate decimal integer representations into one integer, allowing a minus sign only on the first element. | multiple_to_single(L)
+  ([-1, 2, 3, 4, 5, 6],)
+    1: -23456
+    2: -123456
+    3: -10203040506
+--- 910: Write a function to validate a Gregorian date from (month,day,year), accepting integers or decimal strings. | check_date(m, d, y)
+  ('11', '11', '2002')
+    1: true
+    2: false
+--- 823: Write a function to return 'string starts with the given substring' if the text starts with the supplied regex, otherwise 'string doesnt start with the given substring'. | check_substring(string, sample)
+  ('Its been a long day', 'been')
+    1: "string doesn't start with the given substring"
+    2: "string does not start with the given substring"
+    3: "string doesnt start with the given substring"
+--- 9: Write a function to return the smallest positive left-rotation distance restoring a nonempty string. | find_Rotations(str)
+  ('aaaa',)
+    1: -1
+    2: 4
+    3: 0
+    4: 1
+    5: "aaaa"
+--- 298: Write a function to filter each list in the second argument to elements present in the first argument, preserving structure and order. | intersection_nested_lists(l1, l2)
+  ([[2, 3, 1], [4, 5], [6, 8]], [[4, 5], [6, 8]])
+    1: [[4, 5], [6, 8]]
+    2: [[], []]
+--- 73: Write a function to split a string on newlines or asterisks, preserving other characters and empty pieces. | multiple_split(text)
+  ('Forces of the \ndarkness*are coming into the play.',)
+    1: ["Forces of the ", "\n", "darkness", "*", "are coming into the play."]
+    2: ["Forces of the ", "darkness", "are coming into the play."]
+    3: ["Forces", "of", "the", "\ndarkness", "are", "coming", "into", "the", "play."]
+--- 111: Write a function to return sorted distinct elements common to every nested list. | common_in_nested_lists(nestedlist)
+  ([[12, 5, 23, 25, 45], [7, 11, 5, 23, 28], [1, 5, 8, 18, 23, 16]],)
+    1: [5, 23]
+    2: [5, 23]
+    3: [23, 5]
+  ([[12, 18, 23, 25, 45], [7, 12, 18, 24, 28], [1, 5, 8, 12, 15, 16, 18]],)
+    1: [18, 12]
+    2: [12, 18]
+    3: [12, 18]
+--- 344: Write a function to count integers with an odd number of positive divisors in the inclusive interval [a, b]. | count_Odd_Squares(n, m)
+  (8, 65)
+    1: 7
+    2: 6
+    3: 5
+--- 967: Write a function to return 'accepted' if all five English vowels occur case-insensitively, otherwise 'not accepted'. | check(string)
+  ('SEEquoiaL',)
+    1: "accepted"
+    2: "not accepted"
+--- 906: Write a function to return (year,month,day) string tuples matched by /YYYY/MM/DD/ URL paths. | extract_date(url)
+  ('https://www.washingtonpost.com/news/football-insider/wp/2016/09/02/odell-beckhams-fame-rests-on-one-stupid-little-ball-josh-norman-tells-author/',)
+    1: ["2016", "09", "02"]
+    2: [["2016", "09", "02"]]
+--- 295: Write a function to sum proper positive divisors of a positive integer, excluding the number itself. | sum_div(number)
+  (8,)
+    1: -1
+    2: 7
+    3: 7
+  (1,)
+    1: 0
+    2: 1
+    3: 0
+--- 570: Write a function to remove whitespace-separated words containing any supplied substring from each input string, rejoining remaining words with single spaces. | remove_words(list1, charlist)
+  (['Red &', 'Orange+', 'Green', 'Orange @', 'White'], ['@'])
+    1: ["Red &", "Orange+", "Green", "Orange", "White"]
+    2: "Red & Orange+ Green Orange White"
+    3: "Red & Orange+ Green White"
+--- 134: Write a function to return 'EVEN' or 'ODD' for the last entry after p simultaneous operations replacing each of n entries by the sum of the others. | check_last(arr, n, p)
+  ([2, 3], 2, 3)
+    1: "ODD"
+    2: "EVEN"
+    3: "ODD"
+    4: "ODD"
+    5: "EVEN"
+    6: "EVEN"
+  ([1, 2, 3], 3, 1)
+    1: "ODD"
+    2: "EVEN"
+    3: "ODD"
+    4: "EVEN"
+    5: "ODD"
+    6: "ODD"
+  ([5, 7, 10], 3, 1)
+    1: "ODD"
+    2: "EVEN"
+    3: "EVEN"
+    4: "EVEN"
+    5: "EVEN"
+    6: "ODD"
+--- 949: Write a function to stably sort nonnegative-integer tuples by total decimal digit count, returning the list's Python string representation. | sort_list(test_list)
+  ([(3, 4, 6, 723), (1, 2), (12345,), (134, 234, 34)],)
+    1: "[(1, 2), (12345,), (3, 4, 6, 723), (134, 234, 34)]"
+    2: "[(1, 2), (134, 234, 34), (3, 4, 6, 723), (12345,)]"
+    3: "[(1, 2), (134, 234, 34), (12345,), (3, 4, 6, 723)]"
+    4: "[(1, 2), (3, 4, 6, 723), (134, 234, 34), (12345,)]"
+--- 311: Write a function to set the most significant zero bit within a positive integer's existing binary representation, leaving all-ones values unchanged. | set_left_most_unset_bit(n)
+  (10,)
+    1: 10
+    2: 11
+    3: -22
+    4: 15
+    5: 26
+    6: 14
+--- 867: Write a function to return the smallest positive integer to add so the sum of n entries is even. | min_Num(arr, n)
+  ([1, 2, 3], 3)
+    1: 0
+    2: 2
+    3: false
+    4: 1
+--- 553: Write a function to interpret tuple (a,b) as decimal string 'a.b' and return its float value. | tuple_to_float(test_tup)
+  ((4, 56),)
+    1: 4.56
+    2: 4.5600000000000005
+--- 915: Write a function to sort nonnegative entries ascending followed by negative entries ascending. | rearrange_numbs(array_nums)
+  ([-20, 20, -10, 10, -30, 30],)
+    1: [10, 20, 30, -10, -20, -30]
+    2: [-30, -20, -10, 10, 20, 30]
+    3: [10, 20, 30, -30, -20, -10]
+--- 652: Write a function to collect each tuple position across a tuple matrix in row-major order, returning the list of column tuples as a Python string. | matrix_to_list(test_list)
+  ([[(4, 5), (7, 8)], [(10, 13), (18, 17)], [(0, 4), (10, 1)]],)
+    1: "[((4, 5), (10, 13), (0, 4)), ((7, 8), (18, 17), (10, 1))]"
+    2: "((4, 5), (10, 13), (0, 4)), ((7, 8), (18, 17), (10, 1))"
+    3: "[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]"
+    4: "[(4, 5), (7, 8), (10, 13), (18, 17), (0, 4), (10, 1)]"
+    5: "[[(4, 5), (10, 13), (0, 4)], [(7, 8), (18, 17), (10, 1)]]"
+--- 679: Write a function to return a dictionary key by zero-based insertion-order index. | access_key(ditionary, key)
+  ({'program': 15, 'computer': 45}, 1)
+    1: "program"
+    2: "computer"
+    3: "program"
+  ({'physics': 80, 'math': 90, 'chemistry': 86}, 0)
+    1: "chemistry"
+    2: "physics"
+    3: "physics"
+--- 75: Write a function to keep tuples entirely divisible by positive k, preserving order, and return the list's Python string representation. | find_tuples(test_list, K)
+  ([(5, 25, 30), (4, 2, 3), (7, 8, 9)], 5)
+    1: "[(5, 25, 30)]"
+    2: "[(5, 25, 30), (), ()]"
+--- 375: Write a function to round a number to the nearest multiple of a positive integer, choosing the smaller multiple on exact ties. | round_num(n, m)
+  (219, 2)
+    1: 220
+    2: 220
+    3: 218
+  (1111, 5)
+    1: 1115
+    2: 1110
+    3: 1110
+--- 462: Write a function to return all list subsets by increasing size and then original index combinations, preserving element order within each subset. | combinations_list(list1)
+  ([1, 2],)
+    1: [[], [1], [2], [1, 2]]
+    2: [[1], [1, 2], [2]]
+    3: [[1], [2], [1, 2]]
+--- 107: Write a function to count hexadecimal digit occurrences A through F in integers within inclusive [L,R]. | count_Hexadecimal(L, R)
+  (10, 15)
+    1: 0
+    2: 6
+--- 406: Write a function to return 'Even Parity' for an even number of set bits, otherwise 'Odd Parity'. | find_Parity(x)
+  (7,)
+    1: "Even Parity"
+    2: "Odd Parity"
+    3: "Odd"
+--- 293: Write a function to return a right triangle's hypotenuse from its perpendicular side lengths. | otherside_rightangle(w, h)
+  (7, 8)
+    1: 10.63014581273465
+    2: 10.63
+--- 211: Write a function to count n-bit binary numbers with both first and last bits set, for n>=1. | count_Num(n)
+  (1,)
+    1: 1
+    2: 0
+--- 81: Write a function to pair first-tuple values with second-tuple values cyclically, returning pairs in first-tuple order. | zip_tuples(test_tup1, test_tup2)
+  ((7, 8, 4, 5, 9, 10), (1, 5, 6))
+    1: [[7, 1], [8, 5], [4, 6]]
+    2: [[7, 1], [8, 5], [4, 6], [5, 1], [9, 5], [10, 6]]
+    3: [8, 13, 10, 6, 14, 16]
+--- 239: Write a function to count positive integer sequences of length n with each next value at least twice the previous and all values at most m. | get_total_number_of_sequences(m, n)
+  (5, 2)
+    1: 10
+    2: 6
+    3: 2
+    4: 0
+--- 859: Write a function to return all list subsequences by increasing length then original index combinations, including the empty list. | sub_lists(my_list)
+  ([1, 2, 3],)
+    1: [[], [1], [2], [3], [1, 2], [1, 3], [2, 3], [1, 2, 3]]
+    2: [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]
+--- 316: Write a function to return the last zero-based index of a value in an array, or -1 if absent. | find_last_occurrence(A, x)
+  ([2, 5, 5, 5, 6, 6, 8, 9, 9, 9], 5)
+    1: 3
+    2: 6
+--- 136: Write a function to bill electricity at 2.60 for the first 50 units, 3.25 for the next 50, 5.26 for the next 100 and 8.45 thereafter, plus 25 surcharge below 50 units, 35 through 100, 45 through 200 and 75 thereafter. | cal_electbill(units)
+  (100,)
+    1: 327.5
+    2: 337.5
+--- 355: Write a function to count ordered positive integer (width,height) pairs with rectangle diagonal at most 2*r. | count_Rectangles(radius)
+  (2,)
+    1: 5
+    2: 8
+--- 138: Write a function to check whether a positive integer is a sum of distinct powers 2**k with k>=1. | is_Sum_Of_Powers_Of_Two(n)
+  (10,)
+    1: true
+    2: false
+    3: true
+    4: false
+  (7,)
+    1: false
+    2: false
+    3: true
+    4: true
+--- 318: Write a function to maximize cuboid volume with nonnegative integer side lengths summing to s. | max_volume(s)
+  (8,)
+    1: 1
+    2: 8
+    3: 18
+    4: 12
+    5: 12
+    6: 6
+  (4,)
+    1: 0
+    2: 1
+    3: 2
+    4: 0
+    5: 1
+    6: 0
+--- 162: Write a function to calculate the sum of the positive integers of n+(n-2)+(n-4)... (until n-x =< 0). | sum_series(n)
+  (9,)
+    1: 24
+    2: 37
+    3: 25
+--- 506: Write a function to calculate the permutation coefficient of given p(n, k). | permutation_coefficient(n, k)
+  (10, 3)
+    1: 720
+    2: 120
+    3: 104
+--- 348: Write a function to count length-n sequences of +1 and -1 with all prefix sums nonnegative and total zero. | find_ways(M)
+  (6,)
+    1: 132
+    2: 132
+    3: 3
+    4: 5
+    5: 400
+  (3,)
+    1: 0
+    2: 5
+    3: 0
+    4: 0
+    5: 0
+--- 490: Write a function to return distinct pairs whose reverse also occurs, representing each pair with its smaller component first. | extract_symmetric(test_list)
+  ([(7, 8), (3, 4), (8, 7), (10, 9), (11, 3), (9, 10)],)
+    1: []
+    2: [[7, 8], [9, 10]]
+    3: [[9, 10], [7, 8]]
+    4: [[7, 8], [9, 10]]
+    5: [[7, 8], [7, 8], [9, 10], [9, 10]]
+  ([(8, 9), (4, 5), (9, 8), (11, 10), (12, 4), (10, 11)],)
+    1: []
+    2: [[10, 11], [8, 9]]
+    3: [[8, 9], [10, 11]]
+    4: [[8, 9], [10, 11]]
+    5: [[8, 9], [8, 9], [10, 11], [10, 11]]
+--- 248: Write a function to sum the reciprocals of integers 1 through n, inclusive. | harmonic_sum(n)
+  (4,)
+    1: 2.083333333333333
+    2: 2.0833333333333335
+--- 960: Write a function to count tilings of a 2-by-n board using 2-by-1 dominoes. | get_noOfways(n)
+  (0,)
+    1: 0
+    2: 1
+--- 124: Write a function to return the phase in radians of the complex number a+b. | angle_complex(a, b)
+  (0, 1j)
+    1: 1.5707963267948966
+    2: 3.141592653589793
+--- 34: Write a function to return the missing integer from a sorted length-N array containing 1 through N+1 with exactly one missing. | find_missing(ar, N)
+  ([2, 3, 4], 3)
+    1: 1
+    2: 6
+--- 15: Write a function to return regex matches of a lowercase ASCII letter followed by zero or more nonlowercase characters, in order. | split_lowerstring(text)
+  ('Python',)
+    1: ["y", "t", "h", "o", "n"]
+    2: ["ython"]
+--- 523: Write a function to validate at least eight characters with uppercase, lowercase and a digit. Return missing-rule messages in uppercase, lowercase, digit, length order, or ['Valid string.']. Use messages 'String must have 1 upper case character.', 'String must have 1 lower case character.', 'String must have 1 number.', and 'String length should be atleast 8.'. | check_string(str1)
+  ('python',)
+    1: ["String must have 1 upper case character.", "String must have 1 number.", "String length should be atleast 8."]
+    2: ["STRING MUST HAVE 1 UPPER CASE CHARACTER.", "STRING MUST HAVE 1 NUMBER.", "STRING LENGTH SHOULD BE ATLEAST 8."]
+    3: ["String length should be atleast 8.", "String must have 1 upper case character.", "String must have 1 number."]
+    4: ["String length should be atleast 8.", "String must have 1 number.", "String must have 1 upper case character."]
+    5: ["String must have 1 number.", "String must have 1 upper case character.", "String length should be atleast 8."]
+    6: ["STRING MUST HAVE 1 UPPER CASE CHARACTER.", "STRING MUST HAVE 1 NUMBER.", "STRING LENGTH SHOULD BE ATLEAST 8."]
+  ('123Abcde',)
+    1: ["Valid string."]
+    2: ["VALID STRING."]
+    3: ["Valid string."]
+    4: ["Valid string."]
+    5: ["Valid string."]
+    6: ["Valid string."]
+--- 917: Write a function to return 'Found a match!' if an uppercase ASCII letter followed by lowercase ASCII letters occurs, otherwise 'Not matched!'. | text_uppercase_lowercase(text)
+  ('AaBbGg',)
+    1: "Found a match!"
+    2: "Not matched!"
+--- 440: Write a function to return (start,end,word) for the first regex word ending in 'ly', using zero-based indices and exclusive end, or None. | find_adverb_position(text)
+  ('clearly!! we can see the sky',)
+    1: [0, 7, "clearly"]
+    2: [0, 7]
+--- 110: Write a function to return uncovered closed integer intervals within [strt_val,stop_val], normalizing input interval endpoints and merging overlaps. | extract_missing(test_list, strt_val, stop_val)
+  ([(7, 2), (15, 19), (38, 50)], 5, 60)
+    1: [[8, 14], [20, 37], [51, 60]]
+    2: [[5, 15], [19, 38], [50, 60]]
+    3: [[5, 7], [5, 15], [19, 38], [50, 60]]
+    4: [[8, 19], [20, 50], [51, 60]]
+    5: [[5, 7], [2, 15], [19, 38], [50, 60]]
+--- 148: Write a function to return the greatest combined decimal digit sum of two nonnegative integers summing to n. | sum_digits_twoparts(N)
+  (35,)
+    1: 26
+    2: 8
+    3: 17
+--- 20: Write a function to check whether an integer equals k*2**k-1 for some integer k>=1. | is_woodall(x)
+  (383,)
+    1: true
+    2: false
+    3: false
+  (159,)
+    1: true
+    2: true
+    3: false
+--- 346: Write a function to find entringer number e(n, k). | zigzag(n, k)
+  (4, 3)
+    1: 5
+    2: 1
+    3: 8
+    4: 3
+    5: 31
+    6: 4
+--- 926: Write a function to count permutations of n items with exactly m fixed points. | rencontres_number(n, m)
+  (7, 2)
+    1: 0
+    2: 927
+    3: 42
+    4: 2520
+    5: 21
+    6: 924
+--- 851: Write a function to return Sum/N rounded to two decimals, where Sum is the positive-divisor sum of positive N, giving the reciprocal-divisor sum. | Sum_of_Inverse_Divisors(N, Sum)
+  (1, 4)
+    1: 4.0
+    2: 4.0
+    3: 1.0
+  (6, 12)
+    1: 1.0
+    2: 2.0
+    3: 2.0
+--- 374: Write a function to return all string permutations lexicographically, retaining duplicates. | permute_string(str)
+  ('aa',)
+    1: ["aa", "aa"]
+    2: ["aa"]
+--- 709: Write a function to count distinct first components for each second component in a list of pairs. Return the dictionary's Python string representation in first-seen key order. | get_unique(test_list)
+  ([(3, 4), (1, 2), (2, 4), (8, 2), (7, 2), (8, 1), (9, 1), (8, 4), (10, 4)],)
+    1: "{4: 4, 2: 3, 1: 2}"
+    2: "OrderedDict({4: 4, 2: 3, 1: 2})"
+    3: "{4: [3, 2, 8, 10], 2: [1, 8, 7], 1: [8, 9]}"
+    4: {"4": 4, "2": 3, "1": 2}
+    5: {"1": [8, 9], "2": [1, 7, 8], "4": [10, 2, 3, 8]}
+    6: "{4: {8, 10, 2, 3}, 2: {8, 1, 7}, 1: {8, 9}}"
+--- 609: Write a function to minimize floor(A*x/B) over integers x>=max(B-1,N), for A>=0 and B>0. | floor_Min(A, B, N)
+  (11, 10, 9)
+    1: 9
+    2: 2
+    3: 1
+    4: 0
+    5: 1
+    6: 2
+  (1, 2, 1)
+    1: 0
+    2: 1
+    3: 1
+    4: 0
+    5: 0
+    6: 1
+  (10, 20, 30)
+    1: 15
+    2: 1
+    3: 0
+    4: 0
+    5: 0
+    6: 0
+--- 48: Write a function to set one-based odd bit positions within a positive integer's binary representation, counting from the least significant bit. | odd_bit_set_number(n)
+  (10,)
+    1: 2863311530
+    2: 15
+    3: 1431655775
+    4: 5
+--- 448: Write a function to sum P(0) through P(n), with P(0)=3, P(1)=0, P(2)=2 and P(n)=P(n-2)+P(n-3). | cal_sum(n)
+  (9,)
+    1: 111
+    2: 882
+    3: 49
+    4: 127
+    5: 876
+    6: 403
+--- 102: Write a function to convert lowercase snake_case to UpperCamelCase. | snake_to_camel(word)
+  ('python_program',)
+    1: "Pythonprogram"
+    2: "PythonProgram"
+--- 289: Write a function to return total days in Gregorian years 1 through year modulo seven. | odd_Days(N)
+  (50,)
+    1: 1
+    2: 6
+    3: 365
+    4: 2
+    5: 1
+    6: 5
+  (100,)
+    1: 1
+    2: 5
+    3: 730
+    4: 3
+    5: 3
+    6: 4
+--- 323: Write a function to stably alternate negative and nonnegative entries starting negative, then append leftovers in their original group order. | re_arrange(arr, n)
+  ([1, 2, 3, -4, -1, 4], 6)
+    1: [-1, 4, -4, 3, 1, 2]
+    2: [-1, 4, -4, 3, 2, 1]
+    3: [-4, -1, 1, 2, 3, 4]
+    4: [-4, 1, -1, 2, 4]
+    5: [-4, 1, -1, 2, 3, 4]
+--- 522: Write a function to return the longest strictly increasing then strictly decreasing subsequence length, allowing either part to be empty. | lbs(arr)
+  ([80, 60, 30, 40, 20, 10],)
+    1: 5
+    2: 4
+    3: 3
+    4: 5
+  ([1, 11, 2, 10, 4, 5, 2, 1],)
+    1: 5
+    2: 4
+    3: 5
+    4: 6
+--- 386: Write a function to count minimum adjacent swaps to balance a string containing equal numbers of '[' and ']'. | swap_count(s)
+  ('[]][][',)
+    1: 2
+    2: 0
+    3: 0
+    4: 2
+    5: 1
+  ('[[][]]][',)
+    1: 1
+    2: 0
+    3: 1
+    4: 5
+    5: 1
+--- 936: Write a function to return the tuple matching each requested first-component key, preserving request order and repeats. | re_arrange_tuples(test_list, ord_list)
+  ([(5, 4), (2, 10), (3, 11), (4, 3)], [3, 4, 2, 3])
+    1: [[3, 11], [4, 3], [2, 10]]
+    2: [[2, 10], [3, 11], [4, 3]]
+    3: [11, 3, 10, 11]
+    4: [[3, 11], [4, 3], [2, 10], [3, 11]]
+--- 684: Write a function to count the supplied character in the first ten characters of the nonempty string repeated indefinitely. | count_Char(str, x)
+  ('aba', 'a')
+    1: 2
+    2: 7
+    3: 20
+--- 290: Write a function to return (length,sublist) for the longest sublist, breaking ties by lexicographically largest sublist. | max_length(list1)
+  ([[9], [1, 2]],)
+    1: [2, [1, 2]]
+    2: [1, 2]
+    3: [1, [9]]
+    4: [2, [1, 2]]
+  ([[1, 2], [3, 4]],)
+    1: [2, [3, 4]]
+    2: [3, 4]
+    3: [2, [3, 4]]
+    4: [2, [1, 2]]
+--- 182: Write a function to return lists of uppercase ASCII letters, lowercase ASCII letters, digits and other characters, in that order and preserving occurrences. | find_character(string)
+  ('Hithere2',)
+    1: [["H"], ["i", "t", "h", "e", "r", "e"], ["2"], []]
+    2: ["H", "ithere", "2", ""]
+    3: ["H", "i", "t", "h", "e", "r", "e", "2"]
+--- 147: Write a function to return the maximum top-to-bottom triangle path sum through row m, moving down or down-right. The triangle is stored in a rectangular array. | max_path_sum(tri, m, n)
+  ([[1, 0, 0], [4, 8, 0], [1, 5, 3]], 2, 2)
+    1: 12
+    2: 10
+    3: 14
+--- 473: Write a function to return the set intersection of two lists of tuples after sorting each tuple's elements. | tuple_intersection(test_list1, test_list2)
+  ([(4, 1), (7, 4), (11, 13), (17, 14)], [(1, 4), (7, 4), (16, 12), (10, 13)])
+    1: [[4, 7], [1, 4]]
+    2: [[1, 4]]
+    3: [[1, 4], [4, 7]]
+    4: [[4, 7], [1, 4]]
+    5: [[7, 4]]
+    6: [[1, 4], [4, 7]]
+  ([(3, 4), (5, 6), (9, 10), (4, 5)], [(5, 4), (3, 4), (6, 5), (9, 11)])
+    1: [[4, 5], [3, 4], [5, 6]]
+    2: [[3, 4]]
+    3: [[3, 4], [4, 5], [5, 6]]
+    4: [[4, 5], [3, 4], [5, 6]]
+    5: [[3, 4]]
+    6: [[3, 4], [5, 6], [4, 5]]
+  ([(2, 1), (3, 2), (1, 3), (1, 4)], [(11, 2), (2, 3), (6, 2), (1, 3)])
+    1: [[1, 3], [2, 3]]
+    2: [[2, 3], [1, 3]]
+    3: [[1, 3], [2, 3]]
+    4: [[2, 3], [1, 3]]
+    5: [[1, 3]]
+    6: [[2, 3], [1, 3]]
+--- 246: Write a function for computing square roots using the babylonian method. | babylonian_squareroot(number)
+  (9,)
+    1: 3.0
+    2: 3.000000001396984
+    3: 3.0000000000393214
+    4: 3.0000000000393214
+  (10,)
+    1: 3.162277660168379
+    2: 3.162277665175675
+    3: 3.1622776604441363
+    4: 3.162277660168379
+--- 417: Write a function to combine consecutive pairs sharing their first component into tuples containing that component followed by their second components. | group_tuples(Input)
+  ([('x', 'y'), ('x', 'z'), ('w', 't')],)
+    1: [["x", "yz"], ["w", "t"]]
+    2: [["x", "y", "z"], ["w", "t"]]
+    3: [[["w", "t"], [["w", "t"]]], [["x", "y"], [["x", "y"]]], [["x", "z"], [["x", "z"]]]]
+    4: [["w", "t"], ["x", "y", "z"]]
+    5: [["x", ["y", "z"]], ["w", ["t"]]]
+--- 25: Write a function to multiply each distinct value once among n array entries. | find_Product(arr, n)
+  ([1, 1, 4, 5, 6, 5, 7, 1, 1, 3, 4], 11)
+    1: 50400
+    2: 126
+    3: 2520
+--- 957: Write a function to return the one-based position of the least significant set bit in a positive integer. | get_First_Set_Bit_Pos(n)
+  (12,)
+    1: 4
+    2: 3
+--- 829: Write a function to return the second-ranked distinct string by decreasing frequency and first occurrence on ties, or None if fewer than two exist. | second_frequent(input)
+  (['a', 'b', 'a', 'b'],)
+    1: null
+    2: "a"
+    3: "b"
+--- 303: Write a function to check whether global inversion count equals adjacent inversion count among n entries. | solve(a, n)
+  ([1, 0, 2], 3)
+    1: true
+    2: false
+--- 659: Write a function to return distinct duplicated integers in their first-occurrence order. | Repeat(x)
+  ([10, 20, 30, 20, 20, 30, 40, 50, -20, 60, 60, -20, -20],)
+    1: [20, 30, -20, 60]
+    2: [20, 20, 30, 60, -20, -20]
+    3: [20, 30, 60, -20]
+--- 209: Write a function to heapify the list, replace its minimum using heapq.heapreplace with the supplied value, and return the heap list. | heap_replace(heap, a)
+  ([25, 44, 68, 21, 39, 23, 89], 21)
+    1: [21, 25, 23, 44, 39, 68, 89]
+    2: 25
+    3: [44, 21, 68, 21, 39, 23, 89]
+--- 776: Write a function to count nonvowel characters with at least one immediately adjacent lowercase vowel from 'aeiou'. | count_vowels(test_str)
+  ('amazonprime',)
+    1: 5
+    2: 0
+    3: 4
+    4: 4
+  ('ba',)
+    1: 1
+    2: 0
+    3: 1
+    4: 0
+--- 44: Write a function to return 'Found a match!' if a regex word starts at index zero, otherwise 'Not matched!'. | text_match_string(text)
+  ('foo',)
+    1: "Found a match!"
+    2: "Not matched!"
+--- 243: Write a function to group pairs by key into (key,distinct_values...,count) tuples, preserving first-seen value order and sorting by decreasing count then first-key occurrence. | sort_on_occurence(lst)
+  ([('b', 'ball'), ('a', 'arm'), ('b', 'b'), ('a', 'ant')],)
+    1: [["b", "b", "ball", 2], ["a", "ant", "arm", 2]]
+    2: [["b", ["ball", "b"], 2], ["a", ["arm", "ant"], 2]]
+    3: [["b", ["ball", "b"], 2], ["a", ["arm", "ant"], 2]]
+    4: [["b", "ball", "b", 2], ["a", "arm", "ant", 2]]
+    5: [["b", "ball", "b", 2], ["a", "ant", "arm", 2]]
+    6: [["b", "ball", "b", 2], ["a", "arm", "ant", 2]]
+  ([('a', 1), ('b', 2), ('b', 2)],)
+    1: [["a", 1, 1], ["b", 2, 1]]
+    2: [["b", [2], 2], ["a", [1], 1]]
+    3: [["a", [1], 1], ["b", [2], 1]]
+    4: [["a", 1, 1], ["b", 2, 1]]
+    5: [["a", 1, 1], ["b", 2, 1]]
+    6: [["b", 2, 2], ["a", 1, 1]]
+--- 291: Write a function to count colorings of n posts using k colors with no three adjacent posts equal, modulo 1000000007. | count_no_of_ways(n, k)
+  (3, 2)
+    1: 4
+    2: 6
+--- 472: Write a function to check whether list values are distinct consecutive integers, regardless of input order. | check_Consecutive(l)
+  ([1, 2, 1],)
+    1: false
+    2: true
+--- 328: Write a function to rotate a list of length n left by m positions, wrapping around. | rotate_left(list1, m, n)
+  ([1, 2, 3], 4, 3)
+    1: [2, 3, 1]
+    2: [1, 2, 3]
+--- 362: Write a function to return the most frequent list item, breaking ties by first occurrence. | max_occurrences(nums)
+  ([1, 2, 3, 1, 2, 4, 1],)
+    1: 4
+    2: 1
+--- 376: Write a function to replace each occurrence of a tuple value after its first with 'MSP', preserving order. | remove_replica(test_tup)
+  ((2, 2, 5, 4, 5, 7, 5, 6, 7, 7),)
+    1: [2, "MSP", 5, 4, "MSP", 7, "MSP", 6, "MSP", "MSP"]
+    2: [2, 5, 4, 7, 6]
+    3: [2, "MSP", 5, 4, 5, 7, 5, 6, 7, "MSP"]
+--- 160: Write a function to solve a*x+b*y=n in nonnegative integers for positive a and b, choosing the smallest x. Return ('x = ', x, ', y = ', y), or 'No solution'. | solution(a, b, n)
+  (1, 13, 17)
+    1: "x = 4, y = 1"
+    2: "x = 1, y = 0"
+    3: "No solution"
+    4: ["x = ", 4, ", y = ", 1]
+--- 454: Write a function to return 'Found a match!' if a word containing lowercase 'z' occurs, otherwise 'Not matched!'. | text_match_wordz(text)
+  ('xyz.',)
+    1: "Found a match!"
+    2: "Not matched!"
+--- 83: Write a function to sum lowercase letter positions (a=1), wrap modulo 26 and return the corresponding lowercase letter. | get_Char(strr)
+  ('ab',)
+    1: "b"
+    2: "bc"
+    3: "c"
+    4: "d"
+--- 414: Write a function to return True if two sequences share any value, otherwise False. | overlapping(list1, list2)
+  ([1], [1])
+    1: true
+    2: [1]
+--- 207: Write a function to return the longest repeating subsequence length, requiring paired occurrences to have different original indices. | find_longest_repeating_subseq(str)
+  ('aab',)
+    1: 3
+    2: 1
+    3: 0
+--- 342: Write a function to return the narrowest inclusive range containing a value from each sorted list, breaking ties by smaller lower endpoint. | find_minimum_range(list)
+  ([[2, 3, 4, 8, 10, 15], [1, 5, 12], [7, 8, 15, 16], [3, 6]],)
+    1: [1, 7]
+    2: [1, 16]
+    3: [15, 15]
+    4: [3, 7]
+    5: [4, 7]
+    6: [6, 12]
+--- 241: Write a function to return a three-dimensional '*' array of shape [c][b][a] from arguments (a,b,c). | array_3d(m, n, o)
+  (1, 2, 3)
+    1: [["*"], ["*"], ["*"], ["*"], ["*"], ["*"]]
+    2: [[["*"], ["*"]], [["*"], ["*"]], [["*"], ["*"]]]
+--- 907: Write a function to return the first n lucky sieve numbers in ascending order. | lucky_num(n)
+  (5,)
+    1: []
+    2: [1, 3, 7, 13, 19]
+    3: [1, 3, 423, 633, 949]
+    4: [3, 5, 7, 11, 13]
+    5: [1, 3, 5, 7, 9]
+    6: [2, 3, 5]
+--- 108: Write a function to return all values from three lists as an ascending list using heapq, sorting the inputs first. | merge_sorted_list(num1, num2, num3)
+  ([25, 24, 15, 4, 5, 29, 110], [19, 20, 11, 56, 25, 233, 154], [24, 26, 54, 48])
+    1: [19, 20, 11, 24, 25, 24, 15, 4, 5, 26, 29, 54, 48, 56, 25, 110, 233, 154]
+    2: [4, 5, 11, 15, 19, 20, 24, 24, 25, 25, 26, 29, 48, 54, 56, 110, 154, 233]
+--- 305: Write a function to return the first pair of consecutive words starting with uppercase P across the input strings, or None if absent. | start_withp(words)
+  (['Pqrst Pqr', 'qrstuv'],)
+    1: ["Pqrst", "Pqr"]
+    2: "Pqrst Pqr"
+--- 920: Write a function to remove tuples consisting entirely of None and return the remaining list's Python string representation. | remove_tuple(test_list)
+  ([(None, 2), (None, None), (3, 4), (12, 3), (None,)],)
+    1: "[(None, 2), (3, 4), (12, 3)]"
+    2: "[(3, 4), (12, 3)]"
+--- 510: Write a function to count nonempty index subsequences of a positive integer array whose product is strictly less than k. | no_of_subsequences(arr, k)
+  ([2, 2], 4)
+    1: 3
+    2: -1
+    3: 3
+    4: 2
+    5: 0
+  ([1, 2, 3], 3)
+    1: 5
+    2: -1
+    3: 3
+    4: 3
+    5: 0
+--- 155: Write a function to toggle one-based even bit positions within a positive integer's binary representation, counting from the least significant bit. | even_bit_toggle_number(n)
+  (10,)
+    1: 1431655775
+    2: 715827872
+    3: 0
+    4: 10
+    5: 2863311520
+--- 714: Write a function to factor n and sum, over prime exponents e, the greatest k with k*(k+1)/2<=e. | count_Fac(n)
+  (24,)
+    1: 4
+    2: 7
+    3: 3
+    4: 4
+    5: 3
+    6: 2
+  (12,)
+    1: 2
+    2: 4
+    3: 3
+    4: 4
+    5: 2
+    6: 2
+--- 475: Write a function to return dictionary items by decreasing value, breaking ties by insertion order. | sort_counter(dict1)
+  ({'Math': 81, 'Physics': 83, 'Chemistry': 87},)
+    1: {"Chemistry": 87, "Physics": 83, "Math": 81}
+    2: [["Chemistry", 87], ["Physics", 83], ["Math", 81]]
+--- 275: Write a function to return the last one-based position maximizing ceil(a[i]/m) among n positive entries. | get_Position(a, n, m)
+  ([4, 3], 2, 2)
+    1: 1
+    2: 2
+    3: 0
+--- 185: Write a function to return the focus of y=a*x*x+b*x+c for nonzero a. | parabola_focus(a, b, c)
+  (5, 3, 2)
+    1: [-0.3, 1.6]
+    2: [-0.3, -1.5]
+    3: [-0.3, -1.95]
+--- 480: Write a function to return the most frequent character, breaking ties by first occurrence. | get_max_occuring_char(str1)
+  ('data',)
+    1: "a"
+    2: "d"
+    3: "t"
+--- 307: Write a function to append a value to the list at the given tuple index and return the tuple. | colon_tuplex(tuplex, m, n)
+  (('HELLO', 5, [], True), 2, 50)
+    1: ["HELLO", 5, [50], true]
+    2: ["HELLO", 5, 50, true]
+--- 236: Write a function to count side-K equilateral triangles of both orientations in a side-N triangular unit grid, or -1 if K>N. | No_of_Triangle(N, K)
+  (4, 4)
+    1: 2
+    2: 7
+    3: 4
+    4: 1
+    5: 1
+    6: 3
+  (3, 2)
+    1: 6
+    2: 4
+    3: 3
+    4: 3
+    5: 4
+    6: 5
+--- 856: Write a function to count adjacent swaps needed to sort the first n binary values ascending. | find_Min_Swaps(arr, n)
+  ([1, 0, 1, 0], 4)
+    1: 2
+    2: 1
+    3: 3
+--- 118: Write a function to split a string at literal spaces, preserving empty pieces. | string_to_list(string)
+  ('write a program',)
+    1: ["write", "a", "program"]
+    2: ["write", " ", "a", " ", "program"]
+--- 865: Write a function to return n-times a list using map function. | ntimes_list(nums, n)
+  ([1, 2, 3, 4, 5, 6, 7], 3)
+    1: [1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7, 1, 2, 3, 4, 5, 6, 7]
+    2: [3, 6, 9, 12, 15, 18, 21]
+    3: [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7]
+--- 916: Write a function to return values of the first index-ordered triple summing to the target among arr_size entries, or None if absent. | find_triplet_array(A, arr_size, sum)
+  ([12, 3, 5, 2, 6, 9], 6, 24)
+    1: [1, 4, 5]
+    2: true
+    3: [3, 9, 12]
+    4: [12, 3, 9]
+--- 826: Write a function to classify positive sides as 'Acute-angled Triangle', 'Right-angled Triangle' or 'Obtuse-angled Triangle', returning 'Invalid Triangle' for invalid or zero-area triangles. | check_Type_Of_Triangle(a, b, c)
+  (1, 2, 3)
+    1: "Invalid Triangle"
+    2: "Obtuse-angled Triangle"
+    3: "Invalid Triangle"
+  (3, 4, 5)
+    1: "Right-angled Triangle"
+    2: "Right-angled Triangle"
+    3: "Acute-angled Triangle"
+--- 301: Write a function to return nested dictionary depth, counting an empty dictionary as depth one. | dict_depth(d)
+  ({'a': 1, 'b': {'c': {'d': {}}}},)
+    1: 3
+    2: 4
+--- 103: Write a function to find eulerian number a(n, m). | eulerian_num(n, m)
+  (3, 1)
+    1: 4
+    2: 0
+--- 482: Write a function to return 'Yes' if an uppercase ASCII letter followed by lowercase ASCII letters occurs, otherwise 'No'. | match(text)
+  ('Geeks',)
+    1: "No"
+    2: "Yes"
+    3: "Yes"
+  ('geeksforGeeks',)
+    1: "No"
+    2: "No"
+    3: "Yes"
+--- 31: Write a function to return the k most frequent integers across the lists, ordered by decreasing frequency and increasing value on ties. | func(nums, k)
+  ([[2, 1], [2, 1], [3]], 2)
+    1: [[1, 2], [2, 2]]
+    2: [1, 2]
+--- 149: Write a function to return longest subsequence length with absolute difference one between adjacent values. | longest_subseq_with_diff_one(arr, n)
+  ([1, 2, 3, 4, 5, 3, 2], 7)
+    1: 5
+    2: 6
+--- 351: Write a function to return the first array value with total frequency exactly k among n entries, or -1 if absent. | first_Element(arr, n, k)
+  ([2, 3, 4, 3, 5, 7, 1, 2, 3, 5], 10, 2)
+    1: 3
+    2: 2
+--- 39: Write a function to rearrange characters without equal neighbors by repeatedly taking the two most frequent remaining characters, breaking ties alphabetically. Return '' if impossible. | rearange_string(S)
+  ('aab',)
+    1: "aab"
+    2: ""
+    3: "ab"
+    4: "aba"
+    5: "ba"
+    6: ""
+  ('aabb',)
+    1: "abab"
+    2: ""
+    3: "abab"
+    4: "abab"
+    5: "ab"
+    6: "abab"
+--- 177: Write a function to return the lexicographically smallest pair l<=a<b<=r with l<=lcm(a,b)<=r, or None if absent. | answer(L, R)
+  (3, 8)
+    1: [3, 3]
+    2: [3, 6]
+--- 536: Write a function to return every nth list entry starting at zero-based index zero. | nth_items(list, n)
+  ([14, 16, 19, 15, 17], 4)
+    1: [15]
+    2: [17]
+    3: [14, 17]
+--- 368: Write a function to return a tuple containing N copies of the input tuple. | repeat_tuples(test_tup, N)
+  ((1, 2), 3)
+    1: [3, 6]
+    2: [1, 2, 1, 2, 1, 2]
+    3: [[1, 2], [1, 2], [1, 2]]
+--- 349: Write a function to return 'Yes' for a nonempty string of binary digits, otherwise 'No'. | check(string)
+  ('name0',)
+    1: "No"
+    2: "Yes"
+--- 117: Write a function to convert numeric strings in each tuple to floats and return the resulting list's Python string representation. | list_to_float(test_list)
+  ([('4', '4'), ('2', '27'), ('4.12', '9'), ('7', '11')],)
+    1: "[[4.0, 4.0], [2.0, 27.0], [4.12, 9.0], [7.0, 11.0]]"
+    2: "[(4.0, 4.0), (2.0, 27.0), (4.12, 9.0), (7.0, 11.0)]"
+--- 78: Write a function to count integers from zero through n inclusive with an odd number of set bits. | count_With_Odd_SetBits(n)
+  (10,)
+    1: 6
+    2: 11
+    3: 5
+--- 469: Write a function to return maximum profit from at most k nonoverlapping stock transactions, each buying before selling. | max_profit(price, k)
+  ([1, 5, 2, 3, 7, 6, 4, 5], 3)
+    1: 6
+    2: 10
+    3: 9
+    4: 11
+    5: 11
+  ([10, 6, 8, 4, 2], 2)
+    1: 0
+    2: 2
+    3: 2
+    4: 12
+    5: 2
+--- 933: Write a function to convert camel case string to snake case string by using regex. | camel_to_snake(text)
+  ('QuadCore',)
+    1: "QuadCore"
+    2: "quad_core"
+--- 531: Write a function to find the fewest coins totaling the target, with unlimited use of the first m positive denominations, or -1 if impossible. | min_coins(coins, m, V)
+  ([4, 5, 6, 7, 8, 9], 6, 9)
+    1: 1
+    2: 0
+--- 438: Write a function to count index pairs i<j whose pairs are reverses of each other, returning a decimal string. | count_bidirectional(test_list)
+  ([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)],)
+    1: "3.0"
+    2: "4"
+    3: "5"
+    4: "6"
+    5: "6"
+    6: "3"
+  ([(5, 6), (1, 3), (6, 5), (9, 1), (6, 5), (2, 1)],)
+    1: "2.0"
+    2: "3"
+    3: "3"
+    4: "6"
+    5: "4"
+    6: "2"
+--- 452: Write a function to return cost minus sale if sale is below cost, otherwise None, from arguments (sale,cost). | loss_amount(actual_cost, sale_amount)
+  (100, 200)
+    1: 100
+    2: null
+--- 339: Write a function to return the divisor greater than one dividing the most integers in [x,y], choosing the smallest on ties, for 2<=x<=y. | find_Divisor(x, y)
+  (6, 6)
+    1: -1
+    2: 2
+    3: 6
+--- 245: Write a function to return the maximum sum of a strictly increasing then strictly decreasing subsequence, allowing either part to be empty. | max_sum(arr, n)
+  ([1, 15, 51, 45, 33, 100, 12, 18, 9], 9)
+    1: 194
+    2: 133
+    3: 145
+    4: 167
+    5: 185
+    6: 167
+  ([80, 60, 30, 40, 20, 10], 6)
+    1: 210
+    2: 170
+    3: 170
+    4: 210
+    5: 140
+    6: 80
+--- 408: Write a function to return up to k cross-list pairs with smallest sums, breaking ties by first-list index then second-list index. | k_smallest_pairs(nums1, nums2, k)
+  ([1, 3, 7], [2, 4, 6], 7)
+    1: [[1, 2], [3, 2], [3, 2], [3, 2], [3, 2], [3, 2], [3, 2]]
+    2: [[1, 2], [1, 4], [3, 2], [1, 6], [3, 4], [3, 4], [3, 6]]
+    3: [[1, 2], [1, 4], [3, 2], [1, 6], [3, 4], [3, 6], [7, 2]]
+--- 114: Write a function to append each distinct tuple's total count, preserving first occurrence order, and return the list's Python string representation. | assign_freq(test_list)
+  ([(6, 5, 8), (2, 7), (6, 5, 8), (6, 5, 8), (9,), (2, 7)],)
+    1: "[(6, 5, 8, 3), (2, 7, 2), (9, 1)]"
+    2: "[(6, 5, 8, 1), (2, 7, 2), (6, 5, 8, 1), (6, 5, 8, 1), (9, 3), (2, 7, 2)]"
+    3: "[((6, 5, 8), 3), ((2, 7), 2), ((9,), 1)]"
+    4: "[(6, 5, 8), 3, (2, 7), 2, (6, 5, 8), (6, 5, 8), (9,), 1, (2, 7)]"
+    5: "[(6, 5, 8, 1), (2, 7, 1), (6, 5, 8, 2), (6, 5, 8, 3), (9, 1), (2, 7, 2)]"
+    6: "[(6, 5, 8), (2, 7), (9,)]"
+--- 838: Write a function to find minimum swaps making equal-length binary strings equal by swapping one character from each string, or -1 if impossible. | min_Swaps(s1, s2)
+  ('00011', '01001')
+    1: -1
+    2: 1
+    3: -1
+    4: 0
+    5: 0
+    6: 1
+  ('0011', '1111')
+    1: -1
+    2: -1
+    3: -1
+    4: -1
+    5: 1
+    6: 1
+  ('111', '111')
+    1: -1
+    2: 0
+    3: 0
+    4: 0
+    5: 0
+    6: 0
+--- 937: Write a function to return the most frequent character, breaking ties by first occurrence. | max_char(str1)
+  ('hello ',)
+    1: "l"
+    2: "h"
+--- 415: Write a function to return the maximum-product pair in original order, choosing the earliest index pair on ties. | max_Product(arr)
+  ([1, 2, 3],)
+    1: [3, 2]
+    2: [2, 3]
+    3: [1, 2]
+--- 953: Write a function to return the minimum number of groups partitioning n array entries so each group contains distinct values. | subset(ar, n)
+  ([1, 2, 3], 3)
+    1: 0
+    2: 3
+    3: 1
+--- 969: Write a function to combine consecutive tuples sharing their first component, preserving all later components in order. | join_tuples(test_list)
+  ([(5, 6), (5, 7), (6, 8), (6, 10), (7, 13)],)
+    1: [[5, 6, 7], [6, 8, 10], [7, 13]]
+    2: [[10, 13], [12, 18], [7, 13]]
+    3: [[5, [6], [7]], [6, [8], [10]], [7, [13]]]
+    4: [[[5, 6], 6], [[5, 7], 7], [[6, 8], 8], [[6, 10], 10], [[7, 13], 13]]
+    5: [[5, 7], [6, 10], [7, 13]]
+--- 391: Write a function to zip three lists into [{id:{name:value}},...] in input order. | convert_list_dictionary(l1, l2, l3)
+  (['A1', 'A2', 'A3', 'A4'], ['java', 'C', 'C++', 'DBMS'], [10, 20, 30, 40])
+    1: [{"A1": {"java": 10}}, {"A2": {"C": 20}}, {"A3": {"C++": 30}}, {"A4": {"DBMS": 40}}]
+    2: [{"id": {"A1": {"java": 10}}}, {"id": {"A2": {"C": 20}}}, {"id": {"A3": {"C++": 30}}}, {"id": {"A4": {"DBMS": 40}}}]
+    3: [{"id": {"name": "A1"}}, {"id": {"name": "A2"}}, {"id": {"name": "A3"}}, {"id": {"name": "A4"}}]
+    4: [{"id": {"name": "java"}}, {"id": {"name": "C"}}, {"id": {"name": "C++"}}, {"id": {"name": "DBMS"}}]
+    5: [{"id": {"name": "java", "value": 10}}, {"id": {"name": "C", "value": 20}}, {"id .. "name": "DBMS", "value": 40}}]
+    6: [{"id": "A1", "name": "java", "value": 10}, {"id": "A2", "name": "C", "value": 2 ..  "name": "DBMS", "value": 40}]
+--- 535: Write a function to return one circular end's area for a cylinder of radius r, using pi=3.1415. | topbottom_surfacearea(r)
+  (4,)
+    1: 50.264
+    2: 100.528
+--- 930: Write a function to return 'Found a match!' if regex ab* occurs, otherwise 'Not matched!'. | text_match(text)
+  ('a0c',)
+    1: "Not matched!"
+    2: "Found a match!"
+--- 60: Write a function to return the longest subsequence length with adjacent absolute differences at most one. | max_len_sub(arr, n)
+  ([2, 5, 6, 3, 7, 6, 5, 8], 8)
+    1: 3
+    2: 5
+    3: 1
+--- 411: Write a function to convert the given snake case string to camel case string by using regex. | snake_to_camel(word)
+  ('android_tv',)
+    1: "AndroidTv"
+    2: "androidTv"
+--- 834: Write a function to create an n-by-n matrix of 1 through n*n in clockwise spiral order from the top-left. | generate_matrix(n)
+  (3,)
+    1: [[1, 2, 3], [8, 10, 4], [7, 6, 5]]
+    2: [[1, 2, 3], [8, 9, 4], [7, 6, 5]]
+--- 844: Write a function to return the kth value in odds 1 through n followed by evens 1 through n, with k one-based. | get_Number(n, k)
+  (8, 5)
+    1: 9
+    2: 5
+    3: 2
+--- 433: Write a function to return 'Yes, the entered number is greater than those in the array' if the number exceeds all entries, otherwise 'No, entered number is less than those in the array'. | check_greater(arr, number)
+  ([1, 2, 3, 4, 5], 4)
+    1: "No, entered number is less than those in the array"
+    2: "No"
+--- 159: Write a function to return the Northern Hemisphere season, starting spring March 20, summer June 21, autumn September 22 and winter December 21. | month_season(month, days)
+  ('October', 28)
+    1: "autumn"
+    2: "Autumn"
+    3: "autumn"
+    4: null
+    5: "Autumn"
+    6: "Winter"
+  ('December', 1)
+    1: "winter"
+    2: "Autumn"
+    3: "autumn"
+    4: "autumn"
+    5: "Autumn"
+    6: "Spring"
+  ('December', 21)
+    1: "winter"
+    2: "Winter"
+    3: "winter"
+    4: "winter"
+    5: "Autumn"
+    6: "Spring"
+--- 324: Write a function to return (sum at odd zero-based positions, sum at even zero-based positions) for a tuple. | sum_of_alternates(test_tuple)
+  ((1, 2, 3, 4, 5),)
+    1: [9, 6]
+    2: [6, 9]
+--- 350: Write a function to minimize a lowercase string's remaining length by deleting all occurrences of one chosen character. | minimum_Length(s)
+  ('abcb',)
+    1: 1
+    2: 3
+    3: 0
+    4: 2
+--- 219: Write a function to return the k smallest and k largest tuple entries as one sorted tuple, including overlapping positions once. | extract_min_max(test_tup, K)
+  ((2, 3, 4, 8, 9, 11, 7), 4)
+    1: [2, 3, 4, 7, 8, 9, 11]
+    2: [2, 3, 4, 7, 7, 8, 9, 11]
+    3: [2, 3, 4, 8, 7, 8, 9, 11]

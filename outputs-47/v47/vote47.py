@@ -42,6 +42,7 @@ ap.add_argument("--rules70", action="store_true", help="V70 / V71: --rules69 plu
 ap.add_argument("--rules73", action="store_true", help="V73: --rules70 plus group h (either_or_words, first_n_items)")
 ap.add_argument("--rules77", action="store_true", help="V77: --rules73 plus group i (to_camel_case)")
 ap.add_argument("--rules78", action="store_true", help="V78: --rules77 plus the usual 'nothing found' value (group j) and capital letters for named fixed words")
+ap.add_argument("--missing", action="store_true", help="V84: adds group j (usual 'nothing found' value) without the capital letters of --rules78")
 ap.add_argument("--rules79", action="store_true", help="V79: --rules73 (V76) plus capital letters for named fixed words; without to_camel_case and the 'nothing found' value")
 ap.add_argument("--bf", help="V78: brute-force samples of bf77.py ({id, texts}) that also vote on their tasks (search tasks)")
 ap.add_argument("--bfw", type=float, default=20.0, help="V78: weight of each brute-force sample")
@@ -69,6 +70,8 @@ if args.rules78:
     R58 = R58 + ("j",); _r58.NAME_CAPITALS = True
     _r58.MISSING = _r58.stated_missing([r["prompt"].split("\n\nImplement")[0] for r in TEST])
     print("stated 'nothing found' values:", {k: dict(v) for k, v in _r58.MISSING.items()}, "| usual:", {k: _r58.usual_missing(k) for k in _r58.MISSING})
+if args.missing and not args.rules78:
+    R58 = R58 + ("j",); _r58.MISSING = _r58.stated_missing([r["prompt"].split("\n\nImplement")[0] for r in TEST])
 _sc.PLURAL_OK = args.rules69
 D = Path(args.dir)
 BY_ID = {r["task_id"]: r for r in TASKS}

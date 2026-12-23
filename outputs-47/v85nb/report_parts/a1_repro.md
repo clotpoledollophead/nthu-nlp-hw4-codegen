@@ -1,0 +1,4 @@
+- 本 notebook 顯示的輸出，是用存下的模型回答重新執行得到的（設定 `HW4_REUSE_DIR`）。沙箱執行、投票、搜尋與 CSV 都在 notebook 中重新計算，得到的 CSV 就是版本 85 的提交檔。
+- 這些回答是逐版累積的：多數題目沿用前幾版的樣本，prompt 改過的題目才重新生成。每一個 prompt 都與本 notebook 產生的相同，沒有缺少的回答。
+- 從頭重新生成時，取樣差異會改變少數題目。{RERUN}
+- Kaggle 可以選兩個最終提交。另一個是版本 86：只拿掉 camel case 的說明（`WORDING_FIXES` 中的一項），其餘完全相同，所以只有這一題的答案不同（`androidTv`，本 notebook 為 `AndroidTv`）。敘述沒有寫明字首是否大寫。

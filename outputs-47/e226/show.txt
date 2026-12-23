@@ -1,0 +1,174 @@
+orig KW 72 tasks, 288 questions, tokens: median 3007 max 4763
+The tasks below come from one collection. For each of them, several programmers read the description and wrote the function, and their programs returned different results. First, some solved examples. They show how the author of the descriptions means them.
+
+Solved example 1: Write a python function to find the surface area of a square pyramid with a given base edge and height.
+Option A, program:
+```python
+import math
+
+def surface_Area(b, h):
+    l = math.sqrt(h**2 + (b/2)**2)
+    return b**2 + 2 * b * l
+```
+Results:
+  surface_Area(3, 4, ) -> 34.63201123595259
+  surface_Area(4, 5, ) -> 59.08131845707603
+  surface_Area(1, 2, ) -> 5.123105625617661
+Option B, program:
+```python
+def surface_Area(b,s): 
+	return b*b + 2*b*s
+```
+Results:
+  surface_Area(3, 4, ) -> 33
+  surface_Area(4, 5, ) -> 56
+  surface_Area(1, 2, ) -> 5
+Option C, program:
+```python
+import math
+def surface_Area(b,s): 
+   return b*b + 2*b*math.sqrt(s*s - b*b/4)
+```
+Results:
+  surface_Area(3, 4, ) -> 31.24859546128699
+  surface_Area(4, 5, ) -> 52.66060555964672
+  surface_Area(1, 2, ) -> 4.872983346207417
+Right: Option B
+
+Solved example 2: Write a function to find the size in bytes of the given tuple.
+Option A, program:
+```python
+import sys
+
+def tuple_size(tuple_list):
+    total_size = sys.getsizeof(tuple_list)
+    for item in tuple_list:
+        if isinstance(item, tuple):
+            total_size += tuple_size(item)
+        else:
+            total_size += sys.getsizeof(item)
+    return total_size
+```
+Results:
+  tuple_size(('A', 1, 'B', 2, 'C', 3), ) -> 162
+  tuple_size((1, 'Raju', 2, 'Nikhil', 3, 'Deepanshu'), ) -> 178
+  tuple_size(((1, 'Lion'), (2, 'Tiger'), (3, 'Fox'), (4, 'Wolf')), ) -> 332
+Option B, program:
+```python
+import sys
+def tuple_size(tup):
+  return sys.getsizeof(tup)
+```
+Results:
+  tuple_size(('A', 1, 'B', 2, 'C', 3), ) -> 48
+  tuple_size((1, 'Raju', 2, 'Nikhil', 3, 'Deepanshu'), ) -> 48
+  tuple_size(((1, 'Lion'), (2, 'Tiger'), (3, 'Fox'), (4, 'Wolf')), ) -> 40
+Right: Option B
+
+Solved example 3: Write a function to caluclate the area of a tetrahedron.
+Option A, program:
+```python
+def area_tetrahedron(side):
+  area = (side ** 2 * (3 ** 0.5)) / 4
+  return area
+```
+Results:
+  area_tetrahedron(3, ) -> 3.8971143170299736
+  area_tetrahedron(20, ) -> 173.20508075688772
+  area_tetrahedron(10, ) -> 43.30127018922193
+Option B, program:
+```python
+import math
+
+def area_tetrahedron(side):
+    return math.sqrt(3) * side ** 2
+```
+Results:
+  area_tetrahedron(3, ) -> 15.588457268119894
+  area_tetrahedron(20, ) -> 692.8203230275509
+  area_tetrahedron(10, ) -> 173.20508075688772
+Right: Option B
+
+Solved example 4: Write a function to find area of a sector. The function takes the radius and angle as inputs. Function should return None if the angle is larger than 360 degrees.
+Option A, program:
+```python
+def sector_area(r, a):
+  if a > 360:
+    return None
+  return (3.1415 * r * r * a) / 360
+```
+Results:
+  sector_area(4, 45, ) -> 6.283
+  sector_area(9, 45, ) -> 31.807687500000004
+  sector_area(9, 361, ) -> null
+Option B, program:
+```python
+import math
+def sector_area(r,a):
+  if a > 360:
+    return None
+  return (math.pi * r**2) * (a/360)
+```
+Results:
+  sector_area(4, 45, ) -> 6.283185307179586
+  sector_area(9, 45, ) -> 31.808625617596654
+  sector_area(9, 361, ) -> null
+Right: Option B
+
+Now decide the following task.
+
+Write a function to find the lateral surface area of a cone given radius r and the height h.
+
+Implement this Python function:
+def lateralsurface_cone(r, h):
+
+
+Several programmers read this description and wrote the function. Their programs returned different results. At most one option is what the author of the description wants.
+
+Option A, program:
+```python
+def lateralsurface_cone(r, h):
+  return 3.1415 * r * ((r ** 2 + h ** 2) ** 0.5)
+```
+Results:
+  lateralsurface_cone(5, 12, ) -> 204.19750000000002
+  lateralsurface_cone(10, 15, ) -> 566.3419665935062
+  lateralsurface_cone(19, 17, ) -> 1521.7641311854147
+Option B, program:
+```python
+import math
+def lateralsurface_cone(r,h):
+  return math.pi * r * math.sqrt(r * r + h * h)
+```
+Results:
+  lateralsurface_cone(5, 12, ) -> 204.20352248333654
+  lateralsurface_cone(10, 15, ) -> 566.3586699569488
+  lateralsurface_cone(19, 17, ) -> 1521.8090132193388
+
+Similar tasks from the same collection, with the results of some calls. They show its conventions: what is returned, in which form and in which order.
+1. Write a function to find the surface area of a cylinder.
+   surfacearea_cylinder(10, 5) -> 942.45
+   surfacearea_cylinder(4, 5) -> 226.18800000000002
+2. Write a python function to find the surface area of a square pyramid with a given base edge and height.
+   surface_Area(3, 4) -> 33
+   surface_Area(4, 5) -> 56
+3. Write a python function to find the area of the largest triangle that can be inscribed in a semicircle with a given radius.
+   triangle_area(-1) -> None
+   triangle_area(0) -> 0
+4. Write a function to find the product of first even and odd number of a given list.
+   mul_even_odd([1, 3, 5, 7, 4, 1, 6, 8]) -> 4
+   mul_even_odd([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) -> 2
+5. Write a function to find the size in bytes of the given tuple.
+   tuple_size(('A', 1, 'B', 2, 'C', 3)) -> sys.getsizeof(('A', 1, 'B', 2, 'C', 3))
+   tuple_size((1, 'Raju', 2, 'Nikhil', 3, 'Deepanshu')) -> sys.getsizeof((1, 'Raju', 2, 'Nikhil', 3, 'Deepanshu'))
+
+How to read these descriptions: they are short, and every phrase matters. No phrase may be ignored or be without effect.
+- Return everything that is asked for, in the order in which it is mentioned. A plural means a list of all of them.
+- A format written with names or brackets is literal, with the values in place of the names: for a=1, b=2, c=3 the format {a:(b,c)} is {1: (2, 3)}. "..." means that more items follow on the same level, without extra brackets.
+- If the description lists the arguments, the calls pass them in that order, whatever the parameters are called.
+- "String representation" means str() of a plain list, dict or set.
+Settle each point once, then decide.
+
+Decide which option fits the description. Go through it phrase by phrase and check every option against each phrase: what is counted or compared, which argument is which, what is returned (everything that is asked for, in the written format, one value or a list), order, repeated items and special cases. Every phrase was put there for a reason, so an option that ignores a phrase is wrong, even if it looks more usual. Tuples and sets are shown as lists.
+
+End with one line: "Answer: X", where X is the letter of the option.
