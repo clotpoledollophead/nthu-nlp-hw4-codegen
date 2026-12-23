@@ -1226,3 +1226,4 @@
 12-23 08:48 after79: both GPUs work; generating the missing answers of V77
 12-23 08:54 after79 fill: exit 0 | FILL DONE in 396 s: 600 rows, 0 answers differ from submission-v77.csv
 12-23 09:00 after79 smoke test: exit 0 | SMOKE OK gpu
+12-23 09:10 V80 notebook 草稿檢查通過：與 submission-v80.csv 完全相同（838 這次 4/8，剛好達到門檻）；GPU 空閒，等 V80 的 public 分數
