@@ -1,0 +1,26 @@
+# %% [markdown]
+## 13. Step 10: the reverse test for the exact descriptions
+
+The exact descriptions were written by somebody who saw the author's program. So the right behaviour should make the given sentence more likely than a wrong one. For every result Qwen3.5-9B reads six similar solved train and dev tasks (calls, results, description), then the calls of the new task with this result, and the log-probability of the given description as the next text is taken. Nothing is generated. The programs themselves are not shown: they were written from the description, so they repeat its words, and a program that tries to handle a phrase but does it wrongly would get a better score than a simple correct one.
+
+# %%
+REVERSE_INTRO = ("Calls of functions of one collection and what they return, each group followed by the sentence that says exactly "
+                 "what the function returns.\n\n")
+
+
+def asserted_calls(row):
+    """Up to three calls of a solved task with their results, from its own assertions of the form f(...) == value."""
+    lines = []
+    for test in row["test_list"]:
+        try:
+            check = ast.parse(test).body[0].test
+        except (SyntaxError, IndexError, AttributeError):
+            continue
+        if (isinstance(check, ast.Compare) and isinstance(check.left, ast.Call) and len(check.ops) == 1
+                and isinstance(check.ops[0], ast.Eq) and getattr(check.left.func, "id", "") == row["entry_point"]):
+            lines.append(f"{short(ast.unparse(check.left))} -> {short(ast.unparse(check.comparators[0]))}")
+    return lines[:3]
+
+
+def call_group(lines, sentence):
+    return "Calls and results:\n" + "\n".join(lines) + f"\nDescription:{sentence}"

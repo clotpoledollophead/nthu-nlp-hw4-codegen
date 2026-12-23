@@ -1,0 +1,19 @@
+# %% [markdown]
+## 15. Step 12: the rivals meet each other
+
+The slower look is the fourth kind of evidence. In some tasks several rivals are ahead of the answer of step 6, and the one with the highest sum is not always the best of them. So the three rivals with the highest sums are also compared with each other, as long as their odds against the answer of step 6 are at least 0.6 : 1. The questions are the same as before: Qwen3.5-9B names the rules that fit the difference between the two rivals (step 9), then it picks one of them in thinking mode (step 11, both orders, two answers each).
+
+# %%
+EVIDENCE = {key: evidence(key) for key in PAIRS if possible(key)}
+TOP_RIVALS = {}  # {task: its three strongest rivals, the strongest one first}
+for key in sorted(EVIDENCE, key=EVIDENCE.get, reverse=True):
+    if len(TOP_RIVALS.setdefault(key.split("|")[0], [])) < 3:
+        TOP_RIVALS[key.split("|")[0]].append(key)
+DUELS = {(a, b): make_pair(PAIRS[a]["row"], *((PAIRS[key]["outputs"], PAIRS[key]["codes"]["new"]) for key in (a, b)))
+         for keys in TOP_RIVALS.values() for a, b in itertools.combinations(keys, 2) if EVIDENCE[b] >= math.log(0.6)}
+DUELS = comparable({f"{a}~{b.split('|')[1]}": pair for (a, b), pair in DUELS.items()})
+print(f"{len(DUELS)} comparisons between rivals of {len({key.split('|')[0] for key in DUELS})} test tasks")
+DUEL_CHOICES = run_compare("rival_choose", "answers", {f"{key}|{order}": choose_prompt(pair, order)
+                                                       for key, pair in DUELS.items() for order in ORDERS2})
+DUEL_LOOKS = run_qwen("rival_think", QWEN35, [(f"{key}|{order}|0", pick_prompt(pair, order, chosen_rules(DUEL_CHOICES, key)), 2)
+                                              for key, pair in DUELS.items() for order in ORDERS2], 1024)

@@ -1,0 +1,76 @@
+# %% [markdown]
+## 14. Step 11: a slower look at the close cases
+
+Every kind of evidence is read as the probability p that the other result is the right one, and the log-odds log(p / (1 - p)) are added with equal weights. p is limited to 0.02-0.98. So a sure witness counts more than an unsure one, and there are no fitted weights. So far there are three kinds:
+
+- the comparison (step 9). For the exact descriptions the comparisons with and without rules are averaged first. The descriptions in the collection's own wording leave the conventions open, so there the comparison with rules counts alone (without rules if none was chosen);
+- the plain completions of Coder-7B (step 8): the difference of the two results' shares;
+- the reverse test (step 10), for the exact descriptions only.
+
+If the other result still has a chance of at least 1 in 10 after this, Qwen3.5-9B compares the two results once more in thinking mode. Now it has to name one of them. Both orders are asked twice, the exact descriptions again with and without the chosen rules.
+
+The short descriptions leave the author's habits open, so every single kind of evidence can be sure and wrong: the comparison may follow a rule that does not fit, and reasoning cannot find a habit. There a rival stays in only if every kind of evidence speaks for it.
+
+# %%
+PICK = """One of the two results is what the author of this description wanted. Which one does what the description says?
+Look at every phrase on which the two results differ.{rule} If the description leaves such a point open, take what a careful reader of this sentence would expect.
+
+End with one line: "Answer: A" or "Answer: B"."""
+FOLLOW = " Where one of the rules above speaks about this point, follow it."
+
+
+def log_odds(signal):
+    """signal from -1 (the answer of step 6) to 1 (the other result)."""
+    p = min(0.98, max(0.02, (1 + signal) / 2))
+    return math.log(p / (1 - p))
+
+
+def rule_sets(key):
+    """The rules that go into the prompts of a pair: the chosen ones and, for an exact description, also none."""
+    if not CHOSEN[key]:
+        return [[]]
+    return [CHOSEN[key]] if key.split("|")[0] in OWN_WORDING else [CHOSEN[key], []]
+
+
+def signals(key):
+    """The kinds of evidence of steps 8 to 10, each from -1 (the answer of step 6) to 1 (the other result)."""
+    tid, pair = key.split("|")[0], PAIRS[key]
+    judged = [verdict(WITH_RULES if rules else WITHOUT, key) for rules in rule_sets(key)]
+    plain = shares(run_codes(pair["row"], PLAIN_CODES[tid]))
+    found = [sum(judged) / len(judged), plain.get(pair["key"], 0) - plain.get(answer_key(FINAL[tid][1]), 0)]
+    return found + ([REVERSE[key]] if key in REVERSE else [])
+
+
+def evidence(key):
+    return sum(log_odds(signal) for signal in SIGNALS[key])
+
+
+def possible(key):
+    """A rival of a short description needs the support of every kind of evidence."""
+    return key.split("|")[0] not in OWN_WORDING or min(SIGNALS[key]) > 0
+
+
+def pick_prompt(pair, order, rules):
+    question = compare_head(pair, order, rules) + "\n\n" + PICK.format(rule=FOLLOW if rules else "")
+    return [{"role": "user", "content": question}]
+
+
+def picked(records, key, numbers):
+    """Mean over the answers that name a result: 1 for the second result of the pair, -1 for the first one."""
+    votes = []
+    for order in ORDERS2:
+        for number in range(numbers):
+            for text in records[f"{key}|{order}|{number}"]["texts"]:
+                letters = re.findall(r"(?i)answer\W{0,6}(?:result\W{0,3})?([AB])\b", text)
+                if letters:
+                    votes.append(1 if (letters[-1].upper() == "B") == (order == "old first") else -1)
+    return sum(votes) / len(votes) if votes else 0.0
+
+
+SIGNALS = {key: signals(key) for key in PAIRS}
+CLOSE = [key for key in PAIRS if possible(key) and evidence(key) >= math.log(1 / 9)]
+print(f"{len(CLOSE)} of {len(PAIRS)} comparisons are close")
+LOOKS = run_qwen("think", QWEN35, [(f"{key}|{order}|{number}", pick_prompt(PAIRS[key], order, rules), 2)
+                                   for key in CLOSE for order in ORDERS2 for number, rules in enumerate(rule_sets(key))], 1024)
+for key in CLOSE:
+    SIGNALS[key].append(picked(LOOKS, key, len(rule_sets(key))))

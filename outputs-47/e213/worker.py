@@ -14,6 +14,7 @@ def main():  # the guard at the bottom is needed because vLLM may start its engi
     from vllm import LLM, SamplingParams
     from vllm.inputs import TokensPrompt
     THINK, ANSWER = 6144, 1024
+    SIZE = max(64, 768 // max(1, round(sum(row["n"] for row in rows) / len(rows))))  # about 768 answers at a time (few batches, so the GPU rarely waits for the longest answers)
     text_only = {"limit_mm_per_prompt": {"image": 0, "video": 0}} if "Qwen3.5" in hub else {}  # it can also read images
     llm = LLM(model=hub, revision=revision, tokenizer_revision=revision, dtype="bfloat16", quantization="fp8",
               gpu_memory_utilization=0.92, enable_prefix_caching=True, seed=2026, max_model_len=int(max_context),
@@ -25,8 +26,8 @@ def main():  # the guard at the bottom is needed because vLLM may start its engi
                                      "thinking directly now.\n</think>\n\n", add_special_tokens=False)
     sampling = dict(temperature=0.6, top_p=0.95, top_k=20)
     with open(target, "a") as file:
-        for start in range(0, len(rows), 64):
-            chunk = rows[start:start + 64]
+        for start in range(0, len(rows), SIZE):
+            chunk = rows[start:start + SIZE]
             prompts = [tokenizer.apply_chat_template(row["messages"], tokenize=True, add_generation_prompt=True,
                                                      enable_thinking=True) for row in chunk]
             prompts = [list(p["input_ids"]) if hasattr(p, "keys") else list(p) for p in prompts]

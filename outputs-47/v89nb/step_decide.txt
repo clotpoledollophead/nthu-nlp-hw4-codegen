@@ -1,0 +1,16 @@
+# %% [markdown]
+## 15. Step 12: decision
+
+The slower look of step 11 is the fourth kind of evidence. The answer of step 6 is replaced by the rival with the highest sum if the odds are at least 3 : 1. For a short description the rival also needs the support of every kind of evidence, the slower look included.
+
+# %%
+EVIDENCE = {key: evidence(key) for key in PAIRS if possible(key)}
+ANSWERS, changed = {row["task_id"]: FINAL[row["task_id"]][1] for row in TEST}, []
+for tid in dict.fromkeys(key.split("|")[0] for key in EVIDENCE):
+    best = max((key for key in EVIDENCE if key.split("|")[0] == tid), key=EVIDENCE.get)
+    if EVIDENCE[best] >= math.log(3):
+        ANSWERS[tid] = PAIRS[best]["outputs"]
+        changed.append(tid)
+print(f"Step 12 replaced {len(changed)} answers: {' '.join(changed)}")
+write_submission(SUBMISSION_PATH, ANSWERS)
+print(f"Total time of this run: {(time.time() - NOTEBOOK_START) / 60:.1f} min")

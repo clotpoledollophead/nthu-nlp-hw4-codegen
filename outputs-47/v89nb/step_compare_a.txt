@@ -1,0 +1,11 @@
+# %% [markdown]
+## 12. Step 9: the answer of step 6 against every other result
+
+A vote only counts programs. When the results differ, the description usually says which one is meant, so a model now reads the description together with two results: the answer of step 6 and one other result. The other results are those of at least one reasoning program, or of at least a tenth of Coder-7B's chat programs or of one model's plain completions (at most six per task).
+
+1. **Which rule decides?** In this collection many phrases have a fixed meaning ("till n" includes n, "the k-th element" counts from 1). The 44 rules below were written from the solved train and dev tasks and from the usual conventions of such exercises; each one has an example from another task. They are not chosen by hand for a task: Qwen3.5-9B sees the two results, says where they differ, quotes the phrase that decides this point and names at most two rules that speak about it.
+2. **Comparison.** Qwen3.5-9B compares both results with the description, with the chosen rules in the prompt, and ends with "Correct: A", "B", "both" or "neither". The probabilities of these words are read at this place. The programs are not shown: with the programs in the prompt the judgements became much worse in our tests.
+
+Both orders of the results are asked, with two answers each. Tuples and sets are shown as Python writes them, because the JSON of the vote turns them into lists.
+
+# %%

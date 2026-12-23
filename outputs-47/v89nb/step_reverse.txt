@@ -1,0 +1,64 @@
+# %% [markdown]
+## 13. Step 10: the reverse test for the exact descriptions
+
+An exact description was written to fit the author's program. So the right program should make the given sentence more likely than a wrong one. For every result, Qwen3.5-9B reads six similar solved train and dev tasks (program, description) and then a typical program that gives this result, and the log-probability of the given description as the next text is taken. Nothing is generated. "Typical" means the most frequent programs behind a result, at most three, without comments and docstrings; their probabilities are averaged.
+
+In our tests this did not work with the calls and results alone, and Coder-7B and Qwen3-8B were worse at it than Qwen3.5-9B.
+
+# %%
+REVERSE_INTRO = "Programs of one collection, each followed by the sentence that says exactly what its function returns.\n\n"
+
+
+def bare_code(code):
+    """The program without comments and docstrings, in one uniform layout."""
+    tree = ast.parse(code)
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.ClassDef)) and ast.get_docstring(node, clean=False) is not None:
+            node.body = node.body[1:] or [ast.Pass()]
+    return ast.unparse(tree)
+
+
+def typical_programs(codes, most=3):
+    forms = Counter()
+    for code in codes:
+        try:
+            forms[bare_code(code)] += 1
+        except (SyntaxError, ValueError, RecursionError):
+            continue
+    return [code for code, _ in forms.most_common() if len(code) < 3000][:most]
+
+
+def reverse_examples(row, count=6):
+    """The most similar solved tasks, the most similar one last."""
+    shown = {}
+    for example in similar_examples(row, len(EXAMPLES)):
+        if len(shown) < count and len(example["code"]) < 900:
+            shown.setdefault(example["task_id"], f"Program:\n{fenced(bare_code(example['code']))}\n"
+                                                 f"Description: {description(example)}\n\n")
+    return REVERSE_INTRO + "".join(list(shown.values())[::-1])
+
+
+REVERSE_PROMPTS = {}  # {"task|result|number of the program": (text before the description, description)}
+for key, pair in PAIRS.items():
+    tid = pair["row"]["task_id"]
+    if tid in OWN_WORDING:
+        continue
+    for name, codes in ((f"{tid}|answer", pair["codes"]["old"]), (key, pair["codes"]["new"])):
+        if f"{name}|0" not in REVERSE_PROMPTS:
+            for number, code in enumerate(typical_programs(codes)):
+                REVERSE_PROMPTS[f"{name}|{number}"] = (reverse_examples(pair["row"]) + f"Program:\n{fenced(code)}\nDescription:",
+                                                       " " + description(pair["row"]))
+LIKELIHOOD = {}
+for name, record in run_compare("reverse", "reverse", REVERSE_PROMPTS).items():
+    LIKELIHOOD.setdefault(name.rsplit("|", 1)[0], []).append(record["ll"])
+
+
+def mean_likelihood(name):
+    """Logarithm of the mean probability over the typical programs of a result."""
+    logs = LIKELIHOOD[name]
+    return max(logs) + math.log(sum(math.exp(x - max(logs)) for x in logs) / len(logs))
+
+
+# The difference is divided by 4, because the words of a sentence are no independent witnesses.
+REVERSE = {key: math.tanh((mean_likelihood(key) - mean_likelihood(key.split("|")[0] + "|answer")) / 8) for key in PAIRS
+           if key in LIKELIHOOD and key.split("|")[0] + "|answer" in LIKELIHOOD}

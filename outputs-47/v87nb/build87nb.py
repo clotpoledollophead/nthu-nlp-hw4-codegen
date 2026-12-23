@@ -3,7 +3,7 @@ The numbers in the report that the notebook measures are read from check.log, th
 Usage: python build87nb.py SRC.py OUT.ipynb. Generative AI usage: written with Claude."""
 import json, re, subprocess, sys
 from pathlib import Path
-SCORE = None  # e.g. "0.9700"
+SCORE = "0.9300"  # uploaded 2026-12-23
 H = Path(__file__).resolve().parent; ROOT = H.parents[1]; SOURCE = (H / sys.argv[1]).read_text(); SECOND = "chat_second" in SOURCE
 orig = json.loads(subprocess.run(["git", "show", "4f74a01:NLP_HW4_NTHU_115065538.ipynb"], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
 TEMPLATE = next("".join(c["source"]) for c in orig["cells"] if "Kaggle username" in "".join(c["source"]))

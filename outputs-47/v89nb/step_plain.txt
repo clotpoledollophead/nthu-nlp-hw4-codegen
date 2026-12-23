@@ -1,0 +1,6 @@
+# %% [markdown]
+## 11. Step 8: plain completions
+
+The chat models of steps 1 to 4 answer as assistants: they write careful programs and settle open points in their own way. Here Coder-7B only continues an ordinary Python file: eight similar solved tasks (task, function, calls, the author's own code), then the header of the new task. No chat, no instructions. Such a continuation shows the habits of the people who wrote this collection. The text is built in the same way for every task; 40 continuations per task. For the descriptions in the collection's own wording, Qwen3-8B and Qwen3.5-9B continue the same files too: there the open points are settled by habit, and a second and a third writer bring up results that no other program gives.
+
+The worker below also serves the later steps.

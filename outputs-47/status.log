@@ -1474,3 +1474,156 @@
 12-23 22:08 E242c: Qwen3.5-9B's short verdicts separate right from wrong challengers on rewritten tasks (AUC 0.94, Qwen3-8B 0.63); second part queued with 302 more pairs, limit 0.25 fixed first.
 12-23 22:27 gpuq: 02c6e1zzv_chk_test_q3 exit 0
 12-23 22:27 gpuq: 02c6e1zzvz_shortall_q35 on GPU 0
+12-23 22:33 committed and pushed to main: 58ac796 (V87 notebook and report, V84-V88, E209-E250 code and logs).
+12-23 22:36 V87 public LB 0.9300 (186/200, reported by the user): best rule-following version so far (V31 0.9150), 8 public tasks below V77/V80. Main notebook's public score line filled in.
+12-23 22:38 gpuq: 02c6e1zzv_chk_test_q35 exit 0
+12-23 22:38 gpuq: 02c6e1zzvz_shortlab_q35 on GPU 1
+12-23 22:42 E249 rejected (best +2 -1). E251 queued (user's idea): one of the three models rewords the short descriptions, taught by train/dev pairs, thinking on and off; rule fixed first.
+12-23 22:49 gpuq: 02c6e1zzvz_shortlab_q35 exit 0
+12-23 22:49 gpuq: 02c6e1zzw0_reword_fast_q3 on GPU 1
+12-23 22:57 gpuq: 02c6e1zzw0_reword_fast_q3 exit 0
+12-23 22:57 gpuq: 02c6e1zzw0_reword_fast_q35 on GPU 1
+12-23 22:57 E252/E253 queued: general rules as prompt for the rewording model (RA by hand, RB written by Qwen3.5-9B from train/dev), and notes under the unchanged description; E242c labelled: style 115 -> 115, orig 104 -> 104
+12-23 23:01 gpuq: 02c6e1zzvz_shortall_q35 exit 0
+12-23 23:01 gpuq: 02c6e1zzw1a_notes_q3 on GPU 0
+12-23 23:03 E242c on 375 test pairs: reading 160 -> 161 (better 374 709 899, worse 298 438), rejected; 1,068 of 3,000 answers were cut before the verdict; E254 (forced verdict with probabilities, and rules in the judge's prompt) queued
+12-23 23:05 gpuq: 02c6e1zzw0_reword_fast_q35 exit 0
+12-23 23:05 gpuq: 02c6e1zzw1a_notes_q35 on GPU 1
+12-23 23:07 papers read (SpecFix, LEAP, semantic triangulation); E255 queued: Qwen3.5-9B sees up to four results of our programs, picks the one the description asks for and writes notes that settle the difference
+12-23 23:10 gpuq: 02c6e1zzw1a_notes_q3 exit 0
+12-23 23:10 gpuq: 02c6e1zzw1a_solve_fast on GPU 0
+12-23 23:12 gpuq: 02c6e1zzw1a_notes_q35 exit 0
+12-23 23:12 gpuq: 02c6e1zzw1b_solve_notes on GPU 1
+12-23 23:25 gpuq: 02c6e1zzw1a_solve_fast exit 0
+12-23 23:25 gpuq: 02c6e1zzw1bz_judge_rules on GPU 0
+12-23 23:29 E251 (rewording without thinking and without rules): base 101, exact 112, 9B 99, 8B 101 -> rejected; the rewrites replace an open term by one confident wrong reading
+12-23 23:32 papers on applying rules read (RuleBench, RuleArena, SIAR); E256 queued: the 9B chooses the rules that fit a description, only those are shown, each with an example
+12-23 23:38 gpuq: 02c6e1zzw1b_solve_notes exit 0
+12-23 23:38 gpuq: 02c6e1zzw1bzj_route_q35 on GPU 1
+12-23 23:43 E253 (notes under the unchanged description): 7B on the reading list 114 -> 125/132, but V87's vote 160 -> 159/157, labelled not better -> rejected; notes repeat the misreadings of the reasoning models
+12-23 23:54 gpuq: 02c6e1zzw1bzj_route_q35 exit 143
+12-23 23:54 E257 queued: 40 single-case rule cards, the model picks at most three per description, only these stand in the solving prompt (description unchanged); the E256 judge now uses the same cards; old rule-choice job stopped (superseded)
+12-23 23:54 gpuq: 02c6e1zzw1bzja_force on GPU 1
+12-23 23:57 E258 queued: comparison with the results in their true Python form (tuples were shown as lists, so the judge rejected right answers) and a short fixed answer form, with and without the chosen rule cards
+12-23 23:58 gpuq: 02c6e1zzw1bz_judge_rules exit 143
+12-23 23:58 gpuq: 02c6e1zzw1bzjb_select_q3 on GPU 0
+12-23 23:58 E254, judge with all 25 rules: stopped after 128 of 375 pairs, better 374, worse 48 155 298 714 (without rules on the same pairs: better 374 391 709, worse 298) -> rejected; many rules at once distract the judge
+12-24 00:03 gpuq: 02c6e1zzw1bzjb_select_q3 exit 0
+12-24 00:03 gpuq: 02c6e1zzw1bzjb_select_q35 on GPU 0
+12-24 00:03 gpuq: 02c6e1zzw1bzjb_select_q35 exit 143
+12-24 00:03 gpuq: 02c6e1zzw1bzjba_sheet_q35 on GPU 0
+12-24 00:03 E257 choice of rule cards: one question names the known card for 15 of 23 labelled tasks, yes/no per rule minus the rule's average for 23 of 23 -> switched to yes/no sheets read as probabilities (Qwen3.5-9B)
+12-24 00:13 gpuq: 02c6e1zzw1bzja_force exit 0
+12-24 00:13 gpuq: 02c6e1zzw1bzjd_cards_7b on GPU 1
+12-24 00:15 E254, forced verdicts without rules: separation 0.867 -> 0.897 but reading 160 -> 160 (better 374 709 899, worse 48 298 438), labelled style 115 -> 115, orig 104 -> 103 -> fails; cause found: the negative verdict ("Contradicts: A") is often mixed up on cut answers -> cut answers are read again in the positive form, E258 asks "Correct: A" from the start; E259 (second stage with thinking) rule written
+12-24 00:15 gpuq: 02c6e1zzw1bzjba_sheet_q35 exit 0
+12-24 00:15 gpuq: 02c6e1zzw1bzjbb_cut254 on GPU 0
+12-24 00:15 gpuq: 02c6e1zzw1bzjbb_cut254 exit 1
+12-24 00:15 gpuq: 02c6e1zzw1bzjc_short258 on GPU 0
+12-24 00:16 gpuq: 02c6e1zzw1bzjc_short258 exit 1
+12-24 00:16 gpuq: 02c6e1zzw1bzje_cards258 on GPU 0
+12-24 00:16 gpuq: 02c6e1zzw1bzje_cards258 exit 1
+12-24 00:16 gpuq: 02c6e1zzw1bzk_contrast_q35 on GPU 0
+12-24 00:21 E257: sheets done (known card shown for 46 of 46 labelled cases with up to two extra cards at p >= 0.4); one sentence added to the reasoning prompt (follow the rule even if another reading is more usual, arXiv 2505.17225); new cheap test queued: Qwen3-8B and Qwen3.5-9B without thinking, with and without the cards
+12-24 00:28 gpuq: 02c6e1zzw1bzk_contrast_q35 exit 0
+12-24 00:28 gpuq: 02c6e1zzw1bzjf_cut254 on GPU 0
+12-24 00:29 E255 (pick one of all results): reading 133 -> 131, labelled orig 40 -> 40, style 37 -> 36 -> fails; main weakness: slips when it works out the calls in its head -> E260 queued: the comparison shows the two programs behind the results
+12-24 00:30 gpuq: 02c6e1zzw1bzjd_cards_7b exit 0
+12-24 00:30 gpuq: 02c6e1zzw1bzjg_short258 on GPU 1
+12-24 00:33 gpuq: 02c6e1zzw1bzjg_short258 exit 143
+12-24 00:34 gpuq: 02c6e1zzw1bzjhb_cards2_7b on GPU 1
+12-24 00:35 E258: six-line answer form stopped after 256 of 734 questions (same pairs: separation 0.68 against 0.93 for the free analysis) -> the judge needs room to reason; E260 now uses the free analysis with both programs shown; E259 (thinking on the 138 uncertain pairs, two different views) queued
+12-24 00:39 gpuq: 02c6e1zzw1bzjf_cut254 exit 0
+12-24 00:39 gpuq: 02c6e1zzw1bzjhb2_stage259 on GPU 0
+12-24 00:43 gpuq: 02c6e1zzw1bzjhb_cards2_7b exit 0
+12-24 00:43 gpuq: 02c6e1zzw1bzjhc_proglong258 on GPU 1
+12-24 00:50 gpuq: 02c6e1zzw1bzjhb2_stage259 exit 143
+12-24 00:50 gpuq: 02c6e1zzw1bzjhb3_stage259b on GPU 0
+12-24 00:51 E268 queued: rule cards chosen from the difference between the two results (the sheets missed the deciding rule for 391, 243, 128, 906); E259 restarted with larger batches after its first 64 answers; 7B with stricter cards fails (labelled 51 -> 51, reading 79 -> 75)
+12-24 00:54 E260 (judge sees both programs) fails and is harmful: separation 0.80 against 0.96, reading 160 -> 143; two prompt faults found in E259's answers (a note taken for part of the description; an argument ignored) -> fixed in E268 (rule cards chosen from the difference), then thinking mode on the uncertain pairs
+12-24 00:55 gpuq: 02c6e1zzw1bzjhc_proglong258 exit 0
+12-24 00:55 gpuq: 02c6e1zzw1bzjhd_choose268 on GPU 1
+12-24 01:03 E263: plain continuations as fourth signal: reading 160 -> 162, none worse (needs 164); E270: hand-worked results of Qwen3-8B (one per task) alone separate 0.78, with the other four 0.963 (from 0.950) but too noisy at the limit -> more answers per task
+12-24 01:07 queued: E264 second version (challengers against each other, results only), E270 more hand-worked results (two models, with and without rules), E271 (Qwen3.5-9B rewords disputed descriptions with the rules chosen from the difference; Coder-7B solves them)
+12-24 01:07 gpuq: 02c6e1zzw1bzjhd_choose268 exit 0
+12-24 01:07 gpuq: 02c6e1zzw1bzjhe_judge268 on GPU 1
+12-24 01:08 E268 step 1: the deciding rule card is found for 36 of 48 affected pairs (32 before), labelled 16 of 18; E272: judge + plain continuations added as log-odds: separation 0.980, reading 160 -> 162, none worse at 3:1 odds (style 113, needs 114)
+12-24 01:12 queued: E273 reverse direction (probability of the given description after each candidate's typical programs, all three models, no generation)
+12-24 01:17 queue: old comparison with the sheet rules (E258 long) put on hold, superseded by E268; plain continuations (short descriptions) and their variants moved forward; E274, E275, E276 queued
+12-24 01:35 thinking comparison E259 stopped after 320 of 432 answers (old prompt; test and labelled exact descriptions complete): on the uncertain pairs right challengers on top for 899 374 218 243 128 709 391, wrong only 851 438 -> improved version E268 split over both GPUs
+12-24 01:35 gpuq: 02c6e1zzw1bzjhb3_stage259b exit 143
+12-24 01:35 gpuq: 02c6e1zzw1bzjheb_reverse273 on GPU 0
+12-24 01:36 E268 step 2 (chosen rules, no thinking): 160 -> 162 alone, 163 averaged with the version without rules; preview with E259's thinking and plain continuations as log-odds at 3:1: 160 -> 164, style 115 -> 116: first combination that meets all conditions; formal check with the improved thinking run
+12-24 01:39 gpuq: 02c6e1zzw1bzjhe_judge268 exit 0
+12-24 01:39 gpuq: 02c6e1zzw1bzjhec_think268_0 on GPU 1
+12-24 01:42 E268 labelled part: comparison with rules + plain continuations: short 104 -> 111/112, exact 115 -> 118, none worse; without the rule tasks 86 -> 89/90 of 104. Rule for E276 written.
+12-24 01:43 E273 (reverse direction, Qwen3.5-9B): separation 0.873 alone; J + P + R at 0.5: reading 160 -> 166, none worse, passes. E278 (no copied names / results only) being built.
+12-24 01:51 gpuq: 02c6e1zzw1bzjheb_reverse273 exit 134
+12-24 01:51 gpuq: 02c6e1zzw1bzjhed_think268_1 on GPU 0
+12-24 01:58 E273 done (only Qwen3.5-9B's reverse score is used). Queued: E278 (results only), E280 (comparison without rules, final prompt), E281 (short descriptions with the simple challenger rule, both GPUs). On hold: choose265, direct269, hand270.
+12-24 02:06 V89 notebook check: pairs and 2,172 prompts identical to the experiments; reverse step written (original sentences only)
+12-24 02:10 E241 part 2: base model's plain completions bring nothing new, not used
+12-24 02:25 gpuq: 02c6e1zzw1bzjhec_think268_0 exit 0
+12-24 02:25 gpuq: 02c6e1zzw1bzjhee_rev278 on GPU 1
+12-24 02:46 gpuq: 02c6e1zzw1bzjhed_think268_1 exit 0
+12-24 02:46 gpuq: 02c6e1zzw1bzjhee_srev89 on GPU 0
+12-24 02:48 gpuq: 02c6e1zzw1bzjhee_srev89 exit 0
+12-24 02:48 gpuq: 02c6e1zzw1bzjhee_word89 on GPU 0
+12-24 02:49 gpuq: 02c6e1zzw1bzjhee_rev278 exit 0
+12-24 02:49 gpuq: 02c6e1zzw1bzjhee_xrev278b on GPU 1
+12-24 02:50 gpuq: 02c6e1zzw1bzjhee_word89 exit 0
+12-24 02:50 gpuq: 02c6e1zzw1bzjhet_rawown_q35 on GPU 0
+12-24 02:50 E268 step 3 (thinking comparison) passes: reading 160 -> 167, labelled short 104 -> 110; E282 (same brackets, thinking also without rules) and two reverse layouts queued; results-only reverse test fails (0.455)
+12-24 02:59 E278 a/b/c/e scored: programs needed (0.81 with, 0.42 without), current reverse test stays best (0.873, 166); wording step reproduced (256 own); V89 collector now also runs steps 8-12 on the 128 labelled tasks
+12-24 03:00 gpuq: 02c6e1zzw1bzjhee_xrev278b exit 0
+12-24 03:00 gpuq: 02c6e1zzw1bzjheu_rawown_q3 on GPU 1
+12-24 03:00 E278 done: layout d (program as written, original example sentences) best alone 0.883, all layouts equal with the thinking step (166) -> notebook uses d; fill89/think89 queued before E264/E277
+12-24 03:05 V89 steps on the labelled tasks (evidence still incomplete): own sentences 104 -> 110, exact 115 -> 116; E284 (Qwen3-8B as second thinking judge) queued
+12-24 03:11 gpuq: 02c6e1zzw1bzjhet_rawown_q35 exit 0
+12-24 03:11 gpuq: 02c6e1zzw1bzjheuw_fill89 on GPU 0
+12-24 03:11 gpuq: 02c6e1zzw1bzjheu_rawown_q3 exit 0
+12-24 03:11 gpuq: 02c6e1zzw1bzjheuy_chal264 on GPU 1
+12-24 03:14 E262 with all plain completions: labelled 108/116, 6 test changes (3 better, 1 worse, 2 undecidable) - comparison only
+12-24 03:21 version 89: missing plain completions of tasks 167 and 892 queued; trial run of the notebook with a stand-in for vLLM started; rule of E285 (votes as evidence) written
+12-24 03:33 gpuq: 02c6e1zzw1bzjheuy_chal264 exit 0
+12-24 03:33 gpuq: 02c6e1zzw1bzjheuz_plain2 on GPU 1
+12-24 03:34 gpuq: 02c6e1zzw1bzjheuz_plain2 exit 0
+12-24 03:34 gpuq: 02c6e1zzw1bzjhev_write277_0 on GPU 1
+12-24 03:48 gpuq: 02c6e1zzw1bzjhev_write277_0 exit 0
+12-24 03:48 gpuq: 02c6e1zzw1bzjhxd_think89_0 on GPU 1
+12-24 04:56 gpuq: 02c6e1zzw1bzjheuw_fill89 exit 0
+12-24 04:56 gpuq: 02c6e1zzw1bzjhxe_think89_1 on GPU 0
+12-24 04:58 E264: both ways of comparing challengers pass (reading 167 -> 168, worse 859 only, labelled 110/116 unchanged); rating (b) goes into version 89 as a new step; version 89 without the new thinking answers: J+P+R 165 (worse 895), labelled 110/116; trial run of the notebook without errors
+12-24 06:14 gpuq: 02c6e1zzw1bzjhxd_think89_0 exit 0
+12-24 06:14 gpuq: 02c6e1zzw1bzjhea_duel89 on GPU 1
+12-24 06:24 gpuq: 02c6e1zzw1bzjhxe_think89_1 exit 0
+12-24 06:24 gpuq: 02c6e1zzw1bzjhew_write277_1 on GPU 0
+12-24 06:27 version 89, all evidence: exact descriptions 160 -> 168 of 170, none worse (rule passed); short descriptions J+P 104 -> 110, none worse (thinking not used there: 2 worse); E285 and E286 rejected
+12-24 06:28 short descriptions: blind reading of the 9 changed answers 2 better, 3 worse, 3 undecidable, 1 both wrong -> not adopted; E287 (also without rules) and E288 (all evidence must agree) written down
+12-24 06:30 exact descriptions: blind reading of the 10 changed answers 9 better, 0 worse, 1 both wrong -> adopted; E288 (short descriptions: all three kinds of evidence must agree) passes: labelled 104 -> 106, none worse, 4 test changes
+12-24 06:36 version 89: step 12 (rivals compared with each other) removed by its rule, no measurable gain possible any more; all answers of version 89 are complete
+12-24 06:40 E289 (rivals compared with each other, final evidence) and E290 (Qwen3.5-9B's double check as a source of new results) written down before any result; E244 A moved to the front of the queue
+12-24 06:40 gpuq: 02c6e1zzw1bzjhew_write277_1 exit 0
+12-24 06:40 gpuq: 02c6e1zzw1bzjhea_dcA_test_0 on GPU 0
+12-24 06:41 E277 finished: compare-and-write as evidence 0.910 (thinking comparison 0.992), no new right results on any task -> rejected
+12-24 06:43 E291 (rules also chosen from the description alone; rule examples without values from test calls) written down and queued
+12-24 06:46 E292 (programs that carry out the description phrase by phrase, as a source of new results) and E293 (lower limit for rivals) written down; E292 queued
+12-24 06:47 E293: results of at least 3 programs as rivals: +140 comparisons (test, exact), +45 (style), new right rivals 143, 640, 769; queued
+12-24 06:51 gpuq: 02c6e1zzw1bzjhea_duel89 exit 0
+12-24 06:51 gpuq: 02c6e1zzw1bzjhea_dcA_test_1 on GPU 1
+12-24 06:53 E289 (rivals compared with each other, final evidence): one more change (159, capital letters), 857 and 951 not corrected -> step stays out; final collection of V89 complete, same CSV
+12-24 06:53 E292b (phrase-by-phrase prompt for the 7B, 40 programs) queued
+12-24 06:56 E294 (exact descriptions with at least half of the reasoning cut off: again with 24,576 tokens, as a source of new results) queued; programs after cut reasoning are as good as complete ones within a task (0.916 / 0.921)
+12-24 06:57 V89 finished: notebook executed, 16/16 checks OK, submission-v89.csv ready to upload (14 answers changed from V87)
+12-24 07:00 E295 (plain completions of Qwen3.5-9B and Qwen3-8B for the disputed exact tasks, as a source of rivals) written down and queued
+12-24 07:03 E296 (tasks translated into Chinese by Qwen3.5-9B, then solved: new results and an independent witness) written down and queued; E290's comparisons moved into one combined run after all new sources
+12-24 07:08 error estimate for V89: about 22 of 30 remaining errors in the short descriptions; E240 (other forms of the plain completion) and E243 (LoRA judges) moved forward, both also scored as evidence for V89's comparisons
+12-24 07:18 gpuq: 02c6e1zzw1bzjhea_dcA_test_0 exit 0
+12-24 07:18 gpuq: 02c6e1zzw1bzjhea_dcA_xstyle on GPU 0
+12-24 07:25 gpuq: 02c6e1zzw1bzjhea_dcA_test_1 exit 0
+12-24 07:25 gpuq: 02c6e1zzw1bzjhebt_three293 on GPU 1
+12-24 07:28 E244 A / E290 test half: 142 of 174 tasks confirmed by all four checks; direct replacement changes 374 (better) and 857 (still wrong), reading 160 -> 161 < 164: rejected; no right result for the tasks V89 still gets wrong
+12-24 07:30 queue: E287 (short descriptions also compared without rules) moved to the front, because most remaining errors are in short descriptions
+12-24 07:32 E297 (Qwen3.5-9B lists three readings of a description and writes one program for each; new rivals only) written down and queued; E294 moved ahead of E292; labelled parts of E292/E294/E297 only in the test's style
+12-24 07:34 E298 (Qwen3.5-9B rewords all 468 disputed descriptions with the rules that step 9 chose; 7B writes 40 programs; witness and new results) written down and queued, replaces E271
+12-24 07:38 E299 (short descriptions compared after reading 8 similar solved tasks with real results instead of rules) written down and queued
