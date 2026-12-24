@@ -7,7 +7,7 @@ O = Path(__file__).resolve().parents[1]; csv.field_size_limit(10**9); rd = lambd
 num = lambda v: float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else [num(x) for x in v] if isinstance(v, list) else {k: num(x) for k, x in v.items()} if isinstance(v, dict) else v
 K = lambda o: json.dumps(num(o), sort_keys=True)
 if sys.argv[1] == "show":
-    a, b, own = rd(O / "submission-v87.csv"), rd(sys.argv[2]), json.load(open(O / "v89nb/own89.json")); which = sys.argv[4] if len(sys.argv) > 4 else "own"; rows = {r["task_id"]: r for r in map(json.loads, open(O.parent / "data/test.jsonl", encoding="utf-8-sig"))}
+    a, b, own = rd(O / __import__("os").environ.get("BASECSV", "submission-v87.csv")), rd(sys.argv[2]), json.load(open(O / "v89nb/own89.json")); which = sys.argv[4] if len(sys.argv) > 4 else "own"; rows = {r["task_id"]: r for r in map(json.loads, open(O.parent / "data/test.jsonl", encoding="utf-8-sig"))}
     T = sorted((t for t in a if K(a[t]) != K(b[t]) and (which == "all" or own[t] == (which == "own"))), key=lambda t: int(t[5:])); key = {}
     for t in T:
         first = "old" if random.Random(f"283{t}{which}").random() < .5 else "new"; key[t] = first; x, y = (a[t], b[t]) if first == "old" else (b[t], a[t]); r = rows[t]; inp = json.loads(r["inputs"]) if isinstance(r["inputs"], str) else r["inputs"]

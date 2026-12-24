@@ -1,6 +1,6 @@
 """Adds the signals of later experiments to the collected comparisons, matched by task and result: prec = the judge with precedents (E338, field "shots" of comp_MODE{PREC}.json), ps = plain completions of Coder-7B with the larger pool of solved tasks (E337,
-e337/out337.jsonl: share of the other result minus share of the answer of step 6), jm = the comparison's verdict averaged over five points of the same answers (E336, comp_MODE{JM}.json), au_room / au_code (E333, comp_MODE{AU}.json).
-Usage: signals338.py MODE BASE_TAG OUT_TAG [prec=TAG] [ps=FILE] [jm=TAG] [au=TAG]. Written with Claude."""
+e337/out337.jsonl: share of the other result minus share of the answer of step 6), named = the same with precedents named by the judge itself (E343), jstate = classifier on the judge's internal states (E342), jm = the comparison's verdict averaged over five points of the same answers (E336, comp_MODE{JM}.json), au_room / au_code (E333, comp_MODE{AU}.json).
+Usage: signals338.py MODE BASE_TAG OUT_TAG [prec=TAG] [named=TAG] [jstate=TAG] [ps=FILE] [jm=TAG] [au=TAG]. Written with Claude."""
 import json, os, re, sys
 from pathlib import Path
 MODE, BASE, OUT = sys.argv[1:4]; ARG = dict(a.split("=") for a in sys.argv[4:]); H = Path(__file__).resolve().parent; O = H.parent; C = O / "v89nb/cache"; comp = json.load(open(C / f"comp_{MODE}{BASE}.json")); n = {}
@@ -12,6 +12,8 @@ def take(tag, get, field):
         v = other.get(name(k, c))
         if v is not None: c[field] = v; n[field] += 1
 if "prec" in ARG: take(ARG["prec"], lambda c: c.get("shots"), "prec")
+if "named" in ARG: take(ARG["named"], lambda c: c.get("shots"), "named")
+if "jstate" in ARG: take(ARG["jstate"], lambda c: c.get("jstate"), "jstate")
 if "jm" in ARG: take(ARG["jm"], lambda c: (c["with"] if c["with"] is not None else c["without"]) if c["own"] else (lambda v: sum(v) / len(v))([x for x in (c["with"], c["without"]) if x is not None]), "jm")
 if "au" in ARG: take(ARG["au"], lambda c: c.get("au_room"), "au_room"); take(ARG["au"], lambda c: c.get("au_code"), "au_code")
 if "ps" in ARG:

@@ -1745,3 +1745,32 @@
 12-24 17:59 V92: report changes and numbers written (edits92.py, numbers92.py), notebook built, running it with the saved answers (first try stopped at once: the wording scores were missing in the folder of saved answers, copied from V89's); watchers for E336/E337/E338 and for the judge tests on the practice set started
 12-24 18:04 gpuq: 02c6e1zzw1bzjhea_zb_q1e_z_views328 exit 0
 12-24 18:04 gpuq: 02c6e1zzw1bzjhea_zb_q9b_prec338 on GPU 1
+12-24 18:25 E340 (new search on the user's request): internal states of Coder-7B over all candidate programs as a further kind of evidence (small linear classifier, no language model is trained), rules in EXPERIMENTS.md; two open code reward models (CodeScaler 1.7B, 8B, MIT) downloaded, only their separation is measured; queued
+12-24 18:27 gpuq: 02c6e1zzw1bzjhea_zb_q3_part92v exit 0
+12-24 18:27 gpuq: 02c6e1zzw1bzjhea_zb_q9a_states340 on GPU 0
+12-24 18:34 V92 round 1: no further source passes (names7b, cpp7b, anchor7b; all together 166 instead of 167): V92 stays V91 + step 8b; E338 on the labelled short descriptions: J P T + judge with precedents 104 -> 113 (V92's rule 106), nothing worse; the practice set decides; E343 (the judge names its own precedents) written down
+12-24 18:35 queue: the practice set (E308 z1-z3) moved in front of E337 and E336, because it decides about all new evidence for short descriptions
+12-24 18:40 gpuq: 02c6e1zzw1bzjhea_zb_q9b_prec338 exit 0
+12-24 18:40 gpuq: 02c6e1zzw1bzjhea_zb_q3z_part92w on GPU 1
+12-24 18:42 E338 on the test's short descriptions: the hand-set rule J P T EP changes only 513 534 614 (blind 1 better, 2 worse), so the gain on the labelled tasks (+9) does not carry over; weights to be learned on the practice set. E340 first result (Coder-7B states without solved tasks): 0.58 on the labelled comparisons without rule tasks (needed 0.80) -> rejected; version with solved tasks and CodeScaler pending. E343 queued (z3y3) with watchers
+12-24 19:05 gpuq: 02c6e1zzw1bzjhea_zb_q9a_states340 exit 0
+12-24 19:05 gpuq: 02c6e1zzw1bzjhea_zb_q9a2_judge342 on GPU 0
+12-24 19:06 E340 final: Coder-7B states 0.58 / 0.70 / 0.63 (without / with solved tasks / both) and CodeScaler 1.7B 0.53, 8B 0.72 on the labelled comparisons without rule tasks -> all rejected (needed 0.80 / more than J's 0.87)
+12-24 19:11 gpuq: 02c6e1zzw1bzjhea_zb_q3z_part92w exit 0
+12-24 19:11 gpuq: 02c6e1zzw1bzjhea_zb_r_z1_prac308_plain on GPU 1
+12-24 19:11 gpuq: 02c6e1zzw1bzjhea_zb_q9a2_judge342 exit 0
+12-24 19:11 gpuq: 02c6e1zzw1bzjhea_zb_r_z2_prac308_a on GPU 0
+12-24 19:11 queue: E326 gate 2 (new judge text for exact descriptions, 3 GPU hours) moved in front of the practice set: by label-shift estimation only 5-8 % of the disputed short test descriptions have a better candidate (labelled: 21 %), V92 already changes 10 of them, so most of the remaining errors must be among the exact ones
+12-24 19:12 E342 rejected (0.71, needed 0.80); part92w: 0 answers differ -> V92 final = V91 + step 8b (907)
+12-24 19:13 main notebook = V92's (16/16 checks); V91's kept as -91.ipynb; end-to-end test of V92 with the real models queued (zb_r_z4z_small92)
+12-24 19:27 E348 rule written and jobs queued: "write the author's program down again, phrase by phrase" for the exact descriptions (7B 40 answers, Qwen3.5-9B thinking 4 answers; 182 test + 59 labelled tasks); evaluation script checked with the old programs (identical numbers)
+12-24 19:31 V92's labelled errors: 0 of 43 agreed short descriptions wrong; 8 of 22 wrong short ones have no right candidate -> E349 (author's program for short descriptions, 85 labelled tasks first) written and queued
+12-24 19:56 gpuq: 02c6e1zzw1bzjhea_zb_r_z1_prac308_plain exit 0
+12-24 19:56 gpuq: 02c6e1zzw1bzjhea_zb_q9d_reverse347 on GPU 1
+12-24 20:27 gpuq: 02c6e1zzw1bzjhea_zb_q9d_reverse347 exit 0
+12-24 20:27 gpuq: 02c6e1zzw1bzjhea_zb_q9e_author348_7b on GPU 1
+12-24 20:28 E347 (reverse test with the test's own exact descriptions as examples): separation better (labelled exact 0.571 -> 0.731, reading list 0.875 -> 0.900) but answers not (857 right, 243 lost) -> not adopted now; to be tried once more on top of E326 if that passes
+12-24 21:11 gpuq: 02c6e1zzw1bzjhea_zb_q9e_author348_7b exit 0
+12-24 21:11 gpuq: 02c6e1zzw1bzjhea_zb_q9f_author349_7b on GPU 1
+12-24 21:14 E348 with the 7B rejected (right programs on labelled exact descriptions 0.581 -> 0.514, reading list 0.503 -> 0.533); the Qwen3.5-9B parts of E348/E349 moved behind the practice set's generation
+12-24 21:18 git: the user's commit "v92" (18:18, all files) could not be pushed: two generated prompt files of E231 are over GitHub's 100 MB limit; pushed without them (files stay on disk and are now in .gitignore), original commit kept in the local branch v92-original-local; then a second commit with V92's final notebook and the evening's work

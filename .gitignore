@@ -7,3 +7,7 @@ data/
 *.safetensors
 *.bin
 *.pt
+
+# larger than GitHub's 100 MB limit; written by outputs-47/e231/prep231.py
+outputs-47/e231/many_test_in.jsonl
+outputs-47/e231/MMS_test_in.jsonl

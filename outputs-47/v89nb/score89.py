@@ -25,7 +25,11 @@ def signal(c, k):
     if k == "E": return c.get("shots")
     if k in ("ER", "ES", "ET"): return c.get({"ER": "au_room", "ES": "au_code", "ET": "au_think"}[k])  # E333: better versions of the author question
     if k == "H": return c.get("hand")
-    if k in ("EP", "PS", "JM"): return c.get({"EP": "prec", "PS": "ps", "JM": "jm"}[k])  # E338 the judge with precedents, E337 plain completions with the larger pool, E336 the comparison's verdict averaged over five points (added by e338/signals338.py)
+    if k in ("EP", "PS", "JM", "EN", "X", "XJ"): return c.get({"EP": "prec", "PS": "ps", "JM": "jm", "EN": "named", "X": "states", "XJ": "jstate"}[k])  # E338 the judge with precedents, E337 plain completions with the larger pool, E336 the comparison's verdict averaged over five points, E343 the judge with precedents it named itself (added by e338/signals338.py), E340 / E342 classifiers on internal states of Coder-7B / of the judge (added by e340)
+    if k in ("A7", "A35"): return c.get({"A7": "author7", "A35": "author35"}[k])  # E348: programs written down again from the author's sentence (added by e348/eval348.py)
+    if k in ("J8", "J7"): m_ = {"J8": "q3", "J7": "7b"}[k]; v = [x for x in (c.get(f"with_{m_}"), c.get(f"without_{m_}")) if x is not None]; return (v[0] if c["own"] else mean(v)) if v else None  # E344: the same comparison answered by Qwen3-8B / Coder-7B
+    if k in ("EP8", "EP7"): return c.get({"EP8": "prec_q3", "EP7": "prec_7b"}[k])
+    if k in ("M8", "M7"): return mean([x for x in (signal(c, "J" + k[1]), signal(c, "EP" + k[1])) if x is not None])
     if k == "PA": return mean([x for x in (c.get("plain"), c.get("ps")) if x is not None])
     if k in ("C7", "C3", "C35", "P35", "P3"): return c.get("by", {}).get({"C7": "c7", "C3": "q3", "C35": "q35", "P35": "p35", "P3": "p3"}[k])  # E309: every source alone
     if k == "N": return mean([x for x in (c.get("hidden_with"), c.get("hidden_without")) if x is not None])
@@ -39,7 +43,7 @@ def signal(c, k):
 SAME = 0.54  # E318
 def total(c, kinds):
     if "G" not in kinds: return sum(lo(s) for k in kinds if (s := signal(c, k)) is not None)
-    ks = [k for k in kinds if k != "G" and not (k == "R" and c["own"])]; w = lambda k: SAME if k in ("J", "W", "F", "B", "E", "ER", "ES", "ET", "EP", "JM", "N", "JN", "R", "T", "Tr", "Tn", "TT") else 1
+    ks = [k for k in kinds if k != "G" and not (k == "R" and c["own"])]; w = lambda k: SAME if k in ("J", "W", "F", "B", "E", "ER", "ES", "ET", "EP", "EN", "XJ", "JM", "N", "JN", "R", "T", "Tr", "Tn", "TT", "A35") else 1
     return sum(w(k) * lo(s) for k in ks if (s := signal(c, k)) is not None) * len(ks) / sum(map(w, ks))
 DU = {m: json.load(open(f"{HS}/cache/duels_{m}{TAG}.json")) if os.path.exists(f"{HS}/cache/duels_{m}{TAG}.json") else {} for m in ("test", "orig", "style")}
 def rating(E, m):
