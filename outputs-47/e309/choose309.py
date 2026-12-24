@@ -5,6 +5,7 @@ Later additions, also before any result: EP = the judge with precedents (E338); 
 procedure "take the best candidate" gains on tasks that took no part in the choice (5 parts, 20 shuffles; it must be >= 3 more than rule U).
 12-24 19:31, before any result: C7 = Coder-7B's programs of step 1 alone (separation 0.880 on the labelled short descriptions without the rule tasks, J 0.869, P 0.853) and A7 = its programs written "as the author most probably wrote it" (E349, only if they exist on the practice set).
 E346, also before any result: outside the practice set, learned rules are always used with the prior correction (function prior_shift).
+12-24 23:46, before any answer of the judge: env KEPT308=kept308_form.json = only the practice tasks without forms that the test's own short descriptions practically never have (filter308.py); this is the main set, all 240 tasks are the second check.
 Usage: choose309.py TAG_SHORT2 TAG_LABELLED [nested] [apply KINDS LIM]   apply: what the learned rule (trained on the practice set) would change on the short test descriptions (tag TAG_LABELLED). SELFTEST=1: the labelled tasks play both roles. Written with Claude."""
 import json, math, os, sys
 import numpy as np
@@ -13,13 +14,13 @@ ARGS309 = sys.argv[1:]; T2, TL = ARGS309[:2]; sys.argv = ["x", TL, T2]; sys.path
 from fit309 import *
 import fit309 as F9
 if os.environ.get("SELFTEST"): SETS["short2"] = SETS["orig"]; L["short2"] = L["orig"]
-KEEP = {k.split("|")[0] for k in SETS["short2"]}; KEPT = set(json.load(open(f"{F9.H9}/../e308/kept308.json"))) if not os.environ.get("SELFTEST") else set(L["orig"])
+KEEP = {k.split("|")[0] for k in SETS["short2"]}; KEPT = set(json.load(open(f"{F9.H9}/../e308/{os.environ.get('KEPT308', 'kept308.json')}"))) if not os.environ.get("SELFTEST") else set(L["orig"])
 C["short2"] = SETS["short2"]; DU["short2"] = {}; L["short2"] = {t: x for t, x in L["short2"].items() if t in KEPT}
-have = {k: sum(signal(c, k) is not None for c in SETS["short2"].values()) for k in ("J", "P", "C", "T", "ER", "ES", "ET", "E", "EP", "EN", "PS", "JM", "XJ", "J8", "EP8", "M8", "H", "P35", "P3", "C7", "C3", "C35", "A7", "A35")}
+have = {k: sum(signal(c, k) is not None for c in SETS["short2"].values()) for k in ("J", "P", "C", "T", "ER", "ES", "ET", "E", "EP", "EN", "PS", "JM", "XJ", "J8", "EP8", "M8", "H", "P35", "P3", "C7", "C3", "C35", "A7", "A35", "TP")}
 print("practice set:", len(L["short2"]), "tasks,", len(KEEP), "disputed,", len(SETS["short2"]), "comparisons; signals there:", {k: n for k, n in have.items() if n})
 y0 = tasks("short2", "J"); print("answer of the vote right:", sum(V.K(x["answer"]) == V.K(x["ref"]) for x in L["short2"].values()), "of", len(L["short2"]), "| disputed: vote right", sum(y == 0 for *_, y in y0), ", another result right", sum(bool(y) for *_, y in y0), ", none right", sum(y is None for *_, y in y0))
-HAND = ["J P T U", "J P", "J P T", "J P C", "J P ER", "J P ES", "J P E", "J P ER ES", "J P T ER", "J P T ES", "P ER", "P ES", "J P EP", "J P T EP", "P EP", "J P J8", "J P T J8", "J P M8", "J P EP M8", "J P T EP M8", "J P C7", "J P C7 T", "J P C7 EP", "J P A7", "J P T A7", "J P EP A7"]
-LEARNED = ["J P", "J P T", "J P C", "J P C T", "J P ER", "J P ES", "J P T ER", "J P T ES", "J P C T ER ES", "J P P35 P3", "J P C7 C3 C35", "J P T C7 C3 C35 P35 P3 ER ES", "J P EP", "J P T EP", "J P J8", "J P EP M8", "J P T EP M8", "J P C7", "J P C7 T", "J P C7 EP", "J P T C7 EP", "J P A7", "J P EP A7"]
+HAND = ["J P T U", "J P", "J P T", "J P C", "J P ER", "J P ES", "J P E", "J P ER ES", "J P T ER", "J P T ES", "P ER", "P ES", "J P EP", "J P T EP", "P EP", "J P J8", "J P T J8", "J P M8", "J P EP M8", "J P T EP M8", "J P C7", "J P C7 T", "J P C7 EP", "J P A7", "J P T A7", "J P EP A7", "J P TP", "J P T TP", "J P EP TP"]
+LEARNED = ["J P", "J P T", "J P C", "J P C T", "J P ER", "J P ES", "J P T ER", "J P T ES", "J P C T ER ES", "J P P35 P3", "J P C7 C3 C35", "J P T C7 C3 C35 P35 P3 ER ES", "J P EP", "J P T EP", "J P J8", "J P EP M8", "J P T EP M8", "J P C7", "J P C7 T", "J P C7 EP", "J P T C7 EP", "J P A7", "J P EP A7", "J P TP", "J P EP TP", "J P C7 TP"]
 VAR = {"P": os.environ.get("PVAR", "P"), "J": os.environ.get("JVAR", "J"), "EP": os.environ.get("EVAR", "EP")}; SAME_ = {"P": "P", "J": "J", "EP": "EP"}; HAND, LEARNED = ([HAND[0]] * (VAR != SAME_) + [" ".join(VAR.get(k, k) for k in x.split()) for x in N_] for N_ in (HAND, LEARNED)); HAND = list(dict.fromkeys(HAND)); LEARNED = list(dict.fromkeys(LEARNED[1:] if VAR != SAME_ else LEARNED))
 ok = lambda ks: all(have.get(k, 1) for k in ks if k != "U")
 def hand(m, ks, drop=()):

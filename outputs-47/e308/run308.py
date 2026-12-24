@@ -34,6 +34,6 @@ if STAGE == "prep":
     print(n, "practice tasks"); print(g["chat_coder"](g["TEST"][5])[-1]["content"])
 if STAGE == "vote":
     old = {r["task_id"]: json.loads(r["outputs"]) for r in csv.DictReader(open(O / "submission-v89.csv"))}; F = O / "v89nb/cache/lab89.json"; S = json.load(open(F)); shutil.copyfile(F, O / "v89nb/cache/lab89_before308.json") if "short2" not in S else None
-    key = lambda o: json.dumps(o, sort_keys=True); S["short2"] = {r["task_id"]: {"prompt": r["prompt"], "answer": g["FINAL"][r["task_id"]][1], "ref": old[r["task_id"]], "c7": g["CODER_CODES"][r["task_id"]], "q3": g["QWEN3_CODES"][r["task_id"]], "q3first": g["QWEN3_FIRST"][r["task_id"]], "q35": g["QWEN35_CODES"][r["task_id"]]} for r in g["TEST"]}
+    key = lambda o: json.dumps(o, sort_keys=True); S["short2"] = {r["task_id"]: {"prompt": r["prompt"], "answer": g["VOTED"][r["task_id"]][1], "ref": old[r["task_id"]], "c7": g["CODER_CODES"][r["task_id"]], "q3": g["QWEN3_CODES"][r["task_id"]], "q3first": g["QWEN3_FIRST"][r["task_id"]], "q35": g["QWEN35_CODES"][r["task_id"]]} for r in g["TEST"]}
     tmp = F.with_suffix(".new"); tmp.write_text(json.dumps(S)); os.replace(tmp, F); num = lambda v: float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) < 1e300 else [num(x) for x in v] if isinstance(v, list) else {k: num(x) for k, x in v.items()} if isinstance(v, dict) else v
     ok = sum(key(num(x["answer"])) == key(num(x["ref"])) for x in S["short2"].values()); print("vote right on", ok, "of", len(S["short2"]), "practice tasks")

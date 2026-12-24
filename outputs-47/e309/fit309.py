@@ -7,7 +7,7 @@ A = sys.argv[1:]; os.environ["TAG"] = A[0]; sys.argv = ["x"]; H9 = os.path.dirna
 import score89 as Q; from score89 import *
 SETS = {"orig": C["orig"]}
 if len(A) > 1 and os.path.exists(f"{H9}/../v89nb/cache/comp_short2{A[1]}.json"): SETS["short2"] = json.load(open(f"{H9}/../v89nb/cache/comp_short2{A[1]}.json"))
-if "short2" in SETS and not os.environ.get("ALL"): KEEP = set(json.load(open(f"{H9}/../e308/kept308.json"))); SETS["short2"] = {k: c for k, c in SETS["short2"].items() if k.split("|")[0] in KEEP}  # really shortened sentences only
+if "short2" in SETS and not os.environ.get("ALL"): KEEP = set(json.load(open(f"{H9}/../e308/{os.environ.get('KEPT308', 'kept308.json')}"))); SETS["short2"] = {k: c for k, c in SETS["short2"].items() if k.split("|")[0] in KEEP}  # really shortened sentences only
 flat = lambda v: re.sub(r"[^a-z0-9]", "", json.dumps(v, ensure_ascii=False).lower().replace(".0", ""))
 def form(c):
     """1.0 if both results hold the same letters and digits for every call (other brackets, case, spaces, type or order), 0.0 if the values differ."""

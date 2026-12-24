@@ -25,7 +25,14 @@ def signal(c, k):
     if k == "E": return c.get("shots")
     if k in ("ER", "ES", "ET"): return c.get({"ER": "au_room", "ES": "au_code", "ET": "au_think"}[k])  # E333: better versions of the author question
     if k == "H": return c.get("hand")
+    if k == "JE": return c.get("easy")  # E352: the same question on easier calls (added by e352/score352.py)
+    if k == "JJ": return mean([x for x in (signal(c, "J"), c.get("easy")) if x is not None])
+    if k == "JL": return c.get("learned")  # E339: the comparison with a rule that the model learned from its own mistakes on the practice set (added by e339/learn339.py)
     if k in ("EP", "PS", "JM", "EN", "X", "XJ"): return c.get({"EP": "prec", "PS": "ps", "JM": "jm", "EN": "named", "X": "states", "XJ": "jstate"}[k])  # E338 the judge with precedents, E337 plain completions with the larger pool, E336 the comparison's verdict averaged over five points, E343 the judge with precedents it named itself (added by e338/signals338.py), E340 / E342 classifiers on internal states of Coder-7B / of the judge (added by e340)
+    if k == "SS": return c.get("sentence")  # E357: a precise sentence written for a typical program of each result, compared with the given sentence (added by e357/sent357.py)
+    if k == "JW": return c["with"] if c["with"] is not None else c["without"]  # E350, use (a'): only the reading with the chosen rules; without rules only if none was chosen
+    if k == "HE": return c.get("easy_hand")  # E352, second step: the easier calls worked out by hand, without seeing the results (added by e352/hand352.py)
+    if k == "TP": return c.get("tp")  # E354: slower look with the precedents of E338, only for close comparisons of short descriptions
     if k in ("A7", "A35"): return c.get({"A7": "author7", "A35": "author35"}[k])  # E348: programs written down again from the author's sentence (added by e348/eval348.py)
     if k in ("J8", "J7"): m_ = {"J8": "q3", "J7": "7b"}[k]; v = [x for x in (c.get(f"with_{m_}"), c.get(f"without_{m_}")) if x is not None]; return (v[0] if c["own"] else mean(v)) if v else None  # E344: the same comparison answered by Qwen3-8B / Coder-7B
     if k in ("EP8", "EP7"): return c.get({"EP8": "prec_q3", "EP7": "prec_7b"}[k])
@@ -41,9 +48,10 @@ def signal(c, k):
     if k == "T8": return mean(second(c))
     if k == "TT": return mean([mean(w) for w in ([x for y in t.values() for x in y], second(c)) if w])
 SAME = 0.54  # E318
+UTOL = float(os.environ.get("UTOL", 0))  # E367: with U, the plain completions may speak against a rival of a short description by less than this
 def total(c, kinds):
     if "G" not in kinds: return sum(lo(s) for k in kinds if (s := signal(c, k)) is not None)
-    ks = [k for k in kinds if k != "G" and not (k == "R" and c["own"])]; w = lambda k: SAME if k in ("J", "W", "F", "B", "E", "ER", "ES", "ET", "EP", "EN", "XJ", "JM", "N", "JN", "R", "T", "Tr", "Tn", "TT", "A35") else 1
+    ks = [k for k in kinds if k != "G" and not (k == "R" and c["own"])]; w = lambda k: SAME if k in ("J", "JW", "JE", "JJ", "JL", "W", "F", "B", "E", "ER", "ES", "ET", "EP", "EN", "XJ", "JM", "N", "JN", "R", "T", "Tr", "Tn", "TT", "TP", "SS", "HE", "A35") else 1
     return sum(w(k) * lo(s) for k in ks if (s := signal(c, k)) is not None) * len(ks) / sum(map(w, ks))
 DU = {m: json.load(open(f"{HS}/cache/duels_{m}{TAG}.json")) if os.path.exists(f"{HS}/cache/duels_{m}{TAG}.json") else {} for m in ("test", "orig", "style")}
 def rating(E, m):
@@ -58,7 +66,7 @@ def answers(m, kinds, own=None, lim=math.log(3)):
     """{task: new answer} and {task: (best sum, comparison)}."""
     best, G = {}, {}
     for k, c in C[m].items():
-        if "U" in kinds and c["own"] and not all((signal(c, x) or 0) > 0 for x in ("BPT" if "B" in kinds else "JPT")): continue
+        if "U" in kinds and c["own"] and not all((signal(c, x) or 0) > (-UTOL if x == "P" else 0) for x in ("BPT" if "B" in kinds else ("JJ", "P", "T") if "JJ" in kinds else ("JL", "P", "T") if "JL" in kinds else "JPT")): continue
         if "V" in kinds and c["own"] and sum((signal(c, x) or 0) > 0 for x in "JPTH") < 3: continue  # E303, rule 5
         if c.get("agreed") and not all((signal(c, x) or 0) > 0 for x in "JRT"): continue  # E320: exact descriptions on which all programs of steps 1 to 8 agree
         if own is None or c["own"] == own: G.setdefault(k.split("|")[0], {})[k] = total(c, [x for x in kinds if x not in "DUV"])

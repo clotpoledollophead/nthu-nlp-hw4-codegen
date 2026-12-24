@@ -4,10 +4,12 @@ MODE test  = the notebook itself: tmp89_test/submission.csv, reuse89/NAME_out.js
 MODE orig  = the same steps 8-12, unchanged, for the 128 labelled train/dev tasks with their own sentences (all of them count as own wording; a task is never its own example).
 MODE style = the same for these tasks with the exact sentences of the validation set (all of them count as exact).
 MODE short2 = the 344 exact test descriptions turned back into short sentences (E308, practice set; its label is version 89's own answer for the exact description).
+MODE exact2 = exact sentences that Qwen3-8B wrote for programs whose results are known (E350, practice set; its label is the program's result; all of them count as exact).
+MODE pairs2 = one comparison for each of these sentences: the results of the program behind it against the most frequent other results (E350, third version, pairs350.py).
 Every mode writes the single signals of all comparisons to cache/comp_MODE.json and the comparisons between rivals to cache/duels_MODE.json (scored by score89.py). Usage: collect89.py [MODE] [strict]    strict = stop if any answer is missing. Env SRC and TAG: collect for another version of the source (own todo, tmp and comp files). Written with Claude."""
 import csv, hashlib, json, os, re, shutil, sys, time
 from pathlib import Path
-MODE = next((a for a in sys.argv[1:] if a in ("test", "orig", "style", "short2")), "test"); LAB = MODE != "test"; H = Path(__file__).resolve().parent; O = H.parent; R = O.parent; TAG = os.environ.get("TAG", ""); SRC = H / os.environ.get("SRC", "nb89_src.py"); T = H / f"tmp89_{MODE}{TAG}"; T.mkdir(exist_ok=True); (H / f"todo{TAG}").mkdir(exist_ok=True)  # TAG and SRC: another version of the source, kept apart
+MODE = next((a for a in sys.argv[1:] if a in ("test", "orig", "style", "short2", "exact2", "pairs2")), "test"); LAB = MODE != "test"; H = Path(__file__).resolve().parent; O = H.parent; R = O.parent; TAG = os.environ.get("TAG", ""); SRC = H / os.environ.get("SRC", "nb89_src.py"); T = H / f"tmp89_{MODE}{TAG}"; T.mkdir(exist_ok=True); (H / f"todo{TAG}").mkdir(exist_ok=True)  # TAG and SRC: another version of the source, kept apart
 J = lambda p: [json.loads(l) for l in open(p)] if Path(p).exists() else []; csv.field_size_limit(10**9)
 [f.unlink() for f in T.glob("*")]; [shutil.copyfile(f, T / f.name) for f in (O / "v88nb/reuse88").glob("*") if not f.name.startswith("picks")]; (T / "wording_out.json").write_text((H / "reuse89/wording_out.json").read_text())
 flip = lambda p: {"a": p["b"], "b": p["a"], "both": p["neither"], "neither": p["both"]}  # E254's files say which result is wrong, the notebook which one is correct
@@ -18,8 +20,9 @@ SOURCES = {"plain": [("e233/raw_in", "e233/raw_7b", 0)], "plain_qwen35": [("e233
            "direct_think": [(f"e292/in_{a}", f"e292/out_{a}.{i}", 0) for a in ("test", "lab") for i in (0, 1)], "direct_coder": [(f"e292/in_{a}", f"e292/out_{a}.7b", 0) for a in ("test", "lab")], "longer_think": [("e294/in_test", "e294/out_test.0", 0), ("e294/in_test", "e294/out_test.1", 0), ("e294/in_lab", "e294/out_lab.0", 0)],
            "readings_think": [("e297/in_test", "e297/raw_test.0", 0), ("e297/in_test", "e297/raw_test.1", 0), ("e297/in_lab", "e297/raw_lab", 0)], "names_think": [(f"e315/in_{a}", f"e315/raw_{a}.q35", 0) for a in ("test", "lab")], "names_coder": [(f"e315/in_{a}", f"e315/raw_{a}.7b", 0) for a in ("test", "lab")], "guided_think": [(f"e317/in_{a}", f"e317/out_{a}", 0) for a in ("test", "lab")], "nocalls_coder": [("e324/in_nocalls", "e324/raw_nocalls", 0)], "cpp_coder": [("e324/in_cpp", "e324/raw_cpp", 0)], "types_coder": [("e328/in_types", "e328/raw_types", 0)], "namescpp_coder": [("e328/in_namescpp", "e328/raw_namescpp", 0)]}  # var17.py
 STRENGTH = (O / "e329/strength.txt").read_text().strip() if (O / "e329/strength.txt").exists() else ""  # E329: programs in which the description counts more
+SOURCES.update({f"more_{m}_{seed}_think": [("e359/in_exact", f"e359/out_exact_{q}.{x}", 0)] for m, q in (("qwen3", "q3"), ("qwen35", "q35")) for seed, x in ((2027, "a"), (2028, "b"))})  # E359, step 8d (var66.py)
 SOURCES["anchor_coder"] = [("e329/in_messages", f"e329/out_{a}.{STRENGTH}", 0) for a in ("test", "lab")] if STRENGTH else []
-text = lambda r: json.dumps(r["messages"]) if "messages" in r else (r["prefix"] if "prefix" in r else r["text"]) + "\0" + r.get("target", "")
+text = lambda r: json.dumps(r["messages"]) + ("\0" + r["text"] if "text" in r else "") if "messages" in r else (r["prefix"] if "prefix" in r else r["text"]) + "\0" + r.get("target", "")
 mark = lambda r: hashlib.sha1(text(r).encode()).hexdigest()[:20]
 def known(name):
     """{hash of the prompt: answer} from the experiment files and from the notebook's own workers."""
@@ -37,12 +40,12 @@ def known(name):
     return D
 MISSING, ASKED = {}, {}
 def collect(name, kind, prompts, model=None, n=2, limits={}):
-    form = {"plain": lambda x: {"prefix": x}, "reverse": lambda x: {"prefix": x[0], "target": x[1]}}.get(kind, lambda x: {"messages": x}); f = T / f"{name}_out.jsonl"
-    old = {r["id"]: r for r in J(f)} if name == "plain" and not LAB else {}; D = {} if old else known(name); out, todo = {}, {}
+    form = {"plain": lambda x: {"prefix": x}, "reverse": lambda x: {"prefix": x[0], "target": x[1]}, "choices": lambda x: {"messages": x[0], "text": x[1]}}.get(kind, lambda x: {"messages": x}); f = T / f"{name}_out.jsonl"
+    old = {r["id"]: r for r in J(f)} if name == "plain" and not LAB else {}; D = {} if old or (name == "plain" and MODE == "pairs2") else known(name); out, todo = {}, {}  # pairs2: only the two given results are compared, no other rivals
     for i, x in prompts.items():
         r = old.get(i) or D.get(mark(form(x)))
         if r: out[i] = {**r, "id": i}
-        else: todo[mark(form(x))] = {"id": mark(form(x)), **form(x), **({"n": n, **limits.get(i, {})} if kind == "think" else {})}; out[i] = {"id": i, "none": 1, "texts": [""] * (40 if kind in ("plain", "programs") else n), "p": [{"a": 0, "b": 0, "both": 0, "neither": 0}] * 2, "ll": 0.0, "cut": [False] * 2}
+        else: todo[mark(form(x))] = {"id": mark(form(x)), **form(x), **({"n": n, **limits.get(i, {})} if kind == "think" else {})}; out[i] = {"id": i, "none": 1, "texts": [""] * (40 if kind in ("plain", "programs") else n), "p": {"a": 0, "b": 0} if kind == "choices" else [{"a": 0, "b": 0, "both": 0, "neither": 0}] * 2, "ll": 0.0, "cut": [False] * 2}
     if name in os.environ.get("DUMP", "").split(","): (H / f"cache/dump_{name}_{MODE}{TAG}.jsonl").write_text("".join(json.dumps({"key": i, "id": mark(form(x)), **form(x), **{k: out[i][k] for k in ("texts", "p") if k in out[i]}}) + "\n" for i, x in prompts.items() if "none" not in out[i]))  # all prompts with their answers (E334)
     if name == "think": (H / f"cache/think_all_{MODE}{TAG}.jsonl").write_text("".join(json.dumps({"id": mark(form(x)), **form(x), "n": n}) + "\n" for x in prompts.values())); ASKED.update({i: mark(form(x)) for i, x in prompts.items()})  # for other judges (E284)
     if name == "reverse" and TAG: f2 = H / f"cache/reverse_ids{TAG}.json"; D2 = json.load(open(f2)) if f2.exists() else {}; D2[MODE] = {i: mark(form(x)) for i, x in prompts.items()}; f2.write_text(json.dumps(D2))
@@ -103,13 +106,28 @@ def by(row, new, old):
     """Difference of the two results' shares among the programs of every single source (E309): the 7B's chat answers, the two reasoning models, and, for short descriptions, the plain completions of the other two models."""
     t = row["task_id"]; S = {"c7": g["CODER_CODES"][t], "q3": g["QWEN3_CODES"][t], "q35": g["QWEN35_CODES"][t], **{{"qwen35": "p35", "qwen3": "p3"}[n]: codes[t] for n, codes in g.get("OTHER_PLAIN", {}).items() if t in codes}}; D = {n: g["shares"](g["run_codes"](row, codes)) for n, codes in S.items()}
     return {n: round(d.get(new, 0) - d.get(old, 0), 4) for n, d in D.items()}
+UNDECIDED = "0 if an answer names none" in (g["picked"].__doc__ or "")  # E365 (var68.py): answers without a choice count as 0
+def looks(records, k, n):
+    """The votes of a slower look: 1 for the other result, -1 for the answer of step 6."""
+    votes = []
+    for o in g["ORDERS2"]:
+        if isinstance(records[f"{k}|{o}|{n}"], list): votes += [x if o == "old first" else -x for x in records[f"{k}|{o}|{n}"]]; continue  # E366 (var69.py): votes from -1 (A) to 1 (B)
+        for text in records[f"{k}|{o}|{n}"]["texts"]:
+            l = re.findall(r"(?i)answer\W{0,6}(?:result\W{0,3})?([AB])\b", text)
+            if l or UNDECIDED: votes.append(0 if not l else 1 if (l[-1].upper() == "B") == (o == "old first") else -1)
+    return votes
 for k, p in P.items():
     t = k.split("|")[0]; pl = g["shares"](g["run_codes"](p["row"], g["PLAIN_CODES"][t])); th = {}
     if k in g["CLOSE"]:
         for n, rules in enumerate(g["rule_sets"](k)):
-            v = [1 if (l[-1].upper() == "B") == (o == "old first") else -1 for o in g["ORDERS2"] for x in g["LOOKS"][f"{k}|{o}|{n}"]["texts"] if (l := re.findall(r"(?i)answer\W{0,6}(?:result\W{0,3})?([AB])\b", x))]; th["rules" if rules else "none"] = v
+            th["rules" if rules else "none"] = looks(g["LOOKS"], k, n)
     C[k] = {"by": by(p["row"], p["key"], key(g["FINAL"][t][1])), "own": t in g["OWN_WORDING"], **({"agreed": True} if t in g.get("AGREED", {}) else {}), "votes": votes(p["row"], p["key"]) - votes(p["row"], key(g["FINAL"][t][1])), "chosen": g["CHOSEN"][k], "with": g["verdict"](g["WITH_RULES"], k) if g["CHOSEN"][k] else None, "without": g["verdict"](g["WITHOUT"], k) if f"{k}|old first" in g["WITHOUT"] else None, "plain": pl.get(p["key"], 0) - pl.get(key(g["FINAL"][t][1]), 0),
-            "reverse": g["REVERSE"].get(k), **({"shots": g["verdict"](g["WITH_SHOTS"], k)} if f"{k}|old first" in g.get("WITH_SHOTS", {}) else {}), **({"au_code": g["verdict"](g["AU_CODE"], k), "au_room": g["verdict"](g["AU_ROOM"], k), "au_think": g["picked"](g["AU_THINK"], k, 1)} if f"{k}|old first" in g.get("AU_CODE", {}) else {}), **({"hand": g["hand_signal"](k), "by_hand": p.get("answers")} if "hand_signal" in g else {}), **({"hidden_with": g["verdict"](g["HIDDEN_WITH"], k) if g["CHOSEN"][k] else None, "hidden_without": g["verdict"](g["HIDDEN_WITHOUT"], k)} if k in g.get("HIDDEN_PAIRS", {}) else {}), "think": th, "asked": {i.split("|", 2)[2]: h for i, h in ASKED.items() if i.startswith(k + "|")}, "evidence": E.get(k), "new": p["key"], "old": key(g["FINAL"][t][1]), "outputs": p["outputs"], "show": [[p["old"][i], p["new"][i]] for i in list(p["old"])[:2]]}
+            "reverse": g["REVERSE"].get(k), **({"shots": g["verdict"](g["WITH_SHOTS"], k)} if f"{k}|old first" in g.get("WITH_SHOTS", {}) else {}), **({"au_code": g["verdict"](g["AU_CODE"], k), "au_room": g["verdict"](g["AU_ROOM"], k), "au_think": g["picked"](g["AU_THINK"], k, 1)} if f"{k}|old first" in g.get("AU_CODE", {}) else {}), **({"tp": g["picked"](g["SHOT_LOOKS"], k, 1)} if k in g.get("SHOT_CLOSE", ()) else {}), **({"hand": g["hand_signal"](k), "by_hand": p.get("answers")} if "hand_signal" in g else {}), **({"hidden_with": g["verdict"](g["HIDDEN_WITH"], k) if g["CHOSEN"][k] else None, "hidden_without": g["verdict"](g["HIDDEN_WITHOUT"], k)} if k in g.get("HIDDEN_PAIRS", {}) else {}), "think": th, "asked": {i.split("|", 2)[2]: h for i, h in ASKED.items() if i.startswith(k + "|")}, "evidence": E.get(k), "new": p["key"], "old": key(g["FINAL"][t][1]), "outputs": p["outputs"], "show": [[p["old"][i], p["new"][i]] for i in list(p["old"])[:2]]}
+for k in g.get("UNSURE", []):  # E363: the closest decisions were asked again (var65.py, one reading; var67.py, every reading of the pair): four more answers per order next to the first two; "first": the signals before
+    c = C[k]; c["first"] = {"with": c["with"], "without": c["without"], "think": {n: list(v) for n, v in c["think"].items()}}
+    for n, rules in enumerate(g["rule_sets"](k)):
+        w = "with" if rules else "without"; c[w] = (c[w] + 2 * g["verdict"](g["MORE"], k if f"{k}|old first" in g["MORE"] else f"{k}|{n}")) / 3
+        if k in g["STILL"]: c["think"].setdefault("rules" if rules else "none", []).extend(looks(g["MORE_LOOKS"], k, n))
 if "NEUTRAL" in g: (H / f"cache/neutral_{MODE}{TAG}.json").write_text(json.dumps({t: r["prompt"] for t, r in g["NEUTRAL"].items() if r}))  # E315: the headers that the model wrote
 U = {}
 for k, p in g.get("DUELS", {}).items():  # sources with comparisons between rivals: two rivals of a task; votes: 1 for the second one

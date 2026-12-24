@@ -1774,3 +1774,111 @@
 12-24 21:11 gpuq: 02c6e1zzw1bzjhea_zb_q9f_author349_7b on GPU 1
 12-24 21:14 E348 with the 7B rejected (right programs on labelled exact descriptions 0.581 -> 0.514, reading list 0.503 -> 0.533); the Qwen3.5-9B parts of E348/E349 moved behind the practice set's generation
 12-24 21:18 git: the user's commit "v92" (18:18, all files) could not be pushed: two generated prompt files of E231 are over GitHub's 100 MB limit; pushed without them (files stay on disk and are now in .gitignore), original commit kept in the local branch v92-original-local; then a second commit with V92's final notebook and the evening's work
+12-24 21:22 V92 public 0.9500 (user), same as V91, from which it differs in one task; score filled into the V92 notebook (main notebook, 16/16 checks); finals: V91 + V92, V93 replaces V91 if it passes
+12-24 21:29 gpuq: 02c6e1zzw1bzjhea_zb_q9f_author349_7b exit 0
+12-24 21:29 gpuq: 02c6e1zzw1bzjhea_zb_qa1_facts326b on GPU 1
+12-24 21:34 E349 with the 7B rejected (right programs 0.551 -> 0.544/0.560, no new right result); queue: practice set (E308) first, E326 part 2 and the other judge tests return after its last generation job
+12-24 21:41 E350 prepared: practice set for exact descriptions (307 tasks, right results known by construction, Qwen3-8B writes the sentences); run308.py's vote stage fixed before it ran
+12-24 21:59 gpuq: 02c6e1zzw1bzjhea_zb_r_z2_prac308_a exit 0
+12-24 21:59 gpuq: 02c6e1zzw1bzjhea_zb_r_z2w_write350 on GPU 0
+12-24 22:02 gpuq: 02c6e1zzw1bzjhea_zb_r_z2w_write350 exit 0
+12-24 22:02 gpuq: 02c6e1zzw1bzjhea_zb_r_z3_prac308_b on GPU 0
+12-24 22:03 E350 version 1 rejected by its own check: 12 of 25 practice sentences miss or contradict what the program does (limit 5); version 2: results backed by two models, writer in thinking mode; same check again
+12-24 22:15 queue: 44 old jobs of 12-23 set aside in e214/hold_old (user agreed), 26 left plus 8 in hold12 for tonight; 18 waiting scripts of old experiments stopped
+12-24 22:45 E352 planned and queued: rivals are compared again on easier calls written by Qwen3.5-9B (idea: S*, TRAILS); rules written before any result; new paper search: 30 papers opened, 5 more abstracts
+12-24 23:08 plan: after all runs finish, read the best version's outputs and CSV for errors, search papers, implement on top of it and queue directly (user); 2B training jobs moved to hold13 (return after the second round); estimate for all runs: late Friday to early Saturday
+12-24 23:10 queue: 20 experiments with little chance (small-model training, neutral-name extension, Chinese descriptions, slow second judge, two-way rule choice, more completions) moved to the end (hold13 and the four search jobs), none cancelled; waiting for the user's decision whether to take them out
+12-24 23:17 queue: user keeps only the neutral-name extension (E320) of the 20 unlikely experiments; the other 18 set aside in hold_old (nothing deleted), 12 waiting scripts stopped
+12-24 23:28 gpuq: 02c6e1zzw1bzjhea_zb_qa1_facts326b exit 0
+12-24 23:28 gpuq: 02c6e1zzw1bzjhea_zb_qa2_facts326c on GPU 1
+12-24 23:30 gpuq: 02c6e1zzw1bzjhea_zb_r_z3_prac308_b exit 0
+12-24 23:30 gpuq: 02c6e1zzw1bzjhea_zb_qa2x_calls352 on GPU 0
+12-24 23:36 E339 planned: Qwen3.5-9B writes reading rules from the practice comparisons it got wrong, each tested before it stays; job follows the practice comparisons; pass rules written before any result
+12-24 23:36 gpuq: 02c6e1zzw1bzjhea_zb_qa2x_calls352 exit 0
+12-24 23:36 gpuq: 02c6e1zzw1bzjhea_zb_r_z4_prac308_c1 on GPU 0
+12-24 23:48 Practice set (E308): vote right on 150 of 240 (73 % of 344 -> usable). Errors read: mostly forms the sentence does not mention, which the test's own short descriptions practically never have -> filter (193 tasks) is now the main set, fixed before any judge answer. E354 (slower look with examples) written; runs only if the quick version helps.
+12-24 23:50 E355: tool for the second final submission written (runner-up answers on the closest decisions); trial on V92: 7 answers, expected about +0.7 private tasks.
+12-24 23:51 E356 queued: Coder-7B writes programs for all precise descriptions with the explanation that E326 gives the judge.
+12-24 23:53 E357 queued: sentence against sentence for the precise descriptions (new kind of evidence).
+12-24 23:54 E352 second step prepared (easy calls worked out by hand), held until the first step passes.
+12-25 00:14 gpuq: 02c6e1zzw1bzjhea_zb_qa2_facts326c exit 0
+12-25 00:14 gpuq: 02c6e1zzw1bzjhea_zb_qa2y_judge352 on GPU 1
+12-25 00:17 E326 gate 2: FAILED (better 452 851 857, worse 128 652 709 899). Not in V93. qa4_facts92 set aside (hold11). E350 v2 stays, now for E352/E357 and thresholds.
+12-25 00:22 E358 rule written: evidence without the 'both' share, from the saved verdicts (no GPU).
+12-25 00:24 E358: no answer changes without the undecided votes, not adopted; correction: undecided votes are not the cause of E326's failure (readings without rules flipped on 128, two rivals on 709, sampling on 652/899). New candidate (new wording, only with chosen rules) goes into the mock exam E350, which moved up in the queue.
+12-25 00:58 gpuq: 02c6e1zzw1bzjhea_zb_r_z4_prac308_c1 exit 0
+12-25 00:58 gpuq: 02c6e1zzw1bzjhea_zb_qa3_write350 on GPU 0
+12-25 01:04 E308: practice comparisons scored: no rule better than U for short descriptions; most missed cases cannot be known from the short sentence. E350 and practice jobs moved to the front (6 small jobs in hold12).
+12-25 01:06 E359 prepared: 8 more programs per reasoning model for tasks with different results (coverage still grows by about 1 task per extra program); prompt decided by E356.
+12-25 01:09 E359: 4 + 4 programs at temperatures 0.6 and 1.0 (paper 2510.02611).
+12-25 01:10 E360 prepared: the judge starts from the difference between the two results; tested on the mock exam first.
+12-25 01:11 gpuq: 02c6e1zzw1bzjhea_zb_qa3_write350 exit 0
+12-25 01:11 gpuq: 02c6e1zzw1bzjhea_zb_qa4_rest308 on GPU 0
+12-25 01:17 gpuq: 02c6e1zzw1bzjhea_zb_qa4_rest308 exit 0
+12-25 01:17 gpuq: 02c6e1zzw1bzjhea_zb_qa5_facts7b356 on GPU 0
+12-25 01:20 E350 v2: sentences checked (2 of 25 bad, limit 5), usable; 200 tasks chosen, generation queued.
+12-25 01:24 gpuq: 02c6e1zzw1bzjhea_zb_qa2y_judge352 exit 0
+12-25 01:24 gpuq: 02c6e1zzw1bzjhea_zb_qa41_e350_a on GPU 1
+12-25 01:25 E352: FAILED (JJ separation +0.007 on average, 128 and 243 lost, 857 gained). Not in V93; second step (hand calculation on easy calls) not run.
+12-25 01:29 papers: two searches after E352 (judge misreads the requirement; learning annotator habits), nothing new to test beyond E360 and E339
+12-25 01:35 gpuq: 02c6e1zzw1bzjhea_zb_qa5_facts7b356 exit 0
+12-25 01:35 gpuq: 02c6e1zzw1bzjhea_zb_qa42_e350_b on GPU 0
+12-25 01:43 E356 (7B part): no new right result, separation 0.728 -> not used; share of right 7B programs +4.4 / +1.2 points. E359 uses the original prompt. E350: exam jobs regrouped, new text only with chosen rules (var61.py), use (a) dropped before any result.
+12-25 01:43 E356 vote check: 160 -> 158/159 on the reading list, not used. E359 queued (qb1, qb2, original prompt).
+12-25 01:44 queued qa9_nfw: 66 missing prompts for V92 with the new judge text read only with chosen rules (looked at only if E350 passes)
+12-25 02:27 gpuq: 02c6e1zzw1bzjhea_zb_qa41_e350_a exit 0
+12-25 02:27 gpuq: 02c6e1zzw1bzjhea_zb_qa6_sent357 on GPU 1
+12-25 02:52 gpuq: 02c6e1zzw1bzjhea_zb_qa42_e350_b exit 0
+12-25 02:52 gpuq: 02c6e1zzw1bzjhea_zb_qa43_e350_exam1 on GPU 0
+12-25 03:21 gpuq: 02c6e1zzw1bzjhea_zb_qa6_sent357 exit 0
+12-25 03:21 gpuq: 02c6e1zzw1bzjhea_zb_qa9_nfw on GPU 1
+12-25 03:27 E357: FAILED (separation 0.640, needs 0.80; reading list 167 -> 165). Not in V93.
+12-25 03:27 E350 v2 not usable by its rule (vote right 86 %, only 16 comparisons with another right result; 7 of these 16 labels are doubtful). Slow comparisons cancelled. E350 v3: 212 pairs with a known right result (188 clean after blind reading), rule written before any judge answer; jobs qa44/qa45.
+12-25 03:39 gpuq: 02c6e1zzw1bzjhea_zb_qa9_nfw exit 0
+12-25 03:39 gpuq: 02c6e1zzw1bzjhea_zb_qa94_pairs_old on GPU 1
+12-25 03:41 use (a') on V92: judge clearly better (separation 0.873 -> 0.966, labelled exact 117 -> 119, 452 851 857 right), but 899 and 159 lost: not passed as it is. Cause of 159: two rivals look the same in the two shown calls (14 test tasks). E362 = show calls that tell the rivals apart; rules written.
+12-25 03:50 checks after E362: cut results never look the same, rounding noise (9 test tasks) never changes a vote: nothing to fix. 223 of 372 exact comparisons differ in 3 or more calls (judge sees 2).
+12-25 03:59 E363 written (closest decisions asked again, 4 more answers per order; about 59 test comparisons); runs only after the new text has passed the pairs test. Practice run of the V93 notebook tool chain with (a') is running.
+12-25 04:05 gpuq: 02c6e1zzw1bzjhea_zb_qa43_e350_exam1 exit 0
+12-25 04:05 gpuq: 02c6e1zzw1bzjhea_zb_qa95_pairs_new on GPU 0
+12-25 04:08 E361: the 54 new results of the neutral names read blind before any judge answer: the old answer fits 50 times, the new one twice (143, 838), 2 open. Practice run of the V93 notebook: 16 of 16 checks fine.
+12-25 04:09 gpuq: 02c6e1zzw1bzjhea_zb_qa94_pairs_old exit 0
+12-25 04:09 gpuq: 02c6e1zzw1bzjhea_zb_qa96_telling on GPU 1
+12-25 04:11 E350 v3: the present judge is right on 181 of 188 clean pairs (separation 0.989; wrong: 108 296 307 761 838 871 914). New text needs net +3. qa96b (neutral names for the agreed tasks) moved ahead.
+12-25 04:11 scale of the reverse test checked on the 188 pairs (would like 3 instead of 8), but no gain on the reading list or the labelled exact tasks: unchanged.
+12-25 04:16 E364: revised rule for the further program sources written before any of their results (nothing newly wrong anywhere; a gain in a list or a clearly better test answer; blind reading 3 to 1; sources that pass are tested once more together). var66.py = E359 as step 8d, compiles and collects.
+12-25 04:38 gpuq: 02c6e1zzw1bzjhea_zb_qa95_pairs_new exit 0
+12-25 04:38 gpuq: 02c6e1zzw1bzjhea_zb_qa96b_names_agreed on GPU 0
+12-25 04:40 E350 v3 result: both new judge texts fail on the 188 clean pairs (present 181, E326 text 178: +838 -325 685 724 906; E360 175). The judge text stays version 92's. V93 = V92 + E362 (calls that tell the rivals apart); its few questions queued as qa97_telling_old. E363 rewritten for the old text (var67.py).
+12-25 04:46 new judge text + E362 (_nfwt): reading 168, 24 tasks 15, style 119, orig 106; 5 right changes (452 851 857 581 777), 1 wrong (899), but it failed the independent pairs test, so not for V93. Defined V94 = V93 with the new text as a candidate for the second final submission (not as a better version).
+12-25 04:52 gpuq: 02c6e1zzw1bzjhea_zb_qa96_telling exit 0
+12-25 04:52 gpuq: 02c6e1zzw1bzjhea_zb_qa97_telling_old on GPU 1
+12-25 04:57 E361 with the new text: of the 54 new results only 143 is taken (fits better), 50 of 50 wrong ones refused; labelled 596 lost because one vote of four counted as certain -> E365: answers without a choice count as undecided. V94 (_nmwtu): reading 169, 24 tasks 16, style 119, orig 106 (V92: 167 14 117 106). Building the V94 notebook.
+12-25 04:57 gpuq: 02c6e1zzw1bzjhea_zb_qa96b_names_agreed exit 0
+12-25 04:57 gpuq: 02c6e1zzw1bzjhea_zb_r_z4qb_prec338p on GPU 0
+12-25 04:59 E320 quick part: neutral-name programs for the 162 agreed exact tasks give 12 new results in 9 tasks; read blind, the present answer fits 12 of 12 times. The agreed exact tasks look finished. Queue: again_old (V93) and again_new (V94) before the extra programs (E359).
+12-25 05:02 E366 written down: 107 of the 556 slower looks of V94 stop before the final line (reasoning and answer both at their limits); the model's own text gets 'Answer:' added and the probabilities of A and B are read. Rule: right in at least 70 percent of the cases, no list lower, blind reading not worse than even.
+12-25 05:14 gpuq: 02c6e1zzw1bzjhea_zb_qa97_telling_old exit 0
+12-25 05:14 gpuq: 02c6e1zzw1bzjhea_zb_qa97b_letters on GPU 1
+12-25 05:12 V94 finished: submission-v94.csv and v94nb/nb94_final.ipynb, 16 of 16 checks passed, 6 answers differ from V92 (143 159 452 851 857 899), ready to upload
+12-25 05:17 E362 with the judge text of V92 fails: 243 is lost (reading list 167 -> 166, 24 tasks 14 -> 13); not used for V93. The second look (E363) now runs on V92 itself (tag _a, job zb_qa98_again_v92); the old job moved to hold16
+12-25 05:17 gpuq: 02c6e1zzw1bzjhea_zb_qa97b_letters exit 0
+12-25 05:17 gpuq: 02c6e1zzw1bzjhea_zb_qa98_again_v92 on GPU 1
+12-25 05:18 E366 passes: the completed last lines point to the right result in 88 percent (V92, 66 of 75) and 85 percent (V94, 50 of 59) of the cases, about like the answers that name a result themselves; no list lower; no answer of V92 or V94 changes. The second look runs with it: jobs zb_qa98b_again_v92l and zb_qa99b_again_newl
+12-25 05:20 queue order: second look of V94 (zb_qa99b), then completed second look of V92 (zb_qa99c, needs the answers of zb_qa98), then the rule learning for short descriptions (zb_qa99d_learn339, moved up: rules raise the separation on short descriptions from 0.60 to 0.84), then the extra programs (E359)
+12-25 05:24 E367 written down: for short descriptions the plain completions of Coder-7B may speak against a rival by at most one standard error (P > -0.1 instead of > 0); comparison and slower look must still support it. Needs a few more slower looks
+12-25 05:27 queue: evidence for short descriptions first (author questions, named precedents, six smaller jobs), then E359; the two jobs for the agreed exact tasks (names320) moved to hold17, because the quick part found no error there
+12-25 05:35 queue: 12 jobs that only cover exact descriptions moved to hold18 (at most 3-5 visible errors there, all with the right result among the candidates); E311, E311b and E298 (rewording of short descriptions by the models) moved forward
+12-25 05:35 hedge2: second final file next to V94: V92 +0.26 private tasks, best set of 7 changes +0.70 (+0.0018)
+12-25 05:38 E368 written down: Coder-7B continues a tutorial-style page (description word for word, no solved examples, no site named) for the short descriptions; new source and new evidence
+12-25 05:39 queue: E337 (plain completions with 8 more solved examples from the test's own exact descriptions) moved up from hold12, right after E368: both are new evidence for the short descriptions
+12-25 05:42 judge with precedents (EP) on the practice set: separation 0.745 (J 0.761), no rule passes, so the thinking version E354 is not run; form C of E367 leads by one but loses one labelled task
+12-25 05:43 E368: third form added (explanation first, then the program; arXiv 2210.01296); no output yet
+12-25 05:54 gpuq: 02c6e1zzw1bzjhea_zb_r_z4qb_prec338p exit 0
+12-25 05:54 gpuq: 02c6e1zzw1bzjhea_zb_qa97c_noise on GPU 0
+12-25 05:57 E336 fails for short descriptions; E369 written down: sum of the evidence without the demand that every kind agrees (labelled +8 -0 with the example-guided judge, practice +9 -5; seen before the rule was written), selection procedure with nested check fixed before E368/E337
+12-25 05:59 E369 with the present evidence: chosen J P EP sum only 6:1 (practice +8 -4, labelled +4 -0, rule tasks +4 -0), nested gain 3.3 against 2 of the present rule; needs 2 more, so not passed yet, wait for E337/E368
+12-25 05:59 queue: Qwen3-8B as second judge, labelled short descriptions only (20 min), after E368 and E337
+12-25 06:00 E369: score corrected for the test's smaller share of errors (a right change counts 0.31); with the present evidence no rule passes the nested check
+12-25 06:07 queue: second look of V94 (new judge text) moved up, right after the second judge; the job that finishes cut answers with the new text moved to hold18 (E334 did not pass, it would have done nothing)
+12-25 06:08 git push: V94 (CSV, notebook, report), V92's public score in the main notebook, scripts of E338-E369

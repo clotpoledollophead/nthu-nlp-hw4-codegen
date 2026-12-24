@@ -5,7 +5,7 @@ A = sys.argv[1:]; T2, TL = A[0], (A[1] if len(A) > 1 and A[1].startswith("_") el
 import score89 as Q; from score89 import *
 C["short2"] = json.load(open(f"{H8}/../v89nb/cache/comp_short2{T2}.json")); DU["short2"] = {}; C.pop("test", None)
 if not os.environ.get("ALL"):  # only the sentences that were really shortened (kept308.py, fixed before any result); ALL=1: all 344
-    KEEP = set(json.load(open(f"{H8}/kept308.json"))); C["short2"] = {k: c for k, c in C["short2"].items() if k.split("|")[0] in KEEP}; L["short2"] = {t: x for t, x in L["short2"].items() if t in KEEP}
+    KEEP = set(json.load(open(f"{H8}/{os.environ.get('KEPT308', 'kept308.json')}"))); C["short2"] = {k: c for k, c in C["short2"].items() if k.split("|")[0] in KEEP}; L["short2"] = {t: x for t, x in L["short2"].items() if t in KEEP}
 def pairs(m, k, drop=False):
     """(signal, right?) of all comparisons in which exactly one of the two results is right."""
     out = []

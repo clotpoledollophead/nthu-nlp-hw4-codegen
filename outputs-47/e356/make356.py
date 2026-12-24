@@ -1,0 +1,15 @@
+"""E356: the writers get the explanation of the precise descriptions, too. E326 gives it only to the judge; the programs were written without it, so a misreading that all programs share leaves the judge nothing to choose (143, 838 in the test, 765, 769 in train/dev).
+The text says the same as the judge's text (var26.py), addressed to somebody who writes the program. One text for every precise description, no task numbers. Tasks: all 344 precise descriptions of the test and the 128 labelled tasks with precise sentences (style).
+in_7b.jsonl: Coder-7B's normal prompt of step 1 (three similar solved tasks, example calls) with the text behind the task, 40 programs. in_q35.jsonl: the prompt of step 4 for Qwen3.5-9B (thinking) with the text, only tasks on which the programs disagree, 4 programs.
+The results are only new rivals for step 9, never votes. Usage: make356.py. Written with Claude."""
+import json, sys; sys.argv = ["x"]; sys.path[:0] = ["../e213", "../e221"]
+from common213 import *
+H = Path(__file__).resolve().parent; own = json.load(open(O / "v89nb/own89.json")); S = json.load(open(O / "v89nb/cache/lab89.json"))["style"]
+FACTS = """About this description: its author had the finished program at hand and put into one sentence what the program returns. So every phrase stands for something that the program really does, also a phrase that looks odd, unnecessary or contradictory: make sure that every phrase is carried out by your program. The calls are ordinary calls of this program, none of them is a mistake: if an argument is not of the kind that the sentence speaks of first, look for the phrase that covers this case. The program takes every argument as it is given, even if its value does not fit its meaning; it does not repair, swap or reject arguments unless the sentence says so. The names of the function and of its parameters are older than the sentence and can be wrong: where a name and the sentence disagree, the sentence counts."""
+num = lambda t: int(t[5:]); rows = [(f"test|{t}", ROW[t]) for t in sorted((t for t in own if not own[t]), key=num)] + [(f"style|{t}", dict(ROW[t], prompt=S[t]["prompt"])) for t in sorted(S, key=num)]
+disputed = {f"{m}|{k.split('|')[0]}" for m in ("test", "style") for k in json.load(open(O / f"v89nb/cache/comp_{m}_n92.json"))}
+def coder(row): m = [dict(x) for x in g["chat_coder"](row)]; m[-1]["content"] = m[-1]["content"].rstrip() + "\n\n" + FACTS; return m
+def qwen(row): return [{"role": "user", "content": g["with_calls"](row).rstrip() + "\n\n" + FACTS + "\n\n" + g["QWEN3_TASK"].format(entry=row["entry_point"])}]
+(H / "in_7b.jsonl").write_text("".join(json.dumps({"id": i, "messages": coder(r)}) + "\n" for i, r in rows)); Q = [(i, r) for i, r in rows if i in disputed]
+(H / "in_q35.jsonl").write_text("".join(json.dumps({"id": i, "messages": qwen(r), "n": 4}) + "\n" for i, r in Q))
+print(len(rows), "tasks for Coder-7B,", len(Q), "for Qwen3.5-9B"); print(coder(rows[3][1])[-1]["content"]); print("-----"); print(qwen(Q[3][1])[0]["content"][-700:]); print([x["role"] for x in coder(rows[-1][1])])
