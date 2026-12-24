@@ -16,6 +16,7 @@ def apply(script):
     global s; a, b = (O / f"v89nb/cache/nb94_{x}.tmp.py" for x in "ab"); a.write_text(s); subprocess.run([sys.executable, script, f"cache/{a.name}", f"cache/{b.name}"], cwd=O / "v89nb", check=True); s = b.read_text(); a.unlink(); b.unlink()
 for part in ALL:
     if part in PARTS: apply("var67.py" if part == "again" and "chosen" not in PARTS else ALL[part])
+sub("the full generation takes about 10 hours on two GPUs", "the full generation takes about 11 hours on two GPUs")  # 12-25: sum of the measured times, step 1 on one GPU, steps 2 to 6 on two, steps 7 to 12 on one
 if "facts" in PARTS:
     sub('''The probabilities of these words are read at this place. The programs are not shown: with the programs in the prompt the judgements became much worse in our tests.
 ''', '''The probabilities of these words are read at this place. The programs are not shown: with the programs in the prompt the judgements became much worse in our tests.

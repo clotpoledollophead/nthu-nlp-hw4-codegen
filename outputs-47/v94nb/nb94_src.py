@@ -26,7 +26,7 @@ Public leaderboard: **@@SCORE_EN@@**. Versions 45 to 86 contained rules or rewri
 
 **Hardware:** developed and run on two RTX 3090 GPUs (24 GB, bf16). Qwen3-8B and Qwen3.5-9B run in vLLM with FP8 weights, Coder-7B in transformers with bf16 weights. The notebook has not been tested on Kaggle's T4 GPUs, which have no bf16.
 
-**How the saved outputs were produced:** the full generation takes about 10 hours on two GPUs, so the outputs shown here come from running this notebook with `HW4_REUSE_DIR` set to the saved model answers. Everything else (prompts, sandbox execution, voting, dev scores and the CSV) is computed in this notebook, and the CSV is the submitted file. The saved answers were collected over several versions. Whenever a prompt changed, it was answered again, so every answer belongs to the prompt that this notebook builds. Without `HW4_REUSE_DIR`, all steps run from scratch, and sampling differences can change a few answers.
+**How the saved outputs were produced:** the full generation takes about 11 hours on two GPUs, so the outputs shown here come from running this notebook with `HW4_REUSE_DIR` set to the saved model answers. Everything else (prompts, sandbox execution, voting, dev scores and the CSV) is computed in this notebook, and the CSV is the submitted file. The saved answers were collected over several versions. Whenever a prompt changed, it was answered again, so every answer belongs to the prompt that this notebook builds. Without `HW4_REUSE_DIR`, all steps run from scratch, and sampling differences can change a few answers.
 
 # %%
 # Generative AI usage: this notebook (pipeline code, prompts and report) was written with help

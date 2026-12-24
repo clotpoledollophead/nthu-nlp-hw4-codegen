@@ -1882,3 +1882,16 @@
 12-25 06:00 E369: score corrected for the test's smaller share of errors (a right change counts 0.31); with the present evidence no rule passes the nested check
 12-25 06:07 queue: second look of V94 (new judge text) moved up, right after the second judge; the job that finishes cut answers with the new text moved to hold18 (E334 did not pass, it would have done nothing)
 12-25 06:08 git push: V94 (CSV, notebook, report), V92's public score in the main notebook, scripts of E338-E369
+12-25 06:10 V94 public leaderboard score: 0.9550 (V92 and V91: 0.9500). Best version that follows all rules; base for the next versions
+12-25 06:11 queue: V94 is the base now, so its second look runs next on the GPU that gets free first after E368; the completed second look of V92 (zb_qa99c) moved to hold18
+12-25 06:20 V94 is the main notebook now (public 0.9550 filled in, 16 of 16 checks, md5 397b946d); V92's kept as NLP_HW4_NTHU_115065538-92.ipynb
+12-25 06:22 gpuq: 02c6e1zzw1bzjhea_zb_qa97c_noise exit 0
+12-25 06:22 gpuq: 02c6e1zzw1bzjhea_zb_qa97d_tutorial368 on GPU 0
+12-25 06:23 E367 fails: form C is chosen (practice +4 -1, labelled +1 -0) but the labelled tasks lose one against the present rule; nothing changes in V94
+12-25 06:34 E371 (habits from shortened sentences for precise descriptions): no use, neither as evidence nor as a source; E370 (fill-in-the-middle, C++ first) prepared
+12-25 06:37 queued: E370 (fill-in-the-middle, C++ first) after the second judge; E359 short descriptions, labelled tasks only (end of the queue). E372: no better second final file than V92 yet
+12-25 06:45 the user approved deleting the seven numbered notebook copies (3, 21, 80, 87, 89, 91, 92) in the main folder; only V94's notebook is left; all are in git commit 90d3df8
+12-25 06:48 V94 notebook: the stated time for a full generation corrected from about 10 to about 11 hours on two GPUs (sum of the measured times: steps 1-6 5.0 h, steps 7-12 6.1 h; one GPU about 15 h); checks run again
+12-25 06:52 V94 notebook and report: the passages about versions 45-86 (rules, rewritten descriptions) and about the 7 dropped rules taken out on the user's request (plain94.py, part of the build); 16 of 16 checks OK
+12-25 07:01 E368, first form (header): one new right result on the labelled tasks (574), not enough on its own; the other two forms are still running
+12-25 07:01 the user edited the main notebook at 06:53 ('Answer:' now above 'Language Model List:'; the template has it the other way round); committed as saved, the user is told
