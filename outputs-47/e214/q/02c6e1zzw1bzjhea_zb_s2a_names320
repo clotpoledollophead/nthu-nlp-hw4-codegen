@@ -1,0 +1,2 @@
+# E320, neutral names extended (1): headers with neutral names for the exact descriptions on which all programs agree (written by Qwen3.5-9B), 40 programs of the 7B for them, and Qwen3.5-9B's programs (thinking) for all exact descriptions with different results
+../v89nb/other89.sh _xa cache/nb92_src_x320.py "test style" "choose_names_agreed names_7b_agreed40_coder names_think"

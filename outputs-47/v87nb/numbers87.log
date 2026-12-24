@@ -1,0 +1,18 @@
+Loaded 103 training, 31 dev and 600 test tasks.
+differ from V31: 21 | among the 24 reworded tasks: 10 | others: 535 236 346 114 386 415 209 819 865 124 206
+differ from V77: 22 | among the 24 reworded tasks: 21 | others: 22
+differ from V80: 23 | among the 24 reworded tasks: 22 | others: 22
+differ from V85: 22 | among the 24 reworded tasks: 22 | others: 
+agreement rule changed: ['MBPP/22'] | search step replaced: []
+final checks: Step 7 replaced 0 answers
+838: programs of the vote that match the exhaustive search: 0 of 48 | final answer matches: False
+| 拿掉的部分 | 答案改變的題數（test 600 題） |
+|---|---:|
+| Qwen3-8B | 25 |
+| 7B | 14 |
+| Qwen3.5-9B | 8 |
+| 自我修正（兩輪） | 2 |
+| 一致規則 | 1 |
+| 較大的執行限制 | 0 |
+| 最後檢查 | 0 |
+saved 17 values to numbers87.json

@@ -1,0 +1,81 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 1 s]
+[cell 3 done, 1 s]
+[cell 4 done, 2 s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 32 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 32 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 41 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 46 s]
+Own wording: 256 of 600 test descriptions (border -0.057)
+[cell 10 done, 46 s]
+[cell 11 done, 46 s]
+plain: 600 of 600 answers known
+plain_qwen35: 0 of 256 answers known
+plain_qwen3: 0 of 256 answers known
+[cell 12 done, 49 s]
+555 comparisons for 283 test tasks
+choose: 710 of 1110 answers known
+with_rules: 696 of 696 answers known
+without_rules: 0 of 1090 answers known
+[cell 13 done, 197 s]
+reverse: 0 of 1489 answers known
+[cell 14 done, 200 s]
+455 of 555 comparisons are close
+think: 182 of 1464 answers known
+[cell 15 done, 200 s]
+Step 12 replaced 22 answers: MBPP/709 MBPP/871 MBPP/22 MBPP/340 MBPP/906 MBPP/613 MBPP/513 MBPP/374 MBPP/104 MBPP/128 MBPP/246 MBPP/534 MBPP/218 MBPP/391 MBPP/857 MBPP/387 MBPP/159 MBPP/895 MBPP/124 MBPP/243 MBPP/287 MBPP/899
+Wrote 600 rows to submission.csv; 0 without outputs.
+Total time of this run: 3.3 min
+[cell 16 done, 200 s]
+missing: {'plain_qwen35': 256, 'plain_qwen3': 256, 'choose': 400, 'without_rules': 1090, 'reverse': 1489, 'think': 1282}
+ 709 exact +4.76 becomes V85 with +0.86 | reverse +0.00 | first +0.87 think +1.00 | '{4: {8, 10, 2, 3}, 2: {8, 1, 7}, 1: {8, -> '{4: 4, 2: 3, 1: 2}'
+ 871 own   +1.95             with   -   | reverse - | first +1.95 think +0.00 | False -> 0
+  22 own   +1.55             with   -   | reverse - | first +1.55 think +0.00 | None -> -1
+ 340 own   +1.64             with   -   | reverse - | first +1.64 think +0.00 | 6 -> 3
+ 906 exact +2.20 becomes V85 with   -   | reverse +0.00 | first +2.20 think +0.00 | ('2016', '09', '02') -> [('2016', '09', '02')]
+ 613 own   +1.95             with   -   | reverse - | first +1.95 think +0.00 | 9 -> ('key3', [9, 3])
+ 513 own   +4.68             with +0.99 | reverse - | first +4.68 think +0.00 | [5, 'FDF', 6, 'FDF', 7, 'FDF', 4, 'FDF', -> ['5FDF', '6FDF', '7FDF', '4FDF', '9FDF']
+ 374 exact +6.93 becomes V85 with +1.00 | reverse +0.00 | first +3.04 think +1.00 | ['aa'] -> ['aa', 'aa']
+ 104 own   +1.73             with   -   | reverse - | first +1.73 think +0.00 | [['green', ' red '], [' black', 'blue '] -> [[' red ', 'green'], [' black', 'blue ']
+ 128 exact +5.72 becomes V85 with +1.00 | reverse +0.00 | first +1.83 think +1.00 | 'python programming language' -> ['python', 'programming', 'language']
+ 246 own   +1.39             with   -   | reverse - | first +1.39 think +0.00 | 3.162277660168379 -> 3.162277665175675
+ 534 own   +4.74             with +1.00 | reverse - | first +4.74 think +0.00 | 0 -> ('python', 0, 6)
+ 218 exact +4.35 becomes V85 with +0.35 | reverse +0.00 | first +0.46 think +1.00 | 2 -> 1
+ 391 exact +4.96 becomes V85 with -0.55 | reverse +0.00 | first +1.07 think +1.00 | [{'id': 'S001', 'name': 'Adina Park', 'v -> [{'S001': {'Adina Park': 85}}, {'S002': 
+ 857 exact +3.93 neither     with -0.07 | reverse +0.00 | first +0.03 think +1.00 | ['red', 'green', 'black', 'blue', 'orang -> [' red ', 'green', ' black', 'blue ', ' 
+ 387 own   +1.39             with   -   | reverse - | first +1.39 think +0.00 | 'odd' -> 'Odd'
+ 159 exact +4.39 leaves V85  with +0.49 | reverse +0.00 | first +0.50 think +1.00 | 'winter' -> 'Winter'
+ 895 exact +2.31 leaves V85  with -0.62 | reverse +0.00 | first +2.31 think +0.00 | 26 -> 25
+ 124 exact +1.43 leaves V85  with -0.99 | reverse +0.00 | first +1.43 think +0.00 | 1.5707963267948966 -> 3.141592653589793
+ 243 exact +5.18 neither     with +0.95 | reverse +0.00 | first +1.29 think +1.00 | [(1, ['Jake', 'Cara'], 2), (2, ['Bob'],  -> [(1, 'Jake', 'Cara', 2), (2, 'Bob', 1)]
+ 287 own   +1.64             with   -   | reverse - | first +1.64 think +0.00 | 20 -> 10
+ 899 exact +3.28 becomes V85 with +0.01 | reverse +0.00 | first -0.61 think +1.00 | False -> True
+
+real	3m20.209s
+user	7m58.652s
+sys	2m33.270s

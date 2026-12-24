@@ -1,0 +1,5 @@
+12-23 15:00 e213: in1.jsonl with q35 on GPU 0
+12-23 15:14 e213: in1.jsonl with q3 on GPU 1
+12-23 15:28 e213: in1.jsonl with q35 exit 0, 48 prompts
+12-23 15:31 e213: in1.jsonl with q3 exit 0, 48 prompts
+12-23 15:31 e213: in1.jsonl done

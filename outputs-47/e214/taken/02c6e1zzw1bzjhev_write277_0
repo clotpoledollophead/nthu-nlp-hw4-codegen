@@ -1,0 +1,1 @@
+(cd ../e272 && ../../.venv5/bin/python odds272.py s277 0.02 free+cards268 think268 plain rev35) && (cd ../e277 && ../../.venv5/bin/python write277.py make ../e272/s277_test.jsonl,../e272/s277_lab.jsonl -0.8 && touch x_ready) && $VP ../e213/worker.py ../e277/x_in.jsonl ../e277/x_q35_0.jsonl 0 2 8192 $Q35

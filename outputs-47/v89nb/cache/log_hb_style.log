@@ -1,0 +1,62 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 1 s]
+[cell 3 done, 1 s]
+[cell 4 done, 1 s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 57 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 57 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 71 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 78 s]
+Own wording: 256 of 600 test descriptions (border -0.057)
+[cell 10 done, 78 s]
+[cell 11 done, 78 s]
+plain: 128 of 128 answers known
+plain_qwen35: 0 of 0 answers known
+plain_qwen3: 0 of 0 answers known
+[cell 12 done, 79 s]
+125 comparisons for 59 test tasks
+hand_qwen3_think: 59 of 59 answers known
+hand_qwen35_think: 18 of 59 answers known
+4 new results by hand for 4 tasks
+fit_qwen3_think: 0 of 4 answers known
+fit_qwen35_think: 0 of 4 answers known
+choose: 250 of 250 answers known
+with_rules: 246 of 246 answers known
+without_rules: 250 of 250 answers known
+[cell 13 done, 79 s]
+reverse: 491 of 491 answers known
+[cell 14 done, 80 s]
+37 of 125 comparisons are close
+think: 146 of 146 answers known
+[cell 15 done, 80 s]
+Step 12 replaced 3 answers: MBPP/773 MBPP/584 MBPP/603
+Wrote 128 rows to submission.csv; 0 without outputs.
+Total time of this run: 1.3 min
+[cell 16 done, 80 s]
+missing: {'hand_qwen35_think': 41, 'fit_qwen3_think': 4, 'fit_qwen35_think': 4}
+3 answers replaced: 584 603 773
+style: V87 115 -> 116 of 128 | better 773 | worse 

@@ -1,0 +1,1 @@
+$VP ../v89nb/store/compare_worker.py ../v89nb/cache/two_plain_qwen35.jsonl ../v89nb/store/plain_qwen35.jsonl plain $Q35; $VP ../v89nb/store/compare_worker.py ../v89nb/cache/two_plain_qwen3.jsonl ../v89nb/store/plain_qwen3.jsonl plain $Q3

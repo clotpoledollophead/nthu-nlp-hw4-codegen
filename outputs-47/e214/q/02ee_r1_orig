@@ -1,0 +1,1 @@
+$VP ../e230/reader230.py ../e230/in_orig.jsonl ../e230/out_r1_orig.jsonl --hub deepseek-ai/DeepSeek-R1-0528-Qwen3-8B --rev 6e8885a6ff5c1dc5201574c8fd700323f23c25fa --quant fp8 --think 8192 --temp 0.6 --topp 0.95

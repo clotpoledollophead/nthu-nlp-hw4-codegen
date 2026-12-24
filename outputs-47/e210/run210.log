@@ -1,0 +1,11 @@
+12-23 12:29 run210: waiting for the downloads and for E209
+12-23 13:30 run210 put on hold while waiting; V85's new answers come first
+12-23 13:31 run210: waiting for the downloads and for E209
+12-23 13:31 run210: twil starts on GPU 1
+12-23 13:55 run210: vibe starts on GPU 0
+12-23 13:55 run210: vibe exit 143,  of 262 prompts | Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3
+12-23 13:55 run210: vibe scored | Traceback (most recent call last):
+12-23 13:55 stopped my VibeThinker trial on GPU 0 (started too early by a tmux name match); it runs again after V85/V86
+12-23 15:14 run210: twil exit 0, 262 of 262 prompts | (EngineCore pid=490643) INFO 12-23 15:14:20 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+12-23 15:14 run210: twil scored | 128 tasks | V77's vote 115 | alone: majority right 114 | right at least once 114
+12-23 15:14 run210: all done

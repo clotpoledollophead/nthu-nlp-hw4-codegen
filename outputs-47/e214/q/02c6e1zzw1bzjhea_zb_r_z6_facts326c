@@ -1,0 +1,2 @@
+# E326, gate 2: the slower look with the new judge text, labelled exact descriptions (own tag, so that it can run next to the test part)
+../v89nb/other89.sh _f2 cache/nb89_src_facts.py "style" "think"

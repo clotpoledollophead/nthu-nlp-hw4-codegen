@@ -1,0 +1,2 @@
+# E325: programs for hand-worked results, corrected after a run (up to three rounds), Qwen3-8B
+../v89nb/other89.sh _m3 cache/nb89_src_mend.py "test style orig" "mend1_q3_think mend2_q3_think mend3_q3_think"

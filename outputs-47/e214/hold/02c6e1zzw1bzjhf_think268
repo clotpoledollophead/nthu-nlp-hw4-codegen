@@ -1,0 +1,1 @@
+until grep -q 'gpuq: 02c6e1zzw1bzjhe_judge268 exit' run214.log; do sleep 2; done; (cd ../e268 && ../../.venv5/bin/python ../e258/stack258.py free+cards268 pick shift plain && ../../.venv5/bin/python think268.py make stack_test.jsonl,stack_lab.jsonl) && $VP ../e226/worker226b.py ../e268/t_in.jsonl ../e268/t_q35.jsonl 0 1 8192 $Q35

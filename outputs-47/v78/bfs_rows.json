@@ -1,0 +1,50 @@
+{
+ "MBPP/617": [
+  "Write a function to compute the minimum number of jumps of given lengths to reach (d, 0) from origin, returning a float for non-integer counts.",
+  "def min_Jumps(steps, d)"
+ ],
+ "MBPP/595": [
+  "Write a function to compute the minimum swaps needed to convert one binary string to another, returning an integer or 'Not Possible' if odd differing bits exist.",
+  "def min_Swaps(str1, str2)"
+ ],
+ "MBPP/953": [
+  "Write a function to return the minimum number of groups partitioning n array entries so each group contains distinct values.",
+  "def subset(ar, n)"
+ ],
+ "MBPP/325": [
+  "Write a python function to find the minimum number of squares whose sum is equal to a given number.",
+  "def get_Min_Squares(n)"
+ ],
+ "MBPP/386": [
+  "Write a function to count minimum adjacent swaps to balance a string containing equal numbers of '[' and ']'.",
+  "def swap_count(s)"
+ ],
+ "MBPP/158": [
+  "Write a function to find the minimum operations adding positive k to one of n entries until all entries are equal, or -1 if impossible.",
+  "def min_Ops(arr, n, k)"
+ ],
+ "MBPP/689": [
+  "Write a function to return minimum jumps to the last of n entries, where entries specify maximum forward jumps, or -1 if unreachable.",
+  "def min_jumps(arr, n)"
+ ],
+ "MBPP/218": [
+  "Write a function to find the fewest additions of positive A to itself (start with A alone, which is 0 additions; A+A is 1 addition, A+A+A is 2 additions) needed to reach a multiple of positive B.",
+  "def min_Operations(A, B)"
+ ],
+ "MBPP/1": [
+  "Write a function to find minimum cost from (0,0) to (m,n), moving right, down or diagonally down-right and including endpoint costs.",
+  "def min_cost(cost, m, n)"
+ ],
+ "MBPP/838": [
+  "Write a function to find minimum swaps making equal-length binary strings equal, where you can swap any two characters that belong to different strings, which means swapping s1[i] and s2[j] for any i and j, or -1 if impossible.",
+  "def min_Swaps(s1, s2)"
+ ],
+ "MBPP/9": [
+  "Write a function to return the smallest positive left-rotation distance restoring a nonempty string.",
+  "def find_Rotations(str)"
+ ],
+ "MBPP/531": [
+  "Write a function to find the fewest coins totaling the target, with unlimited use of the first m positive denominations, or -1 if impossible.",
+  "def min_coins(coins, m, V)"
+ ]
+}

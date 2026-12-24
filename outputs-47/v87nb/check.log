@@ -1,0 +1,29 @@
+cached program runs: 17266
+Reusing saved model answers: coder_2026.jsonl, coder_2027.jsonl, qwen3_out.jsonl, repair1_out.jsonl, repair2_out.jsonl, qwen35_out.jsonl, search_out.jsonl, check_out.jsonl
+Loaded 103 training, 31 dev and 600 test tasks.
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+qwen3: 1 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 32 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 24 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+qwen35: 1 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+search: 2 of 7 prompts to generate
+Search step: 7 tasks, replaced 0 answers
+saved checks that belong to this run's winners: {'../v85nb/run_gen4:../v85nb/w85_final.json': 607, '../v80nb/reuse:../v85nb/w80.json': 2} | tasks without: 22
+check: 88 of 2524 prompts to generate
+Step 7 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission.csv; 0 without outputs.
+Total time of this run: 19.8 min

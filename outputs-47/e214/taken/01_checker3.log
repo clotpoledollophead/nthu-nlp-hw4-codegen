@@ -1,0 +1,32 @@
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/import_utils.py:60: FutureWarning: Support for PyTorch < 2.6 is deprecated in PEFT and will be removed in the next release, v1.0. You have PyTorch 2.5.1+cu124. Please upgrade to PyTorch >= 2.6.
+  warnings.warn(
+7224 questions, tokens mean 308 max 985
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 19020.77it/s]
+untrained model scored, 0.0 min
+  epoch 1: mean loss 0.480, GPU memory at most 4.3 GiB
+  epoch 2: mean loss 0.195, GPU memory at most 4.4 GiB
+  epoch 3: mean loss 0.040, GPU memory at most 4.4 GiB
+fold 0: trained on 1316, scored 155, 7.2 min
+  epoch 1: mean loss 0.452, GPU memory at most 5.2 GiB
+  epoch 2: mean loss 0.198, GPU memory at most 5.2 GiB
+  epoch 3: mean loss 0.050, GPU memory at most 5.2 GiB
+fold 1: trained on 1236, scored 195, 13.9 min
+  epoch 1: mean loss 0.451, GPU memory at most 7.1 GiB
+  epoch 2: mean loss 0.250, GPU memory at most 7.1 GiB
+  epoch 3: mean loss 0.069, GPU memory at most 7.1 GiB
+fold 2: trained on 1264, scored 181, 20.7 min
+  epoch 1: mean loss 0.491, GPU memory at most 7.1 GiB
+  epoch 2: mean loss 0.180, GPU memory at most 7.1 GiB
+  epoch 3: mean loss 0.055, GPU memory at most 7.1 GiB
+fold 3: trained on 1304, scored 161, 28.0 min
+  epoch 1: mean loss 0.502, GPU memory at most 7.1 GiB
+  epoch 2: mean loss 0.153, GPU memory at most 7.1 GiB
+  epoch 3: mean loss 0.033, GPU memory at most 7.1 GiB
+fold 4: trained on 1384, scored 121, 35.7 min
+  epoch 1: mean loss 0.446, GPU memory at most 7.1 GiB
+  epoch 2: mean loss 0.161, GPU memory at most 7.1 GiB
+  epoch 3: mean loss 0.040, GPU memory at most 7.1 GiB
+fold all: trained on 1626, scored 5349, 47.1 min
+/home/S115065538/nthu-nlp-hw4-codegen/.venv5/lib/python3.12/site-packages/peft/utils/save_and_load.py:364: UserWarning: Could not find a config file in Qwen/Qwen2.5-Coder-1.5B-Instruct - will assume that the vocabulary was not modified.
+  warnings.warn(
+done

@@ -1,0 +1,1 @@
+until [ -e ../e281/ready281 ]; do sleep 2; done; $VP ../e258/judge258.py new ../e281/j_in_lab.jsonl ../e281/j281_lab.jsonl 2 900 $Q35

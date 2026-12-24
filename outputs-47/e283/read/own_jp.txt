@@ -1,0 +1,82 @@
+##### 57: Write a python function to find the largest number that can be formed with the given digits.  ||  def find_Max_Num(arr, n):
+     ([1, 2, 3], 3) 
+        1: 321 
+        2: "321"
+     ([4, 5, 6, 1], 4) 
+        1: 6541 
+        2: "6541"
+     ([1, 2, 3, 9], 4) 
+        1: 9321 
+        2: "9321"
+##### 104: Write a function to sort each sublist of strings in a given list of lists using lambda function.  ||  def sort_sublists(input_list):
+     (([' red ', 'green'], ['blue ', ' black'], [' orange', 'brown']),) 
+        1: [[" red ", "green"], [" black", "blue "], [" orange", "brown"]] 
+        2: [["green", " red "], [" black", "blue "], ["brown", " orange"]]
+##### 387: Write a python function to check whether the hexadecimal number is even or odd.  ||  def even_or_odd(N):
+     ('AB3454D',) 
+        1: "odd" 
+        2: "Odd"
+     ('ABC',) 
+        1: "even" 
+        2: "Even"
+     ('AAD',) 
+        1: "odd" 
+        2: "Odd"
+##### 513: Write a function to convert tuple into list by adding the given string after every element.  ||  def add_str(test_tup, K):
+     ((5, 6, 7, 4, 9), 'FDF') 
+        1: ["5FDF", "6FDF", "7FDF", "4FDF", "9FDF"] 
+        2: [5, "FDF", 6, "FDF", 7, "FDF", 4, "FDF", 9, "FDF"]
+     ((7, 8, 9, 10), 'PF') 
+        1: ["7PF", "8PF", "9PF", "10PF"] 
+        2: [7, "PF", 8, "PF", 9, "PF", 10, "PF"]
+     ((11, 14, 12, 1, 4), 'JH') 
+        1: ["11JH", "14JH", "12JH", "1JH", "4JH"] 
+        2: [11, "JH", 14, "JH", 12, "JH", 1, "JH", 4, "JH"]
+##### 534: Write a function to search a literals string in a string and also find the location within the original string where the pattern occurs.  ||  def search_literal(pattern, text):
+     ('python', 'python programming language') 
+        1: ["python", 0, 6] 
+        2: 0
+     ('programming', 'python programming language') 
+        1: ["programming", 7, 18] 
+        2: 7
+     ('language', 'python programming language') 
+        1: ["language", 19, 27] 
+        2: 19
+##### 614: Write a function to find the cumulative sum of all the values that are present in the given tuple list.  ||  def cummulative_sum(test_list):
+     ([(1, 3), (5, 6, 7), (2, 6)],) 
+        1: 30 
+        2: [1, 4, 9, 15, 22, 24, 30]
+     ([(2, 4), (6, 7, 8), (3, 7)],) 
+        1: 37 
+        2: [2, 6, 12, 19, 27, 30, 37]
+     ([(3, 5), (7, 8, 9), (4, 8)],) 
+        1: 44 
+        2: [3, 8, 15, 23, 32, 36, 44]
+##### 651: Write a function to check if one tuple is a subset of another tuple.  ||  def check_subset(test_tup1, test_tup2):
+     ((10, 4, 5, 6), (5, 10)) 
+        1: true 
+        2: false
+     ((7, 8, 9, 10), (10, 8)) 
+        1: true 
+        2: false
+##### 819: Write a function to count the frequency of consecutive duplicate elements in a given list of numbers.  ||  def count_duplic(lists):
+     ([1, 2, 2, 2, 4, 4, 4, 5, 5, 5, 5],) 
+        1: [[1, 1], [2, 3], [4, 3], [5, 4]] 
+        2: [3, 3, 4]
+     ([2, 2, 3, 1, 2, 6, 7, 9],) 
+        1: [[2, 2], [3, 1], [1, 1], [2, 1], [6, 1], [7, 1], [9, 1]] 
+        2: [2]
+     ([2, 1, 5, 6, 8, 3, 4, 9, 10, 11, 8, 12],) 
+        1: [[2, 1], [1, 1], [5, 1], [6, 1], [8, 1], [3, 1], [4, 1], [9, 1], [10, 1], [11, 1], [8, 1], [12, 1]] 
+        2: []
+##### 951: Write a function to find the maximum of similar indices in two lists of tuples.  ||  def max_similar_indices(test_list1, test_list2):
+     ([(2, 4), (6, 7), (5, 1)], [(5, 4), (8, 10), (8, 14)]) 
+        1: [8, 14] 
+        2: 0
+     ([(3, 5), (7, 8), (6, 2)], [(6, 5), (9, 11), (9, 15)]) 
+        1: [9, 15] 
+        2: 0
+     ([(4, 6), (8, 9), (7, 3)], [(7, 6), (10, 12), (10, 16)]) 
+        1: [10, 16] 
+        2: 0
+9 tasks

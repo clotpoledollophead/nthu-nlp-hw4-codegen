@@ -1,0 +1,4 @@
+{"id": "MBPP/104|0", "texts": ["```python\ndef sort_sublists(input_list):\n    return [sorted(sublist) for sublist in input_list]\n```"], "cut": [false]}
+{"id": "MBPP/104|1", "texts": ["```python\ndef sort_sublists(input_list):\n    return [sorted(sublist) for sublist in input_list]\n```"], "cut": [false]}
+{"id": "MBPP/104|2", "texts": ["```python\ndef sort_sublists(input_list):\n    return [sorted(sublist) for sublist in input_list]\n```"], "cut": [false]}
+{"id": "MBPP/104|3", "texts": ["```python\ndef sort_sublists(input_list):\n    return [sorted(sublist) for sublist in input_list]\n```"], "cut": [false]}

@@ -1,0 +1,35 @@
+Reusing saved model answers: coder_2026.jsonl, coder_2027.jsonl, qwen3_out.jsonl, repair1_out.jsonl, repair2_out.jsonl, qwen35_out.jsonl, search_out.jsonl, check_out.jsonl
+Loaded 103 training, 31 dev and 600 test tasks.
+23 of 23 wording fixes match exactly one test description
+Reworded 24 of 734 descriptions: MBPP/709 MBPP/652 MBPP/907 MBPP/951 MBPP/490 MBPP/241 MBPP/906 MBPP/374 MBPP/26 MBPP/651 MBPP/104 MBPP/128 MBPP/534 MBPP/218 MBPP/143 MBPP/106 MBPP/391 MBPP/857 MBPP/411 MBPP/387 MBPP/452 MBPP/838 MBPP/243 MBPP/899
+coder_2026.jsonl: 2 of 631 tasks to generate
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 18341.49it/s]
+[transformers] Passing `generation_config` together with generation-related arguments=({'top_p', 'temperature', 'do_sample', 'num_return_sequences', 'max_new_tokens'}) is deprecated and will be removed in future versions. Please pass either a `generation_config` object OR all generation parameters explicitly, but not both.
+Loaded Qwen/Qwen2.5-Coder-7B-Instruct: 7,615,616,512 parameters
+coder_2027.jsonl: 2 of 631 tasks to generate
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 17619.85it/s]
+Loaded Qwen/Qwen2.5-Coder-7B-Instruct: 7,615,616,512 parameters
+qwen3: 2 of 631 prompts to generate
+qwen3: reasoning reached the limit in 283/2524 samples
+repair1: 8 of 2524 prompts to generate
+repair1: changed 61 of 2524 programs
+Uncertain tasks: dev 15/31, test 238/600
+repair2: 4 of 1012 prompts to generate
+repair2: changed 31 of 1012 programs
+qwen35: 2 of 631 prompts to generate
+qwen35: reasoning reached the limit in 784/2524 samples
+Qwen3.5-9B took part in 460 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+search: 0 of 7 prompts to generate
+Search step: 7 tasks, replaced 1 answers MBPP/838
+saved checks that belong to this run's winners: {'run_gen3:w85.json': 628} | tasks without: 3
+check: 8 of 2520 prompts to generate
+Step 7 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission.csv; 0 without outputs.
+Total time of this run: 9.9 min

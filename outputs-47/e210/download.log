@@ -1,0 +1,11 @@
+Hint: The `hf-cli` skill is not installed. Run `hf skills add -g` to teach your AI agents how to use the `hf` CLI.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/workspace/hf_cache/hub/models--WeiboAI--VibeThinker-3B/snapshots/77bd2cced09193c8b9a59a32bd8577bbd1f3e01c
+exit vibe 0
+/home/S115065538/nthu-nlp-hw4-codegen/.venv-vllm/lib/python3.12/site-packages/huggingface_hub/cli/download.py:158: UserWarning: Ignoring `--include` since filenames have been explicitly set.
+  warnings.warn("Ignoring `--include` since filenames have been explicitly set.")
+/home/S115065538/nthu-nlp-hw4-codegen/.venv-vllm/lib/python3.12/site-packages/huggingface_hub/cli/download.py:160: UserWarning: Ignoring `--exclude` since filenames have been explicitly set.
+  warnings.warn("Ignoring `--exclude` since filenames have been explicitly set.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+path=/workspace/hf_cache/hub/models--webAI-Official--TwIL-8B/snapshots/9563ba7dfb70eeca4a26654b195011cbf818e7d9
+exit twil 0

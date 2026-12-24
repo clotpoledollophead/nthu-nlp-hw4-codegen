@@ -1,0 +1,12 @@
+Collecting fla-core==0.6.2
+  Using cached fla_core-0.6.2-py3-none-any.whl.metadata (45 kB)
+Collecting einops
+  Using cached einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting peft==0.22.0
+  Using cached peft-0.22.0-py3-none-any.whl.metadata (15 kB)
+Using cached fla_core-0.6.2-py3-none-any.whl (1.4 MB)
+Using cached peft-0.22.0-py3-none-any.whl (886 kB)
+Using cached einops-0.8.2-py3-none-any.whl (65 kB)
+Installing collected packages: peft, fla-core, einops
+
+Successfully installed einops-0.8.2 fla-core-0.6.2 peft-0.22.0

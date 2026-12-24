@@ -1,0 +1,250 @@
+12-23 15:28 e214: k with q35 on GPU 0
+12-23 15:31 e214: k with q3 on GPU 1
+12-23 15:41 e214: k with q35 exit 0, 92 answers
+12-23 15:41 e214: v with q35 on GPU 0
+12-23 15:41 e214a closed after k; v with q35 moved behind E216
+12-23 15:41 gpuq: 01_e216_q35 on GPU 0
+12-23 15:46 e214: k with q3 exit 0, 92 answers
+12-23 15:46 e214: v with q3 on GPU 1
+12-23 15:46 e214b closed after k; v with q3 moved behind E216
+12-23 15:46 gpuq: 02_e216_q3 on GPU 1
+12-23 16:13 gpuq: 01_e216_q35 exit 0
+12-23 16:13 gpuq: 03a_checker on GPU 0
+12-23 16:15 gpuq: 03a_checker exit 1
+12-23 16:15 gpuq: 03b_M_q35 on GPU 0
+12-23 16:16 gpuq: 02_e216_q3 exit 0
+12-23 16:16 gpuq: 01_checker2 on GPU 1
+12-23 16:18 gpuq: 01_checker2 exit 1
+12-23 16:18 gpuq: 03aa_lab_q3 on GPU 1
+12-23 16:23 gpuq: 03b_M_q35 exit 1
+12-23 16:23 gpuq: 01_checker3 on GPU 0
+12-23 16:40 gpuq: 03aa_lab_q3 exit 0
+12-23 16:40 gpuq: 03aa_lab_q35 on GPU 1
+12-23 17:05 gpuq: 03aa_lab_q35 exit 0
+12-23 17:05 gpuq: 01a_V_q35 on GPU 1
+12-23 17:10 gpuq: 01_checker3 exit 0
+12-23 17:10 gpuq: 01b_V_q3 on GPU 0
+12-23 17:31 gpuq: 01b_V_q3 exit 0
+12-23 17:31 gpuq: 02a_base87 on GPU 0
+12-23 17:32 gpuq: 01a_V_q35 exit 0
+12-23 17:32 gpuq: 01c_orig_ES_q3 on GPU 1
+12-23 17:51 gpuq: 02a_base87 exit 0
+12-23 17:51 gpuq: 01c_orig_ES_q35 on GPU 0
+12-23 18:01 gpuq: 01c_orig_ES_q3 exit 0
+12-23 18:01 gpuq: 02b_orig_kb_q35 on GPU 1
+12-23 18:23 gpuq: 01c_orig_ES_q35 exit 0
+12-23 18:23 gpuq: 02c_vb_q35 on GPU 0
+12-23 18:40 gpuq: 02b_orig_kb_q35 exit 0
+12-23 18:40 gpuq: 02ca_probe_q35 on GPU 1
+12-23 18:57 gpuq: 02ca_probe_q35 exit 0
+12-23 18:57 gpuq: 02cb_probe_q3 on GPU 1
+12-23 19:01 gpuq: 02c_vb_q35 exit 0
+12-23 19:01 gpuq: 02cc_probe_7b on GPU 0
+12-23 19:10 gpuq: 02cb_probe_q3 exit 0
+12-23 19:10 gpuq: 02ea_many_q3 on GPU 1
+12-23 19:14 gpuq: 02cc_probe_7b exit 0
+12-23 19:14 gpuq: 02eb1_rev_7b on GPU 0
+12-23 19:18 gpuq: 02eb1_rev_7b exit 0
+12-23 19:18 gpuq: 02eb2_rev_q3 on GPU 0
+12-23 19:18 gpuq: 02ea_many_q3 exit 0
+12-23 19:18 gpuq: 02eb_many_7b on GPU 1
+12-23 19:22 gpuq: 02eb2_rev_q3 exit 0
+12-23 19:22 gpuq: 02eb3_raw_7b on GPU 0
+12-23 19:22 gpuq: 02eb3_raw_7b exit 1
+12-23 19:22 gpuq: 02eb4_raw_q3 on GPU 0
+12-23 19:23 gpuq: 02eb4_raw_q3 exit 1
+12-23 19:23 gpuq: 02eb5_raw_q35 on GPU 0
+12-23 19:24 gpuq: 02eb5_raw_q35 exit 1
+12-23 19:24 gpuq: 02ec_many_q35 on GPU 0
+12-23 19:25 gpuq: 02eb_many_7b exit 0
+12-23 19:25 gpuq: 02eb6_raw_7b on GPU 1
+12-23 19:37 gpuq: 02eb6_raw_7b exit 0
+12-23 19:37 gpuq: 02c1_seed_lab on GPU 1
+12-23 19:37 gpuq: 02ec_many_q35 exit 0
+12-23 19:37 gpuq: 02d_k16_q35 on GPU 0
+12-23 19:46 gpuq: 02c1_seed_lab exit 0
+12-23 19:46 gpuq: 02c2_raw_seed on GPU 1
+12-23 19:59 gpuq: 02c2_raw_seed exit 0
+12-23 19:59 gpuq: 02c4a_W_test_q35 on GPU 1
+12-23 20:06 gpuq: 02c4a_W_test_q35 exit 0
+12-23 20:06 gpuq: 02c4b_W_test_q3 on GPU 1
+12-23 20:07 gpuq: 02d_k16_q35 exit 0
+12-23 20:07 gpuq: 02c4c_W_test_7b on GPU 0
+12-23 20:10 gpuq: 02c4b_W_test_q3 exit 0
+12-23 20:10 gpuq: 02c5_raw_test_7b on GPU 1
+12-23 20:12 gpuq: 02c4c_W_test_7b exit 0
+12-23 20:12 gpuq: 02c6d2_MS_test_q35 on GPU 0
+12-23 20:21 gpuq: 02c6d2_MS_test_q35 exit 0
+12-23 20:21 gpuq: 02c6d3_MS_test_q3 on GPU 0
+12-23 20:27 gpuq: 02c6d3_MS_test_q3 exit 0
+12-23 20:27 gpuq: 02c6d4_MS_test_7b on GPU 0
+12-23 20:33 gpuq: 02c6d4_MS_test_7b exit 0
+12-23 20:33 gpuq: 02c6d5_MSx_q35 on GPU 0
+12-23 20:34 gpuq: 02c6d5_MSx_q35 exit 0
+12-23 20:34 gpuq: 02c6d6_MSx_q3 on GPU 0
+12-23 20:34 gpuq: 02c5_raw_test_7b exit 0
+12-23 20:34 gpuq: 02c6d7_MSx_7b on GPU 1
+12-23 20:34 gpuq: 02c6d6_MSx_q3 exit 0
+12-23 20:34 gpuq: 02c6d_raw_q3 on GPU 0
+12-23 20:35 gpuq: 02c6d7_MSx_7b exit 0
+12-23 20:35 gpuq: 02c6e_raw_q35 on GPU 1
+12-23 20:51 gpuq: 02c6d_raw_q3 exit 0
+12-23 20:51 gpuq: 02c6f_raw_base7b on GPU 0
+12-23 20:55 gpuq: 02c6e_raw_q35 exit 0
+12-23 20:55 gpuq: 02c6e1_V_lab_q35 on GPU 1
+12-23 21:05 gpuq: 02c6f_raw_base7b exit 0
+12-23 21:05 gpuq: 02c6e2_V_lab_q3 on GPU 0
+12-23 21:54 gpuq: 02c6e1_V_lab_q35 exit 0
+12-23 21:54 gpuq: 02c6e1z_word_7b on GPU 1
+12-23 21:55 gpuq: 02c6e1z_word_7b exit 0
+12-23 21:55 gpuq: 02c6e1zz_short_q3 on GPU 1
+12-23 21:59 gpuq: 02c6e1zz_short_q3 exit 0
+12-23 21:59 gpuq: 02c6e1zz_short_q35 on GPU 1
+12-23 22:05 gpuq: 02c6e2_V_lab_q3 exit 0
+12-23 22:05 gpuq: 02c6e1zzv_chk_test_q3 on GPU 0
+12-23 22:06 gpuq: 02c6e1zz_short_q35 exit 0
+12-23 22:06 gpuq: 02c6e1zzv_chk_test_q35 on GPU 1
+12-23 22:27 gpuq: 02c6e1zzv_chk_test_q3 exit 0
+12-23 22:27 gpuq: 02c6e1zzvz_shortall_q35 on GPU 0
+12-23 22:38 gpuq: 02c6e1zzv_chk_test_q35 exit 0
+12-23 22:38 gpuq: 02c6e1zzvz_shortlab_q35 on GPU 1
+12-23 22:49 gpuq: 02c6e1zzvz_shortlab_q35 exit 0
+12-23 22:49 gpuq: 02c6e1zzw0_reword_fast_q3 on GPU 1
+12-23 22:57 gpuq: 02c6e1zzw0_reword_fast_q3 exit 0
+12-23 22:57 gpuq: 02c6e1zzw0_reword_fast_q35 on GPU 1
+12-23 23:01 gpuq: 02c6e1zzvz_shortall_q35 exit 0
+12-23 23:01 gpuq: 02c6e1zzw1a_notes_q3 on GPU 0
+12-23 23:05 gpuq: 02c6e1zzw0_reword_fast_q35 exit 0
+12-23 23:05 gpuq: 02c6e1zzw1a_notes_q35 on GPU 1
+12-23 23:10 gpuq: 02c6e1zzw1a_notes_q3 exit 0
+12-23 23:10 gpuq: 02c6e1zzw1a_solve_fast on GPU 0
+12-23 23:12 gpuq: 02c6e1zzw1a_notes_q35 exit 0
+12-23 23:12 gpuq: 02c6e1zzw1b_solve_notes on GPU 1
+12-23 23:25 gpuq: 02c6e1zzw1a_solve_fast exit 0
+12-23 23:25 gpuq: 02c6e1zzw1bz_judge_rules on GPU 0
+12-23 23:38 gpuq: 02c6e1zzw1b_solve_notes exit 0
+12-23 23:38 gpuq: 02c6e1zzw1bzj_route_q35 on GPU 1
+12-23 23:54 gpuq: 02c6e1zzw1bzj_route_q35 exit 143
+12-23 23:54 gpuq: 02c6e1zzw1bzja_force on GPU 1
+12-23 23:58 gpuq: 02c6e1zzw1bz_judge_rules exit 143
+12-23 23:58 gpuq: 02c6e1zzw1bzjb_select_q3 on GPU 0
+12-24 00:03 gpuq: 02c6e1zzw1bzjb_select_q3 exit 0
+12-24 00:03 gpuq: 02c6e1zzw1bzjb_select_q35 on GPU 0
+12-24 00:03 gpuq: 02c6e1zzw1bzjb_select_q35 exit 143
+12-24 00:03 gpuq: 02c6e1zzw1bzjba_sheet_q35 on GPU 0
+12-24 00:13 gpuq: 02c6e1zzw1bzja_force exit 0
+12-24 00:13 gpuq: 02c6e1zzw1bzjd_cards_7b on GPU 1
+12-24 00:15 gpuq: 02c6e1zzw1bzjba_sheet_q35 exit 0
+12-24 00:15 gpuq: 02c6e1zzw1bzjbb_cut254 on GPU 0
+12-24 00:15 gpuq: 02c6e1zzw1bzjbb_cut254 exit 1
+12-24 00:15 gpuq: 02c6e1zzw1bzjc_short258 on GPU 0
+12-24 00:16 gpuq: 02c6e1zzw1bzjc_short258 exit 1
+12-24 00:16 gpuq: 02c6e1zzw1bzje_cards258 on GPU 0
+12-24 00:16 gpuq: 02c6e1zzw1bzje_cards258 exit 1
+12-24 00:16 gpuq: 02c6e1zzw1bzk_contrast_q35 on GPU 0
+12-24 00:28 gpuq: 02c6e1zzw1bzk_contrast_q35 exit 0
+12-24 00:28 gpuq: 02c6e1zzw1bzjf_cut254 on GPU 0
+12-24 00:30 gpuq: 02c6e1zzw1bzjd_cards_7b exit 0
+12-24 00:30 gpuq: 02c6e1zzw1bzjg_short258 on GPU 1
+12-24 00:33 gpuq: 02c6e1zzw1bzjg_short258 exit 143
+12-24 00:34 gpuq: 02c6e1zzw1bzjhb_cards2_7b on GPU 1
+12-24 00:39 gpuq: 02c6e1zzw1bzjf_cut254 exit 0
+12-24 00:39 gpuq: 02c6e1zzw1bzjhb2_stage259 on GPU 0
+12-24 00:43 gpuq: 02c6e1zzw1bzjhb_cards2_7b exit 0
+12-24 00:43 gpuq: 02c6e1zzw1bzjhc_proglong258 on GPU 1
+12-24 00:50 gpuq: 02c6e1zzw1bzjhb2_stage259 exit 143
+12-24 00:50 gpuq: 02c6e1zzw1bzjhb3_stage259b on GPU 0
+12-24 00:55 gpuq: 02c6e1zzw1bzjhc_proglong258 exit 0
+12-24 00:55 gpuq: 02c6e1zzw1bzjhd_choose268 on GPU 1
+12-24 01:07 gpuq: 02c6e1zzw1bzjhd_choose268 exit 0
+12-24 01:07 gpuq: 02c6e1zzw1bzjhe_judge268 on GPU 1
+12-24 01:35 gpuq: 02c6e1zzw1bzjhb3_stage259b exit 143
+12-24 01:35 gpuq: 02c6e1zzw1bzjheb_reverse273 on GPU 0
+12-24 01:39 gpuq: 02c6e1zzw1bzjhe_judge268 exit 0
+12-24 01:39 gpuq: 02c6e1zzw1bzjhec_think268_0 on GPU 1
+12-24 01:51 gpuq: 02c6e1zzw1bzjheb_reverse273 exit 134
+12-24 01:51 gpuq: 02c6e1zzw1bzjhed_think268_1 on GPU 0
+12-24 02:25 gpuq: 02c6e1zzw1bzjhec_think268_0 exit 0
+12-24 02:25 gpuq: 02c6e1zzw1bzjhee_rev278 on GPU 1
+12-24 02:46 gpuq: 02c6e1zzw1bzjhed_think268_1 exit 0
+12-24 02:46 gpuq: 02c6e1zzw1bzjhee_srev89 on GPU 0
+12-24 02:48 gpuq: 02c6e1zzw1bzjhee_srev89 exit 0
+12-24 02:48 gpuq: 02c6e1zzw1bzjhee_word89 on GPU 0
+12-24 02:49 gpuq: 02c6e1zzw1bzjhee_rev278 exit 0
+12-24 02:49 gpuq: 02c6e1zzw1bzjhee_xrev278b on GPU 1
+12-24 02:50 gpuq: 02c6e1zzw1bzjhee_word89 exit 0
+12-24 02:50 gpuq: 02c6e1zzw1bzjhet_rawown_q35 on GPU 0
+12-24 03:00 gpuq: 02c6e1zzw1bzjhee_xrev278b exit 0
+12-24 03:00 gpuq: 02c6e1zzw1bzjheu_rawown_q3 on GPU 1
+12-24 03:11 gpuq: 02c6e1zzw1bzjhet_rawown_q35 exit 0
+12-24 03:11 gpuq: 02c6e1zzw1bzjheuw_fill89 on GPU 0
+12-24 03:11 gpuq: 02c6e1zzw1bzjheu_rawown_q3 exit 0
+12-24 03:11 gpuq: 02c6e1zzw1bzjheuy_chal264 on GPU 1
+12-24 03:33 gpuq: 02c6e1zzw1bzjheuy_chal264 exit 0
+12-24 03:33 gpuq: 02c6e1zzw1bzjheuz_plain2 on GPU 1
+12-24 03:34 gpuq: 02c6e1zzw1bzjheuz_plain2 exit 0
+12-24 03:34 gpuq: 02c6e1zzw1bzjhev_write277_0 on GPU 1
+12-24 03:48 gpuq: 02c6e1zzw1bzjhev_write277_0 exit 0
+12-24 03:48 gpuq: 02c6e1zzw1bzjhxd_think89_0 on GPU 1
+12-24 04:56 gpuq: 02c6e1zzw1bzjheuw_fill89 exit 0
+12-24 04:56 gpuq: 02c6e1zzw1bzjhxe_think89_1 on GPU 0
+12-24 06:14 gpuq: 02c6e1zzw1bzjhxd_think89_0 exit 0
+12-24 06:14 gpuq: 02c6e1zzw1bzjhea_duel89 on GPU 1
+12-24 06:24 gpuq: 02c6e1zzw1bzjhxe_think89_1 exit 0
+12-24 06:24 gpuq: 02c6e1zzw1bzjhew_write277_1 on GPU 0
+12-24 06:40 gpuq: 02c6e1zzw1bzjhew_write277_1 exit 0
+12-24 06:40 gpuq: 02c6e1zzw1bzjhea_dcA_test_0 on GPU 0
+12-24 06:51 gpuq: 02c6e1zzw1bzjhea_duel89 exit 0
+12-24 06:51 gpuq: 02c6e1zzw1bzjhea_dcA_test_1 on GPU 1
+12-24 07:18 gpuq: 02c6e1zzw1bzjhea_dcA_test_0 exit 0
+12-24 07:18 gpuq: 02c6e1zzw1bzjhea_dcA_xstyle on GPU 0
+12-24 07:25 gpuq: 02c6e1zzw1bzjhea_dcA_test_1 exit 0
+12-24 07:25 gpuq: 02c6e1zzw1bzjhebt_three293 on GPU 1
+12-24 07:45 gpuq: 02c6e1zzw1bzjhea_dcA_xstyle exit 0
+12-24 07:45 gpuq: 02c6e1zzw1bzjhea_za_shots299 on GPU 0
+12-24 08:17 gpuq: 02c6e1zzw1bzjhebt_three293 exit 0
+12-24 08:17 gpuq: 02c6e1zzw1bzjhea_z_both287 on GPU 1
+12-24 08:36 gpuq: 02c6e1zzw1bzjhea_za_shots299 exit 0
+12-24 08:36 gpuq: 02c6e1zzw1bzjhea_za_hand303_q3 on GPU 0
+12-24 09:16 gpuq: 02c6e1zzw1bzjhea_z_both287 exit 0
+12-24 09:16 gpuq: 02c6e1zzw1bzjhea_zb_rev302 on GPU 1
+12-24 09:22 gpuq: 02c6e1zzw1bzjhea_zb_rev302 exit 0
+12-24 09:22 gpuq: 02c6e1zzw1bzjhea_zb_r_short308 on GPU 1
+12-24 09:24 gpuq: 02c6e1zzw1bzjhea_zb_r_short308 exit 0
+12-24 09:24 gpuq: 02c6e1zzw1bzjhea_zb_s_base304 on GPU 1
+12-24 09:30 gpuq: 02c6e1zzw1bzjhea_zb_s_base304 exit 0
+12-24 09:30 gpuq: 02c6e1zzw1bzjhea_zb_t_hand303_q35 on GPU 1
+12-24 10:13 gpuq: 02c6e1zzw1bzjhea_za_hand303_q3 exit 0
+12-24 10:13 gpuq: 02c6e1zzw1bzjhea_zb_q1_names315a on GPU 0
+12-24 11:24 gpuq: 02c6e1zzw1bzjhea_zb_q1_names315a exit 0
+12-24 11:24 gpuq: 02c6e1zzw1bzjhea_zb_q1z_general316 on GPU 0
+12-24 11:36 gpuq: 02c6e1zzw1bzjhea_zb_t_hand303_q35 exit 0
+12-24 11:36 gpuq: 02c6e1zzw1bzjhea_zb_q2_names315b on GPU 1
+12-24 11:51 gpuq: 02c6e1zzw1bzjhea_zb_q2_names315b exit 0
+12-24 11:51 gpuq: 02c6e1zzw1bzjhea_zb_q0_fit306a on GPU 1
+12-24 12:22 gpuq: 02c6e1zzw1bzjhea_zb_q0_fit306a exit 0
+12-24 12:22 gpuq: 02c6e1zzw1bzjhea_zb_q1a_part92a on GPU 1
+12-24 13:00 gpuq: 02c6e1zzw1bzjhea_zb_q1a_part92a exit 0
+12-24 13:00 gpuq: 02c6e1zzw1bzjhea_zb_q1b_views324 on GPU 1
+12-24 13:43 gpuq: 02c6e1zzw1bzjhea_zb_q1b_views324 exit 0
+12-24 13:43 gpuq: 02c6e1zzw1bzjhea_zb_q1c_facts326 on GPU 1
+12-24 14:44 gpuq: 02c6e1zzw1bzjhea_zb_q1z_general316 exit 0
+12-24 14:44 gpuq: 02c6e1zzw1bzjhea_zb_q1cy_author331 on GPU 0
+12-24 14:53 gpuq: 02c6e1zzw1bzjhea_zb_q1c_facts326 exit 0
+12-24 14:53 gpuq: 02c6e1zzw1bzjhea_zb_q0_fit306b on GPU 1
+12-24 14:58 gpuq: 02c6e1zzw1bzjhea_zb_q0_fit306b exit 0
+12-24 14:58 gpuq: 02c6e1zzw1bzjhea_zb_q1cz_anchor329 on GPU 1
+12-24 15:04 gpuq: 02c6e1zzw1bzjhea_zb_q1cy_author331 exit 0
+12-24 15:04 gpuq: 02c6e1zzw1bzjhea_zb_q1d_mend325_q35 on GPU 0
+12-24 15:38 gpuq: 02c6e1zzw1bzjhea_zb_q1d_mend325_q35 exit 0
+12-24 15:38 gpuq: 02c6e1zzw1bzjhea_zb_q1d_z_finish334a on GPU 0
+12-24 16:04 gpuq: 02c6e1zzw1bzjhea_zb_q1cz_anchor329 exit 0
+12-24 16:04 gpuq: 02c6e1zzw1bzjhea_zb_q1e_mend325_q3 on GPU 1
+12-24 17:01 gpuq: 02c6e1zzw1bzjhea_zb_q1e_mend325_q3 exit 0
+12-24 17:01 gpuq: 02c6e1zzw1bzjhea_zb_q1e_z_views328 on GPU 1
+12-24 17:15 gpuq: 02c6e1zzw1bzjhea_zb_q1d_z_finish334a exit 0
+12-24 17:15 gpuq: 02c6e1zzw1bzjhea_zb_q1f_cmp325 on GPU 0
+12-24 17:30 gpuq: 02c6e1zzw1bzjhea_zb_q1f_cmp325 exit 0
+12-24 17:30 gpuq: 02c6e1zzw1bzjhea_zb_q3_part92v on GPU 0
+12-24 18:04 gpuq: 02c6e1zzw1bzjhea_zb_q1e_z_views328 exit 0
+12-24 18:04 gpuq: 02c6e1zzw1bzjhea_zb_q9b_prec338 on GPU 1

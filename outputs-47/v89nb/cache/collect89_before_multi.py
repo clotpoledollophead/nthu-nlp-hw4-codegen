@@ -1,0 +1,92 @@
+"""Runs nb89_src.py with the saved answers. Every prompt of the new steps is looked up by its exact text in the experiment files (same model, same settings), so an answer is only reused for the identical prompt; prompts without an
+answer are written to todo/MODE_NAME.jsonl under the hash of their text; fill89.sh answers them with the notebook's own workers into store/NAME.jsonl.
+MODE test  = the notebook itself: tmp89_test/submission.csv, reuse89/NAME_out.jsonl (the notebook reads them as its own answers).
+MODE orig  = the same steps 8-12, unchanged, for the 128 labelled train/dev tasks with their own sentences (all of them count as own wording; a task is never its own example).
+MODE style = the same for these tasks with the exact sentences of the validation set (all of them count as exact).
+Every mode writes the single signals of all comparisons to cache/comp_MODE.json and the comparisons between rivals to cache/duels_MODE.json (scored by score89.py). Usage: collect89.py [MODE] [strict]    strict = stop if any answer is missing. Env SRC and TAG: collect for another version of the source (own todo, tmp and comp files). Written with Claude."""
+import csv, hashlib, json, os, re, shutil, sys, time
+from pathlib import Path
+MODE = next((a for a in sys.argv[1:] if a in ("test", "orig", "style")), "test"); LAB = MODE != "test"; H = Path(__file__).resolve().parent; O = H.parent; R = O.parent; TAG = os.environ.get("TAG", ""); SRC = H / os.environ.get("SRC", "nb89_src.py"); T = H / f"tmp89_{MODE}{TAG}"; T.mkdir(exist_ok=True); (H / f"todo{TAG}").mkdir(exist_ok=True)  # TAG and SRC: another version of the source, kept apart
+J = lambda p: [json.loads(l) for l in open(p)] if Path(p).exists() else []; csv.field_size_limit(10**9)
+[f.unlink() for f in T.glob("*")]; [shutil.copyfile(f, T / f.name) for f in (O / "v88nb/reuse88").glob("*") if not f.name.startswith("picks")]; (T / "wording_out.json").write_text((H / "reuse89/wording_out.json").read_text())
+flip = lambda p: {"a": p["b"], "b": p["a"], "both": p["neither"], "neither": p["both"]}  # E254's files say which result is wrong, the notebook which one is correct
+SOURCES = {"plain": [("e233/raw_in", "e233/raw_7b", 0)], "plain_qwen35": [("e233/raw_test_own_in", "e233/raw_test_q35", 0), ("e233/raw_in", "e233/raw_q35", 0)], "plain_qwen3": [("e233/raw_test_own_in", "e233/raw_test_q3", 0), ("e233/raw_in", "e233/raw_q3", 0)],
+           "choose": [("e268/choose_in", "e268/choose_q35", 0), ("e281/choose_in", "e281/choose_q35", 0)],
+           "with_rules": [(f"{e}/j_in_{p}", f"{e}/{n}_{p}", 1) for e, n in (("e268", "j268"), ("e281", "j281")) for p in ("test", "lab")], "without_rules": [(f"{e}/j_in_{p}", f"{e}/{n}_{p}", 1) for e, n in (("e280", "free"), ("e281", "j281")) for p in ("test", "lab")],
+           "think": [("e268/t_in", "e268/t_q35", 0)], "rival_choose": [("e264/b_choose_in", "e264/b_choose_q35", 0)], "rival_think": [("e264/b_in", "e264/b_q35", 0)]}
+text = lambda r: json.dumps(r["messages"]) if "messages" in r else (r["prefix"] if "prefix" in r else r["text"]) + "\0" + r.get("target", "")
+mark = lambda r: hashlib.sha1(text(r).encode()).hexdigest()[:20]
+def known(name):
+    """{hash of the prompt: answer} from the experiment files and from the notebook's own workers."""
+    D = {}
+    for a, b, f in SOURCES.get(name, []):
+        A = {r["id"]: r for r in J(O / f"{b}.jsonl")}
+        for r in J(O / f"{a}.jsonl"):
+            if r["id"] in A: x = A[r["id"]]; D.setdefault(mark(r), {k: ([flip(p) for p in x["p"]] if k == "p" and f else x[k]) for k in ("texts", "p", "ll", "cut") if k in x and not (name.endswith("think") and k == "p")})
+    for s in ("", "_a", "_b"):
+        for r in J(H / f"store/{name}{s}.jsonl"): D[r["id"]] = {k: v for k, v in r.items() if k != "id"}
+    for f in sorted((H / "store").glob(f"{name}@*.jsonl")):  # answers for other versions of the source (other89.sh)
+        for r in J(f): D.setdefault(r["id"], {k: v for k, v in r.items() if k != "id"})
+    return D
+MISSING, ASKED = {}, {}
+def collect(name, kind, prompts, model=None, n=2):
+    form = {"plain": lambda x: {"prefix": x}, "reverse": lambda x: {"prefix": x[0], "target": x[1]}}.get(kind, lambda x: {"messages": x}); f = T / f"{name}_out.jsonl"
+    old = {r["id"]: r for r in J(f)} if name == "plain" and not LAB else {}; D = {} if old else known(name); out, todo = {}, {}
+    for i, x in prompts.items():
+        r = old.get(i) or D.get(mark(form(x)))
+        if r: out[i] = {**r, "id": i}
+        else: todo[mark(form(x))] = {"id": mark(form(x)), **form(x), **({"n": n} if kind == "think" else {})}; out[i] = {"id": i, "none": 1, "texts": [""] * (40 if kind == "plain" else 2), "p": [{"a": 0, "b": 0, "both": 0, "neither": 0}] * 2, "ll": 0.0, "cut": [False] * 2}
+    if name == "think": (H / f"cache/think_all_{MODE}{TAG}.jsonl").write_text("".join(json.dumps({"id": mark(form(x)), **form(x), "n": n}) + "\n" for x in prompts.values())); ASKED.update({i: mark(form(x)) for i, x in prompts.items()})  # for other judges (E284)
+    bad = sum("none" in r for r in out.values()); print(f"{name}: {len(prompts) - bad} of {len(prompts)} answers known", flush=True); MISSING[name] = bad
+    if not old and not LAB and (not TAG or os.environ.get("REUSE")): (H / os.environ.get("REUSE", "reuse89") / f"{name}_out.jsonl").write_text("".join(json.dumps(r) + "\n" for r in out.values() if "none" not in r))
+    t = H / f"todo{TAG}/{MODE}_{name}.jsonl"; t.write_text("".join(json.dumps(r) + "\n" for r in todo.values())) if todo else t.unlink(missing_ok=True)
+    assert not (todo and "strict" in sys.argv), name; return out
+os.environ.update(HW4_SKIP_INSTALL="1", HW4_DATA_DIR=str(R / "data"), HW4_OUTPUT_DIR=str(T), HF_HUB_OFFLINE="1", CUDA_VISIBLE_DEVICES=""); os.environ.pop("HW4_REUSE_DIR", None); g = {"__name__": "nb"}
+store = lambda name: H / f"cache/{name}_{MODE}.json"; load = lambda p: json.load(open(p)) if p.exists() else {}; TC = load(store("typed")); RC = load(store("runs")); n0 = len(TC), len(RC); cells = [c for c in re.split(r"(?m)^# %%", SRC.read_text())[1:] if not c.startswith(" [markdown]")]; t0 = time.time()
+PATCH = [("run_compare", lambda f: collect), ("run_qwen", lambda f: lambda name, model, prompts, extra_context, required=True: collect(name, "think", {i: m for i, m, n in prompts}) if name.endswith("think") else f(name, model, prompts, extra_context, required))]  # replaced as soon as they are defined
+def cached(f):
+    def python_form(row, code, i):
+        k = f"{row['task_id']}|{i}|{code}"
+        if k not in TC: TC[k] = f(row, code, i)
+        return TC[k]
+    return python_form
+PATCH.append(("python_form", cached))
+for i, c in enumerate(cells):
+    parts = [c]
+    for name, make in PATCH:  # split the cell behind the function, so that the replacement is in place when the rest of the cell runs
+        new = []
+        for p in parts:
+            m = re.search(rf"(?ms)^def {name}\(.*?\n(?=\S)", p) if isinstance(p, str) else None
+            new += [p[:m.end()], (name, make), p[m.end():]] if m else [p]
+        parts = new
+    for p in parts:
+        if isinstance(p, tuple): g[p[0]] = p[1](g[p[0]])
+        else: exec(compile(p, f"cell{i}", "exec"), g)
+    if "def run_codes(" in c: g["executed"].update({(t, x): o for p in (O / "v85nb/cache").glob("*.jsonl") for t, x, o, *_ in J(p)}); g["executed"].update({tuple(k.split("\0", 1)): o for k, o in RC.items()}); base = set(g["executed"])
+    if "OWN_WORDING = {" in c and LAB:
+        L = json.load(open(H / "cache/lab89.json"))[MODE]; ROW = {r["task_id"]: r for r in g["TRAIN"] + g["DEV"]}; [g["executed"].pop(k) for k in list(g["executed"]) if k[0] in L]; g["executed"].update({tuple(k.split("\0", 1)): o for k, o in {**load(H / "cache/lab_runs.json"), **RC}.items()}); base = set(g["executed"])
+        g["TEST"] = [dict(ROW[t], prompt=m["prompt"]) for t, m in L.items()]; g["OWN_WORDING"] = set(L) if MODE == "orig" else set(); g["FINAL"] = {t: ("", m["answer"] or []) for t, m in L.items()}
+        for name, n in (("CODER_CODES", "c7"), ("QWEN3_CODES", "q3"), ("QWEN3_FIRST", "q3first"), ("QWEN35_CODES", "q35")): g[name] = {t: m[n] for t, m in L.items()}
+    if "OWN_WORDING = {" in c and os.environ.get("CHECKS"):  # E290: programs of Qwen3.5-9B's double check (E244), e.g. CHECKS=e244/test_q35.A0,e244/test_q35.A1; ids C|test|TASK, C|orig|TASK, C|style|TASK
+        A = {r["id"].split("|")[2]: r["texts"] for p in os.environ["CHECKS"].split(",") for r in J(O / f"{p}.jsonl") if r["id"].split("|")[1] == MODE}; rows = {r["task_id"]: r for r in g["TEST"]}
+        g["CHECK35_CODES"] = {t: [x for x in (g["clean_code"](y, rows[t]) for y in v) if x] for t, v in A.items() if t in rows}; print("programs after the double check:", len(A), "tasks,", sum(map(len, g["CHECK35_CODES"].values())), "programs", flush=True)
+    print(f"[cell {i} done, {time.time() - t0:.0f} s]", flush=True)
+RC.update({"\0".join(k): o for k, o in g["executed"].items() if k not in base})
+if len(TC) > n0[0]: store("typed").write_text(json.dumps(TC))
+if len(RC) > n0[1]: store("runs").write_text(json.dumps(RC))
+[shutil.copyfile(T / f"{w}_worker.py", H / f"store/{w}_worker.py") for w in ("compare", "qwen") if MODE == "test" and not TAG]; print("missing:", {k: v for k, v in MISSING.items() if v}); key, E, P = g["answer_key"], g["EVIDENCE"], g["PAIRS"]; C = {}  # E: only the rivals that are still possible
+votes = lambda row, k: sum(w * (key(o) == k) for name, w in (("CODER_CODES", 1), ("QWEN3_CODES", 10), ("QWEN35_CODES", 10)) for o in g["run_codes"](row, g[name][row["task_id"]]) if o) / 120  # share of the votes of step 5 (E285)
+for k, p in P.items():
+    t = k.split("|")[0]; pl = g["shares"](g["run_codes"](p["row"], g["PLAIN_CODES"][t])); th = {}
+    if k in g["CLOSE"]:
+        for n, rules in enumerate(g["rule_sets"](k)):
+            v = [1 if (l[-1].upper() == "B") == (o == "old first") else -1 for o in g["ORDERS2"] for x in g["LOOKS"][f"{k}|{o}|{n}"]["texts"] if (l := re.findall(r"(?i)answer\W{0,6}(?:result\W{0,3})?([AB])\b", x))]; th["rules" if rules else "none"] = v
+    C[k] = {"own": t in g["OWN_WORDING"], "votes": votes(p["row"], p["key"]) - votes(p["row"], key(g["FINAL"][t][1])), "chosen": g["CHOSEN"][k], "with": g["verdict"](g["WITH_RULES"], k) if g["CHOSEN"][k] else None, "without": g["verdict"](g["WITHOUT"], k) if f"{k}|old first" in g["WITHOUT"] else None, "plain": pl.get(p["key"], 0) - pl.get(key(g["FINAL"][t][1]), 0),
+            "reverse": g["REVERSE"].get(k), "think": th, "asked": {i.split("|", 2)[2]: h for i, h in ASKED.items() if i.startswith(k + "|")}, "evidence": E.get(k), "new": p["key"], "old": key(g["FINAL"][t][1]), "outputs": p["outputs"], "show": [[p["old"][i], p["new"][i]] for i in list(p["old"])[:2]]}
+U = {}
+for k, p in g.get("DUELS", {}).items():  # sources with comparisons between rivals: two rivals of a task; votes: 1 for the second one
+    a, b = k.split("~"); v = [1 if (l[-1].upper() == "B") == (o == "old first") else -1 for o in g["ORDERS2"] for x in g["DUEL_LOOKS"][f"{k}|{o}|0"]["texts"] if (l := re.findall(r"(?i)answer\W{0,6}(?:result\W{0,3})?([AB])\b", x))]
+    U[k] = {"pair": [a, a.split("|")[0] + "|" + b], "rules": g["chosen_rules"](g["DUEL_CHOICES"], k), "votes": v, "show": [[p["old"][i], p["new"][i]] for i in list(p["old"])[:2]]}
+json.dump(U, open(H / f"cache/duels_{MODE}{TAG}.json", "w")); json.dump(C, open(H / f"cache/comp_{MODE}{TAG}.json", "w")); json.dump({r["task_id"]: r["task_id"] in g["OWN_WORDING"] for r in g["TEST"]}, open(H / "own89.json", "w")) if not LAB and not TAG else None; print(len(g["changed"]), "answers replaced:", " ".join(sorted((t[5:] for t in g["changed"]), key=int)))
+if LAB:
+    ok = lambda A: {t for t, m in L.items() if A.get(t) and key(A[t]) == key(m["ref"])}; a, b = ok({t: m["answer"] for t, m in L.items()}), ok(g["ANSWERS"]); print(f"{MODE}: V87 {len(a)} -> {len(b)} of {len(L)} | better {' '.join(sorted(t[5:] for t in b - a))} | worse {' '.join(sorted(t[5:] for t in a - b))}")

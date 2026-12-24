@@ -1,0 +1,1 @@
+[ -s ../e308/short308.json ] && $PY ../e308/run308.py prep && $PY ../e308/pre308.py && ../v89nb/other89.sh _x cache/nb89_src_handg.py "short2" "plain plain_qwen35 plain_qwen3"

@@ -1,0 +1,1 @@
+for j in 02c6e1zzw1bzjhea_dcA_test_0 02c6e1zzw1bzjhea_dcA_test_1 02c6e1zzw1bzjhea_dcA_xstyle; do until grep -q "gpuq: $j exit" run214.log; do sleep 2; done; done; CHECKS=e244/test_q35.A0,e244/test_q35.A1,e244/lab_q35.sA ../v89nb/other89.sh _c cache/nb89_src_check.py "test style" "choose with_rules without_rules reverse think"

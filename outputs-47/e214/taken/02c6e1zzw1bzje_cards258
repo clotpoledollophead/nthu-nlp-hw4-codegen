@@ -1,0 +1,1 @@
+until grep -q 'gpuq: 02c6e1zzw1bzjba_sheet_q35 exit' run214.log; do sleep 2; done; (cd ../e258 && ../../.venv5/bin/python ask258.py cards) && $VP ../e258/judge258.py new ../e258/cards_test.jsonl ../e258/jcards_test.jsonl 4 400 $Q35 && $VP ../e258/judge258.py new ../e258/cards_lab.jsonl ../e258/jcards_lab.jsonl 4 400 $Q35

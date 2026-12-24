@@ -1,0 +1,1 @@
+for p in test lab; do $VP ../e258/judge258.py new ../e280/j_in_$p.jsonl ../e280/free_$p.jsonl 2 900 $Q35; done

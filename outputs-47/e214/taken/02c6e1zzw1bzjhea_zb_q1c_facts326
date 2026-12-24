@@ -1,0 +1,2 @@
+# E326: the judge knows how the exact descriptions were written; comparisons first
+../v89nb/other89.sh _f cache/nb89_src_facts.py "test style" "with_rules without_rules"

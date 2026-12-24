@@ -1,0 +1,1 @@
+$VP ../e268/plainchat.py ../e311/reword_in.jsonl ../e311/reword_q35.jsonl $Q35 160 0.8 && (cd ../e311 && $PY -W ignore make311.py solve reword_q35.jsonl solve_in.jsonl) && $VP ../e251/chat251.py ../e311/solve_in.jsonl ../e311/solved.jsonl Qwen/Qwen2.5-Coder-7B-Instruct c03e6d358207e414f1eca0bb1891e29f1db0e242

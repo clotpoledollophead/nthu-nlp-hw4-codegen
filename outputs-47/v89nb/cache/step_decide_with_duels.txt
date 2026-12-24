@@ -1,0 +1,28 @@
+# %% [markdown]
+## 16. Step 13: decision
+
+Every task is now a small tournament between the answer of step 6 and its three strongest rivals. The rating of a result is the mean of its log-odds against all others: against the answer of step 6 the sum of the evidence, between two rivals the comparison of step 12 (or the difference of their two sums if they were not compared). The rival with the best rating replaces the answer of step 6 if it leads by odds of at least 3 : 1. Without comparisons between rivals the lead is just the rival's own sum.
+
+# %%
+def best_rival(tid):
+    """The rival with the best rating and its lead over the answer of step 6 (log-odds)."""
+    keys, odds = TOP_RIVALS[tid], {}
+    for a, b in itertools.combinations(keys, 2):
+        duel = f"{a}~{b.split('|')[1]}"
+        odds[b, a] = log_odds(picked(DUEL_LOOKS, duel, 1)) if duel in DUELS else EVIDENCE[b] - EVIDENCE[a]
+        odds[a, b] = -odds[b, a]
+    answer = -sum(EVIDENCE[key] for key in keys)
+    lead = {a: (EVIDENCE[a] + sum(odds[a, b] for b in keys if b != a) - answer) / (len(keys) + 1) for a in keys}
+    best = max(keys, key=lead.get)
+    return best, lead[best]
+
+
+ANSWERS, changed = {row["task_id"]: FINAL[row["task_id"]][1] for row in TEST}, []
+for tid in TOP_RIVALS:
+    rival, lead = best_rival(tid)
+    if lead >= math.log(3):
+        ANSWERS[tid] = PAIRS[rival]["outputs"]
+        changed.append(tid)
+print(f"Step 13 replaced {len(changed)} answers: {' '.join(changed)}")
+write_submission(SUBMISSION_PATH, ANSWERS)
+print(f"Total time of this run: {(time.time() - NOTEBOOK_START) / 60:.1f} min")

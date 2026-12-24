@@ -1,10 +1,10 @@
-"""E308, step 2: steps 1-5 of version 89's notebook on the practice set (344 exact test descriptions turned back into short sentences by Qwen3.5-9B). The notebook's own code runs unchanged; only the data folder is another one and the 7B's
+"""E308, step 2: steps 1-5 of version 89's notebook on the practice set (the 242 exact test descriptions that Qwen3.5-9B really turned back into short sentences, kept308.json; only these are ever scored). The notebook's own code runs unchanged; only the data folder is another one and the 7B's
 40 chat answers come from vLLM (chat251.py, same settings). Stages: prep (CPU) -> data/, coder_in.jsonl;   a (GPU) -> Qwen3-8B's answers and repairs;   b (GPU) -> Qwen3.5-9B's answers;   vote (CPU) -> the result of step 5 and all programs go into
 v89nb/cache/lab89.json as the set "short2" (reference = version 89's answer for the exact description), so that collect89.py and score89.py can use it like the labelled sets. Usage: run308.py STAGE. Written with Claude."""
 import csv, json, os, re, shutil, sys
 from pathlib import Path
 STAGE = sys.argv[1]; H = Path(__file__).resolve().parent; O = H.parent; R = O.parent; D, RUN = H / "data", H / "run"; csv.field_size_limit(10 ** 9); J = lambda p: [json.loads(l) for l in open(p, encoding="utf-8-sig") if l.strip()]
-SHORT = json.load(open(H / "short308.json")); DEVI = {r["task_id"] for r in J(R / "data/dev.jsonl")}
+SHORT = json.load(open(H / "short308.json")); KEPT = set(json.load(open(H / "kept308.json"))); SHORT = {t: x for t, x in SHORT.items() if t in KEPT}; DEVI = {r["task_id"] for r in J(R / "data/dev.jsonl")}
 if STAGE == "prep":
     D.mkdir(exist_ok=True); RUN.mkdir(exist_ok=True); [shutil.copyfile(R / "data" / f, D / f) for f in ("train.jsonl", "dev.jsonl")]
     T = [dict(r, prompt=SHORT[r["task_id"]] + "\n\nImplement" + r["prompt"].split("\n\nImplement", 1)[1]) for r in J(R / "data/test.jsonl") if r["task_id"] in SHORT]; (D / "test.jsonl").write_text("".join(json.dumps(r) + "\n" for r in T))

@@ -1,0 +1,12 @@
+{"id": "MBPP/651|0", "texts": ["```python\ndef check_subset(test_tup1, test_tup2):\n  return set(test_tup1).issubset(test_tup2) or set(test_tup2).issubset(test_tup1)\n```"], "cut": [false]}
+{"id": "MBPP/651|1", "texts": ["```python\ndef check_subset(test_tup1, test_tup2):\n  return set(test_tup1).issubset(test_tup2) or set(test_tup2).issubset(test_tup1)\n```"], "cut": [false]}
+{"id": "MBPP/651|2", "texts": ["```python\ndef check_subset(test_tup1, test_tup2):\n  return set(test_tup1).issubset(test_tup2) or set(test_tup2).issubset(test_tup1)\n```"], "cut": [false]}
+{"id": "MBPP/651|3", "texts": ["```python\ndef check_subset(test_tup1, test_tup2):\n  return set(test_tup1).issubset(test_tup2) or set(test_tup2).issubset(test_tup1)\n```"], "cut": [false]}
+{"id": "MBPP/143|0", "texts": ["```python\ndef find_lists(input_):\n    return sum(isinstance(i, list) for i in input_) + int(isinstance(input_, list))\n```"], "cut": [false]}
+{"id": "MBPP/143|1", "texts": ["```python\ndef find_lists(input_):\n    return sum(isinstance(i, list) for i in input_) + int(isinstance(input_, list))\n```"], "cut": [false]}
+{"id": "MBPP/143|2", "texts": ["```python\ndef find_lists(input_):\n    return sum(isinstance(i, list) for i in input_) + int(isinstance(input_, list))\n```"], "cut": [false]}
+{"id": "MBPP/143|3", "texts": ["```python\ndef find_lists(input_):\n    return sum(isinstance(i, list) for i in input_) + int(isinstance(input_, list))\n```"], "cut": [false]}
+{"id": "MBPP/106|0", "texts": ["```python\ndef add_lists(test_list, test_tup):\n  return test_tup + tuple(test_list)\n```"], "cut": [false]}
+{"id": "MBPP/106|1", "texts": ["```python\ndef add_lists(test_list, test_tup):\n  return test_tup + tuple(test_list)\n```"], "cut": [false]}
+{"id": "MBPP/106|2", "texts": ["```python\ndef add_lists(test_list, test_tup):\n  return test_tup + tuple(test_list)\n```"], "cut": [false]}
+{"id": "MBPP/106|3", "texts": ["```python\ndef add_lists(test_list, test_tup):\n  return test_tup + tuple(test_list)\n```"], "cut": [false]}

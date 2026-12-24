@@ -1,0 +1,1 @@
+$VP ../e230/reader230.py ../e230/in_orig.jsonl ../e230/out_nemo_orig.jsonl --hub nvidia/NVIDIA-Nemotron-Nano-9B-v2 --rev 6533e8de2c68e4536bf7c411d7a3ce5734111476 --quant none --think 8192 --temp 0.6 --topp 0.95 --no-prefix --extra '{"mamba_ssm_cache_dtype": "float32", "max_num_seqs": 64}'

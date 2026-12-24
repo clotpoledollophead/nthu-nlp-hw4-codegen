@@ -1,0 +1,1 @@
+until grep -q 'gpuq: 02c6e1zzw1c_rules_q35 exit' run214.log; do sleep 2; done; (cd ../e252 && ../../.venv5/bin/python cards252.py in_all_q35.jsonl) && $VP ../e252/rw252.py ../e252/in_all_q35.jsonl ../e252/out_rules_q35.jsonl 600 $Q35

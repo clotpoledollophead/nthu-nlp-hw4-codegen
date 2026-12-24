@@ -1,0 +1,1 @@
+$VP ../e254/judge254.py old ../e242/test_rw.jsonl,../e242/test_all.jsonl ../e242/short_rw_q35.jsonl,../e242/short_all_q35.jsonl ../e254/force_test.jsonl $Q35 && $VP ../e254/judge254.py old ../e242/lab_all.jsonl ../e242/short_lab_q35.jsonl ../e254/force_lab.jsonl $Q35

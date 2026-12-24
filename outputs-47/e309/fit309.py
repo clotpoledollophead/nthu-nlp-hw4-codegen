@@ -18,7 +18,7 @@ def feats(c, kinds):
     for k in kinds:
         if k in "fgc": s = {"f": signal(c, "P"), "g": signal(c, "J"), "c": 0}[k]; f.append(form(c) if k == "c" else 0.0 if s is None else lo(s) * form(c)); continue  # f, g: P and J once more, only where nothing but the form differs; c: constant for these
         s = signal(c, k)
-        if k == "C": f.append(3 * s)  # share of the votes, -1 to 1
+        if k in ("C", "C7", "C3", "C35"): f.append(3 * (s or 0.0))  # share of the votes, -1 to 1
         elif k == "t": f.append(0.0 if signal(c, "T") is None else 1.0)
         else: f.append(0.0 if s is None else lo(s))
     return f

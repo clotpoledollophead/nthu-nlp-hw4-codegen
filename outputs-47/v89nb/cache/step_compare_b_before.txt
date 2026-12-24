@@ -1,0 +1,293 @@
+
+
+COMPARE_WORKER = r'''
+# Generative AI usage: written with help from Claude (Anthropic).
+"""Generation without hidden reasoning. "plain": continuations of a Python file. "answers": chat answers. "verdicts": chat
+answers that end with "Correct: ..." and the probabilities of the four verdicts at this place. "reverse": log-probability of a
+given text after a prompt."""
+import json, math, re, sys
+from pathlib import Path
+
+LINE = re.compile(r"(?im)^\W*correct\W*(?:result\W*)?(A|B|both|neither|none)\W*$")
+
+
+def main():
+    source, target, kind, hub, revision = sys.argv[1:]
+    done = {json.loads(line)["id"] for line in open(target)} if Path(target).exists() else set()
+    rows = [row for row in map(json.loads, open(source)) if row["id"] not in done]
+    if not rows:
+        return
+    from vllm import LLM, SamplingParams
+    from vllm.inputs import TokensPrompt
+    size = dict(max_model_len=4096, max_num_batched_tokens=4096, max_num_seqs=32, gpu_memory_utilization=0.75,
+                enable_prefix_caching=False) if kind == "reverse" else dict(max_model_len=8192, gpu_memory_utilization=0.90,
+                                                                            enable_prefix_caching=True)
+    if "Coder" not in hub:
+        size["quantization"] = "fp8"
+    if "Qwen3.5" in hub:  # it can also read images
+        size["limit_mm_per_prompt"] = {"image": 0, "video": 0}
+    llm = LLM(model=hub, revision=revision, tokenizer_revision=revision, dtype="bfloat16", seed=2026, **size)
+    tokenizer = llm.get_tokenizer()
+    names = {tokenizer.encode(form, add_special_tokens=False)[0]: word.lower()
+             for word in ("A", "B", "both", "Both", "neither", "Neither") for form in (word, " " + word)}
+
+    def chat(row):
+        ids = tokenizer.apply_chat_template(row["messages"], tokenize=True, add_generation_prompt=True, enable_thinking=False)
+        return list(ids["input_ids"]) if hasattr(ids, "keys") else list(ids)
+
+    def encode(text):
+        return tokenizer.encode(text, add_special_tokens=False)
+
+    with open(target, "a") as file:
+        batch = 64 if kind == "plain" else 512
+        for start in range(0, len(rows), batch):
+            chunk = rows[start:start + batch]
+            if kind == "reverse":
+                pairs = [(encode(row["prefix"]), encode(row["target"])) for row in chunk]
+                pairs = [(a[-(4090 - len(b)):], b) for a, b in pairs]
+                results = llm.generate([TokensPrompt(prompt_token_ids=a + b) for a, b in pairs],
+                                       SamplingParams(max_tokens=1, temperature=0.0, prompt_logprobs=1), use_tqdm=False)
+                records = [{"id": row["id"], "ll": sum(result.prompt_logprobs[len(a) + i][token].logprob
+                                                       for i, token in enumerate(b))}
+                           for row, (a, b), result in zip(chunk, pairs, results)]
+            else:
+                prompts = [encode(row["prefix"]) if kind == "plain" else chat(row) for row in chunk]
+                sampling = {"plain": SamplingParams(n=40, temperature=0.8, top_p=0.95, max_tokens=512, stop=[
+                                "\n# Task:", "\nprint(", "\nassert ", "\nif __name__"]),
+                            "answers": SamplingParams(n=2, temperature=0.6, top_p=0.95, max_tokens=400),
+                            "verdicts": SamplingParams(n=2, temperature=0.7, top_p=0.8, top_k=20, max_tokens=900)}[kind]
+                results = llm.generate([TokensPrompt(prompt_token_ids=p) for p in prompts], sampling, use_tqdm=False)
+                records = [{"id": row["id"], "texts": [sample.text for sample in result.outputs]}
+                           for row, result in zip(chunk, results)]
+                if kind == "verdicts":  # the text up to the verdict word, or with the line added if the answer was cut
+                    second = []
+                    for prompt, record in zip(prompts, records):
+                        for text in record["texts"]:
+                            hit = list(LINE.finditer(text))
+                            text = text[:hit[-1].start(1)].rstrip() if hit else text.rstrip() + "\n\nCorrect:"
+                            second.append(TokensPrompt(prompt_token_ids=(prompt + encode(text))[-8100:]))
+                    tops = iter(llm.generate(second, SamplingParams(temperature=0.0, max_tokens=1, logprobs=20), use_tqdm=False))
+                    for record in records:
+                        record["p"] = []
+                        for _ in record["texts"]:
+                            p = {"a": 0.0, "b": 0.0, "both": 0.0, "neither": 0.0}
+                            for token, info in next(tops).outputs[0].logprobs[0].items():
+                                if token in names:
+                                    p[names[token]] += math.exp(info.logprob)
+                            record["p"].append(p)
+            for record in records:
+                file.write(json.dumps(record) + "\n")
+            file.flush()
+
+
+if __name__ == "__main__":
+    main()
+'''
+(OUTPUT_DIR / "compare_worker.py").write_text(COMPARE_WORKER)
+
+
+def run_compare(name, kind, prompts, model=QWEN35):
+    """prompts: {id: messages, or a text for "plain", or (prefix, target) for "reverse"}. Returns {id: record}."""
+    target = OUTPUT_DIR / f"{name}_out.jsonl"
+    done = {record["id"] for record in read_jsonl(target)} if target.exists() else set()
+    todo = {i: prompt for i, prompt in prompts.items() if i not in done}
+    print(f"{name}: {len(todo)} of {len(prompts)} prompts to run")
+    if todo:
+        source = OUTPUT_DIR / f"{name}_in.jsonl"
+        form = {"plain": lambda x: {"prefix": x}, "reverse": lambda x: {"prefix": x[0], "target": x[1]}}
+        form = form.get(kind, lambda x: {"messages": x})
+        source.write_text("".join(json.dumps({"id": i, **form(prompt)}) + "\n" for i, prompt in todo.items()))
+        with (OUTPUT_DIR / f"{name}.log").open("w") as log:
+            subprocess.run([VLLM_PYTHON, str(OUTPUT_DIR / "compare_worker.py"), str(source), str(target), kind, *model],
+                           check=True, stdout=log, stderr=subprocess.STDOUT)
+    records = {record["id"]: record for record in read_jsonl(target)}
+    assert all(i in records for i in prompts), f"{name}: answers are missing"
+    return records
+
+
+def rivals(row):
+    """The other results of a task that count as rivals of the answer of step 6, most supported first, and the programs of
+    every result."""
+    tid, support, strong, programs, first = row["task_id"], Counter(), set(), {}, {}
+    sources = [("reasoning", QWEN3_CODES[tid]), ("reasoning", QWEN3_FIRST[tid]), ("reasoning", QWEN35_CODES[tid]),
+               ("7B chat", CODER_CODES[tid]), ("7B plain", PLAIN_CODES[tid])]
+    sources += [(f"{name} plain", codes[tid]) for name, codes in OTHER_PLAIN.items() if tid in codes]
+    for source, codes in sources:
+        for code, outputs in zip(codes, run_codes(row, codes)):
+            if outputs and not all_none(outputs):
+                key = answer_key(outputs)
+                programs.setdefault(key, []).append(code)
+                first.setdefault(key, outputs)
+        for key, share in shares(run_codes(row, codes)).items():
+            support[key] += share
+            if source == "reasoning" or share >= 0.1:
+                strong.add(key)
+    answer = answer_key(FINAL[tid][1])
+    keys = [key for key, _ in support.most_common() if key in strong and key != answer][:6]
+    return [(key, first[key]) for key in keys], programs
+
+
+def python_form(row, code, index):
+    """What a program returns for one call, written as Python writes it. None if it fails."""
+    payload = json.dumps([code, row["entry_point"], [row["inputs"][index]]])
+    lines = (run_in_sandbox(["-c", CALL_RUNNER, payload], **LARGE_LIMITS).stdout or "{}").splitlines()
+    return json.loads(lines[0]).get("ok") if lines else None
+
+
+def short(text, limit=300):
+    return text if len(text) <= limit else text[:limit * 2 // 3] + " ... " + text[-limit // 3:]
+
+
+def bracket_kinds(value, depth=0, found=None):
+    """{depth: kinds of brackets there}. The values of a dictionary are one level deeper."""
+    found = {} if found is None else found
+    if isinstance(value, (list, tuple, set, frozenset, dict)):
+        found.setdefault(depth, set()).add(type(value).__name__)
+        for item in value.values() if isinstance(value, dict) else value:
+            bracket_kinds(item, depth + 1, found)
+    return found
+
+
+def with_lists(value, depths, depth=0):
+    """Tuples and sets at these depths become lists, sets in the order that the vote gives them."""
+    if isinstance(value, dict):
+        return {key: with_lists(item, depths, depth + 1) for key, item in value.items()}
+    if not isinstance(value, (list, tuple, set, frozenset)) or (isinstance(value, (set, frozenset)) and depth not in depths):
+        return value
+    items = [with_lists(item, depths, depth + 1) for item in value]
+    if isinstance(value, (set, frozenset)):
+        return sorted(items, key=lambda item: json.dumps(item, default=str))
+    return items if depth in depths else type(value)(items)
+
+
+def same_brackets(texts):
+    """The results of one call with the same kind of brackets at every depth, so that only differences that count stay visible:
+    a tuple and a list with the same items are equal for the vote. Results that agree in this respect are not touched."""
+    try:
+        values = [ast.literal_eval(text) for text in texts]
+        kinds = [bracket_kinds(value) for value in values]
+        depths = {depth for depth in range(max(len(found) for found in kinds))
+                  if len({frozenset(found[depth]) for found in kinds if depth in found}) > 1}
+        return [repr(with_lists(value, depths)) for value in values] if depths else list(texts)
+    except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):
+        return list(texts)
+
+
+def shortest(codes):
+    return min(codes, key=lambda code: (len(code), code))
+
+
+def make_pairs(row):
+    """One entry per rival: both results in Python form for every call on which they differ."""
+    others, programs = rivals(row)
+    tid, answer = row["task_id"], FINAL[row["task_id"]][1]
+    own, found = answer_key(answer), {}
+    for number, (key, outputs) in enumerate(others):
+        calls = [i for i, (a, b) in enumerate(zip(answer, outputs)) if answer_key([a]) != answer_key([b])]
+        old, new = (dict(zip(calls, sandbox_pool.map(lambda i: python_form(row, code, i), calls)))
+                    for code in (shortest(programs[own]), shortest(programs[key])))
+        found[f"{tid}|{number}"] = {"row": row, "outputs": outputs, "key": key, "old": old, "new": new,
+                                    "codes": {"old": programs[own], "new": programs[key]}}
+    return found
+
+
+def compare_text(pair, order):
+    """Description, function header and both results for the two shortest of the calls on which they differ."""
+    row, (a, b) = pair["row"], (pair["old"], pair["new"]) if order == "old first" else (pair["new"], pair["old"])
+    views = {i: same_brackets([a[i], b[i]]) for i in a}
+    a, b = ({i: view[side] for i, view in views.items()} for side in (0, 1))
+    call = [row["entry_point"] + re.sub(r",\s*\)$", ")", source.strip()) for source in row["inputs"]]
+    length = {i: len(row["inputs"][i]) + len(short(a[i])) + len(short(b[i])) for i in a}
+    shown = sorted(sorted(length, key=lambda i: (length[i], i))[:2])
+    lines = "\n".join(f"{short(call[i])}\n  Result A: {short(a[i])}\n  Result B: {short(b[i])}" for i in shown)
+    return (row["prompt"].rstrip() + "\n\nTwo programs were written for this description. They return different results, "
+            "for example:\n\n" + lines)
+
+
+CHOOSE = """In this collection of descriptions some phrases have a fixed meaning. These are the rules:
+
+{rules}
+
+First say in one short sentence at which point the two results differ (for example: one item more or less, a list instead of a single value, another order, names instead of values, counting from 0 or from 1). Then quote the phrase of the description that decides this point.
+Then name the rules that say which of the two results is meant at exactly this point, at most two, the most fitting one first. A rule counts only if the description contains such a phrase and the two results differ in what the rule says.
+
+End with one line in the form
+Rules: 4, 12
+or, if none of the rules says anything about this point,
+Rules: none"""
+NOTE = ("(A note on the display, not a part of the description: a tuple and a list with the same items count as equal, and a set "
+        "counts as the sorted list of its items.)")
+OPEN_POINTS = ("A result is correct if it keeps to everything that the description says, even if it settles in its own way something "
+               "that the description leaves open, such as upper or lower case, None or -1, a list or one joined string, one more "
+               "level of brackets, or the order of items when no order is given.")
+OPEN_WITH_RULES = ("A result is correct if it keeps to everything that the description says, even if it settles in its own way "
+                   "something that both the description and the rules above leave open, such as upper or lower case, None or -1, or "
+                   "the order of items when no order is given. If a rule above says what a phrase of the description means, a "
+                   "result that differs from it is not correct.")
+COMPARE = """Compare both results with the description, phrase by phrase. A result is not correct if it breaks something that the description says (what is computed or counted, which items, which order, which format, a special case), or if it is wrong when you work out the call.
+{open}
+Settle each point once.
+
+End with one line: "Correct: A", "Correct: B", "Correct: both" or "Correct: neither"."""
+
+
+def rule_order(order):
+    """The second order of the results also shows the rules in reversed order."""
+    return list(range(len(RULES)))[:: 1 if order == "old first" else -1]
+
+
+def choose_prompt(pair, order):
+    rules = "\n".join(f"{n}. {RULES[i][0].capitalize()}: {RULES[i][1]}" for n, i in enumerate(rule_order(order), 1))
+    return [{"role": "user", "content": compare_text(pair, order) + "\n\n" + CHOOSE.format(rules=rules)}]
+
+
+def chosen_rules(records, key):
+    """At most two rules that at least half of the four answers name."""
+    named, answers = Counter(), 0
+    for order in ORDERS2:
+        for text in records[f"{key}|{order}"]["texts"]:
+            line = re.findall(r"(?im)^\W*rules\W*:\W*(.*)$", text)
+            if line:
+                numbers = dict.fromkeys(int(n) for n in re.findall(r"\d+", line[-1]))
+                named.update([rule_order(order)[n - 1] for n in numbers if 1 <= n <= len(RULES)][:2])
+                answers += 1
+    return [i for i, n in named.most_common() if n * 2 >= answers][:2]
+
+
+def compare_head(pair, order, rules):
+    """Description, both results, a note if tuples or sets are shown, and the chosen rules."""
+    text = compare_text(pair, order)
+    quoted = r"'(?:[^'\\]|\\.)*'|\"(?:[^\"\\]|\\.)*\""
+    views = [value for i in pair["old"] for value in same_brackets([pair["old"][i], pair["new"][i]])]
+    if any(re.search(r"[({]", re.sub(quoted, "", value)) for value in views):
+        text += "\n\n" + NOTE
+    if rules:
+        text += ("\n\nHow such phrases are meant in this collection of tasks, each with an example from another task:\n"
+                 + "\n".join(f"- {RULES[i][1]} Example: {RULES[i][2]}" for i in rules))
+    return text
+
+
+def compare_prompt(pair, order, rules):
+    question = COMPARE.format(open=OPEN_WITH_RULES if rules else OPEN_POINTS)
+    return [{"role": "user", "content": compare_head(pair, order, rules) + "\n\n" + question}]
+
+
+def verdict(records, key):
+    """Mean over the four answers of P(only the other result is correct) - P(only the answer of step 6 is correct)."""
+    values = [(p["b"] - p["a"]) * (1 if order == "old first" else -1)
+              for order in ORDERS2 for p in records[f"{key}|{order}"]["p"]]
+    return sum(values) / len(values)
+
+
+ORDERS2 = ("old first", "new first")
+PAIRS = {key: pair for row in TEST if FINAL[row["task_id"]][1] for key, pair in make_pairs(row).items()}
+PAIRS = {key: pair for key, pair in PAIRS.items() if pair["old"] and None not in [*pair["old"].values(), *pair["new"].values()]}
+print(f"{len(PAIRS)} comparisons for {len({key.split('|')[0] for key in PAIRS})} test tasks")
+CHOICES = run_compare("choose", "answers", {f"{key}|{order}": choose_prompt(pair, order)
+                                            for key, pair in PAIRS.items() for order in ORDERS2})
+CHOSEN = {key: chosen_rules(CHOICES, key) for key in PAIRS}
+WITH_RULES = run_compare("with_rules", "verdicts", {f"{key}|{order}": compare_prompt(pair, order, CHOSEN[key])
+                                                    for key, pair in PAIRS.items() if CHOSEN[key] for order in ORDERS2})
+WITHOUT = run_compare("without_rules", "verdicts", {f"{key}|{order}": compare_prompt(pair, order, [])
+                                                    for key, pair in PAIRS.items() for order in ORDERS2
+                                                    if not CHOSEN[key] or key.split("|")[0] not in OWN_WORDING})

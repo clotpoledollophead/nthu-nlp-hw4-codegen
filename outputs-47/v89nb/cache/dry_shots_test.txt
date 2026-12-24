@@ -1,0 +1,10 @@
+plain: 600 of 600 answers known
+plain_qwen35: 256 of 256 answers known
+plain_qwen3: 256 of 256 answers known
+choose: 1378 of 1378 answers known
+with_rules: 1354 of 1354 answers known
+without_rules: 738 of 738 answers known
+with_shots: 0 of 652 answers known
+reverse: 1489 of 1489 answers known
+think: 418 of 418 answers known
+missing: {'with_shots': 652}

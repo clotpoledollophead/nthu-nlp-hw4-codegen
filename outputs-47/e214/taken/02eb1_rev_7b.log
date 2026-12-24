@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<03:23,  1.66it/s]Loading weights:   1%|          | 2/339 [00:01<04:09,  1.35it/s]Loading weights:   2%|▏         | 6/339 [00:01<01:08,  4.84it/s]Loading weights:   5%|▍         | 16/339 [00:01<00:21, 15.38it/s]Loading weights:   6%|▌         | 20/339 [00:01<00:18, 16.95it/s]Loading weights:   8%|▊         | 28/339 [00:02<00:12, 25.46it/s]Loading weights:  10%|▉         | 33/339 [00:02<00:11, 26.32it/s]Loading weights:  12%|█▏        | 40/339 [00:02<00:08, 33.79it/s]Loading weights:  13%|█▎        | 45/339 [00:02<00:08, 33.13it/s]Loading weights:  15%|█▌        | 52/339 [00:02<00:07, 38.46it/s]Loading weights:  17%|█▋        | 57/339 [00:02<00:07, 35.75it/s]Loading weights:  19%|█▉        | 64/339 [00:02<00:06, 40.55it/s]Loading weights:  20%|██        | 69/339 [00:03<00:07, 36.46it/s]Loading weights:  22%|██▏       | 76/339 [00:03<00:06, 41.82it/s]Loading weights:  24%|██▍       | 81/339 [00:03<00:08, 30.78it/s]Loading weights:  26%|██▌       | 88/339 [00:03<00:07, 31.39it/s]Loading weights:  28%|██▊       | 94/339 [00:03<00:06, 35.87it/s]Loading weights:  30%|██▉       | 101/339 [00:04<00:06, 37.35it/s]Loading weights:  31%|███▏      | 106/339 [00:04<00:06, 38.68it/s]Loading weights:  33%|███▎      | 113/339 [00:04<00:05, 40.51it/s]Loading weights:  35%|███▌      | 120/339 [00:04<00:04, 46.29it/s]Loading weights:  37%|███▋      | 125/339 [00:04<00:05, 41.61it/s]Loading weights:  38%|███▊      | 130/339 [00:04<00:04, 43.50it/s]Loading weights:  40%|████      | 137/339 [00:04<00:04, 42.55it/s]Loading weights:  42%|████▏     | 144/339 [00:04<00:04, 47.73it/s]Loading weights:  44%|████▍     | 150/339 [00:05<00:04, 37.97it/s]Loading weights:  47%|████▋     | 160/339 [00:05<00:03, 49.86it/s]Loading weights:  49%|████▉     | 166/339 [00:05<00:03, 44.85it/s]Loading weights:  51%|█████     | 172/339 [00:05<00:04, 40.98it/s]Loading weights:  53%|█████▎    | 180/339 [00:05<00:03, 47.71it/s]Loading weights:  55%|█████▍    | 186/339 [00:05<00:04, 37.51it/s]Loading weights:  58%|█████▊    | 196/339 [00:06<00:02, 47.74it/s]Loading weights:  60%|█████▉    | 202/339 [00:06<00:03, 42.89it/s]Loading weights:  61%|██████▏   | 208/339 [00:06<00:02, 46.16it/s]Loading weights:  63%|██████▎   | 214/339 [00:06<00:03, 41.45it/s]Loading weights:  65%|██████▌   | 221/339 [00:06<00:02, 40.79it/s]Loading weights:  67%|██████▋   | 228/339 [00:06<00:02, 45.43it/s]Loading weights:  69%|██████▊   | 233/339 [00:07<00:02, 41.02it/s]Loading weights:  71%|███████   | 240/339 [00:07<00:02, 46.34it/s]Loading weights:  72%|███████▏  | 245/339 [00:07<00:02, 41.62it/s]Loading weights:  74%|███████▍  | 252/339 [00:07<00:01, 46.56it/s]Loading weights:  76%|███████▌  | 257/339 [00:07<00:01, 41.78it/s]Loading weights:  78%|███████▊  | 264/339 [00:07<00:01, 47.32it/s]Loading weights:  80%|███████▉  | 270/339 [00:07<00:01, 37.90it/s]Loading weights:  83%|████████▎ | 280/339 [00:08<00:01, 49.97it/s]Loading weights:  84%|████████▍ | 286/339 [00:08<00:01, 44.56it/s]Loading weights:  86%|████████▋ | 293/339 [00:08<00:01, 43.19it/s]Loading weights:  88%|████████▊ | 300/339 [00:08<00:00, 47.99it/s]Loading weights:  90%|█████████ | 306/339 [00:08<00:00, 38.48it/s]Loading weights:  93%|█████████▎| 316/339 [00:08<00:00, 49.92it/s]Loading weights:  95%|█████████▍| 322/339 [00:09<00:00, 44.89it/s]Loading weights:  97%|█████████▋| 329/339 [00:09<00:00, 43.46it/s]Loading weights:  99%|█████████▉| 336/339 [00:09<00:00, 48.23it/s]Loading weights: 100%|██████████| 339/339 [00:09<00:00, 36.49it/s]
+loaded Qwen2ForCausalLM 15.2 GB
+P0 5292 tokens of examples | cache can be cut back: True
+[transformers] Calling `crop` with a positive value is deprecated and will be removed in version 5.18. Please use a negative integer to remove that number of tokens from the cache instead.
+  item 1: -12.25 2 s, 15.8 GB
+  item 20: -33.45 3 s, 15.8 GB
+  724 items, 0.8 min
+P1 5897 tokens of examples | cache can be cut back: True
+  item 1: -19.50 53 s, 16.2 GB
+  item 20: -11.77 54 s, 16.2 GB
+  569 items, 1.5 min
+PNone 11175 tokens of examples | cache can be cut back: True
+  item 1: -107.07 94 s, 16.5 GB
+  item 20: -110.70 95 s, 16.5 GB
+  289 items, 2.0 min
+R0 8358 tokens of examples | cache can be cut back: True
+  item 1: -13.63 123 s, 16.7 GB
+  item 20: -21.27 125 s, 16.7 GB
+  238 items, 2.4 min
+R1 7464 tokens of examples | cache can be cut back: True
+  item 1: -18.54 145 s, 16.7 GB
+  item 20: -23.12 147 s, 16.7 GB
+  195 items, 2.7 min
+RNone 15799 tokens of examples | cache can be cut back: True
+  item 1: -112.16 169 s, 17.0 GB
+  item 20: -12.39 173 s, 17.0 GB
+  94 items, 3.1 min

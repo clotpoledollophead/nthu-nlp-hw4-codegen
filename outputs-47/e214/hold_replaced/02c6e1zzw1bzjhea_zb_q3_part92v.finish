@@ -1,0 +1,8 @@
+# V92, early round: the new results of E306/E325/E327 (by hand, then programs), E315b (neutral names), E324 (C++), E328 (types first; neutral names and C++) and E329 (the description counts more), compared with the answer of step 6; 37 rules
+for j in 02c6e1zzw1bzjhea_zb_q2_names315b 02c6e1zzw1bzjhea_zb_q1b_views324 02c6e1zzw1bzjhea_zb_q0_fit306a 02c6e1zzw1bzjhea_zb_q1z_general316 02c6e1zzw1bzjhea_zb_q1cz_anchor329 02c6e1zzw1bzjhea_zb_q1d_mend325_q35 02c6e1zzw1bzjhea_zb_q1e_mend325_q3 02c6e1zzw1bzjhea_zb_q1e_z_views328; do until grep -q "gpuq: $j exit" run214.log; do sleep 3; done; done
+bash ../v89nb/build92v.sh || exit 1
+../v89nb/other89.sh _v92 cache/nb92_src_v.py "test style" "choose with_rules without_rules reverse"
+# E334: the cut answers of the new comparisons go on until their verdict; then the slower look for the close pairs of the finished and of the cut comparisons
+(cd ../v89nb; for i in $(seq 1200); do [ -s ../e334/fin_g.jsonl ] && grep -q "gpuq: 02c6e1zzw1bzjhea_zb_q1d_z_finish334a exit" ../e214/run214.log && break; sleep 3; done; ../../.venv-vllm/bin/python ../e334/finish334.py ../e334/fin_v92.jsonl todo_v92/with_rules.jsonl+store/with_rules@_v92.jsonl todo_v92/without_rules.jsonl+store/without_rules@_v92.jsonl)
+FIN=e334/fin_g.jsonl,e334/fin_v92.jsonl ../v89nb/other89.sh _v92 cache/nb92_src_v.py "test style" "think"
+../v89nb/other89.sh _v92 cache/nb92_src_v.py "test style" "think"

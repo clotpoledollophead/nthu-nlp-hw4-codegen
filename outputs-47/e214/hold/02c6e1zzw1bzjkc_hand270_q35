@@ -1,0 +1,1 @@
+until [ -s ../e268/cards268.json ]; do sleep 2; done; (cd ../e270 && ../../.venv5/bin/python ask270.py) && $VP ../e226/worker226b.py ../e270/hand_in.jsonl ../e270/hand_q35.jsonl 0 1 8192 $Q35

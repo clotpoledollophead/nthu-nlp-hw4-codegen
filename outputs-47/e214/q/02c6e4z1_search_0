@@ -1,0 +1,1 @@
+HF_HUB_OFFLINE=1 PYTHONPATH=../e243/pkgs ../../.venv-vllm/bin/python ../e243/search243.py 0 2 1

@@ -1,0 +1,2 @@
+# E336: the comparison's verdict read at earlier points of the saved answers (0, 100, 250, 500 tokens); nothing is generated anew. orig and style first, then the test
+$VP ../e336/stop336.py ../e336/out336.jsonl ../v89nb/cache/dump_with_rules_orig_n92.jsonl ../v89nb/cache/dump_without_rules_orig_n92.jsonl ../v89nb/cache/dump_with_rules_style_n92.jsonl ../v89nb/cache/dump_without_rules_style_n92.jsonl && $VP ../e336/stop336.py ../e336/out336.jsonl ../v89nb/cache/dump_with_rules_test_n92.jsonl ../v89nb/cache/dump_without_rules_test_n92.jsonl

@@ -1,0 +1,5 @@
+Loaded 103 training, 31 dev and 600 test tasks.
+Reworded 8 of 734 descriptions: MBPP/652 MBPP/907 MBPP/241 MBPP/128 MBPP/218 MBPP/452 MBPP/838 MBPP/899
+tasks 651 samples per model [(('seed-8b', 40), 651), (('seed-v21', 9), 600), (('deepseek-6.7b', 9), 600), (('granite-8b-code', 9), 600), (('yi-coder-1.5b', 9), 600), (('c7-v21', 9), 600)]
+done 651 264 s
+exit 0

@@ -1,0 +1,1 @@
+until [ -s ../e269/direct_in.jsonl ]; do sleep 2; done; sleep 3; $VP ../e257/direct257.py ../e269/direct_in.jsonl ../e269/direct_q3.jsonl N8 $Q3

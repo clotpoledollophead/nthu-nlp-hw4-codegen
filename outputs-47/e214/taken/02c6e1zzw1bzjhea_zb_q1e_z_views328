@@ -1,0 +1,3 @@
+# E328: the 7B writes 40 programs per disputed exact description after settling the types of all arguments, and 40 with neutral names by way of C++; only sources of new results
+for k in types namescpp; do $VP ../e292/chat292.py ../e328/in_$k.jsonl ../e328/raw_$k.jsonl; done
+cd ../e328 && $PY make328.py names raw_namescpp.jsonl out_namescpp.jsonl && cp raw_types.jsonl out_types.jsonl

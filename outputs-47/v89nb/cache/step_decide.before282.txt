@@ -1,0 +1,38 @@
+# %% [markdown]
+## 14. Step 11: decision
+
+Every kind of evidence is read as the probability p that the other result is the right one: the comparison (step 9), the plain completions of Coder-7B (the difference of the two results' shares) and, for the exact descriptions, the reverse test (step 10). p is limited to 0.02-0.98, and the log-odds are added with equal weights, so a sure witness counts more than an unsure one. The answer of step 6 is replaced by the rival with the highest sum if the odds are at least 3 : 1. There are no fitted weights here.
+
+For the exact descriptions the comparisons with and without rules are averaged first. The descriptions in the collection's own wording leave the conventions open, so there the comparison with rules counts alone (without rules if none was chosen).
+
+# %%
+def log_odds(signal):
+    """signal from -1 (the answer of step 6) to 1 (the other result)."""
+    p = min(0.98, max(0.02, (1 + signal) / 2))
+    return math.log(p / (1 - p))
+
+
+def evidence(key, pair):
+    """Log-odds that this rival, and not the answer of step 6, is right."""
+    row, tid = pair["row"], pair["row"]["task_id"]
+    judged = [verdict(WITH_RULES, key)] if CHOSEN[key] else []
+    if tid not in OWN_WORDING or not judged:
+        judged.append(verdict(WITHOUT, key))
+    plain = shares(run_codes(row, PLAIN_CODES[tid]))
+    total = log_odds(sum(judged) / len(judged))
+    total += log_odds(plain.get(pair["key"], 0) - plain.get(answer_key(FINAL[tid][1]), 0))
+    if key in REVERSE:
+        total += log_odds(REVERSE[key])
+    return total
+
+
+EVIDENCE = {key: evidence(key, pair) for key, pair in PAIRS.items()}
+ANSWERS, changed = {row["task_id"]: FINAL[row["task_id"]][1] for row in TEST}, []
+for tid in dict.fromkeys(key.split("|")[0] for key in PAIRS):
+    best = max((key for key in PAIRS if key.split("|")[0] == tid), key=EVIDENCE.get)
+    if EVIDENCE[best] >= math.log(3):
+        ANSWERS[tid] = PAIRS[best]["outputs"]
+        changed.append(tid)
+print(f"Step 11 replaced {len(changed)} answers: {' '.join(changed)}")
+write_submission(SUBMISSION_PATH, ANSWERS)
+print(f"Total time of this run: {(time.time() - NOTEBOOK_START) / 60:.1f} min")

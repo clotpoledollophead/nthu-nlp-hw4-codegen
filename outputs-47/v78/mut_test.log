@@ -1,0 +1,15 @@
+Loaded 103 training, 31 dev and 600 test tasks.
+Reworded 8 of 734 descriptions: MBPP/652 MBPP/907 MBPP/241 MBPP/128 MBPP/218 MBPP/452 MBPP/838 MBPP/899
+test base programs 600
+<unknown>:3: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:7: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\d'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\W'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\w'
+<unknown>:3: SyntaxWarning: invalid escape sequence '\W'
+programs 1455
+done 600 12 s
+exit 0

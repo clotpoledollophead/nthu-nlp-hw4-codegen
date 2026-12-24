@@ -1,0 +1,37 @@
+cached program runs: 17266
+Reusing saved model answers: coder_2026.jsonl, coder_2027.jsonl, qwen3_out.jsonl, repair1_out.jsonl, repair2_out.jsonl, qwen35_out.jsonl, search_out.jsonl, check_out.jsonl
+Loaded 103 training, 31 dev and 600 test tasks.
+23 of 23 wording fixes match exactly one test description
+Reworded 24 of 734 descriptions: MBPP/709 MBPP/652 MBPP/907 MBPP/951 MBPP/490 MBPP/241 MBPP/906 MBPP/374 MBPP/26 MBPP/651 MBPP/104 MBPP/128 MBPP/534 MBPP/218 MBPP/143 MBPP/106 MBPP/391 MBPP/857 MBPP/411 MBPP/387 MBPP/452 MBPP/838 MBPP/243 MBPP/899
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 283/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 61 of 2524 programs
+Uncertain tasks: dev 15/31, test 238/600
+repair2: 0 of 1012 prompts to generate
+repair2: changed 31 of 1012 programs
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 784/2524 samples
+Qwen3.5-9B took part in 460 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+search: 0 of 7 prompts to generate
+Search step: 7 tasks, replaced 1 answers MBPP/838
+
+programs that need the larger limits: 46
+no Qwen3-8B                      test  21, dev 3: 462 302 916 160 368 114 22 182 241 513 39 761 110 819 134 219 475 159 838 243 570
+no 7B                            test  10, dev 1: 264 346 386 906 484 428 865 124 614 335
+no wording fixes                 test  21, dev 0: 709 652 907 951 490 906 374 26 104 128 534 218 143 106 391 857 411 387 452 243 899
+no Qwen3.5-9B                    test   6, dev 0: 346 22 386 415 509 124
+no self-repair                   test   2, dev 1: 346 438
+one repair round                 test   1, dev 0: 438
+no larger limits                 test   1, dev 0: 907
+no agreement rule                test   1, dev 0: 22
+no search step                   test   1, dev 0: 838
+Qwen3.5-9B votes on every task   test   4, dev 1: 819 475 865 206

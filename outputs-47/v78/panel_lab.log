@@ -1,0 +1,5 @@
+Loaded 103 training, 31 dev and 600 test tasks.
+Reworded 8 of 734 descriptions: MBPP/652 MBPP/907 MBPP/241 MBPP/128 MBPP/218 MBPP/452 MBPP/838 MBPP/899
+tasks 131 samples per model [(('coder-7b', 54), 131), (('seed-8b', 63), 131), (('opencoder-8b', 9), 131), (('granite-4.1-8b', 9), 131), (('codeqwen1.5-7b', 9), 131), (('acecoder-7b', 9), 131), (('nextcoder-7b', 9), 131), (('yi-coder-9b', 9), 131), (('glm-4-9b', 9), 131), (('ministral-3-8b', 9), 131), (('yi-coder-1.5b', 9), 131), (('opencoder-1.5b', 9), 131)]
+done 131 217 s
+exit 0

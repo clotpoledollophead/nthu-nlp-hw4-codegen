@@ -1,0 +1,14 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 5435.84it/s]
+own list 1: 14 s
+own list 2: 20 s
+own list 3: 25 s
+own list 4: 31 s
+own list 5: 37 s
+own list 6: 43 s
+test list 1: 49 s
+test list 2: 54 s
+test list 3: 61 s
+test list 4: 66 s
+test list 5: 72 s
+test list 6: 78 s
+AUC train/dev against test: log-probability after own lists 0.675 | difference per token 0.773 | difference of the whole description 0.787

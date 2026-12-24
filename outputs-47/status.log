@@ -1706,3 +1706,42 @@
 12-24 13:43 gpuq: 02c6e1zzw1bzjhea_zb_q1c_facts326 on GPU 1
 12-24 13:49 E324 done: C++ gives new right results 143 (4/40), style 769 (8/40); no calls: 838 1/40; E327 written (hand-worked twice + one program = rival), part92 now built on var25's source
 12-24 13:51 E328 queued (7B: types first; neutral names + C++), joined to part92
+12-24 13:51 git push: 2114aed (V90/V91 scripts and CSVs, E300-E328)
+12-24 13:59 V91 (= V90) public LB 0.9500, same as V89
+12-24 14:44 gpuq: 02c6e1zzw1bzjhea_zb_q1z_general316 exit 0
+12-24 14:44 gpuq: 02c6e1zzw1bzjhea_zb_q1cy_author331 on GPU 0
+12-24 14:45 V92 comparisons queued (part92v, sources names7b cpp7b types7b namescpp7b anchor7b + hand results + repairs); V91 labelled numbers logged
+12-24 14:51 V91 notebook verified (16/16) and made the main notebook; neutral names: labelled style 116 -> 117 (+765), test 167 -> 167; E320 names320 queued (q4a, q4b)
+12-24 14:53 gpuq: 02c6e1zzw1bzjhea_zb_q1c_facts326 exit 0
+12-24 14:53 gpuq: 02c6e1zzw1bzjhea_zb_q0_fit306b on GPU 1
+12-24 14:55 E326 gate 1 passed (J reading 0.875 -> 0.925, style 0.811 -> 0.805); gate 2 queued (facts326b test, facts326c style); E284 moved behind it
+12-24 14:58 gpuq: 02c6e1zzw1bzjhea_zb_q0_fit306b exit 0
+12-24 14:58 gpuq: 02c6e1zzw1bzjhea_zb_q1cz_anchor329 on GPU 1
+12-24 15:00 E306 (37 rules): reading 167, style 117 (+765), no test answer changes; hand results as evidence still worse (166)
+12-24 15:04 gpuq: 02c6e1zzw1bzjhea_zb_q1cy_author331 exit 0
+12-24 15:04 gpuq: 02c6e1zzw1bzjhea_zb_q1d_mend325_q35 on GPU 0
+12-24 15:07 E331 (author question): alone 0.723 (rule 1 failed), J+P+E orig 110/128 none worse; 81% of answers cut at 900 tokens -> E333 (more room / programs shown / thinking) queued, practice set decides
+12-24 15:11 E334: 61-69% of the comparison answers were cut before their verdict (finished right 93-98%, cut 77-89%); continuation queued (finish334a), part92v finishes its answers too
+12-24 15:38 gpuq: 02c6e1zzw1bzjhea_zb_q1d_mend325_q35 exit 0
+12-24 15:38 gpuq: 02c6e1zzw1bzjhea_zb_q1d_z_finish334a on GPU 0
+12-24 16:04 gpuq: 02c6e1zzw1bzjhea_zb_q1cz_anchor329 exit 0
+12-24 16:04 gpuq: 02c6e1zzw1bzjhea_zb_q1e_mend325_q3 on GPU 1
+12-24 16:11 E329: strength 1.5 chosen, 66 new rivals on the test, none right for the known errors (labelled: only 765); as evidence no use (separation 0.726 / 0.526); stays a source in part92v
+12-24 16:14 E335: cut thoughts of the slower look are as right as finished ones (94% / 92%); 136 of 1112 answers lose their vote, but at most 3 test decisions could change -> not redone; queue: author question (2 cheap forms) after the practice programs, habit forms (E307/E240) before facts326b, finish334b only if E334 passes
+12-24 16:15 queue: the 2B judge (E243 q352 training, E243b its thinking mode) moved from the end of the queue to the night, right after E320
+12-24 16:18 E334 preparation: all cut answers stopped at the limit, so the notebook change is one number (900 -> 2400); rule choices hardly affected; papers BeSpec, J1 read; E330 dropped
+12-24 17:01 gpuq: 02c6e1zzw1bzjhea_zb_q1e_mend325_q3 exit 0
+12-24 17:01 gpuq: 02c6e1zzw1bzjhea_zb_q1e_z_views328 on GPU 1
+12-24 17:15 gpuq: 02c6e1zzw1bzjhea_zb_q1d_z_finish334a exit 0
+12-24 17:15 gpuq: 02c6e1zzw1bzjhea_zb_q1f_cmp325 on GPU 0
+12-24 17:17 E334 result: finished answers fail rule 1 (separation reading 0.875 -> 0.909, but style 0.811 -> 0.695, orig 0.869 -> 0.822); decisions the same (orig +722); not adopted, V92 keeps 900 tokens; more reasoning makes the judge more literal; once more on the practice set for short descriptions (E334b)
+12-24 17:18 queue: part92v no longer waits for E328 (types / names+C++, ~40 min each); these join in part92w
+12-24 17:20 E308/E309/E333: list of candidate rules for short descriptions fixed before the practice set has results (e309/choose309.py)
+12-24 17:30 gpuq: 02c6e1zzw1bzjhea_zb_q1f_cmp325 exit 0
+12-24 17:30 gpuq: 02c6e1zzw1bzjhea_zb_q3_part92v on GPU 0
+12-24 17:31 E325/E327 PASSED: test 907 fixed (1, 3, 7, 9, 13, ...), labelled exact 116 -> 117 (765), nothing worse; 838's right result is now a rival but loses the comparison -> version 92 = version 91 + this step
+12-24 17:45 V92 base built (V91 + step 8b, only 907 differs, submission-v92.csv); practice set without 907 and 851 (240 tasks); E336 queued: the judge's verdict read at 0/100/250/500 tokens of the saved answers (E334: longer = more literal)
+12-24 17:51 papers on judges/selection/self-labelled examples read; E337 (plain completions with short sentence + program of the test's exact tasks) and E338 (judge with 12 precedents short -> exact) built and queued; rules fixed before any result
+12-24 17:59 V92: report changes and numbers written (edits92.py, numbers92.py), notebook built, running it with the saved answers (first try stopped at once: the wording scores were missing in the folder of saved answers, copied from V89's); watchers for E336/E337/E338 and for the judge tests on the practice set started
+12-24 18:04 gpuq: 02c6e1zzw1bzjhea_zb_q1e_z_views328 exit 0
+12-24 18:04 gpuq: 02c6e1zzw1bzjhea_zb_q9b_prec338 on GPU 1

@@ -1,0 +1,1 @@
+Superseded, not to be requeued: E252 (rewording with the rule cards of E257) and E274/E275 (judges with the rule cards of E268) use cards that serve only one or two test tasks (E316). E298 does the rewording with the clean list.

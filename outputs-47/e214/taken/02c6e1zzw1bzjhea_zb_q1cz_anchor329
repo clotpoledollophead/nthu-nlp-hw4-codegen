@@ -1,0 +1,5 @@
+# E329: Coder-7B with the description made to count more at every token (prompt anchoring, arXiv:2408.09121). First the strength is chosen on the 59 disputed labelled tasks (exact sentences), then 40 programs per disputed exact test description; only sources of new results
+cd ../e329
+for s in 1,1.5 2,3; do ../../.venv5/bin/python anchor329.py lab $s 24 out_lab || exit 1; done
+../../.venv5/bin/python pick329.py out_lab.1.jsonl out_lab.1.5.jsonl out_lab.2.jsonl out_lab.3.jsonl 2>&1 | grep -v "^Loaded\|^Reworded\|SyntaxWarning" || exit 1
+../../.venv5/bin/python anchor329.py test $(cat strength.txt) 40 out_test

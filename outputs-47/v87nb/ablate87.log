@@ -1,0 +1,38 @@
+cached program runs: 17266
+Reusing saved model answers: coder_2026.jsonl, coder_2027.jsonl, qwen3_out.jsonl, repair1_out.jsonl, repair2_out.jsonl, qwen35_out.jsonl, search_out.jsonl, check_out.jsonl
+Loaded 103 training, 31 dev and 600 test tasks.
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+search: 0 of 7 prompts to generate
+Search step: 7 tasks, replaced 0 answers
+
+programs that need the larger limits: 52
+no Qwen3-8B                      test  25, dev 3: 462 302 916 160 368 907 114 22 182 513 39 374 761 110 819 134 534 218 106 219 475 387 159 243 570
+no 7B                            test  14, dev 1: 709 951 264 346 386 651 104 484 857 428 865 124 614 335
+no Qwen3.5-9B                    test   8, dev 0: 346 22 386 415 509 651 838 124
+no self-repair                   test   2, dev 1: 346 438
+one repair round                 test   2, dev 0: 438 391
+no larger limits                 test   0, dev 0: 
+no agreement rule                test   1, dev 0: 22
+no search step                   test   0, dev 0: 
+Qwen3.5-9B votes on every task   test   8, dev 1: 374 104 819 475 857 387 865 206
+
+real	0m43.652s
+user	1m35.690s
+sys	0m28.816s

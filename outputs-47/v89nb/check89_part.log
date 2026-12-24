@@ -1,0 +1,56 @@
+plain completions of q35: 0 of 254
+plain completions of q3: 0 of 254
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 1 s]
+[cell 3 done, 1 s]
+[cell 4 done, 1 s]
+results known before: 17266
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 33 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 33 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 42 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 48 s]
+Own wording: 254 of 600 test descriptions (border -0.052)
+[cell 10 done, 48 s]
+[cell 11 done, 48 s]
+plain: 0 of 600 prompts to run
+plain_qwen35: 0 of 254 prompts to run
+plain_qwen3: 0 of 254 prompts to run
+[cell 12 done, 51 s]
+555 comparisons for 283 test tasks
+[cell 13 done, 226 s]
+OK    own wording 254
+pairs, exact wording: 365 here, 367 in the experiments; only here 1 only there 3
+  only here: 134
+  only there: 134|n5 907|n0 907|1
+OK    rule choice: 728 prompts different: 0
+OK    comparison with rules: 716 prompts different: 0
+OK    comparison without rules: 728 prompts different: 0
+
+real	3m46.583s
+user	8m49.312s
+sys	2m47.805s

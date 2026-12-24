@@ -1,0 +1,1 @@
+until grep -q 'gpuq: 02c6e1zzw1bzjba_sheet_q35 exit' run214.log; do sleep 2; done; (cd ../e255 && ../../.venv5/bin/python contrast255.py ask) && $VP ../e255/close255.py ../e255/in_test.jsonl ../e255/ans_test_q35.jsonl 900 260 $Q35 && $VP ../e255/close255.py ../e255/in_labelled.jsonl ../e255/ans_labelled_q35.jsonl 900 260 $Q35

@@ -1,0 +1,3 @@
+../v89nb/other89.sh _g cache/nb89_src_gen.py "test" "choose with_rules without_rules think"; echo "test part done $(date +%T)" | tee ../v89nb/cache/general316_test_done
+../v89nb/other89.sh _g cache/nb89_src_gen.py "test orig style" "choose with_rules without_rules think"
+date +%T > ../v89nb/cache/general316_lab_done; [ -s ../v89nb/cache/nb92_src_a.py ] && ../v89nb/other89.sh _a92l cache/nb92_src_a.py "style orig" "choose with_rules without_rules reverse think"

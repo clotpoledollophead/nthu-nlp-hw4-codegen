@@ -1,0 +1,1 @@
+$VP ../e242/short242.py ../e251/reword_lab.jsonl ../e251/lab_fast_q3.jsonl 4 600 $Q3 && $VP ../e242/short242.py ../e251/reword_own.jsonl ../e251/own_fast_q3.jsonl 4 600 $Q3

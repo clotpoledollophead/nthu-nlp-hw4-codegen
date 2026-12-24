@@ -1,0 +1,1 @@
+$VP ../e240/gen240.py P2 ../e240/P2_in.jsonl ../e240/P2_7b.jsonl Qwen/Qwen2.5-Coder-7B-Instruct c03e6d358207e414f1eca0bb1891e29f1db0e242 none 40 0.8

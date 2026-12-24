@@ -1,0 +1,8 @@
+{"id": "MBPP/104|0", "texts": ["```python\ndef sort_sublists(input_list):\n    return [sorted(sublist) for sublist in input_list]\n```"], "cut": [false]}
+{"id": "MBPP/104|1", "texts": ["```python\ndef sort_sublists(input_list):\n    return [sorted(sublist) for sublist in input_list]\n```"], "cut": [false]}
+{"id": "MBPP/104|2", "texts": ["```python\ndef sort_sublists(input_list):\n    return [sorted(sublist) for sublist in input_list]\n```"], "cut": [false]}
+{"id": "MBPP/104|3", "texts": ["```python\ndef sort_sublists(input_list):\n    return [sorted(sublist) for sublist in input_list]\n```"], "cut": [false]}
+{"id": "MBPP/391|0", "texts": ["```python\ndef convert_list_dictionary(l1, l2, l3):\n    result = []\n    min_len = min(len(l1), len(l2), len(l3))\n    for i in range(min_len):\n        a = l1[i]\n        b = l2[i]\n        c = l3[i]\n        result.append({a: {b: c}})\n    return result\n```"], "cut": [false]}
+{"id": "MBPP/391|1", "texts": ["```python\ndef convert_list_dictionary(l1, l2, l3):\n    return [ {a: {b: c}} for a, b, c in zip(l1, l2, l3) ]\n```"], "cut": [false]}
+{"id": "MBPP/391|2", "texts": ["```python\ndef convert_list_dictionary(l1, l2, l3):\n    return [ {a: {b: c}} for a, b, c in zip(l1, l2, l3) ]\n```"], "cut": [false]}
+{"id": "MBPP/391|3", "texts": ["```python\ndef convert_list_dictionary(l1, l2, l3):\n    return [ {a: {b: c}} for a, b, c in zip(l1, l2, l3) ]\n```"], "cut": [false]}

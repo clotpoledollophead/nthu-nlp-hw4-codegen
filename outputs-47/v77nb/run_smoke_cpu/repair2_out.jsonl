@@ -1,0 +1,16 @@
+{"id": "MBPP/555|0", "texts": ["Here it is.\n```python\ndef difference(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/555|2", "texts": ["Here it is.\n```python\ndef difference(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/556|0", "texts": ["Here it is.\n```python\ndef find_Odd_Pair(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/556|2", "texts": ["Here it is.\n```python\ndef find_Odd_Pair(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/140|0", "texts": ["Here it is.\n```python\ndef extract_singly(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/140|2", "texts": ["Here it is.\n```python\ndef extract_singly(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/361|0", "texts": ["Here it is.\n```python\ndef remove_empty(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/361|2", "texts": ["Here it is.\n```python\ndef remove_empty(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/555|1", "texts": ["Here it is.\n```python\ndef difference(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/555|3", "texts": ["Here it is.\n```python\ndef difference(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/556|1", "texts": ["Here it is.\n```python\ndef find_Odd_Pair(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/556|3", "texts": ["Here it is.\n```python\ndef find_Odd_Pair(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/140|1", "texts": ["Here it is.\n```python\ndef extract_singly(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/140|3", "texts": ["Here it is.\n```python\ndef extract_singly(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/361|1", "texts": ["Here it is.\n```python\ndef remove_empty(*args):\n    return len(args)\n```"], "cut": [true]}
+{"id": "MBPP/361|3", "texts": ["Here it is.\n```python\ndef remove_empty(*args):\n    return len(args)\n```"], "cut": [true]}

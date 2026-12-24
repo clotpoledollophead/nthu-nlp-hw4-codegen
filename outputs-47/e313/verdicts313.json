@@ -1,0 +1,1167 @@
+{
+"MBPP/3": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[false, true, true]"
+],
+"seen": false
+},
+"MBPP/4": {
+"best": "D",
+"sure": 1,
+"keys": [
+"[[85.0, 75.0, 65.0], [85.0, 75.0], [85.0, 75.0, 65.0, 58.0, 35.0]]"
+],
+"seen": false
+},
+"MBPP/5": {
+"best": "D",
+"sure": 1,
+"keys": [
+"[3.0, 153.0, 2131.0]"
+],
+"seen": true
+},
+"MBPP/6": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, false, false]"
+],
+"seen": false
+},
+"MBPP/7": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[\"Please\", \"move\", \"back\", \"stream\"], [\"Jing\", \"Tech\"], [\"Jhingai\", \"wulu\", \"road\", \"Zone\"]]"
+],
+"seen": false
+},
+"MBPP/12": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[[1.0, 1.0, 1.0], [1.0, 2.0, 3.0], [2.0, 4.0, 5.0]], [[-2.0, 4.0, -5.0], [1.0, -1.0, 1.0], [1.0, 2.0, 3.0]], [[2.0, 1.0, 4.0], [6.0, 4.0, 3.0], [5.0, 8.0, 9.0]]]"
+],
+"seen": false
+},
+"MBPP/14": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[240.0, 6.0, 1.0]"
+],
+"seen": false
+},
+"MBPP/18": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[\"bacuve\", \"digiidi\", \"emles\"]"
+],
+"seen": false
+},
+"MBPP/22": {
+"best": "?",
+"sure": 0,
+"keys": [],
+"seen": true
+},
+"MBPP/26": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, true, false, false]"
+],
+"seen": true
+},
+"MBPP/27": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[[\"words\", \"letters\", \"digits\"], [\"Jan\", \"Jan\", \"Jan\"], [\"wonder\", \"wonder\", \"wonder\"]]"
+],
+"seen": false
+},
+"MBPP/30": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[3.0, 6.0, 2.0]"
+],
+"seen": false
+},
+"MBPP/35": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[20.0, 30.0, 42.0]"
+],
+"seen": false
+},
+"MBPP/47": {
+"best": "D",
+"sure": 1,
+"keys": [
+"[2.0, 6.0, 2.0, 0.0, 6.0, 4.0]"
+],
+"seen": false
+},
+"MBPP/56": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[false, false, true]"
+],
+"seen": false
+},
+"MBPP/57": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[321.0, 6541.0, 9321.0]"
+],
+"seen": true
+},
+"MBPP/61": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[6.0, 6.0, 12.0]"
+],
+"seen": false
+},
+"MBPP/68": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, true, false]"
+],
+"seen": false
+},
+"MBPP/71": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[5.0, 15.0, 25.0, 37.0, 79.0], [15.0, 19.0, 22.0, 32.0, 41.0], [13.0, 15.0, 47.0, 99.0]]"
+],
+"seen": false
+},
+"MBPP/72": {
+"best": "E",
+"sure": 1,
+"keys": [
+"[true, false, true]"
+],
+"seen": false
+},
+"MBPP/76": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[20.0, 5.0, 1.0]"
+],
+"seen": false
+},
+"MBPP/79": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[false, true, true]"
+],
+"seen": false
+},
+"MBPP/82": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[4188.790204786391, 65449.84694978735, 33510.32163829113]"
+],
+"seen": false
+},
+"MBPP/84": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[6.0, 1.0, 2.0]"
+],
+"seen": false
+},
+"MBPP/86": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[271.0, 7.0, 217.0]"
+],
+"seen": false
+},
+"MBPP/91": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[true, false, true]"
+],
+"seen": false
+},
+"MBPP/99": {
+"best": "A",
+"sure": 0,
+"keys": [
+"[\"1000\", \"10010\", \"111\"]"
+],
+"seen": false
+},
+"MBPP/100": {
+"best": "D",
+"sure": 1,
+"keys": [
+"[101.0, 1331.0, 121.0]"
+],
+"seen": false
+},
+"MBPP/11": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[\"heo\", \"bcd\", \"H\", \"helollol\", \"\"]"
+],
+"seen": false
+},
+"MBPP/23": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[33.0, 6.0, 19.0, -2.0]"
+],
+"seen": false
+},
+"MBPP/104": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[[\"green\", \"orange\"], [\"black\", \"white\"], [\"black\", \"orange\", \"white\"]], [[\" red \", \"green\"], [\" black\", \"blue \"], [\" orange\", \"brown\"]], [[\"gold\", \"zilver\"], [\"aluminium\", \"magnesium\"], [\"bronze\", \"steel\"]]]"
+],
+"seen": true
+},
+"MBPP/106": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[9.0, 10.0, 5.0, 6.0, 7.0], [10.0, 11.0, 6.0, 7.0, 8.0], [11.0, 12.0, 7.0, 8.0, 9.0]]"
+],
+"seen": true
+},
+"MBPP/109": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[3.0, 4.0, 2.0]"
+],
+"seen": false
+},
+"MBPP/115": {
+"best": "E",
+"sure": 1,
+"keys": [
+"[true, false, true]"
+],
+"seen": false
+},
+"MBPP/119": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[3.0, 8.0, 1.0]"
+],
+"seen": false
+},
+"MBPP/120": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[36.0, 200.0, 484.0]"
+],
+"seen": true
+},
+"MBPP/125": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[6.0, 1.0, 2.0]"
+],
+"seen": false
+},
+"MBPP/126": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[6.0, 93.0, 3.0]"
+],
+"seen": false
+},
+"MBPP/131": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[\"Python\", \"ASU\", \"ab\"]"
+],
+"seen": false
+},
+"MBPP/132": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[\"exercises\", \"python\", \"program\"]"
+],
+"seen": true
+},
+"MBPP/136": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[246.25, 1442.75, 327.5]"
+],
+"seen": false
+},
+"MBPP/144": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[74.0, 10.0, 188.0]"
+],
+"seen": false
+},
+"MBPP/145": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[4.0, 8.0, 2.0]"
+],
+"seen": false
+},
+"MBPP/153": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[-0.3, 1.55], [-0.4444444444444444, 2.2222222222222223], [-1.0, 4.0]]"
+],
+"seen": false
+},
+"MBPP/165": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[2.0, 3.0, 5.0]"
+],
+"seen": false
+},
+"MBPP/167": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[1.0, 8.0, 32.0]"
+],
+"seen": false
+},
+"MBPP/169": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[12.0, 169.0, 408.0]"
+],
+"seen": false
+},
+"MBPP/173": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[\"pythonprogram123\", \"pythonprogramming24language\", \"python67program\"]"
+],
+"seen": false
+},
+"MBPP/179": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, false, true]"
+],
+"seen": false
+},
+"MBPP/189": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[4.0, 2.0, 3.0]"
+],
+"seen": false
+},
+"MBPP/191": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[false, true, true]"
+],
+"seen": false
+},
+"MBPP/192": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, false, false]"
+],
+"seen": false
+},
+"MBPP/197": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[100000.0, 4096.0, 78125.0, 7776.0], [1771561.0, 78125.0, 1679616.0, 117649.0], [35831808.0, 1679616.0, 40353607.0, 2097152.0]]"
+],
+"seen": false
+},
+"MBPP/198": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[10.392304845413264, 45.46633369868303, 11.691342951089922, 5.196152422706632]"
+],
+"seen": false
+},
+"MBPP/200": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[7.0], [7.0, 8.0, 9.0, 10.0], [11.0]]"
+],
+"seen": false
+},
+"MBPP/203": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[2.0, 2.0, 2.0]"
+],
+"seen": false
+},
+"MBPP/206": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[\"DSP IS \", \"IS BEST \", \"BEST FOR \", \"FOR ALL \", \"ALL UTS\"], [\"RES IS \", \"IS BEST \", \"BEST FOR \", \"FOR ALL \", \"ALL QESR\"], [\"MSAMIS \", \"IS BEST \", \"BEST FOR \", \"FOR ALL \", \"ALL SKD\"]]"
+],
+"seen": false
+},
+"MBPP/213": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[\"Manjeet Singh\", \"Nikhil Meherwal\", \"Akshat Garg\"], [\"Shaik Dawood\", \"Ayesha Begum\", \"Sanya Singh\"], [\"HarpreetKour\", \"Priyanka Agarwal\", \"MuskanSethi\"]]"
+],
+"seen": false
+},
+"MBPP/214": {
+"best": "AB",
+"sure": 1,
+"keys": [
+"[5156.620156177409, 3437.746770784939, 6875.493541569878]",
+"[5156.620156177409, 3437.7467707849396, 6875.493541569879]"
+],
+"seen": false
+},
+"MBPP/223": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, false, true]"
+],
+"seen": false
+},
+"MBPP/226": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[\"ace\", \"pto\", \"dt\"]"
+],
+"seen": false
+},
+"MBPP/244": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[36.0, 9.0, 16.0]"
+],
+"seen": false
+},
+"MBPP/246": {
+"best": "ABDE",
+"sure": 1,
+"keys": [
+"[3.162277660168379, 1.4142135623746899, 3.0]",
+"[3.162277660168379, 1.414213562373095, 3.0]",
+"[3.1622776604441363, 1.4142135623746899, 3.0000000000393214]",
+"[3.162277660168379, 1.4142135623746899, 3.0000000000393214]"
+],
+"seen": false
+},
+"MBPP/251": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[\"c\", \"Red\", \"c\", \"Green\", \"c\", \"Black\"], [\"program\", \"python\", \"program\", \"java\"], [\"laugh\", \"happy\", \"laugh\", \"sad\"]]"
+],
+"seen": false
+},
+"MBPP/255": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[[\"Red\"], [\"Green\"], [\"Blue\"]], [[\"Red\", \"Red\"], [\"Red\", \"Green\"], [\"Red\", \"Blue\"], [\"Green\", \"Green\"], [\"Green\", \"Blue\"], [\"Blue\", \"Blue\"]], [[\"Red\", \"Red\", \"Red\"], [\"Red\", \"Red\", \"Green\"], [\"Red\", \"Red\", \"Blue\"], [\"Red\", \"Green\", \"Green\"], [\"Red\", \"Green\", \"Blue\"], [\"Red\", \"Blue\", \"Blue\"], [\"Green\", \"Green\", \"Green\"], [\"Green\", \"Green\", \"Blue\"], [\"Green\", \"Blue\", \"Blue\"], [\"Blue\", \"Blue\", \"Blue\"]]]"
+],
+"seen": false
+},
+"MBPP/256": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[2.0, 4.0, 25.0]"
+],
+"seen": false
+},
+"MBPP/263": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[{\"a\": 100.0, \"b\": 200.0, \"x\": 300.0, \"y\": 200.0}, {\"a\": 900.0, \"b\": 900.0, \"d\": 900.0}, {\"a\": 10.0, \"b\": 20.0, \"x\": 30.0, \"y\": 40.0}]"
+],
+"seen": false
+},
+"MBPP/268": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[37.0, 73.0, 121.0]"
+],
+"seen": false
+},
+"MBPP/274": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[8.0, 32.0, 2.0]"
+],
+"seen": false
+},
+"MBPP/283": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, false, true]"
+],
+"seen": false
+},
+"MBPP/287": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[20.0, 56.0, 120.0]"
+],
+"seen": false
+},
+"MBPP/300": {
+"best": "D",
+"sure": 1,
+"keys": [
+"[2.0, 6.0, 20.0]"
+],
+"seen": false
+},
+"MBPP/302": {
+"best": "D",
+"sure": 0,
+"keys": [
+"[4.0, 8.0, 16.0]"
+],
+"seen": false
+},
+"MBPP/320": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[5434.0, 41230.0, 2151270.0]"
+],
+"seen": false
+},
+"MBPP/340": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[37.0, 6.0, 6.0]"
+],
+"seen": false
+},
+"MBPP/346": {
+"best": "E",
+"sure": 1,
+"keys": [
+"[5.0, 4.0, 1.0]"
+],
+"seen": true
+},
+"MBPP/357": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[10.0, 11.0, 12.0]"
+],
+"seen": false
+},
+"MBPP/359": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[true, false, false]"
+],
+"seen": false
+},
+"MBPP/361": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[\"Red\", \"Green\", [1.0, 2.0], \"Blue\"], [\"Green\", [1.0, 2.0], \"Blue\"], [\"Python\", \"programming\", \"language\"]]"
+],
+"seen": false
+},
+"MBPP/363": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[[5.0, 7.0, 8.0], [6.0, 8.0, 10.0], [7.0, 12.0, 5.0]], [[9.0, 10.0, 11.0], [12.0, 13.0, 14.0], [15.0, 16.0, 17.0]], [[20.0, 21.0, 22.0], [23.0, 24.0, 25.0], [26.0, 27.0, 28.0]]]"
+],
+"seen": false
+},
+"MBPP/364": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[2.0, 1.0, 2.0]"
+],
+"seen": false
+},
+"MBPP/371": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[7.0, 3.0, 0.0]"
+],
+"seen": false
+},
+"MBPP/378": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[4.0, 1.0, 2.0, 3.0], [3.0, 0.0, 1.0, 2.0], [1.0, 9.0, 8.0, 7.0]]"
+],
+"seen": false
+},
+"MBPP/382": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[3.0, 3.0, 0.0]"
+],
+"seen": false
+},
+"MBPP/385": {
+"best": "E",
+"sure": 1,
+"keys": [
+"[12.0, 2.0, 5.0]"
+],
+"seen": false
+},
+"MBPP/387": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[\"Odd\", \"Even\", \"Odd\"]"
+],
+"seen": true
+},
+"MBPP/403": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[true, false, false]"
+],
+"seen": false
+},
+"MBPP/405": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, false, true]"
+],
+"seen": false
+},
+"MBPP/413": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[\"Greyson Fulton\", \"Brady Kent\", \"Wyatt Knott\", \"Beau Turnbull\"], [99.0, 96.0, 94.0, 98.0], [98.0, 97.0, 91.0, 94.0]]"
+],
+"seen": false
+},
+"MBPP/422": {
+"best": "D",
+"sure": 1,
+"keys": [
+"[4.5, 12.0, 1.0]"
+],
+"seen": false
+},
+"MBPP/425": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[3.0, 3.0, 1.0]"
+],
+"seen": false
+},
+"MBPP/429": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[0.0, 0.0, 2.0, 1.0], [1.0, 2.0, 3.0, 0.0], [0.0, 9.0, 10.0, 0.0]]"
+],
+"seen": false
+},
+"MBPP/450": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[\"practice\", \"solution\"], [\"Python\"], [\"exercises\"]]"
+],
+"seen": false
+},
+"MBPP/453": {
+"best": "E",
+"sure": 1,
+"keys": [
+"[26.0, 48.0, 8.0]"
+],
+"seen": false
+},
+"MBPP/463": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[112.0, 180.0, 80.0]"
+],
+"seen": false
+},
+"MBPP/476": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[4.0, 3.0, 8.0]"
+],
+"seen": false
+},
+"MBPP/478": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[\"PYTH\", \"FID\", \"STRG\"]"
+],
+"seen": false
+},
+"MBPP/484": {
+"best": "B",
+"sure": 0,
+"keys": [
+"[[[\"you\", \"?\"]], [[\"Part\", \"of\"], [\"the\", \"journey\"], [\"is \", \"end\"]], [[\"Its\", \"been\"], [\"day\", \"without\"]]]"
+],
+"seen": false
+},
+"MBPP/485": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[54545.0, 5.0, 9.0]"
+],
+"seen": false
+},
+"MBPP/503": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[2.0, 4.0, 7.0, 8.0, 9.0, 11.0, 13.0], [9.0, 13.0, 17.0, 15.0, 16.0], [3.0, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 17.0, 19.0]]"
+],
+"seen": false
+},
+"MBPP/505": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[6.0, 8.0, 2.0, 3.0, 4.0, 1.0, 0.0, 0.0, 0.0], [4.0, 2.0, 7.0, 9.0, 12.0, 0.0, 0.0, 0.0, 0.0], [3.0, 11.0, 74.0, 14.0, 1.0, 2.0, 0.0, 0.0, 0.0]]"
+],
+"seen": false
+},
+"MBPP/509": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[5.0, 3.0, 6.0]"
+],
+"seen": false
+},
+"MBPP/513": {
+"best": "E",
+"sure": 1,
+"keys": [
+"[[5.0, \"FDF\", 6.0, \"FDF\", 7.0, \"FDF\", 4.0, \"FDF\", 9.0, \"FDF\"], [7.0, \"PF\", 8.0, \"PF\", 9.0, \"PF\", 10.0, \"PF\"], [11.0, \"JH\", 14.0, \"JH\", 12.0, \"JH\", 1.0, \"JH\", 4.0, \"JH\"]]"
+],
+"seen": true
+},
+"MBPP/526": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[\"PythoN\", \"BigdatA\", \"HadooP\"]"
+],
+"seen": false
+},
+"MBPP/529": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[31.0, 5.0, 17.0]"
+],
+"seen": false
+},
+"MBPP/534": {
+"best": "D",
+"sure": 0,
+"keys": [
+"[[0.0, 6.0], [7.0, 18.0], [19.0, 27.0]]"
+],
+"seen": true
+},
+"MBPP/545": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[3.0, 6.0, 5.0]"
+],
+"seen": false
+},
+"MBPP/547": {
+"best": "F",
+"sure": 1,
+"keys": [
+"[7.0, 3.0, 8.0]"
+],
+"seen": false
+},
+"MBPP/600": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[false, true, false]"
+],
+"seen": false
+},
+"MBPP/605": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, true, false]"
+],
+"seen": false
+},
+"MBPP/613": {
+"best": "?",
+"sure": 0,
+"keys": [],
+"seen": false
+},
+"MBPP/614": {
+"best": "E",
+"sure": 1,
+"keys": [
+"[30.0, 37.0, 44.0]"
+],
+"seen": true
+},
+"MBPP/645": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[665.0, 280.0, 210.0]"
+],
+"seen": false
+},
+"MBPP/651": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, false, true]"
+],
+"seen": true
+},
+"MBPP/656": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[0.0, 9.0, 6.0]"
+],
+"seen": false
+},
+"MBPP/661": {
+"best": "D",
+"sure": 1,
+"keys": [
+"[2101.0, 5013.0, 27.0]"
+],
+"seen": false
+},
+"MBPP/662": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[{\"n1\": [1.0, 2.0, 3.0], \"n2\": [1.0, 2.0, 5.0], \"n3\": [2.0, 3.0, 4.0]}, {\"n1\": [25.0, 37.0, 41.0], \"n2\": [41.0, 54.0, 63.0], \"n3\": [29.0, 38.0, 93.0]}, {\"n1\": [44.0, 56.0, 58.0], \"n2\": [34.0, 58.0, 91.0], \"n3\": [100.0, 200.0, 300.0]}]"
+],
+"seen": false
+},
+"MBPP/678": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[\"abc\", \"123\", \"bc\"]"
+],
+"seen": false
+},
+"MBPP/685": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[17.0, 77.0, 10.0]"
+],
+"seen": false
+},
+"MBPP/696": {
+"best": "?",
+"sure": 0,
+"keys": [],
+"seen": false
+},
+"MBPP/707": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[33.0, 2.0, 28.0]"
+],
+"seen": false
+},
+"MBPP/711": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[true, false, false]"
+],
+"seen": false
+},
+"MBPP/715": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[1.0, -5.0, 4.0, 6.0, 7.0], [1.0, 2.0, 3.0, 4.0, 5.0], [4.0, 6.0, 9.0, 11.0, 13.0, 14.0]]"
+],
+"seen": false
+},
+"MBPP/724": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[115.0, 37.0, 62.0]"
+],
+"seen": false
+},
+"MBPP/730": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 4.0], [10.0, 15.0, 19.0, 18.0, 17.0, 26.0, 17.0, 18.0, 10.0], [\"a\", \"b\", \"c\", \"d\"]]"
+],
+"seen": false
+},
+"MBPP/768": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, true, false]"
+],
+"seen": false
+},
+"MBPP/771": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[true, false, true]"
+],
+"seen": false
+},
+"MBPP/816": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[[], [], []]"
+],
+"seen": false
+},
+"MBPP/819": {
+"best": "?",
+"sure": 0,
+"keys": [],
+"seen": true
+},
+"MBPP/828": {
+"best": "D",
+"sure": 1,
+"keys": [
+"[[3.0, 3.0, 3.0], [5.0, 4.0, 5.0], [6.0, 6.0, 5.0]]"
+],
+"seen": false
+},
+"MBPP/830": {
+"best": "AC",
+"sure": 1,
+"keys": [
+"[124.0, 123.10000000000001, 123.02]",
+"[124.0, 123.1, 123.02]"
+],
+"seen": false
+},
+"MBPP/849": {
+"best": "D",
+"sure": 1,
+"keys": [
+"[10.0, 16.0, 7.0]"
+],
+"seen": false
+},
+"MBPP/850": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[true, true, false]"
+],
+"seen": false
+},
+"MBPP/871": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[false, false, true]"
+],
+"seen": false
+},
+"MBPP/873": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[13.0, 21.0, 34.0]"
+],
+"seen": false
+},
+"MBPP/874": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[true, false, false]"
+],
+"seen": false
+},
+"MBPP/877": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[\"abc\", \"aadt\", \"xyz\"]"
+],
+"seen": false
+},
+"MBPP/888": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[[-5.0, -4.0], [1.0, -4.0], [1.0, 8.0], [-6.0, 7.0]], [[-6.0, -4.0], [0.0, -4.0], [1.0, 8.0], [-6.0, 7.0]], [[7.0, -4.0], [1.0, -4.0], [6.0, 8.0], [-2.0, 7.0]]]"
+],
+"seen": false
+},
+"MBPP/891": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[false, true, true]"
+],
+"seen": false
+},
+"MBPP/892": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[\"python program\", \"python programming language\", \"python program\"]"
+],
+"seen": false
+},
+"MBPP/900": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[true, false, false]"
+],
+"seen": false
+},
+"MBPP/905": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[70.0, 252.0, 6.0]"
+],
+"seen": false
+},
+"MBPP/914": {
+"best": "A",
+"sure": 1,
+"keys": [
+"[true, false, false]"
+],
+"seen": false
+},
+"MBPP/951": {
+"best": "F",
+"sure": 1,
+"keys": [
+"[[[5.0, 4.0], [8.0, 10.0], [8.0, 14.0]], [[6.0, 5.0], [9.0, 11.0], [9.0, 15.0]], [[7.0, 6.0], [10.0, 12.0], [10.0, 16.0]]]"
+],
+"seen": true
+},
+"MBPP/965": {
+"best": "C",
+"sure": 1,
+"keys": [
+"[\"python_program\", \"python_language\", \"programming_language\"]"
+],
+"seen": false
+},
+"MBPP/966": {
+"best": "B",
+"sure": 1,
+"keys": [
+"[[[\"\"], [\"a\", \"b\"], [\"a\", \"b\", \"c\"], \"d\"], [[\"\"], \"python\", \"program\"], [[\"\"], \"java\"]]"
+],
+"seen": false
+}
+}

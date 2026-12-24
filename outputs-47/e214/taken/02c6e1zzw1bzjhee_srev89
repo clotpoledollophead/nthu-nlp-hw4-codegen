@@ -1,0 +1,1 @@
+$VP ../v89nb/todo/compare_worker.py ../v89nb/todo/reverse_in.jsonl ../v89nb/todo/reverse_out.jsonl reverse $Q35

@@ -1,0 +1,35 @@
+test 100 pairs, 200 questions, 600 samples per model | numbers 60 | sources Counter({'plain': 38, 'chat': 27, 'plain+chat': 17, 'plain+chat+v88': 10, 'plain+v88': 3, 'v88': 3, 'chat+v88': 2}) | per set Counter({'test': 100}) | average characters 1180
+===== test|MBPP/328|0|vo
+Write a function to rotate a list of length n left by m positions, wrapping around.
+
+Implement this Python function:
+def rotate_left(list1, m, n):
+
+Two programs were written for this description. They return different results, for example:
+
+rotate_left([1, 2, 3], 4, 3)
+  Result A: [2, 3, 1]
+  Result B: [1, 2, 3]
+
+Compare both results with the description, phrase by phrase. A result contradicts the description if it breaks something that the description says (what is computed or counted, which items, which order, which format, a special case), or if it is wrong when you work out the call.
+A result does not contradict the description if it only settles something that the description leaves open, such as upper or lower case, None or -1, a list or one joined string, one more level of brackets, or the order of items when no order is given. Then it is acceptable, even if you would have chosen something else.
+Tuples and sets are shown as lists. Settle each point once.
+
+End with one line: "Contradicts: A", "Contradicts: B", "Contradicts: both" or "Contradicts: neither".
+===== test|MBPP/374|0|vo
+Write a function to return all string permutations lexicographically, retaining duplicates.
+
+Implement this Python function:
+def permute_string(str):
+
+Two programs were written for this description. They return different results, for example:
+
+permute_string('aa')
+  Result A: ['aa']
+  Result B: ['aa', 'aa']
+
+Compare both results with the description, phrase by phrase. A result contradicts the description if it breaks something that the description says (what is computed or counted, which items, which order, which format, a special case), or if it is wrong when you work out the call.
+A result does not contradict the description if it only settles something that the description leaves open, such as upper or lower case, None or -1, a list or one joined string, one more level of brackets, or the order of items when no order is given. Then it is acceptable, even if you would have chosen something else.
+Tuples and sets are shown as lists. Settle each point once.
+
+End with one line: "Contradicts: A", "Contradicts: B", "Contradicts: both" or "Contradicts: neither".

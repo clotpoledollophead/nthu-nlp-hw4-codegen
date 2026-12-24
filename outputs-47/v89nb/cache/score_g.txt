@@ -1,0 +1,14 @@
+comparisons: {'test': 689, 'orig': 237, 'style': 125} | asked in thinking mode: {'test': 106, 'orig': 7, 'style': 35} | rule sets without letters: {'test': 2, 'orig': 0, 'style': 2}
+separation alone (exact test descriptions): {'J': '0.875 (9/282)', 'W': '0.863 (9/272)', 'F': '0.878 (9/282)', 'P': '0.665 (9/282)', 'R': '0.877 (9/282)', 'T': '0.926 (9/61)', 'Tr': '0.917 (9/61)', 'Tn': '0.926 (9/61)'}
+J         exact: 8 replaced, reading 160 -> 162 (+ 374 652 906 | - 298), affected: V85's 128 374 652 906, other 391 709 857; own: 12 replaced
+          orig 104 -> 105 (+ 610 750 777 780 | - 644 783 788), without the rule tasks 86 -> 85
+          style 115 -> 116 (+ 773 | - -), without the rule tasks 92 -> 92
+J P R     exact: 10 replaced, reading 160 -> 164 (+ 218 243 374 652 906 | - 895), affected: V85's 128 218 243 374 652 906, other 391 709 857; own: 8 replaced
+          orig 104 -> 108 (+ 581 610 747 750 777 780 | - 631 788), without the rule tasks 86 -> 87
+          style 115 -> 116 (+ 773 | - -), without the rule tasks 92 -> 92
+J P R T U exact: 11 replaced, reading 160 -> 167 (+ 218 243 374 391 652 709 899 906 | - 851), affected: V85's 128 218 243 374 391 652 709 899 906, other 857; own: 3 replaced
+          orig 104 -> 106 (+ 773 780 | - -), without the rule tasks 86 -> 87
+          style 115 -> 116 (+ 773 | - -), without the rule tasks 92 -> 92
+J P R T U G exact: 11 replaced, reading 160 -> 167 (+ 218 243 374 391 652 709 899 906 | - 851), affected: V85's 128 218 243 374 391 652 709 899 906, other 857; own: 3 replaced
+          orig 104 -> 106 (+ 773 780 | - -), without the rule tasks 86 -> 87
+          style 115 -> 116 (+ 773 | - -), without the rule tasks 92 -> 92

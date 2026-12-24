@@ -1,0 +1,68 @@
+{"id": "MBPP/464", "texts": ["Write a function to check whether all dictionary values match a given number."], "cut": [false]}
+{"id": "MBPP/184", "texts": ["Write a function to check if all list elements are greater than a specific number."], "cut": [false]}
+{"id": "MBPP/298", "texts": ["Write a function to filter elements from one list present in another."], "cut": [false]}
+{"id": "MBPP/567", "texts": ["Write a function to check whether a list is sorted in nondecreasing order."], "cut": [false]}
+{"id": "MBPP/344", "texts": ["Write a function to count numbers with an odd number of divisors in a range."], "cut": [false]}
+{"id": "MBPP/117", "texts": ["Write a function to convert numeric strings in tuples to floats."], "cut": [false]}
+{"id": "MBPP/652", "texts": ["Write a function to collect column tuples from a matrix in row-major order."], "cut": [false]}
+{"id": "MBPP/138", "texts": ["Write a function to check if a number is a sum of distinct powers of two."], "cut": [false]}
+{"id": "MBPP/164", "texts": ["Write a function to check if two numbers have the same divisor sum."], "cut": [false]}
+{"id": "MBPP/885", "texts": ["Write a function to check if two strings have the same character mapping pattern."], "cut": [false]}
+{"id": "MBPP/900", "texts": ["Write a function to check whether a string starts with a number."], "cut": [false]}
+{"id": "MBPP/211", "texts": ["Write a function to count binary numbers with specific first and last bits set."], "cut": [false]}
+{"id": "MBPP/444", "texts": ["Write a function to remove k elements from both ends of each tuple."], "cut": [false]}
+{"id": "MBPP/236", "texts": ["Write a function to count equilateral triangles in a triangular grid."], "cut": [false]}
+{"id": "MBPP/667", "texts": ["Write a function to count characters from a given string that are in a vowel set."], "cut": [false]}
+{"id": "MBPP/677", "texts": ["Write a function to check if three angles form a valid triangle."], "cut": [false]}
+{"id": "MBPP/278", "texts": ["Write a function to count leading elements before the first nested tuple."], "cut": [false]}
+{"id": "MBPP/814", "texts": ["Write a function to find the area of a rhombus using its diagonals."], "cut": [false]}
+{"id": "MBPP/210", "texts": ["Write a function to check if a string contains only allowed characters."], "cut": [false]}
+{"id": "MBPP/920", "texts": ["Write a function to remove tuples with all None values from a list."], "cut": [false]}
+{"id": "MBPP/171", "texts": ["Write a function to find the perimeter of a regular pentagon."], "cut": [false]}
+{"id": "MBPP/405", "texts": ["Write a function to check whether an element exists within a tuple."], "cut": [false]}
+{"id": "MBPP/370", "texts": ["Write a function to sort tuples by their second element in descending order."], "cut": [false]}
+{"id": "MBPP/670", "texts": ["Write a function to check whether a sequence is nonincreasing."], "cut": [false]}
+{"id": "MBPP/139", "texts": ["Write a function to find a circle's circumference from its radius."], "cut": [false]}
+{"id": "MBPP/20", "texts": ["Write a function to check if an integer is a woodall number."], "cut": [false]}
+{"id": "MBPP/386", "texts": ["Write a function to count minimum swaps to balance a string of brackets."], "cut": [false]}
+{"id": "MBPP/648", "texts": ["Write a function to swap consecutive pairs in a list."], "cut": [false]}
+{"id": "MBPP/303", "texts": ["Write a function to check if global inversion count matches adjacent inversion count."], "cut": [false]}
+{"id": "MBPP/525", "texts": ["Write a function to check if two lines have parallel normals."], "cut": [false]}
+{"id": "MBPP/419", "texts": ["Write a function to round and sum elements of a list."], "cut": [false]}
+{"id": "MBPP/129", "texts": ["Write a function to check if all rows, columns, and diagonals of a matrix have equal sums."], "cut": [false]}
+{"id": "MBPP/142", "texts": ["Write a function to count matching elements in three lists."], "cut": [false]}
+{"id": "MBPP/834", "texts": ["Write a function to create a spiral matrix of numbers in clockwise order."], "cut": [false]}
+{"id": "MBPP/878", "texts": ["Write a function to check whether every tuple element is in the allowed list."], "cut": [false]}
+{"id": "MBPP/553", "texts": ["Write a function to convert a tuple into a floating point number from its string representation."], "cut": [false]}
+{"id": "MBPP/156", "texts": ["Write a function to convert strings to integers in a nested tuple."], "cut": [false]}
+{"id": "MBPP/69", "texts": ["Write a function to check if one list is a contiguous sublist of another."], "cut": [false]}
+{"id": "MBPP/421", "texts": ["Write a function to join tuple elements as strings with a hyphen."], "cut": [false]}
+{"id": "MBPP/949", "texts": ["Write a function to sort tuples by their digit count."], "cut": [false]}
+{"id": "MBPP/291", "texts": ["Write a function to count colorings of posts with no three adjacent equal."], "cut": [false]}
+{"id": "MBPP/163", "texts": ["Write a function to find the area of a regular polygon given its side length."], "cut": [false]}
+{"id": "MBPP/276", "texts": ["Write a function to find the volume of a cylinder."], "cut": [false]}
+{"id": "MBPP/939", "texts": ["Write a function to sort dictionaries by color using a lambda."], "cut": [false]}
+{"id": "MBPP/472", "texts": ["Write a function to check if a list contains distinct consecutive integers."], "cut": [false]}
+{"id": "MBPP/102", "texts": ["Write a function to convert a string from snake_case to UpperCamelCase."], "cut": [false]}
+{"id": "MBPP/218", "texts": ["Write a function to find the fewest additions to reach a multiple of a number."], "cut": [false]}
+{"id": "MBPP/202", "texts": ["Write a function to remove characters at even positions from a string."], "cut": [false]}
+{"id": "MBPP/850", "texts": ["Write a function to check if a triangle can be formed with given angles."], "cut": [false]}
+{"id": "MBPP/341", "texts": ["Write a function to convert a set to an ordered tuple."], "cut": [false]}
+{"id": "MBPP/391", "texts": ["Write a function to zip three lists into a dictionary list."], "cut": [false]}
+{"id": "MBPP/307", "texts": ["Write a function to append a value to the list at the given tuple index."], "cut": [false]}
+{"id": "MBPP/500", "texts": ["Write a function to join string list elements with single spaces."], "cut": [false]}
+{"id": "MBPP/960", "texts": ["Write a function to count ways to tile a 2-by-n board with dominoes."], "cut": [false]}
+{"id": "MBPP/172", "texts": ["Write a function to count nonoverlapping occurrences of a substring."], "cut": [false]}
+{"id": "MBPP/838", "texts": ["Write a function to find minimum swaps to equalize two binary strings by character exchange."], "cut": [false]}
+{"id": "MBPP/208", "texts": ["Write a function to check if a string represents a decimal number."], "cut": [false]}
+{"id": "MBPP/74", "texts": ["Write a function to check if two lists have the same pattern of values."], "cut": [false]}
+{"id": "MBPP/112", "texts": ["Write a function to find the perimeter of a cylinder's axial cross-section."], "cut": [false]}
+{"id": "MBPP/253", "texts": ["Write a function to count integers in a mixed list excluding booleans."], "cut": [false]}
+{"id": "MBPP/295", "texts": ["Write a function to sum proper positive divisors of a number."], "cut": [false]}
+{"id": "MBPP/174", "texts": ["Write a function to group a sequence of key-value pairs into a dictionary of lists."], "cut": [false]}
+{"id": "MBPP/899", "texts": ["Write a function to check if an array can form a nondecreasing sequence by removing entries from either end."], "cut": [false]}
+{"id": "MBPP/646", "texts": ["Write a function to count cubes of a certain size within a larger cube."], "cut": [false]}
+{"id": "MBPP/511", "texts": ["Write a function to find the sum of prime factors of a number."], "cut": [false]}
+{"id": "MBPP/812", "texts": ["Write a function to replace whole-word 'Road' with 'Rd.'"], "cut": [false]}
+{"id": "MBPP/712", "texts": ["Write a function to remove duplicate list elements, preserving first occurrences."], "cut": [false]}
+{"id": "MBPP/921", "texts": ["Write a function to split a tuple into consecutive size-n chunks."], "cut": [false]}

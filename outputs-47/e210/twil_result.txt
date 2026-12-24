@@ -1,0 +1,17 @@
+128 tasks | V77's vote 115 | alone: majority right 114 | right at least once 114
+in the place of q35: 114 | better [] worse ['638']
+in the place of q3: 116 | better ['773'] worse []
+in the place of c7: 114 | better ['773'] worse ['638', '802']
+   wrong in V77: 603  right answer sampled before: False | by this model 0/4 | its majority [[1.0, 3.0, 5.0, 7.0], [1.0, 3.0, 5.0, 7.0, 11.0, 13.0, 17.0, 21.0, 23 1 | truth [[1.0, 2.0, 3.0, 5.0, 7.0], [1.0, 2.0, 3.0, 5.0, 7.0, 11.0, 13.0, 17.0
+   wrong in V77: 612  right answer sampled before: False | by this model 0/4 | its majority [[["x", "a", "m"], ["y", "b", "n"]], [[1.0, 3.0, 5.0, 7.0], [2.0, 4.0, 4 | truth [[["x", "a", "m"], ["y", "b", "n"]], [[1.0, 3.0, 5.0, 7.0], [2.0, 4.0,
+   wrong in V77: 617  right answer sampled before: False | by this model 0/4 | its majority [3.0, 0.0, 1.0] 2 | truth [3.5, 0.0, 1.0]
+   wrong in V77: 626  right answer sampled before: False | by this model 0/4 | its majority [0.0, 0.0, 4.0] 2 | truth [null, 0.0, 4.0]
+   wrong in V77: 640  right answer sampled before: True | by this model 0/4 | its majority [["python "], ["string"], ["alpha"]] 4 | truth ["python", "string", "alpha"]
+   wrong in V77: 765  right answer sampled before: False | by this model 0/4 | its majority [true, false, true] 4 | truth [11.0, 7.0, 13.0]
+   wrong in V77: 769  right answer sampled before: True | by this model 0/4 | its majority [[10.0, 15.0, 20.0, 30.0], [2.0, 3.0, 4.0, 5.0, 6.0, 7.0], [2.0, 3.0,  4 | truth [[10.0, 20.0, 30.0, 15.0], [2.0, 3.0, 4.0, 5.0, 6.0, 7.0], [2.0, 3.0, 
+   wrong in V77: 773  right answer sampled before: True | by this model 4/4 | its majority [["python", 0.0, 6.0], ["programming", 7.0, 18.0], ["language", 31.0,  4 | truth [["python", 0.0, 6.0], ["programming", 7.0, 18.0], ["language", 31.0, 
+   wrong in V77: 777  right answer sampled before: True | by this model 0/4 | its majority [20.0, 57.0, 23.0] 4 | truth [21.0, 71.0, 78.0]
+   wrong in V77: 783  right answer sampled before: True | by this model 0/4 | its majority [[0.0, 0.0, 1.0], [0.333333333, 1.0, 0.843137255], [0.414634146, 0.953 2 | truth [[0.0, 0.0, 100.0], [120.0, 100.0, 84.3137255], [149.268293, 95.348837
+   wrong in V77: 574  right answer sampled before: False | by this model 0/4 | its majority [942.477796, 226.194671, 351.858377] 4 | truth [942.45, 226.188, 351.848]
+   wrong in V77: 581  right answer sampled before: True | by this model 0/4 | its majority [34.6320112, 59.0813185, 5.12310563] 4 | truth [33.0, 56.0, 5.0]
+   wrong in V77: 584  right answer sampled before: False | by this model 0/4 | its majority ["Clearly (0-6)", "carefuly (28-35)", "quickly (18-24)"] 2 | truth ["0-7: Clearly", "28-36: carefuly", "18-25: quickly"]

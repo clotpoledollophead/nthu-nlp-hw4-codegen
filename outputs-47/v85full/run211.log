@@ -1,0 +1,3 @@
+12-23 14:35 run211b: waiting for: v85e e210
+12-23 14:40 run211b: waiting for: v85e
+12-23 14:50 NEW RULE (user): we cannot manually change the test dataset, but one of the 3 models may change it. V85/V86 (and V69-V84) reword test descriptions with a hand-written list, so they are no longer allowed as final picks. E211 (full run of V85) cancelled before it started. Next: V87, descriptions clarified by one of the three models

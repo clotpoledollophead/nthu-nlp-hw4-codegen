@@ -1,0 +1,2 @@
+# E338: the judge with 12 precedents (short sentence -> exact description) of the test itself, for the short descriptions; labelled tasks first, then the test
+../v89nb/other89.sh _pr cache/nb92_src_prec.py "orig" "with_precedents" && ../v89nb/other89.sh _pr cache/nb92_src_prec.py "test" "with_precedents"

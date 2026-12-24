@@ -1,0 +1,1 @@
+until [ -e ../e296/ready ]; do sleep 2; done; $VP ../e213/worker.py ../e296/in_think.jsonl ../e296/out_q3.jsonl 0 1 8192 $Q3

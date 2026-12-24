@@ -1,0 +1,2 @@
+{"id": "MBPP/411|0", "texts": ["```python\nimport re\ndef snake_to_camel(word):\n  return ''.join(x.capitalize() or '_' for x in word.split('_'))\n```"], "cut": [false]}
+{"id": "MBPP/411|2", "texts": ["```python\nimport re\n\ndef snake_to_camel(word):\n    if not word:\n        return ''\n    return word[0].upper() + re.sub(r'_([a-z])', lambda m: m.group(1).upper(), word[1:])\n```"], "cut": [false]}

@@ -1,0 +1,4 @@
+{"id": "MBPP/411|0", "texts": ["```python\nimport re\n\ndef snake_to_camel(word):\n  return re.sub(r'_([a-zA-Z])', lambda match: match.group(1).upper(), word)\n```"], "cut": [false]}
+{"id": "MBPP/411|1", "texts": ["```python\nimport re\n\ndef snake_to_camel(word):\n  return re.sub(r'_([a-zA-Z])', lambda match: match.group(1).upper(), word)\n```"], "cut": [false]}
+{"id": "MBPP/411|2", "texts": ["```python\nimport re\n\ndef snake_to_camel(word):\n  return re.sub(r'_([a-zA-Z])', lambda match: match.group(1).upper(), word)\n```"], "cut": [false]}
+{"id": "MBPP/411|3", "texts": ["```python\nimport re\n\ndef snake_to_camel(word):\n  return re.sub(r'_([a-zA-Z])', lambda match: match.group(1).upper(), word)\n```"], "cut": [false]}

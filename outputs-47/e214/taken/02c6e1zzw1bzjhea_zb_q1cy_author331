@@ -1,0 +1,2 @@
+# E331: the judge is asked which of the two results the author's own function returns (labelled short descriptions, 37-rule version)
+../v89nb/other89.sh _au cache/nb89_src_author.py "orig" "with_author"

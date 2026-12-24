@@ -1,0 +1,4 @@
+{"id": "MBPP/387|0", "texts": ["```python\ndef even_or_odd(N):\n    last_digit = N[-1].upper()\n    if last_digit in '02468ACE':\n        return \"Even\"\n    else:\n        return \"Odd\"\n```"], "cut": [false], "think_tokens": [3243]}
+{"id": "MBPP/387|1", "texts": ["```python\ndef even_or_odd(N):\n    if N[-1] in '02468ACE':\n        return \"Even\"\n    else:\n        return \"Odd\"\n```"], "cut": [false], "think_tokens": [1072]}
+{"id": "MBPP/387|2", "texts": ["```python\ndef even_or_odd(N):\n    if N[-1] in '02468ACE':\n        return \"Even\"\n    else:\n        return \"Odd\"\n```"], "cut": [false], "think_tokens": [1208]}
+{"id": "MBPP/387|3", "texts": ["```python\ndef even_or_odd(N):\n    if N[-1] in '02468ACE':\n        return \"Even\"\n    else:\n        return \"Odd\"\n```"], "cut": [false], "think_tokens": [1429]}

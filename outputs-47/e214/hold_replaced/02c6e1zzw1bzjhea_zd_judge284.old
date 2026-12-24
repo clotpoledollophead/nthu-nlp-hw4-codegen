@@ -1,0 +1,1 @@
+until [ -e ../v89nb/think_ready ]; do sleep 2; done; python3 ../e284/merge284.py && $VP ../v89nb/store/qwen_worker.py ../e284/t_in.jsonl ../e284/t8.jsonl 0 1 8192 $Q3

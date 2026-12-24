@@ -1,0 +1,57 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 2 s]
+[cell 3 done, 2 s]
+[cell 4 done, 2 s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 35 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 35 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 43 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 47 s]
+Own wording: 256 of 600 test descriptions (border -0.057)
+[cell 10 done, 47 s]
+[cell 11 done, 47 s]
+plain: 600 of 600 answers known
+plain_qwen35: 256 of 256 answers known
+plain_qwen3: 256 of 256 answers known
+[cell 12 done, 51 s]
+689 comparisons for 328 test tasks
+choose: 1378 of 1378 answers known
+with_rules: 1354 of 1354 answers known
+without_rules: 738 of 738 answers known
+with_shots: 652 of 652 answers known
+[cell 13 done, 53 s]
+reverse: 1489 of 1489 answers known
+[cell 14 done, 57 s]
+110 of 689 comparisons are close
+think: 418 of 418 answers known
+[cell 15 done, 57 s]
+Step 12 replaced 14 answers: MBPP/709 MBPP/652 MBPP/951 MBPP/906 MBPP/374 MBPP/104 MBPP/128 MBPP/534 MBPP/218 MBPP/391 MBPP/857 MBPP/387 MBPP/243 MBPP/899
+Wrote 600 rows to submission.csv; 0 without outputs.
+Total time of this run: 0.9 min
+[cell 16 done, 57 s]
+missing: {}
+14 answers replaced: 104 128 218 243 374 387 391 534 652 709 857 899 906 951

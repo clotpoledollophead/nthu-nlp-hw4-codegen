@@ -1,0 +1,52 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 2 s]
+[cell 3 done, 2 s]
+[cell 4 done, 2 s]
+results known before: 17266
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 32 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 32 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 42 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 47 s]
+coder_train: 0 of 103 prompts to run
+qwen3_train: 0 of 103 prompts to generate
+qwen35_train: 0 of 103 prompts to generate
+[cell 10 done, 47 s]
+Disputed: 260 of 600 test tasks; solved picks from train and dev: 63
+[cell 11 done, 64 s]
+[cell 12 done, 64 s]
+[cell 13 done, 64 s]
+OK    disputed test tasks 260 260 only here [] only there []
+WRONG their options and order ['MBPP/907', 'MBPP/899']
+WRONG disputed labelled tasks 75 72 ['MBPP/590', 'MBPP/737', 'MBPP/794']
+OK    their options and order []
+WRONG 2080 choice prompts ['MBPP/899|0', 'MBPP/899|1', 'MBPP/899|2', 'MBPP/899|3', 'MBPP/899|4']
+first difference at 43508 'eck([1, 2, 2, 1, 2, 3], 6) -> false\nOption E:\n  check([3, 2, 1, 2, 3, 4], 6) -> false\n  check([2, 1, 4, 5, 1], 5) -> false\n  check([1, 2, 2, 1, 2, 3], 6) -> true\nOption F:\n  check([3, 2, 1, 2, 3, 4], ' 
+  wanted 'eck([1, 2, 2, 1, 2, 3], 6) -> false\nOption E:\n  check([3, 2, 1, 2, 3, 4], 6) -> true\n  check([2, 1, 4, 5, 1], 5) -> false\n  check([1, 2, 2, 1, 2, 3], 6) -> true\nOption F:\n  check([3, 2, 1, 2, 3, 4], 6'
+OK    orders of the options 
+OK    600 plain prompts []
+OK    import repair on 3760 programs (113 changed) []

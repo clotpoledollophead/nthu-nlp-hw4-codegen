@@ -1,0 +1,5 @@
+Collecting accelerate
+  Downloading accelerate-1.16.0-py3-none-any.whl.metadata (19 kB)
+Downloading accelerate-1.16.0-py3-none-any.whl (389 kB)
+Installing collected packages: accelerate
+Successfully installed accelerate-1.16.0

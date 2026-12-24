@@ -1,0 +1,16 @@
+12-23 13:31 gen85: started on GPU 0
+12-23 13:55 gen85: notebook exit 0
+12-23 13:55 gen85b: started on GPU 0
+12-23 13:55 gen85b: exit 1
+12-23 13:56 gen85b: started on GPU 0
+12-23 14:20 gen85b: exit 0
+12-23 14:20 pass2: started on GPU 0
+12-23 14:30 pass2: exit 0
+12-23 14:30 pass86: V86 started on GPU 0
+12-23 14:31 V85 final (submission-v85.csv): 599/600 same as V80, only 22 -> None; dev 24/31; new wording: 391 now 39/4/4, 104 now 31/4/4 of 40/4/4 programs with the final answer
+12-23 14:31 pass86: V86 exit 0
+12-23 14:31 stab85: search prompt with seed 2027 started on GPU 0
+12-23 14:31 V86 final (submission-v86.csv): V85 without the camel-case explanation
+12-23 15:00 stab85: exit 143
+12-23 15:00 stab85: all done
+12-23 15:00 stopped my repeat of V85's search prompt (stab85, no output yet): V85 is no longer a candidate, GPU 0 goes to E213

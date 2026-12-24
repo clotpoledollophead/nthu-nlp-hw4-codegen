@@ -1,0 +1,1 @@
+HF_HUB_OFFLINE=1 PYTHONPATH=../e243/pkgs ../../.venv-vllm/bin/python ../e243/lora243.py Qwen/Qwen3.5-2B 15852e8c16360a2fea060d615a32b45270f8a8fc q352

@@ -1,0 +1,2 @@
+# E325: the results by hand that a program reproduces, compared with the answer of step 6 (37 rules)
+../v89nb/other89.sh _m9 cache/nb89_src_mend.py "test style orig" "choose with_rules without_rules reverse think"

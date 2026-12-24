@@ -1,0 +1,8 @@
+Loaded 103 training, 31 dev and 600 test tasks.
+Reworded 8 of 734 descriptions: MBPP/652 MBPP/907 MBPP/241 MBPP/128 MBPP/218 MBPP/452 MBPP/838 MBPP/899
+12 tasks match: 617 595 953 325 386 158 689 218 1 838 9 531
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:01<06:38,  1.18s/it]Loading weights:  19%|█▉        | 64/339 [00:01<00:04, 66.90it/s]Loading weights:  28%|██▊       | 94/339 [00:01<00:02, 90.02it/s]Loading weights:  35%|███▌      | 119/339 [00:01<00:01, 110.11it/s]Loading weights:  42%|████▏     | 142/339 [00:01<00:01, 127.57it/s]Loading weights:  48%|████▊     | 164/339 [00:02<00:01, 87.76it/s] Loading weights:  53%|█████▎    | 181/339 [00:02<00:01, 99.30it/s]Loading weights:  58%|█████▊    | 198/339 [00:02<00:01, 87.50it/s]Loading weights:  63%|██████▎   | 212/339 [00:02<00:01, 93.82it/s]Loading weights:  66%|██████▋   | 225/339 [00:02<00:01, 98.53it/s]Loading weights:  70%|███████   | 238/339 [00:02<00:01, 100.22it/s]Loading weights:  74%|███████▎  | 250/339 [00:02<00:00, 103.44it/s]Loading weights:  77%|███████▋  | 262/339 [00:03<00:00, 105.86it/s]Loading weights:  81%|████████  | 274/339 [00:03<00:00, 104.51it/s]Loading weights:  84%|████████▍ | 286/339 [00:03<00:00, 108.02it/s]Loading weights:  88%|████████▊ | 298/339 [00:03<00:00, 106.18it/s]Loading weights:  91%|█████████▏| 310/339 [00:03<00:00, 104.37it/s]Loading weights:  97%|█████████▋| 328/339 [00:03<00:00, 116.85it/s]Loading weights: 100%|██████████| 339/339 [00:03<00:00, 92.69it/s] 
+loaded in 5 s
+8 answers in 406 s
+MBPP/838 {'error': 5, '[1, 2, 0]': 2, '[null, null, null]': 1} | right -
+exit 143

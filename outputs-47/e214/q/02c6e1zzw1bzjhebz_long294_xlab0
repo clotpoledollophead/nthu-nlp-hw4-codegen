@@ -1,0 +1,1 @@
+$VP ../e294/worker294.py ../e294/in_lab.jsonl ../e294/out_lab.0.jsonl 0 1 27648 $Q35; touch ../e294/out_lab.1.jsonl

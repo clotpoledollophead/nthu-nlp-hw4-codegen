@@ -1,0 +1,16 @@
+Loaded 103 training, 31 dev and 600 test tasks.
+Reworded 8 of 734 descriptions: MBPP/652 MBPP/907 MBPP/241 MBPP/128 MBPP/218 MBPP/452 MBPP/838 MBPP/899
+8 tasks: 617 595 386 158 689 218 838 9
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<01:01,  5.45it/s]Loading weights:  16%|█▌        | 54/339 [00:00<00:01, 229.30it/s]Loading weights:  29%|██▉       | 100/339 [00:00<00:00, 299.66it/s]Loading weights:  44%|████▎     | 148/339 [00:00<00:00, 323.96it/s]Loading weights:  58%|█████▊    | 197/339 [00:00<00:00, 371.95it/s]Loading weights:  70%|██████▉   | 237/339 [00:00<00:00, 370.64it/s]Loading weights:  83%|████████▎ | 282/339 [00:00<00:00, 377.99it/s]Loading weights:  97%|█████████▋| 328/339 [00:00<00:00, 401.54it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 351.26it/s]
+round 1: 32 answers in 897 s
+MBPP/617 {'error': 3, '[0, 0, 0]': 1}
+MBPP/595 {'error': 3, '[2, 3, 1]': 1}
+MBPP/386 {'error': 3, '[0, 0, 0]': 1}
+MBPP/158 {'error': 4}
+MBPP/689 {'error': 4}
+MBPP/218 {'error': 4}
+MBPP/838 {'error': 4}
+MBPP/9 {'[0, 0, 0]': 2, 'error': 1, '[0, -1, -1]': 1}
+no time for round 2
+done
+exit 0

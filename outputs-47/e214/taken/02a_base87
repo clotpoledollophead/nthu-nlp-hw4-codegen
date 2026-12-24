@@ -1,0 +1,1 @@
+cd ../v87nb && PYTHONWARNINGS=ignore ../../.venv5/bin/python run87.py nb87_base_src.py reuse87b run_base87 w87_base.json ../v85nb/run_gen4:../v85nb/w85_final.json ../v85nb/run_gen3:../v85nb/w85.json ../v80nb/reuse:../v85nb/w80.json

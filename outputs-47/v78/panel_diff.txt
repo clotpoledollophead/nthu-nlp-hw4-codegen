@@ -1,0 +1,266 @@
+79 tasks where the Seed-Coder majority is not V77's answer; share >= 0.45 : 53
+
+MBPP/867 seed 40/40 orig=False | others for it {'seed-v21': 7, 'deepseek-6.7b': 1, 'granite-8b-code': 2, 'yi-coder-1.5b': 1, 'c7-v21': 6} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 6, 'granite-8b-code': 3, 'yi-coder-1.5b': 0, 'c7-v21': 1}
+  Write a function to return the smallest positive integer to add so the sum of n entries is even.
+  V77   [1, 2, 2]
+  panel [1, 0, 0]
+
+MBPP/60 seed 40/40 orig=False | others for it {'seed-v21': 9, 'deepseek-6.7b': 2, 'granite-8b-code': 2, 'yi-coder-1.5b': 4, 'c7-v21': 7} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 2, 'granite-8b-code': 5, 'yi-coder-1.5b': 1, 'c7-v21': 2}
+  Write a function to return the longest subsequence length with adjacent absolute differences at most one.
+  V77   [5, 4, 1]
+  panel [3, 2, 1]
+
+MBPP/411 seed 40/40 orig=True | others for it {'seed-v21': 8, 'deepseek-6.7b': 7, 'granite-8b-code': 9, 'yi-coder-1.5b': 2, 'c7-v21': 7} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 6, 'c7-v21': 2}
+  Write a function to convert the given snake case string to camel case string by using regex.
+  V77   ["AndroidTv", "GooglePixel", "AppleWatch"]
+  panel ["androidTv", "googlePixel", "appleWatch"]
+
+MBPP/128 seed 40/40 orig=False | others for it {'seed-v21': 9, 'deepseek-6.7b': 9, 'granite-8b-code': 8, 'yi-coder-1.5b': 9, 'c7-v21': 9} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 1, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to return whitespace-separated words longer than n characters from the string.
+  V77   [["python", "programming", "language"], ["writing", "program"], ["sorting"]]
+  panel ["python programming language", "writing program", "sorting"]
+
+MBPP/857 seed 38/40 orig=True | others for it {'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 2, 'seed-v21': 5, 'deepseek-6.7b': 6, 'granite-8b-code': 4, 'yi-coder-1.5b': 7, 'c7-v21': 3}
+  Write a function to list out the list of given strings individually using map function.
+  V77   [[["R", "e", "d"], ["B", "l", "u", "e"], ["B", "l", "a", "c", "k"], ["W", "h", "i", "t", "e"], ["P", "i", "n", "k"]], [["p", "y", "t", "h", "o", "n"]], [[" ", "r", "e", "d", " "], ["g", "r", "e", "e", "n"], [" ", "b", "l", "a", "c
+  panel [["Red", "Blue", "Black", "White", "Pink"], ["python"], ["red", "green", "black", "blue", "orange", "brown"]]
+
+MBPP/301 seed 38/40 orig=False | others for it {'seed-v21': 7, 'deepseek-6.7b': 9, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 0} | for V77 {'seed-8b': 1, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 3, 'yi-coder-1.5b': 4, 'c7-v21': 5}
+  Write a function to return nested dictionary depth, counting an empty dictionary as depth one.
+  V77   [4, 2, 3]
+  panel [4, 3, 4]
+
+MBPP/185 seed 38/40 orig=False | others for it {'seed-v21': 8, 'deepseek-6.7b': 0, 'granite-8b-code': 7, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to return the focus of y=a*x*x+b*x+c for nonzero a.
+  V77   [[-0.3, 1.6], [-0.4444444444444444, 2.25], [-1.0, 4.125]]
+  panel [[-0.3, 1.55], [-0.4444444444444444, 2.2222222222222223], [-1.0, 4.0]]
+
+MBPP/143 seed 38/40 orig=False | others for it {'seed-v21': 6, 'deepseek-6.7b': 7, 'granite-8b-code': 8, 'yi-coder-1.5b': 5, 'c7-v21': 6} | for V77 {'seed-8b': 2, 'seed-v21': 2, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 2, 'c7-v21': 0}
+  Write a function to count list entries in a tuple, counting a standalone list as one.
+  V77   [2, 3, 1]
+  panel [2, 3, 0]
+
+MBPP/513 seed 24/27 orig=True | others for it {'seed-v21': 1, 'deepseek-6.7b': 8, 'granite-8b-code': 6, 'yi-coder-1.5b': 4, 'c7-v21': 0} | for V77 {'seed-8b': 2, 'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to convert tuple into list by adding the given string after every element.
+  V77   [[5, "FDF", 6, "FDF", 7, "FDF", 4, "FDF", 9, "FDF"], [7, "PF", 8, "PF", 9, "PF", 10, "PF"], [11, "JH", 14, "JH", 12, "JH", 1, "JH", 4, "JH"]]
+  panel [["5FDF", "6FDF", "7FDF", "4FDF", "9FDF"], ["7PF", "8PF", "9PF", "10PF"], ["11JH", "14JH", "12JH", "1JH", "4JH"]]
+
+MBPP/819 seed 34/40 orig=True | others for it {'seed-v21': 8, 'deepseek-6.7b': 9, 'granite-8b-code': 6, 'yi-coder-1.5b': 2, 'c7-v21': 7} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to count the frequency of consecutive duplicate elements in a given list of numbers.
+  V77   [[[1, 1], [2, 3], [4, 3], [5, 4]], [[2, 2], [3, 1], [1, 1], [2, 1], [6, 1], [7, 1], [9, 1]], [[2, 1], [1, 1], [5, 1], [6, 1], [8, 1], [3, 1], [4, 1], [9, 1], [10, 1], [11, 1], [8, 1], [12, 1]]]
+  panel [7, 1, 0]
+
+MBPP/916 seed 33/40 orig=False | others for it {'seed-v21': 4, 'deepseek-6.7b': 1, 'granite-8b-code': 0, 'yi-coder-1.5b': 8, 'c7-v21': 2} | for V77 {'seed-8b': 7, 'seed-v21': 4, 'deepseek-6.7b': 8, 'granite-8b-code': 9, 'yi-coder-1.5b': 0, 'c7-v21': 5}
+  Write a function to return values of the first index-ordered triple summing to the target among arr_size entries, or None if absent.
+  V77   [[4, 10, 8], [12, 3, 9], [1, 3, 5], [1, 3, 4], null]
+  panel [[4, 8, 10], [3, 9, 12], [1, 3, 5], [1, 3, 4], null]
+
+MBPP/275 seed 33/40 orig=False | others for it {'seed-v21': 7, 'deepseek-6.7b': 9, 'granite-8b-code': 3, 'yi-coder-1.5b': 0, 'c7-v21': 4} | for V77 {'seed-8b': 5, 'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 2}
+  Write a function to return the last one-based position maximizing ceil(a[i]/m) among n positive entries.
+  V77   [2, 2, 4]
+  panel [2, 1, 4]
+
+MBPP/26 seed 33/40 orig=True | others for it {'seed-v21': 9, 'deepseek-6.7b': 9, 'granite-8b-code': 6, 'yi-coder-1.5b': 8, 'c7-v21': 7} | for V77 {'seed-8b': 3, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to check if the given tuple list has all k elements.
+  V77   [true, true, false, false]
+  panel [false, false, false, false]
+
+MBPP/124 seed 33/40 orig=False | others for it {'seed-v21': 8, 'deepseek-6.7b': 9, 'granite-8b-code': 2, 'yi-coder-1.5b': 6, 'c7-v21': 8} | for V77 {'seed-8b': 7, 'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 0}
+  Write a function to return the phase in radians of the complex number a+b.
+  V77   [1.5707963267948966, 0.4636476090008061, 1.5707963267948966]
+  panel [3.141592653589793, 0.0, 3.141592653589793]
+
+MBPP/211 seed 30/37 orig=True | others for it {'seed-v21': 4, 'deepseek-6.7b': 0, 'granite-8b-code': 1, 'yi-coder-1.5b': 0, 'c7-v21': 6} | for V77 {'seed-8b': 7, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 2}
+  Write a function to count n-bit binary numbers with both first and last bits set, for n>=1.
+  V77   [1, 2, 1]
+  panel [1, 2, 0]
+
+MBPP/462 seed 32/40 orig=False | others for it {'seed-v21': 3, 'deepseek-6.7b': 4, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 3} | for V77 {'seed-8b': 8, 'seed-v21': 6, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 2, 'c7-v21': 2}
+  Write a function to return all list subsets by increasing size and then original index combinations, preserving element order within each subset.
+  V77   [[[], ["orange"], ["red"], ["green"], ["blue"], ["orange", "red"], ["orange", "green"], ["orange", "blue"], ["red", "green"], ["red", "blue"], ["green", "blue"], ["orange", "red", "green"], ["orange", "red", "blue"], ["orange", "g
+  panel [[["orange"], ["red"], ["green"], ["blue"], ["orange", "red"], ["orange", "green"], ["orange", "blue"], ["red", "green"], ["red", "blue"], ["green", "blue"], ["orange", "red", "green"], ["orange", "red", "blue"], ["orange", "green
+
+MBPP/386 seed 32/40 orig=True | others for it {'seed-v21': 6, 'deepseek-6.7b': 3, 'granite-8b-code': 5, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 3}
+  Write a function to count minimum adjacent swaps to balance a string containing equal numbers of '[' and ']'.
+  V77   [2, 0, 1]
+  panel [1, 0, 1]
+
+MBPP/104 seed 32/40 orig=True | others for it {'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 4, 'seed-v21': 7, 'deepseek-6.7b': 9, 'granite-8b-code': 4, 'yi-coder-1.5b': 7, 'c7-v21': 7}
+  Write a function to sort each sublist of strings in a given list of lists using lambda function.
+  V77   [[["green", "orange"], ["black", "white"], ["black", "orange", "white"]], [[" red ", "green"], [" black", "blue "], [" orange", "brown"]], [["gold", "zilver"], ["aluminium", "magnesium"], ["bronze", "steel"]]]
+  panel [[["green", "orange"], ["black", "white"], ["black", "orange", "white"]], [["green", " red "], [" black", "blue "], ["brown", " orange"]], [["gold", "zilver"], ["aluminium", "magnesium"], ["bronze", "steel"]]]
+
+MBPP/106 seed 30/39 orig=True | others for it {'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 2, 'yi-coder-1.5b': 1, 'c7-v21': 0} | for V77 {'seed-8b': 9, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 5}
+  Write a function to add the given list to the given tuples.
+  V77   [[9, 10, 5, 6, 7], [10, 11, 6, 7, 8], [11, 12, 7, 8, 9]]
+  panel [[5, 6, 7, 9, 10], [6, 7, 8, 10, 11], [7, 8, 9, 11, 12]]
+
+MBPP/20 seed 28/37 orig=True | others for it {'seed-v21': 5, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 5, 'c7-v21': 4} | for V77 {'seed-8b': 9, 'seed-v21': 2, 'deepseek-6.7b': 0, 'granite-8b-code': 3, 'yi-coder-1.5b': 1, 'c7-v21': 4}
+  Write a function to check whether an integer equals k*2**k-1 for some integer k>=1.
+  V77   [true, false, false, true, false, true]
+  panel [false, false, false, false, false, false]
+
+MBPP/475 seed 29/39 orig=False | others for it {'seed-v21': 4, 'deepseek-6.7b': 9, 'granite-8b-code': 7, 'yi-coder-1.5b': 8, 'c7-v21': 7} | for V77 {'seed-8b': 9, 'seed-v21': 5, 'deepseek-6.7b': 0, 'granite-8b-code': 2, 'yi-coder-1.5b': 0, 'c7-v21': 2}
+  Write a function to return dictionary items by decreasing value, breaking ties by insertion order.
+  V77   [[["Chemistry", 87], ["Physics", 83], ["Math", 81]], [["Math", 400], ["Physics", 300], ["Chemistry", 250]], [["Chemistry", 1250], ["Physics", 1000], ["Math", 900]]]
+  panel [{"Chemistry": 87, "Math": 81, "Physics": 83}, {"Chemistry": 250, "Math": 400, "Physics": 300}, {"Chemistry": 1250, "Math": 900, "Physics": 1000}]
+
+MBPP/255 seed 29/39 orig=True | others for it {'seed-v21': 4, 'deepseek-6.7b': 6, 'granite-8b-code': 1, 'yi-coder-1.5b': 4, 'c7-v21': 0} | for V77 {'seed-8b': 3, 'seed-v21': 3, 'deepseek-6.7b': 0, 'granite-8b-code': 1, 'yi-coder-1.5b': 2, 'c7-v21': 7}
+  Write a function to choose specified number of colours from three different colours and generate all the combinations with repetitions.
+  V77   [[["Red"], ["Green"], ["Blue"]], [["Red", "Red"], ["Red", "Green"], ["Red", "Blue"], ["Green", "Green"], ["Green", "Blue"], ["Blue", "Blue"]], [["Red", "Red", "Red"], ["Red", "Red", "Green"], ["Red", "Red", "Blue"], ["Red", "Green
+  panel [[["Red"], ["Green"], ["Blue"]], [["Red", "Red"], ["Red", "Green"], ["Red", "Blue"], ["Green", "Red"], ["Green", "Green"], ["Green", "Blue"], ["Blue", "Red"], ["Blue", "Green"], ["Blue", "Blue"]], [["Red", "Red", "Red"], ["Red", "
+
+MBPP/125 seed 28/38 orig=True | others for it {'seed-v21': 4, 'deepseek-6.7b': 0, 'granite-8b-code': 1, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 1, 'yi-coder-1.5b': 0, 'c7-v21': 3}
+  Write a function to find the maximum difference between the number of 0s and number of 1s in any sub-string of the given binary string.
+  V77   [6, 1, 2]
+  panel [4, 2, 8]
+
+MBPP/198 seed 27/37 orig=True | others for it {'seed-v21': 2, 'deepseek-6.7b': 3, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 1} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to find the largest triangle that can be inscribed in an ellipse.
+  V77   [10.392304845413264, 45.46633369868303, 11.691342951089922, 5.196152422706632]
+  panel [4.0, 17.5, 4.5, 2.0]
+
+MBPP/72 seed 28/40 orig=True | others for it {'seed-v21': 7, 'deepseek-6.7b': 6, 'granite-8b-code': 6, 'yi-coder-1.5b': 2, 'c7-v21': 0} | for V77 {'seed-8b': 2, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 3}
+  Write a python function to check whether the given number can be represented as difference of two squares or not.
+  V77   [true, false, true]
+  panel [true, true, false]
+
+MBPP/529 seed 28/40 orig=True | others for it {'seed-v21': 2, 'deepseek-6.7b': 8, 'granite-8b-code': 0, 'yi-coder-1.5b': 5, 'c7-v21': 6} | for V77 {'seed-8b': 4, 'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 2, 'c7-v21': 1}
+  Write a function to find the nth jacobsthal-lucas number.
+  V77   [31, 5, 17]
+  panel [53, 4, 22]
+
+MBPP/244 seed 28/40 orig=True | others for it {'seed-v21': 4, 'deepseek-6.7b': 1, 'granite-8b-code': 5, 'yi-coder-1.5b': 0, 'c7-v21': 3} | for V77 {'seed-8b': 12, 'seed-v21': 4, 'deepseek-6.7b': 3, 'granite-8b-code': 2, 'yi-coder-1.5b': 0, 'c7-v21': 6}
+  Write a python function to find the next perfect square greater than a given number.
+  V77   [36, 9, 16]
+  panel [36, 9, 9]
+
+MBPP/15 seed 28/40 orig=False | others for it {'seed-v21': 6, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 0} | for V77 {'seed-8b': 7, 'seed-v21': 1, 'deepseek-6.7b': 6, 'granite-8b-code': 1, 'yi-coder-1.5b': 0, 'c7-v21': 9}
+  Write a function to return regex matches of a lowercase ASCII letter followed by zero or more nonlowercase characters, in order.
+  V77   [["bC", "d"], ["y", "t", "h", "o", "n"], ["r", "o", "g", "r", "a", "m", "m", "i", "n", "g"]]
+  panel [["bC", "d"], ["ython"], ["rogramming"]]
+
+MBPP/138 seed 28/40 orig=True | others for it {'seed-v21': 4, 'deepseek-6.7b': 6, 'granite-8b-code': 8, 'yi-coder-1.5b': 8, 'c7-v21': 3} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 0}
+  Write a function to check whether a positive integer is a sum of distinct powers 2**k with k>=1.
+  V77   [true, false, true]
+  panel [false, false, false]
+
+MBPP/838 seed 27/40 orig=True | others for it {'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 1} | for V77 {'seed-8b': 1, 'seed-v21': 2, 'deepseek-6.7b': 6, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 1}
+  Write a function to find minimum swaps making equal-length binary strings equal by swapping one character from each string, or -1 if impossible.
+  V77   [-1, 1, 0]
+  panel [1, 0, 0]
+
+MBPP/454 seed 26/39 orig=False | others for it {'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 2, 'c7-v21': 0} | for V77 {'seed-8b': 13, 'seed-v21': 9, 'deepseek-6.7b': 9, 'granite-8b-code': 9, 'yi-coder-1.5b': 7, 'c7-v21': 9}
+  Write a function to return 'Found a match!' if a word containing lowercase 'z' occurs, otherwise 'Not matched!'.
+  V77   ["Found a match!", "Found a match!", "Not matched!"]
+  panel ["Not matched!", "Not matched!", "Not matched!"]
+
+MBPP/570 seed 26/40 orig=False | others for it {'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 2, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 13, 'seed-v21': 7, 'deepseek-6.7b': 9, 'granite-8b-code': 4, 'yi-coder-1.5b': 1, 'c7-v21': 8}
+  Write a function to remove whitespace-separated words containing any supplied substring from each input string, rejoining remaining words with single spaces.
+  V77   [["Red", "", "Green", "Orange", "White"], ["Red", "", "Green", "Orange", "White"], ["Red &", "Orange+", "Green", "Orange", "White"]]
+  panel ["Green White", "Green White", "Red & Orange+ Green White"]
+
+MBPP/417 seed 24/38 orig=False | others for it {'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 4, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to combine consecutive pairs sharing their first component into tuples containing that component followed by their second components.
+  V77   [[["x", "y", "z"], ["w", "t"]], [["a", "b", "c"], ["d", "e"]], [["f", "g", "g"], ["h", "i"]]]
+  panel [[["x", ["y", "z"]], ["w", ["t"]]], [["a", ["b", "c"]], ["d", ["e"]]], [["f", ["g", "g"]], ["h", ["i"]]]]
+
+MBPP/76 seed 25/40 orig=True | others for it {'seed-v21': 3, 'deepseek-6.7b': 2, 'granite-8b-code': 0, 'yi-coder-1.5b': 8, 'c7-v21': 0} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 3}
+  Write a python function to count the number of squares in a rectangle.
+  V77   [20, 5, 1]
+  panel [12, 4, 1]
+
+MBPP/652 seed 25/40 orig=True | others for it {'seed-v21': 6, 'deepseek-6.7b': 3, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 6} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to collect each tuple position across a tuple matrix in row-major order, returning the list of column tuples as a Python string.
+  V77   ["[(4, 7, 10, 18, 0, 10), (5, 8, 13, 17, 4, 1)]", "[(5, 8, 11, 19, 1, 11), (6, 9, 14, 18, 5, 2)]", "[(6, 9, 12, 20, 23, 15), (7, 10, 15, 21, 7, 8)]"]
+  panel ["[((4, 5), (10, 13), (0, 4)), ((7, 8), (18, 17), (10, 1))]", "[((5, 6), (11, 14), (1, 5)), ((8, 9), (19, 18), (11, 2))]", "[((6, 7), (12, 15), (23, 7)), ((9, 10), (20, 21), (15, 8))]"]
+
+MBPP/375 seed 25/40 orig=False | others for it {'seed-v21': 4, 'deepseek-6.7b': 9, 'granite-8b-code': 7, 'yi-coder-1.5b': 7, 'c7-v21': 7} | for V77 {'seed-8b': 15, 'seed-v21': 2, 'deepseek-6.7b': 0, 'granite-8b-code': 1, 'yi-coder-1.5b': 1, 'c7-v21': 2}
+  Write a function to round a number to the nearest multiple of a positive integer, choosing the smaller multiple on exact ties.
+  V77   [4720, 1110, 218]
+  panel [4720, 1110, 220]
+
+MBPP/209 seed 25/40 orig=False | others for it {'seed-v21': 2, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 2, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 0}
+  Write a function to heapify the list, replace its minimum using heapq.heapreplace with the supplied value, and return the heap list.
+  V77   [[21, 25, 23, 44, 39, 68, 89], [23, 25, 68, 44, 39, 110, 89], [23, 25, 68, 44, 39, 500, 89]]
+  panel [25, 25, 25]
+
+MBPP/490 seed 24/40 orig=False | others for it {'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 2} | for V77 {'seed-8b': 1, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to return distinct pairs whose reverse also occurs, representing each pair with its smaller component first.
+  V77   [[[6, 7], [8, 9]], [[7, 8], [9, 10]], [[10, 11], [8, 9]]]
+  panel [[[6, 7], [8, 9]], [[7, 8], [9, 10]], [[8, 9], [10, 11]]]
+
+MBPP/391 seed 22/37 orig=True | others for it {'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 3, 'yi-coder-1.5b': 0, 'c7-v21': 1} | for V77 {'seed-8b': 9, 'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 3, 'yi-coder-1.5b': 0, 'c7-v21': 3}
+  Write a function to zip three lists into [{id:{name:value}},...] in input order.
+  V77   [[{"S001": {"Adina Park": 85}}, {"S002": {"Leyton Marsh": 98}}, {"S003": {"Duncan Boyle": 89}}, {"S004": {"Saim Richards": 92}}], [{"abc": {"python": 100}}, {"def": {"program": 200}}, {"ghi": {"language": 300}}, {"jkl": {"programs
+  panel [[{"S001": {"name": "Adina Park", "value": 85}}, {"S002": {"name": "Leyton Marsh", "value": 98}}, {"S003": {"name": "Duncan Boyle", "value": 89}}, {"S004": {"name": "Saim Richards", "value": 92}}], [{"abc": {"name": "python", "val
+
+MBPP/914 seed 23/39 orig=True | others for it {'seed-v21': 4, 'deepseek-6.7b': 6, 'granite-8b-code': 6, 'yi-coder-1.5b': 4, 'c7-v21': 0} | for V77 {'seed-8b': 6, 'seed-v21': 3, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 4}
+  Write a python function to check whether the given string is made up of two alternating characters or not.
+  V77   [true, false, false]
+  panel [true, false, true]
+
+MBPP/906 seed 23/40 orig=False | others for it {'seed-v21': 2, 'deepseek-6.7b': 9, 'granite-8b-code': 1, 'yi-coder-1.5b': 2, 'c7-v21': 6} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 2, 'yi-coder-1.5b': 0, 'c7-v21': 2}
+  Write a function to return (year,month,day) string tuples matched by /YYYY/MM/DD/ URL paths.
+  V77   [[["2016", "09", "02"]], [["2020", "11", "03"]], [["2020", "12", "29"]]]
+  panel [["2016", "09", "02"], ["2020", "11", "03"], ["2020", "12", "29"]]
+
+MBPP/899 seed 23/40 orig=True | others for it {'seed-v21': 9, 'deepseek-6.7b': 3, 'granite-8b-code': 2, 'yi-coder-1.5b': 5, 'c7-v21': 4} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to check whether all n entries can be removed from either end and appended to form a nondecreasing sequence.
+  V77   [false, false, false, false, true]
+  panel [false, false, false, false, false]
+
+MBPP/613 seed 23/40 orig=True | others for it {'seed-v21': 2, 'deepseek-6.7b': 6, 'granite-8b-code': 1, 'yi-coder-1.5b': 0, 'c7-v21': 2} | for V77 {'seed-8b': 8, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to find the maximum value in record list as tuple attribute in the given tuple list.
+  V77   [9, 10, 11]
+  panel [["key3", [9, 3]], ["key3", [10, 4]], ["key3", [11, 5]]]
+
+MBPP/473 seed 23/40 orig=False | others for it {'seed-v21': 2, 'deepseek-6.7b': 7, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 3} | for V77 {'seed-8b': 16, 'seed-v21': 5, 'deepseek-6.7b': 2, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 4}
+  Write a function to return the set intersection of two lists of tuples after sorting each tuple's elements.
+  V77   [[[3, 4], [4, 5], [5, 6]], [[1, 4], [4, 7]], [[1, 3], [2, 3]]]
+  panel [[[4, 5], [3, 4], [5, 6]], [[4, 7], [1, 4]], [[2, 3], [1, 3]]]
+
+MBPP/452 seed 22/40 orig=False | others for it {'seed-v21': 6, 'deepseek-6.7b': 2, 'granite-8b-code': 9, 'yi-coder-1.5b': 9, 'c7-v21': 9} | for V77 {'seed-8b': 0, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to return cost minus sale if sale is below cost, otherwise None, from arguments (sale,cost).
+  V77   [null, 100, 3000]
+  panel [300, null, null]
+
+MBPP/340 seed 22/40 orig=True | others for it {'seed-v21': 2, 'deepseek-6.7b': 2, 'granite-8b-code': 9, 'yi-coder-1.5b': 3, 'c7-v21': 1} | for V77 {'seed-8b': 18, 'seed-v21': 7, 'deepseek-6.7b': 7, 'granite-8b-code': 0, 'yi-coder-1.5b': 6, 'c7-v21': 8}
+  Write a python function to find the sum of the three lowest positive numbers from a given list of numbers.
+  V77   [37, 6, 6]
+  panel [37, 6, 3]
+
+MBPP/114 seed 21/40 orig=False | others for it {'seed-v21': 2, 'deepseek-6.7b': 1, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 1} | for V77 {'seed-8b': 3, 'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to append each distinct tuple's total count, preserving first occurrence order, and return the list's Python string representation.
+  V77   ["[(6, 5, 8, 3), (2, 7, 2), (9, 1)]", "[(4, 2, 4, 2), (7, 1, 2), (4, 8, 1), (9, 2, 1)]", "[(11, 13, 10, 1), (17, 21, 2), (4, 2, 3, 2), (9, 2, 1)]"]
+  panel ["[((6, 5, 8), 3), ((2, 7), 2), ((9,), 1)]", "[((4, 2, 4), 2), ((7, 1), 2), ((4, 8), 1), ((9, 2), 1)]", "[((11, 13, 10), 1), ((17, 21), 2), ((4, 2, 3), 2), ((9, 2), 1)]"]
+
+MBPP/229 seed 20/40 orig=False | others for it {'seed-v21': 1, 'deepseek-6.7b': 6, 'granite-8b-code': 4, 'yi-coder-1.5b': 0, 'c7-v21': 4} | for V77 {'seed-8b': 19, 'seed-v21': 8, 'deepseek-6.7b': 0, 'granite-8b-code': 2, 'yi-coder-1.5b': 4, 'c7-v21': 4}
+  Write a function to partition n entries by scanning left to right and swapping each negative with the next unfilled front position. Return the array.
+  V77   [[-1, -3, -7, 4, 5, 6, 2, 8, 9], [-14, -26, 12, 13, 15], [-42, -39, -78, 10, 24, 36, 85]]
+  panel [[2, 4, 5, 6, 8, 9, -7, -3, -1], [12, 13, 15, -14, -26], [10, 24, 36, 85, -39, -78, -42]]
+
+MBPP/371 seed 19/39 orig=True | others for it {'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 8, 'seed-v21': 3, 'deepseek-6.7b': 1, 'granite-8b-code': 0, 'yi-coder-1.5b': 1, 'c7-v21': 6}
+  Write a function to find the smallest missing element in a sorted array.
+  V77   [7, 3, 0]
+  panel [7, 3, 4]
+
+MBPP/387 seed 19/40 orig=True | others for it {'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 14, 'seed-v21': 5, 'deepseek-6.7b': 7, 'granite-8b-code': 3, 'yi-coder-1.5b': 5, 'c7-v21': 6}
+  Write a python function to check whether the hexadecimal number is even or odd.
+  V77   ["Odd", "Even", "Odd"]
+  panel [false, true, false]
+
+MBPP/243 seed 16/34 orig=False | others for it {'seed-v21': 2, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 4, 'seed-v21': 1, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0}
+  Write a function to group pairs by key into (key,distinct_values...,count) tuples, preserving first-seen value order and sorting by decreasing count then first-key occurrence.
+  V77   [[[1, "Jake", "Cara", 2], [2, "Bob", 1]], [["b", "ball", "b", 2], ["a", "arm", "ant", 2]], [[2, "Mark", "Sara", 2], [3, "Maze", 1]], [["b", 2, 2], ["a", 1, 1]]]
+  panel [[[1, "Jake", "Cara", 2], [2, "Bob", 1]], [["b", "ball", "b", 2], ["a", "arm", "ant", 2]], [[2, "Mark", "Sara", 2], [3, "Maze", 1]], [["a", 1, 1], ["b", 2, 1]]]
+
+MBPP/614 seed 16/35 orig=True | others for it {'seed-v21': 4, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 11, 'seed-v21': 1, 'deepseek-6.7b': 7, 'granite-8b-code': 4, 'yi-coder-1.5b': 3, 'c7-v21': 8}
+  Write a function to find the cumulative sum of all the values that are present in the given tuple list.
+  V77   [30, 37, 44]
+  panel [[4, 22, 30], [6, 27, 37], [8, 32, 44]]
+
+MBPP/856 seed 18/40 orig=False | others for it {'seed-v21': 0, 'deepseek-6.7b': 0, 'granite-8b-code': 0, 'yi-coder-1.5b': 0, 'c7-v21': 0} | for V77 {'seed-8b': 1, 'seed-v21': 3, 'deepseek-6.7b': 1, 'granite-8b-code': 2, 'yi-coder-1.5b': 0, 'c7-v21': 5}
+  Write a function to count adjacent swaps needed to sort the first n binary values ascending.
+  V77   [3, 1, 2]
+  panel [1, 1, 2]

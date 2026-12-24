@@ -1,0 +1,5 @@
+# V92, early round: the new results of E306/E325/E327 (by hand, then programs), E315b (neutral names), E324 (C++) and E329 (the description counts more), compared with the answer of step 6; 37 rules. E328 follows as part92w
+for j in 02c6e1zzw1bzjhea_zb_q2_names315b 02c6e1zzw1bzjhea_zb_q1b_views324 02c6e1zzw1bzjhea_zb_q0_fit306a 02c6e1zzw1bzjhea_zb_q1z_general316 02c6e1zzw1bzjhea_zb_q1cz_anchor329 02c6e1zzw1bzjhea_zb_q1d_mend325_q35 02c6e1zzw1bzjhea_zb_q1e_mend325_q3; do until grep -q "gpuq: $j exit" run214.log; do sleep 3; done; done
+bash ../v89nb/build92v.sh || exit 1
+../v89nb/other89.sh _v92 cache/nb92_src_v.py "test style" "choose with_rules without_rules reverse"
+../v89nb/other89.sh _v92 cache/nb92_src_v.py "test style" "think"

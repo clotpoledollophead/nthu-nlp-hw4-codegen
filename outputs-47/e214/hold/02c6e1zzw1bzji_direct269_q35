@@ -1,0 +1,1 @@
+until grep -q 'gpuq: 02c6e1zzw1bzjheuz_choose265 exit' run214.log; do sleep 2; done; (cd ../e265 && ../../.venv5/bin/python pairs265.py read choose_q35.jsonl); (cd ../e269 && ../../.venv5/bin/python make269.py direct) && $VP ../e257/direct257.py ../e269/direct_in.jsonl ../e269/direct_q35.jsonl N9 $Q35

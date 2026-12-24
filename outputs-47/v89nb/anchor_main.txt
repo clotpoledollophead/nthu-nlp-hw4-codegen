@@ -1,0 +1,28 @@
+def main():
+    source, target, strength, hub, revision = sys.argv[1:]
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(hub, revision=revision)
+    model = AutoModelForCausalLM.from_pretrained(hub, revision=revision, dtype=torch.bfloat16).to("cuda").eval()
+    start = "\x60" * 3 + "python\n"
+    stop = {i for i in range(len(tokenizer)) if "\x60" * 3 in tokenizer.decode([i])}
+    stop |= {tokenizer.convert_tokens_to_ids(token) for token in ("<|im_end|>", "<|endoftext|>")}
+    pad = tokenizer.convert_tokens_to_ids("<|endoftext|>")
+    torch.manual_seed(2026)
+
+    def encode(messages):
+        text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        return tokenizer(text + start, add_special_tokens=False)["input_ids"]
+
+    rows = [(row["id"], encode(row["full"]), encode(row["bare"])) for row in map(json.loads, open(source))]
+    rows.sort(key=lambda row: len(row[1]))
+    with open(target, "a") as file:
+        for i in range(0, len(rows), 2):
+            part = rows[i:i + 2]
+            answers = sample(model, [(full, bare) for _, full, bare in part], [float(strength)], 40, stop, pad)
+            for (name, _, _), (texts,) in zip(part, answers):
+                file.write(json.dumps({"id": name, "texts": [start + tokenizer.decode(t, skip_special_tokens=True) for t in texts]}) + "\n")
+            file.flush()
+
+
+if __name__ == "__main__":
+    main()

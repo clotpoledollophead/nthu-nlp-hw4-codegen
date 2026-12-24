@@ -1,0 +1,1 @@
+$VP ../v47/q84.py ../e225/twil_orig.jsonl ../e225/twil_orig_out.jsonl --model twil --think 8192

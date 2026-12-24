@@ -1,0 +1,241 @@
+{"id": "cc48f22e5cbcdea3b69c", "texts": ["def solve(stdata):", "def solve(arg1, arg2):"]}
+{"id": "98ae276892066653b07d", "texts": ["def solve(L, R):", "def solve(L, R):"]}
+{"id": "29a050a21f54e4cab498", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "24f441c3b151dcc8e87c", "texts": ["def solve(text):", "def solve(text):"]}
+{"id": "24852f1605f86045a372", "texts": ["def solve(string, sample):", "def solve(string, sample):"]}
+{"id": "0fac4ec114c4fb2fb795", "texts": ["def solve(arg1, arg2):", "def solve(text):"]}
+{"id": "c26e81f41361964dc80e", "texts": ["def solve(string):", "def solve(string):"]}
+{"id": "db678f9667f4eec1fa87", "texts": ["def solve(array_nums):", "def solve(array_nums):"]}
+{"id": "b6fe0a13407a13ac697f", "texts": ["def solve(arg1, n):", "def solve(d, n):"]}
+{"id": "3600cd0aaae13ec4f278", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "556532b16018b32c9fe3", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "b013fecc9dbba057f7fc", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "24894b04b0b67d672107", "texts": ["def solve(test_tup):", "def solve(test_tup):"]}
+{"id": "0f4683d761f967dcd475", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "6b193d0898dfa2113e16", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "d6bf289ff7ea19db3146", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "4bcee0330b34a214dd12", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "45a231bff702670a02f7", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "3208cf62ee74a5434a91", "texts": ["def solve(string):", "def solve(arg1):"]}
+{"id": "1eb2a6f015d25f6f2484", "texts": ["def solve(test_tup, N):", "def solve(test_tup, N):"]}
+{"id": "41069be7a61d5d0d076f", "texts": ["def solve(arg1):", "def solve(arg1, arg2):"]}
+{"id": "daa21a7bfc24ca24101b", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "712acce50fe3ff0d8b9d", "texts": ["def solve(arr, n):", "def solve(arr, n):"]}
+{"id": "4156d48ff89158c2b6a8", "texts": ["def solve(arg1):", "def solve(arg1, arg2):"]}
+{"id": "5bd73769566359850b43", "texts": ["def solve(arg1, arg2):", "def solve(v, t):"]}
+{"id": "1ab059cce838124c24d6", "texts": ["def solve(arg1, k):", "def solve(arg1, k):"]}
+{"id": "334e40b2c228c2bd83e8", "texts": ["def solve(sale, cost):", "def solve(actual_cost, sale_amount):"]}
+{"id": "f871c3890a7f6aae3b9a", "texts": ["def solve(arg1):", "def solve(string):"]}
+{"id": "f71250aba53604fa4a64", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "4f4595de31e33fdfb84c", "texts": ["def solve(arg1, arg2):", "def solve(test_list, test_str):"]}
+{"id": "56c6c848adf6625b0093", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "47b49187c42835f2ee5a", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "8ddcc5ecc840bdafb5d5", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "7f2b4d4e6e4fc659f3ae", "texts": ["def solve(arg1, n):", "def solve(arg1, arg2):"]}
+{"id": "e94c724689da439c546d", "texts": ["def solve(list_data):", "def solve(list_data):"]}
+{"id": "e818b104fbb1a9c959d6", "texts": ["def solve(string, char):", "def solve(string, char):"]}
+{"id": "acce8041d820175c8885", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "fad3e7ee47a80781144f", "texts": ["def solve(arg1, str):", "def solve(arg1, arg2):"]}
+{"id": "af665e43b60c03dab82c", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "32d1d2d8c4be5e6c44cd", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "63d1e99fb04c8c47d8a6", "texts": ["def solve(arg1, k):", "def solve(arg1, k):"]}
+{"id": "6a7a2ec81c2149eb5c15", "texts": ["def solve(arg1, arg2):", "def solve(test_tup):"]}
+{"id": "b526a0c5cf2bcd89dbae", "texts": ["def solve(s):", "def solve(s):"]}
+{"id": "73959504fdfa81a7f24b", "texts": ["def solve(n):", "def solve(arg1):"]}
+{"id": "5f874690924dfb77b092", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "c4f98e0fe0c00e55be81", "texts": ["def solve(str1):", "def solve(arg1):"]}
+{"id": "21f1ad68583fed2facc9", "texts": ["def solve(test_tup):", "def solve(test_tup):"]}
+{"id": "46d0311eeae1e4490aad", "texts": ["def solve(heap, a):", "def solve(heap, a):"]}
+{"id": "787b82694bf0823f3324", "texts": ["def solve(text):", "def solve(arg1):"]}
+{"id": "38e70250472db07d749d", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "0f07c276f32162f18081", "texts": ["def solve(text, pattern):", "def solve(text, pattern):"]}
+{"id": "da4f6e817544ee4496fe", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "bd7280fb60e05e7ab130", "texts": ["def solve(arr, k):", "def solve(arr, k):"]}
+{"id": "6d174d8aa4032e35fdc3", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "bbc08f88c291b855ae6d", "texts": ["def solve(arr, n, p):", "def solve(arr, n, p):"]}
+{"id": "f2c285fd4029d47eed70", "texts": ["def solve(arg1):", "def solve(arg1, arg2):"]}
+{"id": "3fa34833e1ff4dbf36dd", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "811bdf931b38079857fd", "texts": ["def solve(str1):", "def solve(arg1):"]}
+{"id": "146a96cc0df191e24cff", "texts": ["def solve(arg1, arg2):", "def solve(text, pattern):"]}
+{"id": "a1c30cd904cfda49df2c", "texts": ["def solve(r):", "def solve(arg1):"]}
+{"id": "625115dc52a7617a82b4", "texts": ["def solve(arg1, k):", "def solve(price, k):"]}
+{"id": "79b0d7edda79ed4707b2", "texts": ["def solve(S):", "def solve(arg1):"]}
+{"id": "54a0c130301634f7ec75", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "2899fc597110dbe90a21", "texts": ["def solve(test_list):", "def solve(test_list):"]}
+{"id": "672de7d686ccd3e146c8", "texts": ["def solve(A, B, N):", "def solve(A, B, N):"]}
+{"id": "ca446a81fc29190d1474", "texts": ["def solve(arg1, arg2):", "def solve(list1, charlist):"]}
+{"id": "24561bc59c3237d4baff", "texts": ["def solve(test_list):", "def solve(arg1):"]}
+{"id": "fff13232a2b21f007dc9", "texts": ["def solve(test_str):", "def solve(arg1):"]}
+{"id": "7f76b0cb87b5bc6e3b83", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "3f80f17c680530db64b5", "texts": ["def solve(Input):", "def solve(arg1):"]}
+{"id": "a3f65cfbf713cff4d749", "texts": ["def solve(arr):", "def solve(arr):"]}
+{"id": "78253a9c3b77815d81df", "texts": ["def solve(a, b, n):", "def solve(arg1, arg2, arg3):"]}
+{"id": "8916cdce3828f9424f1c", "texts": ["def solve(arr, n, k):", "def solve(arr, n, k):"]}
+{"id": "fdbdb04648be44eff178", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "d3585619dc3c3d89427c", "texts": ["def solve(words):", "def solve(words):"]}
+{"id": "cfa091d58ffadc6c890b", "texts": ["def solve(x):", "def solve(arg1):"]}
+{"id": "beaa1139681b2426335a", "texts": ["def solve(arg1, arg2, arg3, arg4, arg5):", "def solve(str1):"]}
+{"id": "2bfb34039816b6a6d425", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "f9ab75d280714b69ebda", "texts": ["def solve(arg1):", "def solve(n):"]}
+{"id": "3d80b7f17684bf9f307c", "texts": ["def solve(b, s):", "def surface_Area(b, s):"]}
+{"id": "8765b2b7d856c7496f16", "texts": ["def solve(s):", "def solve(s):"]}
+{"id": "3a4e10d7aa83ce80b005", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "c94ba8b2a3f7b3edad88", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "b45bf90762ca294df86a", "texts": ["def solve(arg1):", "def solve(arg1, arg2):"]}
+{"id": "362cc020a42a9cfcfdad", "texts": ["def solve(arg1, arg2):", "def solve(n, k):"]}
+{"id": "2e4d942b059010bd8b40", "texts": ["def solve(arg1, arg2, arg3):", "def solve(m, d, y):"]}
+{"id": "b8d23557e3a75ddfa455", "texts": ["def solve(arg1):", "def solve(arr):"]}
+{"id": "0435b7dc2011d78b9a73", "texts": ["def solve(arg1, k):", "def solve(N):"]}
+{"id": "fd968b444c73fc425dda", "texts": ["def solve(l, r):", "def sum_in_range(l, r):"]}
+{"id": "08e36b24abc7f286143d", "texts": ["def solve(arg1, arg2):", "def solve(l):"]}
+{"id": "db1d79eee20908ec107d", "texts": ["def solve(Input):", "def solve(arg1):"]}
+{"id": "723348ea89a385156a6a", "texts": ["def solve(arg1, arg2, k):", "def solve(arg1, arg2, k):"]}
+{"id": "c3377265e327dac7a6c6", "texts": ["def solve(cost):", "def solve(cost):"]}
+{"id": "f29275825444d6047747", "texts": ["def solve(side):", "def solve(side):"]}
+{"id": "238dcd092714c438f6d0", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "2585e5136e475f218323", "texts": ["def solve(n, m):", "def solve(n, m):"]}
+{"id": "8702d6bfcbe79538763c", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "ceafcfa23c05fcacca0d", "texts": ["def solve(string):", "def solve(string):"]}
+{"id": "4e1776f178173834de1f", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "07a91abe8a6f42357683", "texts": ["def solve(strr):", "def solve(strr):"]}
+{"id": "95df0e898731911c06ea", "texts": ["def solve(arg1):", "def solve(test_str):"]}
+{"id": "d113ca68d4fb6ed54365", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "ebad800b4647667675e2", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "e236803b6d2b37e756c1", "texts": ["def solve(test_list, k):", "def solve(test_list, k):"]}
+{"id": "9b64051e87171873e7a8", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "0b1af5df2270c7ee24a8", "texts": ["def solve(string, char):", "def solve(string, char):"]}
+{"id": "7fa493090d46d939d68f", "texts": ["def solve(arg1, n):", "def solve(n):"]}
+{"id": "8192249e4ae62734a30a", "texts": ["def solve(texts, str):", "def solve(texts, str):"]}
+{"id": "5da2861e2107ba720f4f", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "42eb3971965fa2908d49", "texts": ["def solve(m, n):", "def solve(m, n):"]}
+{"id": "de98c9f13f97538e4727", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "49a402a65b67384daa58", "texts": ["def solve(arg1, d):", "def solve(steps, d):"]}
+{"id": "defcc6a4c71fbeaf924b", "texts": ["def solve(patterns, text):", "def solve(patterns, text):"]}
+{"id": "f7e4c23784de9dfe37a9", "texts": ["def solve(n):", "def solve(arg1):"]}
+{"id": "f4f9037162f58920a177", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "84f7192b4fd5c1588000", "texts": ["def solve(s):", "def solve(s):"]}
+{"id": "f27416858ecfc6dc7e3d", "texts": ["def solve(arr, number):", "def solve(arg1, arg2):"]}
+{"id": "7020f35c5b2fb7a0e99d", "texts": ["def solve(arg1):", "def solve(tuple_list):"]}
+{"id": "88804c6d63a489623bb0", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "6223a8df7390f390f344", "texts": ["def solve(x, y):", "def solve(arg1, arg2):"]}
+{"id": "51b97db42c214f03a410", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "0c71f0c3af473237e4a1", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "fe77a9b4e58438e6950f", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "a1363ec9ad794093faa9", "texts": ["def solve(arg1):", "def solve(text):"]}
+{"id": "dd029ff3e9860e3e4b58", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "9042156121c1f87071d8", "texts": ["def solve(arg1, arg2, arg3, arg4, arg5):", "def solve(list1):"]}
+{"id": "a77cfc9ee9789e4671cf", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "426a0bf9bef58a45c191", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "3a54b7d84198338c898f", "texts": ["def solve(N):", "def solve(N):"]}
+{"id": "75e3dabef9a21eba3a07", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "15b023c500a706d8f55e", "texts": ["def solve(r, a):", "def solve(r, a):"]}
+{"id": "c6ae2daddc7f2be6d72f", "texts": ["def solve(arg1, k):", "def solve(arg1):"]}
+{"id": "e0a459c5f1fe3d6f0918", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "975d2ba4759b267f725e", "texts": ["def solve(arg1, arg2, arg3, arg4, arg5):", "def solve(arg1):"]}
+{"id": "3fd24fc8ed29a411545f", "texts": ["def solve(x):", "def solve(arg1):"]}
+{"id": "25a4667c86a80a64bfff", "texts": ["def solve(str):", "def solve(arg1, arg2):"]}
+{"id": "11097325f7ca60d304f7", "texts": ["def solve(a, b, c):", "def solve(arg1, arg2, arg3):"]}
+{"id": "74e0e74e3d47ce00411a", "texts": ["def solve(d, a):", "def solve(d, a):"]}
+{"id": "a9519816aaa7204b3339", "texts": ["def solve(a, b, c):", "def solve(arg1, arg2, arg3):"]}
+{"id": "338f761d1c3c333a423f", "texts": ["def solve(line1, line2):", "def solve(line1, line2):"]}
+{"id": "7244d68c5978752cd875", "texts": ["def solve(tri, m, n):", "def solve(tri, m, n):"]}
+{"id": "9300604dff99c39f91ba", "texts": ["def solve(arg1, arg2):", "def solve(arr, n):"]}
+{"id": "1602206ae6372cf1fe27", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "4a1d0bf4e2f846eeaacb", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "ac11a5d5bc40195c4b9a", "texts": ["def solve(N, Sum):", "def solve(N, Sum):"]}
+{"id": "b0c0e6cf45ab64fb62f9", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "293b1599ade8d1252cd3", "texts": ["def solve(arg1, arg2):", "def solve(arr, n):"]}
+{"id": "784956c66790642d4587", "texts": ["def solve(L, R):", "def solve(L, R):"]}
+{"id": "10e9ff819474b3a98c8a", "texts": ["def solve(arr, n):", "def solve(arr, n):"]}
+{"id": "b39a230415b565904fbf", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17, arg18, arg19, arg20):"]}
+{"id": "90b7e9e03af127dba544", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "61e760232de908176634", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "dc9931836999e52d783f", "texts": ["def solve(arr, n):", "def solve(arr, n):"]}
+{"id": "4d478256293a73e240c1", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, strt_val, stop_val):"]}
+{"id": "b2be27fb932c05e00cea", "texts": ["def solve(arg1, arg2):", "def solve(arg1, n):"]}
+{"id": "2e76a54a9773d598034e", "texts": ["def solve(text):", "def solve(arg1):"]}
+{"id": "4486cb193ce357c3c012", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, n):"]}
+{"id": "743b4848a4a184aed942", "texts": ["def solve(arg1, arg2):", "def solve(nums_str):"]}
+{"id": "5d0234862314e5426e44", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "a4983e4e6ba1e05052c7", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "eb2f818c32a64e82e3b0", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "adb01721852f7f7dcc92", "texts": ["def solve(arg1, x):", "def solve(str, x):"]}
+{"id": "40001f5f728f1c7f5e51", "texts": ["def solve(text):", "def solve(text):"]}
+{"id": "c3ed9d2b6016f13005f1", "texts": ["def solve(text):", "def solve(text):"]}
+{"id": "866a0525d48643f4a8be", "texts": ["def solve(arg1):", "def solve(arg1, arg2, arg3):"]}
+{"id": "fe56cee5ef59704c572d", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "84505b2d60952d87d43d", "texts": ["def solve(arg1, arg2):", "def solve(str1, str2):"]}
+{"id": "b5da91e0afa521efd9c6", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "39a6dedef6b70695ac11", "texts": ["def solve(text, patterns):", "def solve(text, patterns):"]}
+{"id": "49ecee0e9f3b69d441bf", "texts": ["def solve(arg1, n):", "def solve(arg1, n):"]}
+{"id": "8739563ce84098e0cfc7", "texts": ["def solve(string):", "def solve(string):"]}
+{"id": "ca74f80df4a8b2583e5d", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "d6904a98020f0768f516", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "7d621e18bb5f601baa1e", "texts": ["def solve(list1):", "def solve(list1):"]}
+{"id": "b58685bcc755759e046f", "texts": ["def solve(string, vowels):", "def solve(string, vowels):"]}
+{"id": "6cd8e92f68835fee24c2", "texts": ["def solve(arg1):", "def solve(my_matrix):"]}
+{"id": "7f7f104d9449167f4ecb", "texts": ["def solve(arg1, arg2):", "def solve(text):"]}
+{"id": "8af24ca0a0a87d6979cb", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "315bb77480257d6986f3", "texts": ["def solve(r, h):", "def solve(r, h):"]}
+{"id": "dd8df2059463230d0d82", "texts": ["def generate_matrix(n):", "def solve(arg1):"]}
+{"id": "4e657ce7b631e0afdd8a", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "b761932249843227bec2", "texts": ["def solve(n, m):", "def dealnnoy_num(n, m):"]}
+{"id": "2c7c572fef7e24880730", "texts": ["def solve(M):", "def find_ways(n):"]}
+{"id": "955c5eb5a4a4804ecbaa", "texts": ["def solve(year):", "def solve(year):"]}
+{"id": "a7e4d0eaa875d870f18c", "texts": ["def solve(arg1):", "def solve(arg1, n):"]}
+{"id": "59739acc2fdfdd48ef68", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "ae652f8a732564e6d25f", "texts": ["def solve(arg1):", "def solve(items):"]}
+{"id": "ffdd4fd5a74045dc4ad7", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "5732456ea4f51465a78b", "texts": ["def solve(n, k):", "def solve(n, k):"]}
+{"id": "cf01d0d506045a51e551", "texts": ["def solve(arr, n):", "def solve(arr, n):"]}
+{"id": "dbf38f3e7cdf3e52aa45", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "bdc84f0994e2447f400c", "texts": ["def solve(arg1):", "def solve(nestedlist):"]}
+{"id": "e49aa5d3c5130dec5640", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "83862cfc07c434fce78c", "texts": ["def solve(arg1, arg2):", "def solve(arg1):"]}
+{"id": "e4144110eb2f3c33b425", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "0a8350b002768cac9432", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "03b112f586fc828fa62d", "texts": ["def solve(arg1, arg2):", "def solve(arg1):"]}
+{"id": "fd968df23a8313ae0944", "texts": ["def solve(n, m):", "def solve(n, m):"]}
+{"id": "f007bb19f7be097a2d39", "texts": ["def solve(arg1, arg2):", "def solve(arg1):"]}
+{"id": "c7bd92f223421b186aee", "texts": ["def solve(nums, n):", "def solve(nums, n):"]}
+{"id": "48bd7db1a0c6fb0fb4f9", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "6fd42f54071e6b73b930", "texts": ["def solve(arr):", "def solve(arg1):"]}
+{"id": "19a738e2b5d783aadc47", "texts": ["def solve(arg1, arg2):", "def solve(a, size):"]}
+{"id": "7ed40529a9df6c931a0f", "texts": ["def solve(arg1):", "def solve(nums):"]}
+{"id": "70330d079e3ccd5622da", "texts": ["def solve(arg1):", "def solve(arg1, arg2, arg3):"]}
+{"id": "1758a7db6d23c390a644", "texts": ["def solve(nums1, nums2, k):", "def solve(arg1, arg2, arg3):"]}
+{"id": "1c65b4ffb6a15732f417", "texts": ["def solve(arg1, arg2):", "def solve(test_list, ord_list):"]}
+{"id": "c58307bbcea7f619ac87", "texts": ["def solve(n):", "def solve(arg1):"]}
+{"id": "52773563327eb70e890d", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "9556347eddf69343ddc6", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "11e34593eca01bb57ba3", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "d72507ccc597134aac5e", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "7ba834e56eafed5bc789", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "9e56ffd1eafbe4186cd4", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "2a3db2de854eceef8e36", "texts": ["def solve(lst):", "def solve(lst):"]}
+{"id": "3e27619b0c9d3f0f0738", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "034aed2a52f38d712ff7", "texts": ["def solve(arg1, arg2):", "def solve(a, b):"]}
+{"id": "a98548c961254d6ea9b3", "texts": ["def solve(arg1, arg2):", "def solve(str):"]}
+{"id": "7c92067d47350eb13100", "texts": ["def solve(arg1):", "def solve(my_list):"]}
+{"id": "3016c584039f45dbca1a", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "eadf5e42a57e92e86211", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "98950b07e395b4a4b131", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "194a2fa72bf4318a7049", "texts": ["def solve(a, b, c):", "def solve(arg1, arg2, arg3):"]}
+{"id": "f58834a631eeb9ab6a06", "texts": ["def solve(arg1, arg2):", "def solve(test_list):"]}
+{"id": "b8c6180d2e6bd9755206", "texts": ["def solve(arg1):", "def solve(arg1, arg2):"]}
+{"id": "bd1639c8a304c323b69a", "texts": ["def solve(arg1, arg2):", "def solve(ar, n):"]}
+{"id": "4bf2199c76e1d28b453b", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "3a3924f5005875e4bedf", "texts": ["def solve(radius):", "def solve(radius):"]}
+{"id": "562a4d7f401a2b2f8ad8", "texts": ["def solve(arg1, arg2):", "def solve(string):"]}
+{"id": "7054c2e2bb08a091b707", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "e5688c4002627d3d7734", "texts": ["def solve(N, K):", "def solve(N, K):"]}
+{"id": "2a7f8f32af57c0e48812", "texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"]}
+{"id": "15b4300465cc66b58b07", "texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"]}
+{"id": "e90c99964683da9a0052", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "57931e1e9ad9827096cd", "texts": ["def solve(arg1):", "def solve(arg1):"]}
+{"id": "299bdd96aeabfc4fe315", "texts": ["def solve(n):", "def solve(n):"]}
+{"id": "4357cec1df3cccf2b204", "texts": ["def solve(list1, k):", "def solve(arg1, k):"]}
+{"id": "be477adf3ea2be31d662", "texts": ["def solve(arg1, arg2):", "def solve(arg1):"]}
+{"id": "a7d980d9df3318d56698", "texts": ["def solve(r):", "def solve(r):"]}
+{"id": "d09e19c3815e07ae79d1", "texts": ["def solve(test_str, K):", "def solve(test_str, K):"]}
+{"id": "1972b4e6e1d636ad6edb", "texts": ["def solve(str1):", "def solve(arg1):"]}

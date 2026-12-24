@@ -1,0 +1,66 @@
+# %% [markdown]
+## 13. Step 10: the reverse test for the exact descriptions
+
+An exact description was written to fit what the author's program returns. So the right results should make the given sentence more likely than wrong ones. For every result Qwen3.5-9B reads six similar solved train and dev tasks (calls, results, description) and then the calls of the new task with this result, and the log-probability of the given description as the next text is taken. Nothing is generated.
+
+The programs themselves are not shown: they were written from the description and repeat its words, so a program that tries to handle a phrase but does it wrongly could look better than a simple correct one.
+
+# %%
+REVERSE_INTRO = ("Calls of functions of one collection and what they return, each group followed by the sentence that says exactly "
+                 "what the function returns.\n\n")
+
+
+def asserted_calls(row):
+    """Up to three calls of a solved task with their results, from its own assertions of the form f(...) == value."""
+    lines = []
+    for test in row["test_list"]:
+        try:
+            check = ast.parse(test).body[0].test
+        except (SyntaxError, IndexError, AttributeError):
+            continue
+        if (isinstance(check, ast.Compare) and isinstance(check.left, ast.Call) and len(check.ops) == 1
+                and isinstance(check.ops[0], ast.Eq) and getattr(check.left.func, "id", "") == row["entry_point"]):
+            lines.append(f"{short(ast.unparse(check.left))} -> {short(ast.unparse(check.comparators[0]))}")
+    return lines[:3]
+
+
+def call_group(lines, sentence=""):
+    return "Calls and results:\n" + "\n".join(lines) + f"\nDescription:{sentence}"
+
+
+def reverse_examples(row, count=6):
+    """The most similar solved tasks, the most similar one last."""
+    groups = {}
+    for example in similar_examples(row, len(EXAMPLES)):
+        lines = asserted_calls(example)
+        if lines and example["task_id"] not in groups:
+            groups[example["task_id"]] = call_group(lines, " " + description(example))
+        if len(groups) == count:
+            break
+    return REVERSE_INTRO + "\n\n".join(list(groups.values())[::-1]) + "\n\n"
+
+
+def reverse_prompts(row, pairs):
+    """{result: (text before the description, description)} for the answer of step 6 and its rivals, on the same calls."""
+    answer = {i: value for pair in pairs for i, value in pair["old"].items()}
+    results = {answer_key(FINAL[row["task_id"]][1]): answer, **{pair["key"]: {**answer, **pair["new"]} for pair in pairs}}
+    calls = call_texts(row)
+    length = {i: len(calls[i]) + sum(len(short(values[i])) for values in results.values()) / len(results) for i in answer}
+    order = sorted(answer, key=lambda i: (-len({values[i] for values in results.values()}), length[i], i))
+    shown, front = sorted(order[:3]), reverse_examples(row)
+    return {key: (front + call_group([f"{short(calls[i])} -> {short(values[i])}" for i in shown]), " " + description(row))
+            for key, values in results.items()}
+
+
+REVERSE_PROMPTS = {}
+for row in TEST:
+    tid = row["task_id"]
+    keys = [key for key in PAIRS if key.split("|")[0] == tid]
+    if keys and tid not in OWN_WORDING:
+        texts = reverse_prompts(row, [PAIRS[key] for key in keys])
+        REVERSE_PROMPTS[f"{tid}|answer"] = texts[answer_key(FINAL[tid][1])]
+        REVERSE_PROMPTS.update({key: texts[PAIRS[key]["key"]] for key in keys})
+LIKELIHOOD = {key: record["ll"] for key, record in run_compare("reverse", "reverse", REVERSE_PROMPTS).items()}
+# The difference of the log-probabilities is divided by 4, because the words of a sentence are no independent witnesses.
+REVERSE = {key: math.tanh((LIKELIHOOD[key] - LIKELIHOOD[key.split("|")[0] + "|answer"]) / 8)
+           for key in PAIRS if key.split("|")[0] not in OWN_WORDING}

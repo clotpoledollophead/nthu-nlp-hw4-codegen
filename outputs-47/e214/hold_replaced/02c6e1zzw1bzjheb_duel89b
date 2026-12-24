@@ -1,0 +1,1 @@
+until grep -q "gpuq: 02c6e1zzw1bzjhea_duel89 exit" run214.log; do sleep 2; done; ../v89nb/duel89.sh

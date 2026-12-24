@@ -1,0 +1,8 @@
+12-23 11:58 run209: started, waiting for E207's second batches
+12-23 12:01 run209: GPU 1 free, E207 stopped at 128 tasks
+12-23 12:11 run209: 7B done, 621 prompts
+12-23 12:14 run209: GPU 0 free, E207 stopped at 128 tasks
+12-23 12:55 run209b: 103 prompts without examples
+12-23 13:28 run209b: qwen3 exit 0, 167 answers in total
+12-23 13:31 run209b: qwen3.5 exit 0, 167 answers in total
+12-23 13:31 run209: all done

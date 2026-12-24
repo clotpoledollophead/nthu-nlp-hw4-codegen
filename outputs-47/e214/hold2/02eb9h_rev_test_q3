@@ -1,0 +1,1 @@
+$PY ../e232/rev232.py ../e232/rev_test_in.jsonl ../e232/rev_test_q3.jsonl $Q3

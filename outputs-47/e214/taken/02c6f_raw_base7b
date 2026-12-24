@@ -1,0 +1,1 @@
+$VP ../e233/gen233.py ../e233/raw_in.jsonl ../e233/raw_base7b.jsonl /workspace/hf_cache/models/Qwen2.5-Coder-7B main none 40 0.8

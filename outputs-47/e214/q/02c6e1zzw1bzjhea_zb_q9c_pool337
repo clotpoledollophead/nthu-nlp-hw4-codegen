@@ -1,0 +1,2 @@
+# E337: plain completions of the 7B with 8 more solved tasks from the test's own exact descriptions (short sentence + the program behind version 92's answer): labelled, test and practice tasks
+$VP ../e240/gen240.py P1 ../e337/in337.jsonl ../e337/out337.jsonl Qwen/Qwen2.5-Coder-7B-Instruct c03e6d358207e414f1eca0bb1891e29f1db0e242 none 40 0.8

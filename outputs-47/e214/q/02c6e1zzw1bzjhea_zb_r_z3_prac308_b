@@ -1,0 +1,1 @@
+for i in $(seq 60); do [ -s ../e308/coder_in.jsonl ] && break; sleep 2; done; [ -s ../e308/coder_in.jsonl ] || exit 1; $PY ../e308/run308.py b

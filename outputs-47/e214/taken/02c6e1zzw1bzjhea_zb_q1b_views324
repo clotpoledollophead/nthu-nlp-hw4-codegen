@@ -1,0 +1,3 @@
+# E324: the 7B writes 40 programs per disputed exact description without seeing the example calls, and 40 by way of a C++ program; only sources of new results
+for k in nocalls cpp; do $VP ../e292/chat292.py ../e324/in_$k.jsonl ../e324/raw_$k.jsonl; done
+cd ../e324 && $PY make324.py python raw_cpp.jsonl out_cpp.jsonl && cp raw_nocalls.jsonl out_nocalls.jsonl

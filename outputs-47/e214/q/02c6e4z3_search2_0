@@ -1,0 +1,1 @@
+until grep -q 'gpuq: 02c6e4z1_search_0 exit' run214.log && grep -q 'gpuq: 02c6e4z2_search_1 exit' run214.log; do sleep 3; done; HF_HUB_OFFLINE=1 PYTHONPATH=../e243/pkgs ../../.venv-vllm/bin/python ../e243/search243.py 0 2 2

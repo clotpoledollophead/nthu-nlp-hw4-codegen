@@ -1,0 +1,2 @@
+# E325: the same with Qwen3.5-9B
+../v89nb/other89.sh _m35 cache/nb89_src_mend.py "test style orig" "mend1_q35_think mend2_q35_think mend3_q35_think"

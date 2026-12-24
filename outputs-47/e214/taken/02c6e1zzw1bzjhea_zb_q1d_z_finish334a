@@ -1,0 +1,2 @@
+# E334: the cut comparison answers of the 37-rule version (test, labelled exact, labelled short) go on until their verdict, up to 1,500 more tokens
+cd ../v89nb; ../../.venv-vllm/bin/python ../e334/finish334.py ../e334/fin_g.jsonl cache/dump_with_rules_{test,style,orig}_dg.jsonl cache/dump_without_rules_{test,style,orig}_dg.jsonl

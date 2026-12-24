@@ -1,0 +1,52 @@
+Reusing saved model answers: coder_2026.jsonl, coder_2027.jsonl, qwen3_out.jsonl, repair1_out.jsonl, repair2_out.jsonl, qwen35_out.jsonl, search_out.jsonl, check_out.jsonl
+Loaded 103 training, 31 dev and 600 test tasks.
+Reworded 8 of 734 descriptions: MBPP/652 MBPP/907 MBPP/241 MBPP/128 MBPP/218 MBPP/452 MBPP/838 MBPP/899
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 61 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 32 of 1044 programs
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 793/2524 samples
+string_representation        matches   7 test descriptions
+items_are_strings            matches   2 test descriptions
+distinct_items               matches  20 test descriptions
+overlap_once                 matches   1 test descriptions
+sorted_by_digit_count        matches   1 test descriptions
+one_of_two_quoted_strings    matches   1 test descriptions
+ascending_order              matches   3 test descriptions
+adjacent_pairs               matches   1 test descriptions
+literal_nested_dicts         matches   1 test descriptions
+flat_tuple_spec              matches   1 test descriptions
+pair_of_input_values         matches   2 test descriptions
+retain_duplicates            matches   1 test descriptions
+count_dict_values            matches   1 test descriptions
+sort_each_default            matches   1 test descriptions
+similar_indices              matches   1 test descriptions
+add_x_to_y                   matches   1 test descriptions
+subset_either_way            matches   1 test descriptions
+standalone_list_one          matches   1 test descriptions
+text_and_span                matches   1 test descriptions
+true_false_varies            matches  67 test descriptions
+plural_tuple_spec            matches   4 test descriptions
+no_unasked_strip             matches 586 test descriptions
+input_unchanged              matches 576 test descriptions
+individually_per_item        matches   2 test descriptions
+either_or_words              matches   1 test descriptions
+first_n_items                matches   1 test descriptions
+to_camel_case                matches   1 test descriptions
+17 of 27 rules match exactly one test description
+Rules removed candidates in 48 tasks; Qwen3.5-9B took part in 460 of 631 tasks
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+search: 0 of 7 prompts to generate
+Search step: 7 tasks, replaced 1 answers MBPP/838
+saved 631 winners to w80.json
+exit 0

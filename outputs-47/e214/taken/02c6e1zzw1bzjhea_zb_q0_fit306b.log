@@ -1,0 +1,29 @@
+choose 14:53:05
+test missing: {}
+orig missing: {}
+style missing: {}
+0 todo_hg/choose.jsonl
+with_rules 14:54:02
+test missing: {}
+orig missing: {}
+style missing: {}
+0 todo_hg/with_rules.jsonl
+without_rules 14:54:59
+test missing: {}
+orig missing: {}
+style missing: {}
+0 todo_hg/without_rules.jsonl
+reverse 14:55:56
+test missing: {}
+orig missing: {}
+style missing: {}
+0 todo_hg/reverse.jsonl
+think 14:56:52
+test missing: {}
+orig missing: {}
+style missing: {}
+0 todo_hg/think.jsonl
+test missing: {}
+orig missing: {}
+style missing: {}
+done 14:58:47

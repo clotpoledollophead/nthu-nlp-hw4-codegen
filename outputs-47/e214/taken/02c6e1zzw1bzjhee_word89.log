@@ -1,0 +1,5 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 16380.98it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/S115065538/nthu-nlp-hw4-codegen/.venv-vllm/lib/python3.12/site-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+[W1224 02:48:59.425799770 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 828375040 bytes (free: 2883584, total: 25298141184).

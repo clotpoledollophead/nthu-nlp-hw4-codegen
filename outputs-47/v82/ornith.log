@@ -1,0 +1,3 @@
+12-23 10:02 ornith82: starting Ornith-1.5-9B on the validation tasks
+12-23 10:16 ornith82: generation done, 134 of 134 prompts
+12-23 10:16 ornith82 eval: exit 0 | 134 tasks, 16 of 536 samples failed

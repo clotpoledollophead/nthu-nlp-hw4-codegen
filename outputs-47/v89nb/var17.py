@@ -3,6 +3,7 @@ direct (E292: phrase by phrase, Qwen3.5-9B thinking), direct7b (E292b: the same 
 reasoning answers were cut), names and names7b (E315: neutral names in the header, written by Qwen3.5-9B; the source has to contain var15.py's NEUTRAL or gets it here), plain (E295: plain completions of the two Qwen models also for exact descriptions),
 x:names:MODEL:ROWS:N: neutral names in the header for another model (q35, q3) or, also with 7b (N = 40), for the exact descriptions on which all programs agree; a new result of such a task needs the support of the comparison, the reverse test and the slower look.
 nocalls7b and cpp7b (E324: Coder-7B without the example calls, and by way of a C++ program), types7b and namescpp7b (E328: the types of all arguments first; neutral names and C++ in one prompt),
+anchor7b (E329: at every token the description counts more, by the difference to the same prompt without it; needs a worker of its own),
 rules (E317: the prompt of step 4 plus the at most three rules that the first comparisons of the task named most often),
 reports (E319: a report of what a typical program of the answer and of the two strongest rivals really does, compared with the description before the function is written once more).
 x:PROMPT:MODEL:ROWS:N (E320, methods of the first round extended): N answers of q35 or q3 (thinking) to the prompt direct, rules, both (phrase by phrase with the chosen rules) or reports, for the exact descriptions with different results (exact) or for those on which all programs agree (agreed).
@@ -13,12 +14,16 @@ assert all(len(x) == 4 and x[0] in ("direct", "rules", "both", "reports", "names
 for x in MORE:  # what an extension builds on
     assert x[2] == "exact" or x[0] in ("direct", "names"), "only the prompts without chosen rules and reports exist for the tasks without different results"
     PARTS += [q for q in {"direct": ["direct"], "rules": ["rules"], "both": ["direct", "rules"], "reports": ["reports"], "names": ["names7b"] * ("names" not in PARTS)}[x[0]] if q not in PARTS]
-assert PARTS and set(PARTS) <= {"direct", "direct7b", "readings", "longer", "names", "names7b", "nocalls7b", "cpp7b", "types7b", "namescpp7b", "plain", "rules", "reports"}, PARTS
+assert PARTS and set(PARTS) <= {"direct", "direct7b", "readings", "longer", "names", "names7b", "nocalls7b", "cpp7b", "types7b", "namescpp7b", "anchor7b", "plain", "rules", "reports"}, PARTS
 def sub(a, b, n=1):
     global s; assert s.count(a) == n, (s.count(a), a[:90]); s = s.replace(a, b)
 def text_of(path, name="ASK"):
     """The prompt text of the experiment, taken from its script, so that nothing is retyped."""
     t = (H.parent / path).read_text(); m = re.search(rf'(?ms)^{name} = """(.*?)"""', t); return m[1]
+def anchor_worker():
+    """The sampler of e329/anchor329.py as a worker of the notebook (same function, reads {"id", "full", "bare"} with chat messages)."""
+    t = (H.parent / "e329/anchor329.py").read_text(); body = t[t.index("@torch.inference_mode()"):t.index("def main():")].rstrip("\n"); main = (H / "anchor_main.txt").read_text()
+    return "# Generative AI usage: written with help from Claude (Anthropic).\nimport json, math, sys\n\nimport torch\n\n\n" + body + "\n\n\n" + main
 # --- the reasoning worker: a prompt may bring its own limits
 if 'row.get("think", THINK)' not in s:  # var25.py makes the same three changes
     sub("[SamplingParams(n=row[\"n\"], max_tokens=THINK, stop_token_ids=[end], **sampling)", "[SamplingParams(n=row[\"n\"], max_tokens=row.get(\"think\", THINK), stop_token_ids=[end], **sampling)")
@@ -113,6 +118,7 @@ if {"names", "names7b"} & set(PARTS):
 if "nocalls7b" in PARTS: MD.append("- **Without the calls** (Coder-7B, 40 answers): the same request without the lines that show how the function is called. The look of the arguments can mislead as well.")
 if "cpp7b" in PARTS: MD.append("- **By way of C++** (Coder-7B, 40 answers): first the function in C++, then its translation into Python, statement by statement. Only the Python part runs.")
 if "types7b" in PARTS: MD.append("- **Types first** (Coder-7B, 40 answers): first the kind of value that every call passes at every position and the words of the description that speak of it, then what is returned, then the function with full type annotations.")
+if "anchor7b" in PARTS: MD.append("- **The description counts more** (Coder-7B, 40 answers): at every token the model also reads the same request without the description. The difference between the two scores shows what the description changes, and it is enlarged (prompt anchoring). The weights stay the same.")
 if "namescpp7b" in PARTS: MD.append("- **Neutral names and C++** (Coder-7B, 40 answers): the way over C++ once more, with a header in which Qwen3.5-9B has replaced the names of the function and its parameters by neutral ones.")
 if "rules" in PARTS: MD.append("- **With the reading rules** (Qwen3.5-9B, thinking, 4 answers): the prompt of step 4 plus the rules that the model itself names most often when it compares the results of this task (at most three). Otherwise a rule could only help if some program had followed it by chance.")
 if "reports" in PARTS: MD.append("- **After a report** (Qwen3.5-9B): the model first reports what a typical program of the current answer, and of the two strongest rivals, really does; it sees only the code. Then, thinking, it checks the description phrase by phrase against such a report and writes the function (up to 6 answers). A misreading that all programs share is easier to notice in words than in the code or in its results.")
@@ -142,14 +148,16 @@ BLOCK = re.compile(r"\\x60{3}(?:python|py)?[ \\t]*\\n(.*?)(?:\\n\\x60{3}|\\Z)", 
 more_programs("reasoning, several readings", {tid: [f"\\x60\\x60\\x60python\\n{block}\\n\\x60\\x60\\x60" for text in records[tid]["texts"]
                                                    for block in [b for b in BLOCK.findall(text) if "def " in b][:4]] for tid in DISPUTED}, DISPUTED)
 ''')
-if {"names", "names7b", "namescpp7b"} & set(PARTS): CODE.append('''HIDDEN = {tid: row for tid, row in NEUTRAL.items() if row}
+NAMES_AGREED = any(x[0] == "names" and x[2] == "agreed" for x in MORE)
+if {"names", "names7b", "namescpp7b"} & set(PARTS): CODE.append('''REAL_NAME = {row["task_id"]: row["entry_point"] for row in TEST}
+''' * NAMES_AGREED + '''HIDDEN = {tid: row for tid, row in NEUTRAL.items() if row}
 
 
 def real_name(tid, text):
     """The program under the function's real name again."""
     return re.sub(r"\\bsolve\\b", REAL_NAME[tid], clean_code(text, HIDDEN[tid]))
 
-'''.replace("REAL_NAME[tid]", "REAL_NAME[tid]" if any(x[0] == "names" and x[2] == "agreed" for x in MORE) else 'DISPUTED[tid]["entry_point"]'))
+'''.replace("REAL_NAME[tid]", "REAL_NAME[tid]" if NAMES_AGREED else 'DISPUTED[tid]["entry_point"]'))
 if "names" in PARTS: CODE.append('''records = run_qwen("names_think", QWEN35, [(tid, request(row, QWEN3_TASK), 4) for tid, row in HIDDEN.items()], 1024)
 more_programs("reasoning, neutral names", {tid: [real_name(tid, text) for text in records[tid]["texts"]] for tid in HIDDEN}, {tid: DISPUTED[tid] for tid in HIDDEN})
 ''')
@@ -212,6 +220,33 @@ if "namescpp7b" in PARTS: CODE.append(('' if "cpp7b" in PARTS else 'CPP = """' +
 more_programs("7B, neutral names and C++", {tid: [real_name(tid, text[text.rfind(FENCE):]) for text in records[tid]["texts"] if FENCE in text]
                                             for tid in HIDDEN}, {tid: DISPUTED[tid] for tid in HIDDEN})
 ''')
+if "anchor7b" in PARTS: CODE.append("ANCHOR_WORKER = r\'\'\'\n" + anchor_worker() + "\'\'\'\n" + '''(OUTPUT_DIR / "anchor_worker.py").write_text(ANCHOR_WORKER)
+ANCHOR = ''' + (H.parent / "e329/strength.txt").read_text().strip() + '''  # how much the difference between the prompts with and without the description counts (1 = usual sampling); chosen on train and dev
+
+
+def run_anchored(name, prompts):
+    """prompts: {id: (messages, messages without the description)}. 40 programs each. Returns {id: record}."""
+    source, target = OUTPUT_DIR / f"{name}_in.jsonl", OUTPUT_DIR / f"{name}_out.jsonl"
+    done = {record["id"] for record in read_jsonl(target)} if target.exists() else set()
+    todo = {i: pair for i, pair in prompts.items() if i not in done}
+    print(f"{name}: {len(todo)} of {len(prompts)} prompts to run")
+    if todo:
+        source.write_text("".join(json.dumps({"id": i, "full": full, "bare": bare}) + "\\n" for i, (full, bare) in todo.items()))
+        with (OUTPUT_DIR / f"{name}.log").open("w") as log:
+            subprocess.run([VLLM_PYTHON, str(OUTPUT_DIR / "anchor_worker.py"), str(source), str(target), str(ANCHOR), *CODER_VLLM],
+                           check=True, stdout=log, stderr=subprocess.STDOUT)
+    return {record["id"]: record for record in read_jsonl(target)}
+
+
+def without_description(messages):
+    """The same request, starting with the line that announces the header."""
+    text = messages[0]["content"]
+    return [{"role": "user", "content": text[text.index("Implement this Python function:"):]}]
+
+
+records = run_anchored("anchor_coder", {tid: (request(row, QWEN3_TASK), without_description(request(row, QWEN3_TASK))) for tid, row in DISPUTED.items()})
+more_programs("7B, the description counts more", {tid: records[tid]["texts"] for tid in DISPUTED}, DISPUTED)
+''')
 if "longer" in PARTS: CODE.append('''LONGER = {row["task_id"]: row for row in TEST if row["task_id"] not in OWN_WORDING and CUT[row["task_id"]] >= 4}
 records = run_qwen("longer_think", QWEN35, [(tid, chat_qwen(row), 4, {"think": 24576}) for tid, row in LONGER.items()], 20480)
 more_programs("reasoning, longer", {tid: records[tid]["texts"] for tid in LONGER}, LONGER)
@@ -230,8 +265,7 @@ def guided_direct(row, rules):
 
 ''')
     if any(x[2] == "agreed" for x in MORE): CODE.append('''AGREED = {row["task_id"]: row for row in TEST if row["task_id"] not in OWN_WORDING and row["task_id"] not in DISPUTED}
-''' + '''REAL_NAME = {row["task_id"]: row["entry_point"] for row in TEST}
-''' * any(x[0] == "names" and x[2] == "agreed" for x in MORE))
+''')
     for a, b, c, n in MORE:
         m, name, rows = {"q35": "QWEN35", "q3": "QWEN3", "7b": "CODER_VLLM"}[b], f"{a}_{b}_{c}{n}_think", {"exact": "DISPUTED", "agreed": "AGREED"}[c]
         if a == "names":
@@ -276,6 +310,6 @@ if any(x[2] == "agreed" for x in MORE):
     return key.split("|")[0] not in OWN_WORDING or min(SIGNALS[key]) > 0
 ''')
 # --- the saved answers of the new requests
-new = [f"{n}_out.jsonl" for p, n in (("direct", "direct_think"), ("direct7b", "direct_coder"), ("readings", "readings_think"), ("names", "names_think"), ("names7b", "names_coder"), ("nocalls7b", "nocalls_coder"), ("cpp7b", "cpp_coder"), ("types7b", "types_coder"), ("namescpp7b", "namescpp_coder"), ("longer", "longer_think"), ("rules", "choose_first"), ("rules", "guided_think"), ("reports", "describe"), ("reports", "align_think")) if p in PARTS] + ["plain_exact_qwen35_out.jsonl", "plain_exact_qwen3_out.jsonl"] * ("plain" in PARTS) + [f"{a}_{b}_{c}{n}_{'coder' if b == '7b' else 'think'}_out.jsonl" for a, b, c, n in MORE] + ["choose_names_agreed_out.jsonl"] * any(x[0] == "names" and x[2] == "agreed" for x in MORE)
+new = [f"{n}_out.jsonl" for p, n in (("direct", "direct_think"), ("direct7b", "direct_coder"), ("readings", "readings_think"), ("names", "names_think"), ("names7b", "names_coder"), ("nocalls7b", "nocalls_coder"), ("cpp7b", "cpp_coder"), ("types7b", "types_coder"), ("namescpp7b", "namescpp_coder"), ("anchor7b", "anchor_coder"), ("longer", "longer_think"), ("rules", "choose_first"), ("rules", "guided_think"), ("reports", "describe"), ("reports", "align_think")) if p in PARTS] + ["plain_exact_qwen35_out.jsonl", "plain_exact_qwen3_out.jsonl"] * ("plain" in PARTS) + [f"{a}_{b}_{c}{n}_{'coder' if b == '7b' else 'think'}_out.jsonl" for a, b, c, n in MORE] + ["choose_names_agreed_out.jsonl"] * any(x[0] == "names" and x[2] == "agreed" for x in MORE)
 if {"names", "names7b", "namescpp7b"} & set(PARTS) and '"choose_names_out.jsonl"' not in s: new.append("choose_names_out.jsonl")
 sub('"think_out.jsonl", "wording_out.json"]', '"think_out.jsonl", "wording_out.json",\n                    ' + ", ".join(f'"{n}"' for n in new) + "]"); OUT.write_text(s); print(len(s), "characters; parts:", " ".join(PARTS), "| results by hand in the source:", hand)

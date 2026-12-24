@@ -1,0 +1,2 @@
+# E284, moved forward (E318: the kinds of evidence from one model repeat each other, so a judge from another model should add more): Qwen3-8B answers all prompts of the slower look (37 rules)
+until grep -q "gpuq: 02c6e1zzw1bzjhea_zb_q1z_general316 exit" run214.log; do sleep 2; done; python3 ../e284/merge284.py && $VP ../v89nb/store/qwen_worker.py ../e284/t_in.jsonl ../e284/t8.jsonl 0 1 8192 $Q3

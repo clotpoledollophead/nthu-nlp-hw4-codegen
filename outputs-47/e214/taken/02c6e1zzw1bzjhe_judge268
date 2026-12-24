@@ -1,0 +1,1 @@
+until grep -q 'gpuq: 02c6e1zzw1bzjhd_choose268 exit' run214.log; do sleep 2; done; (cd ../e268 && ../../.venv5/bin/python choose268.py read choose_q35.jsonl && ../../.venv5/bin/python ask268.py) && $VP ../e258/judge258.py new ../e268/j_in_test.jsonl ../e268/j268_test.jsonl 2 900 $Q35 && $VP ../e258/judge258.py new ../e268/j_in_lab.jsonl ../e268/j268_lab.jsonl 2 900 $Q35

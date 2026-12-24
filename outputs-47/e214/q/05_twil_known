@@ -1,0 +1,1 @@
+$PY -c 'print(1)' > /dev/null; $VP ../v47/q84.py ../e213/in0.jsonl ../e213/o0_twil.jsonl --model twil --think 8192

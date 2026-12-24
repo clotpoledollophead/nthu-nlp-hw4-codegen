@@ -1,0 +1,1 @@
+stub Qwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218 9216 {'dtype': 'bfloat16', 'quantization': 'fp8', 'gpu_memory_utilization': 0.92, 'enable_prefix_caching': True, 'seed': 2026}

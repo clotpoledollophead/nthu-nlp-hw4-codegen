@@ -1,0 +1,5 @@
+# E320, neutral names extended (2): Qwen3-8B's programs (thinking) with neutral names, then the comparisons of all new results with the answer of step 6 (37 rules; with the new judge text if it has passed)
+../v89nb/other89.sh _xb cache/nb92_src_x320.py "test style" "names_q3_exact4_think"
+until grep -q "gpuq: 02c6e1zzw1bzjhea_zb_s2a_names320 exit" run214.log; do sleep 3; done
+src=cache/nb92_src_x320.py; [ -e ../e326/passed ] && (cd ../v89nb && python3 var26.py $src cache/nb92_src_x320f.py) && src=cache/nb92_src_x320f.py
+../v89nb/other89.sh _x320 $src "test style" "choose with_rules without_rules reverse think"

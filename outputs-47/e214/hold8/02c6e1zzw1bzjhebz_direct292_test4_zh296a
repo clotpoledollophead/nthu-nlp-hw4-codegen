@@ -1,0 +1,1 @@
+cd ../e296; $VP trans296.py && $PY -W ignore make296.py solve && touch ready && $VP ../e292/chat292.py in_7b.jsonl out_7b.jsonl
