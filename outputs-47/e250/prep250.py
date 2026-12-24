@@ -12,7 +12,7 @@ A program was written for this description, and you will check what it returned 
 - YES always means that the requirement is met.
 - Cover everything that the description says: what is computed or counted, how the returned value is nested, which items it contains, their order, repeated items, fixed texts, special cases, the order of the arguments. Do not leave out a phrase because it looks unimportant: programs often go wrong exactly there.
 - Make the questions concrete for these calls: if you can work it out, write the value, or the part of the value, that a call has to return.
-- A format written with names or brackets is literal, with the values in place of the names: for a=1, b=2, c=3 the format {a:(b,c)} is {1: (2, 3)}. "..." means that more items follow on the same level.
+- A format written with names or brackets is literal, with the values in place of the names: for a=1, b=2, c=3 the format {a:(b,c)} is {1: (2, 3)}.
 - Tuples, sets and lists will all be shown as lists, so do not ask about this difference. Do not ask about the code, and do not invent requirements.
 Write one question per line, numbered, and nothing else."""
 SECOND = """{task}

@@ -1,4 +1,4 @@
-"""E291: variants of the notebook source for the rules of step 9. cache/nb89_src_ex.py: rule examples whose values also stand in a call of a test task get other values (the example of "add a collection" used the very
+"""E291: variants of the notebook source for the rules of step 9. cache/nb89_src_ex.py: rule examples whose values also stand in a call of a test task get other values, apart from everyday short lists such as [1, 2, 3] (the example of "add a collection" used the very
 numbers of test task 106, from its sister task in train); cache/nb89_src_two.py: the same, and for exact descriptions the rules are also chosen from the description alone (without the results); the comparison sees the
 union (at most three). Usage: var91.py. Written with Claude."""
 from pathlib import Path
@@ -11,12 +11,14 @@ def example(name, text):
     k = max(e.rfind('.",\n     "'), e.rfind('.",\n     \'')); assert k > 0, name; new = e[:k + 3] + "\n     " + repr(text) + ")," ; ns = {}; exec("E = [" + new.strip() + "]", ns); assert ns["E"][0] == (n, r, text), name
     rules = rules[:a] + new + rules[b:]; print(f"{name}\n   old: {x}\n   new: {text}")
 example("changed copy", "\"interchange the first and last element\" of [7, 5, 6, 8, 8] gives [8, 5, 6, 8, 7]; \"move all zeroes to the end\" keeps the order of the others.")
-example("add a collection", "adding the tuple ('x', 'y') to the list ['a', 'b', 'c'] gives ['a', 'b', 'c', 'x', 'y'], not ['a', 'b', 'c', ('x', 'y')]; adding the list ['a', 'b', 'c'] to the tuple ('x', 'y') gives ('x', 'y', 'a', 'b', 'c').")
+example("add a collection", "adding the tuple ('x', 'y') to the list ['a', 'b', 'c'] gives ['a', 'b', 'c', 'x', 'y'], not ['a', 'b', 'c', ('x', 'y')].")
 example("position by position", "the element-wise modulo of (11, 9, 13) and (4, 5, 6) is (3, 4, 1); adding [(1, 6), (2, 9)] and [(8, 2), (3, 7)] position by position gives [(9, 8), (5, 16)].")
 example("pairs", "[3, 3, 3, 3] has 6 pairs with the sum 6.")
-example("neighbours", "the consecutive pairs of [2, 11, 14, 25] are (2, 11), (11, 14), (14, 25).")
+example("any choice", "\"check if one number divides another\" is True for (7, 21) and also for (21, 7).")
+example("neighbours", "the consecutive pairs of [6, 31, 8, 27] are (6, 31), (31, 8), (8, 27).")
 example("n-th column", "column 2 of the rows ('a', 'b', 'c') and ('p', 'q', 'r') is 'c' and 'r'.")
-example("until nothing is left", "taking the smallest item out of [8, 6, 7] again and again gives 6, 7, 8.")
+example("until nothing is left", "taking the smallest item out of [9, 4, 6] again and again gives 4, 6, 9.")
+example("named order", "\"sorted by the second value, from high to low\" of [('p', 4), ('q', 9)] gives [('q', 9), ('p', 4)].")
 s = s[:i] + rules + s[j:]; (H / "cache/nb89_src_ex.py").write_text(s)
 def sub(a, b):
     global s; assert s.count(a) == 1, (s.count(a), a[:80]); s = s.replace(a, b)

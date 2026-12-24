@@ -8,6 +8,11 @@ from common213 import *
 from collections import Counter, defaultdict
 H = Path(__file__).resolve().parent; C = {m: json.load(open(O / f"v89nb/cache/comp_{m}_v.json")) for m in ("test", "orig", "style")}; ROWS = {"test": ROW, "orig": ROW, "style": VAL}
 SHOW = re.search(r'SHOW = """(.*?)"""', (O / "e271/reword271.py").read_text(), re.S)[1]; exec((O / "v89nb/rules89.txt").read_text())
+USED = defaultdict(set)
+for k, c in C["test"].items():
+    for i in c["chosen"]: USED[i].add(k.split("|")[0])
+KEEP = {i for i in range(len(RULES)) if len(USED[i]) >= 3}  # E316: no rule that serves only one or two test tasks
+NAMES = [n for n, _, _ in RULES]; exec((O / "v89nb/rules90.txt").read_text()); CLEAN = {n: (r, x) for n, r, x in RULES}; assert set(CLEAN) == {NAMES[i] for i in KEEP}
 def text_of(row): return " ".join(row["prompt"].split("\n\nImplement")[0].split())
 def signature(row): return row["prompt"].split("def ")[-1].split("\n")[0].strip().rstrip(":")
 def cut(x, n=160): return x if len(x) <= n else x[:n] + "..."
@@ -21,10 +26,10 @@ if ARG[0] == "ask":
         n = defaultdict(Counter)
         for k, c in C[m].items(): n[k.split("|")[0]].update(c["chosen"])
         for t in sorted(n, key=lambda t: int(t[5:])):
-            ids = [i for i, _ in n[t].most_common(3)]; row = ROWS[m][t]
+            ids = [i for i, _ in n[t].most_common() if i in KEEP][:3]; row = ROWS[m][t]
             if not ids: continue
             calls = "; ".join(cut(row["entry_point"] + re.sub(r",\s*\)$", ")", s.strip())) for s in row["inputs"][:3])
-            rows.append({"id": f"{m}|{t}", "n": 4, "messages": [{"role": "user", "content": SHOW.format(d=text_of(row), f=signature(row), c=calls, rules="\n".join(f"Rule: {RULES[i][1]} Example: {RULES[i][2]}" for i in ids))}]})
+            rows.append({"id": f"{m}|{t}", "n": 4, "messages": [{"role": "user", "content": SHOW.format(d=text_of(row), f=signature(row), c=calls, rules="\n".join("Rule: {} Example: {}".format(*CLEAN[NAMES[i]]) for i in ids))}]})
     (H / "reword_in.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows)); print(len(rows), "descriptions:", dict(Counter(r["id"].split("|")[0] for r in rows))); print(rows[3]["messages"][0]["content"])
 if ARG[0] == "solve":
     rows, n = [], Counter()

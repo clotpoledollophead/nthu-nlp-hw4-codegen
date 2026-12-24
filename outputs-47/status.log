@@ -1627,3 +1627,82 @@
 12-24 07:32 E297 (Qwen3.5-9B lists three readings of a description and writes one program for each; new rivals only) written down and queued; E294 moved ahead of E292; labelled parts of E292/E294/E297 only in the test's style
 12-24 07:34 E298 (Qwen3.5-9B rewords all 468 disputed descriptions with the rules that step 9 chose; 7B writes 40 programs; witness and new results) written down and queued, replaces E271
 12-24 07:38 E299 (short descriptions compared after reading 8 similar solved tasks with real results instead of rules) written down and queued
+12-24 07:41 V89 public 0.9500 (reported by the user; V87 0.9300); notebook rebuilt with the score, 16/16 checks OK, now the main notebook (V87's kept as -87)
+12-24 07:45 E300 (other coding models' completions as a second witness of the author's habits, saved data): base Qwen2.5-Coder-7B 110 -> 112 on orig, fragile and a fourth model: not now; E240 (other forms from the same 7B) moved forward, also scored as an extra witness
+12-24 07:45 gpuq: 02c6e1zzw1bzjhea_dcA_xstyle exit 0
+12-24 07:45 gpuq: 02c6e1zzw1bzjhea_za_shots299 on GPU 0
+12-24 07:45 E244 labelled half (test's style): 59 tasks, no new right result; the rest of the double check removed from the queue (moved to hold_replaced)
+12-24 08:17 gpuq: 02c6e1zzw1bzjhebt_three293 exit 0
+12-24 08:17 gpuq: 02c6e1zzw1bzjhea_z_both287 on GPU 1
+12-24 08:19 E293 (rivals with at least 3 programs in total): same 14 answers as V89, 143's right result compared but not chosen (sum -1.03): rejected
+12-24 08:25 E302 (reverse test with exact-style examples: the 162 exact test descriptions on whose result all programs agree) written down and queued
+12-24 08:28 E303 (results worked out by hand by both reasoning models, 4 answers each, as another kind of evidence for V89's comparisons) written down and queued; saved single answers: 452 right, 851 wrong
+12-24 08:29 E304 (completions of the base Qwen2.5-Coder-7B for the 146 disputed short test descriptions, as a further witness) written down and queued
+12-24 08:31 E303 moved to the front of the queue: V50's single hand-worked answers are right on 26, 411, 452, 490, which V89 still gets wrong; rules 5 (three of four kinds of evidence for short descriptions) and 6 (hand-worked results as new rivals) written down
+12-24 08:34 E305 (the LoRA-trained 1.5B coder's saved programs as a witness): separation 0.45 / 0.51, no information -> rejected
+12-24 08:36 gpuq: 02c6e1zzw1bzjhea_za_shots299 exit 0
+12-24 08:36 gpuq: 02c6e1zzw1bzjhea_za_hand303_q3 on GPU 0
+12-24 08:36 E299 (judge reads 8 similar solved tasks instead of rules): separation 0.791 < 0.80, J+P+E 88 < 90 -> rejected; E301 dropped
+12-24 08:38 E303 rule 6 corrected before any result: the homework wants outputs of executed programs, so hand-worked results are only evidence; new results by hand need a program written by a model (E306)
+12-24 08:39 E306 (reasoning models write general programs that fit complete results worked out by hand, when no program gives them) written down; runs after E303
+12-24 08:41 E307 (7B completions that also see 8 similar test tasks with one agreed program) written down and queued
+12-24 08:45 E308 (practice set for short descriptions: Qwen3.5-9B turns the 344 exact test descriptions back into short sentences, V89's own answers as labels; only to choose methods) written down, first step queued
+12-24 09:15 E287: first condition missed (B P 88 < 89 on the labelled tasks without the rule tasks), thinking step stopped to free GPU 1
+12-24 09:16 gpuq: 02c6e1zzw1bzjhea_z_both287 exit 0
+12-24 09:16 gpuq: 02c6e1zzw1bzjhea_zb_rev302 on GPU 1
+12-24 09:19 queue: the LoRA training of Qwen3.5-2B (E243) moved up, right after the practice set (E308) and E303's second half
+12-24 09:22 gpuq: 02c6e1zzw1bzjhea_zb_rev302 exit 0
+12-24 09:22 gpuq: 02c6e1zzw1bzjhea_zb_r_short308 on GPU 1
+12-24 09:24 E302 (reverse test with the test's own agreed sentences as examples): R alone 0.903 (old 0.877), but reading list 167 with 851 worse -> rejected
+12-24 09:24 gpuq: 02c6e1zzw1bzjhea_zb_r_short308 exit 0
+12-24 09:24 gpuq: 02c6e1zzw1bzjhea_zb_s_base304 on GPU 1
+12-24 09:25 E308: 344 short sentences written; 25 read, 2 not usable (limit 3); 242 really shortened, only these count when rules are compared
+12-24 09:27 E311 (Qwen3.5-9B rewords the short descriptions into exact ones, examples = the test's own exact sentences + E308's short versions; 7B programs as witness) written down, queued after E303
+12-24 09:30 gpuq: 02c6e1zzw1bzjhea_zb_s_base304 exit 0
+12-24 09:30 gpuq: 02c6e1zzw1bzjhea_zb_t_hand303_q35 on GPU 1
+12-24 09:30 queue: E303's second half ran before the practice set (E308 z1-z3 back in the queue)
+12-24 09:31 queue: E303's second half started 09:30 on GPU 1; E311 and the practice set follow
+12-24 09:32 E304 (base 7B completions as a witness on the short test descriptions): J P X changes 7 more answers, read blind 0 better / 4 worse / 3 undecided -> rejected
+12-24 09:34 E311b (same, with 45 random + 10 similar example pairs) queued after E311
+12-24 09:39 E310 (small 2B judge with the practice tasks as extra training data): rules written, runs after the practice vote
+12-24 09:43 E313 (blind reading list of the 146 disputed short test tasks): step 6 fits 136 of 142 decided tasks, 128 of 128 not seen before -> little left to find by reading; experiments for the exact descriptions (E292, E294, E295, E296, E297, E298) move ahead of the practice set
+12-24 09:52 E315 (exact descriptions shown with neutral function and parameter names: comparisons and new programs): rules written, being queued
+12-24 09:56 E315 changed before it ran: Qwen3.5-9B writes the neutral header itself (no renaming by code)
+12-24 09:57 queue: E315 is back (header written by Qwen3.5-9B); first job starts when GPU 0 is free
+12-24 10:13 gpuq: 02c6e1zzw1bzjhea_za_hand303_q3 exit 0
+12-24 10:13 gpuq: 02c6e1zzw1bzjhea_zb_q1_names315a on GPU 0
+12-24 10:20 queue: E316 (version 89 without the seven prompted rules that served only one or two test tasks) is next on GPU 0
+12-24 10:24 all waiting experiments use the 37 general rules now; E252 and E274/E275 (old rule cards) taken out of the queue
+12-24 10:39 queue: E296 (second language) moved behind the practice set for short descriptions (E308), because almost all remaining errors must be in tasks with different results
+12-24 10:43 notebook code for the new program sources of version 91 is ready (var17.py); its prompts are identical to the queued experiments
+12-24 10:47 queue: E317 (programs written with the rules that the model chose itself, only a source of new results) after the phrase-by-phrase runs
+12-24 10:52 looked up: direct comparisons between rivals do not settle 857 (3:1 for the wrong one) and 951 (2:2); var17.py now has the part with the chosen rules (E317)
+12-24 11:14 papers read again (user's request): E318 (evidence of the same model counts 0.54; passes, only 857 changes) goes into version 91; E319 (report what a program does, compare with the description, write again) is being prepared
+12-24 11:14 queue: E319 (report, compare with the description, write again) between the phrase-by-phrase runs and E317; about 1,220 programs
+12-24 11:24 gpuq: 02c6e1zzw1bzjhea_zb_q1_names315a exit 0
+12-24 11:24 gpuq: 02c6e1zzw1bzjhea_zb_q1z_general316 on GPU 0
+12-24 11:24 E315 (comparisons with neutral names): no answer changes when averaged with the usual ones, worse as a separate witness -> not used as evidence; its programs are still queued
+12-24 11:32 versions: V91 = V90 + weights of E318 (right after V90's test part); the new program sources go into V92
+12-24 11:36 gpuq: 02c6e1zzw1bzjhea_zb_t_hand303_q35 exit 0
+12-24 11:36 gpuq: 02c6e1zzw1bzjhea_zb_q2_names315b on GPU 1
+12-24 11:36 E303 done: hand-worked results separate too weakly (0.727, needed 0.85) -> not used as evidence; but right results that no program gives for 907 (4 of 8) and 838 (2 of 7) -> E306 writes programs for such results
+12-24 11:37 queue: the first sources of new programs (E306, E292, E315b, E317, E319) are compared first (part92); E298, E294, E315c, E297, E295 follow afterwards
+12-24 11:43 user: build on the methods of the first round if they help -> E320 (rules written before the results: more samples and the 8B, wider scope, combined prompts, relay)
+12-24 11:47 E320 follow-ups prepared: var17.py builds the extra prompts (more samples, 8B, wider scope, combined, reports) and leaves the old sources unchanged (checked on two lists of parts); other89.sh sends *_q3_*think to Qwen3-8B; the prompt-evolution idea is now E321
+12-24 11:50 E322 completions from the short sentence as a witness for precise descriptions: no help even in the best case on labelled tasks (116 -> 116), closed
+12-24 11:51 gpuq: 02c6e1zzw1bzjhea_zb_q2_names315b exit 0
+12-24 11:51 gpuq: 02c6e1zzw1bzjhea_zb_q0_fit306a on GPU 1
+12-24 11:51 time correction told to the user: version 90 about 13:05 (thinking step 2.3-3.7 prompts/min), round 1 about 17:00
+12-24 11:56 E315b: neutral names for the 7B give new right results (test 143 11/40, labelled 765 16/40); early comparison part92a queued on GPU 1 (test only); E323 (mean of plain and neutral-name shares of the 7B) written down before computing
+12-24 11:57 E323 rejected: mean of plain and neutral-name shares separates worse on labelled tasks (0.655 vs 0.765) and loses 128/652 on the test list; neutral names stay a source of rivals only
+12-24 12:00 E324 queued (7B without the example calls; 7B by way of C++), part of round 1's comparisons; papers: MPLE 2409.04114, DiffCodeGen 2605.20473
+12-24 12:22 gpuq: 02c6e1zzw1bzjhea_zb_q0_fit306a exit 0
+12-24 12:22 gpuq: 02c6e1zzw1bzjhea_zb_q1a_part92a on GPU 1
+12-24 13:00 gpuq: 02c6e1zzw1bzjhea_zb_q1a_part92a exit 0
+12-24 13:00 gpuq: 02c6e1zzw1bzjhea_zb_q1b_views324 on GPU 1
+12-24 13:29 V90 = V91 (same 600 answers): 14 replaced, vs V89 only 534 and 851 differ (both worse); reading 167; early look at names7b + fit: no gain on the test (143 right rival not chosen); E325 (repair loop for hand-worked results) and E326 (facts for the judge) written
+12-24 13:31 E284 (Qwen3-8B as second judge) moved forward, right after E325/E326
+12-24 13:43 gpuq: 02c6e1zzw1bzjhea_zb_q1b_views324 exit 0
+12-24 13:43 gpuq: 02c6e1zzw1bzjhea_zb_q1c_facts326 on GPU 1
+12-24 13:49 E324 done: C++ gives new right results 143 (4/40), style 769 (8/40); no calls: 838 1/40; E327 written (hand-worked twice + one program = rival), part92 now built on var25's source
+12-24 13:51 E328 queued (7B: types first; neutral names + C++), joined to part92
