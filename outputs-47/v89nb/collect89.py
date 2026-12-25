@@ -130,6 +130,8 @@ for k in g.get("UNSURE", []):  # E363: the closest decisions were asked again (v
     for n, rules in enumerate(g["rule_sets"](k)):
         w = "with" if rules else "without"; c[w] = (c[w] + 2 * g["verdict"](g["MORE"], k if f"{k}|old first" in g["MORE"] else f"{k}|{n}")) / 3
         if k in g["STILL"]: c["think"].setdefault("rules" if rules else "none", []).extend(looks(g["MORE_LOOKS"], k, n))
+if g.get("SECOND_PAIRS"):  # E387 (var76.py): the new answers against the remaining results
+    (H / f"cache/round2_{MODE}{TAG}.json").write_text(json.dumps({k: {"signals": g["SIGNALS"][k], "sum": g["decision"](k), "possible": bool(g["possible"](k)), "present": p["present"], "new": p["key"], "chosen": g["CHOSEN"][k], "won": k in g["SECOND"].values(), "show": [[p["old"][i], p["new"][i]] for i in list(p["old"])[:3]]} for k, p in g["SECOND_PAIRS"].items()}))
 if "NEUTRAL" in g: (H / f"cache/neutral_{MODE}{TAG}.json").write_text(json.dumps({t: r["prompt"] for t, r in g["NEUTRAL"].items() if r}))  # E315: the headers that the model wrote
 U = {}
 for k, p in g.get("DUELS", {}).items():  # sources with comparisons between rivals: two rivals of a task; votes: 1 for the second one

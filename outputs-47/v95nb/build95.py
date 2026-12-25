@@ -34,6 +34,10 @@ if "forms" in PARTS: LATE += [
     ("- Mu et al. (2024). ClarifyGPT.", "- Sun et al. (2023). Recitation-Augmented Language Models. ICLR 2023. arXiv:2210.01296.\n- Mu et al. (2024). ClarifyGPT.", False),
 ]
 for a, b, regex in LATE: change(a, b, regex)
+# the user's order in question 1 (12-25): "Answer:" stands above "Language Model List:"
+for old, new in (("它們不在提交的程式碼中。\n\nAnswer:\n\n**摘要**", "它們不在提交的程式碼中。\n\n**摘要**"), ("(Please list all the models you use)\n\nLanguage Model List: ", "(Please list all the models you use)\n\nAnswer:\n\nLanguage Model List: ")):
+    assert report.count(old) == 1, old; report = report.replace(old, new)
+i = next(k for k, t in enumerate(TEMPLATE) if t.startswith("Language Model List:")); assert TEMPLATE[i + 1:i + 3] == ["", "Answer:"]; TEMPLATE[i:i + 3] = ["Answer:", "", TEMPLATE[i]]
 it = iter(report.split("\n")); assert all(any(l == t or (t and l.startswith(t)) for l in it) for t in TEMPLATE), "a template line is missing"
 S = (H / "nb95_src.py").read_text(); S = S.replace("@@SCORE_EN@@", SCORE or "not uploaded yet"); assert "@@" not in S; cells = []
 for part in re.split(r"(?m)^# %%", S)[1:]:

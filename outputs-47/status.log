@@ -1279,7 +1279,9 @@
 12-23 13:55 gen85b: started on GPU 0
 12-23 13:55 gen85b: exit 1
 12-23 13:55 V85 first run: 600/600 same as V80, dev 24/31 (search loop and rules 106/143/651 replaced by prompts; 838 8 of 8). Second run without any rule started
-12-23 13:55 run210: vibe exit 143,  of 262 prompts | Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3
+12-23 13:55 run210: vibe exit 143,  of 262 prompts | 
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]
+Capturing CUDA graphs (FULL):   9%|▊         | 3
 12-23 13:55 run210: vibe scored | Traceback (most recent call last):
 12-23 13:55 stopped my VibeThinker trial on GPU 0 (started too early by a tmux name match); it runs again after V85/V86
 12-23 13:56 gen85b: started on GPU 0
@@ -1941,3 +1943,66 @@
 12-25 11:23 gpuq: 02c6e1zzw1bzjhea_zb_qa97g4_author333 on GPU 0
 12-25 11:23 E379a likelihood of the given calls: failed at its first check (0.51-0.57, needed 0.60 on both sets); not asked on the test
 12-25 11:31 main notebook = version 95 (4e50051f27f0c93f559c04b58f832b3a), the user's position of the Answer line kept; commit and push on the user's request
+12-25 11:42 V95 public leaderboard 0.9550 (same as V94, reported by the user); filled into the main notebook and report
+12-25 11:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3d_inputs379b exit 0
+12-25 11:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5_author333p on GPU 1
+12-25 11:52 E379b look at the inputs first: not adopted; seed run E376 cancelled by the user (wants a different method, GitHub search); E381 criteria average started
+12-25 12:01 gpuq: 02c6e1zzw1bzjhea_zb_qa97g4_author333 exit 0
+12-25 12:01 gpuq: 02c6e1zzw1bzjhea_zb_qa97h_more359s_q3 on GPU 0
+12-25 12:03 E381a (mean of several questions as one judge) failed; E333 labelled part: J P ER 109 vs 106, waits for the practice set; E382 (Seed-Coder as replacement) dropped before any run: three models in total
+12-25 12:04 E381b (grading judge, Qwen3.5-9B, same three models): rule written, two jobs queued in front of the low-value ones
+12-25 12:22 E333: test part queued early (used only if the practice set passes); csv333.py reproduces version 95 exactly
+12-25 12:23 version 96 = version 95 + author question (named by the user); notebook code being prepared in v96nb/
+12-25 12:31 V95 vs V80: 9 answers differ, read blind: 4 clear errors of V95 (26 838 899 951), 2 leaning V80 (534 490), 1 leaning V95 (411), 2 open (22 159); not used to change answers
+12-25 12:48 Search for the six problems (26 838 899 951 534 490) reported to the user; E383 (steps as proof) and E384 (say that a result is a set) built, rules written before any result
+12-25 12:51 E385 (the author question answered by Qwen3-8B and Coder-7B) built, rule written before any result, labelled part queued after the steps job
+12-25 13:02 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5_author333p exit 0
+12-25 13:02 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5b_author333t on GPU 1
+12-25 13:03 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5b_author333t exit 143
+12-25 13:03 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5b1_author333s on GPU 1
+12-25 13:04 E333 practice set: chosen rule J P EP ES 20:1 sum, +9 -1 (now +3 -0), nested 1.43 vs 1.24, needed +1: failed; V96 file is made anyway with this rule as the user asked; ER test job stopped before any answer, ES test job started 13:03
+12-25 13:05 Practice set: 5 doubtful labels (838 wrong by exhaustive count; 143 159 452 857 differ from V95); without them the chosen rule's nested score is 0.81 vs 1.24 for the present rule; later experiments leave them out
+12-25 13:06 gpuq: 02c6e1zzw1bzjhea_zb_qa97h_more359s_q3 exit 0
+12-25 13:06 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5d_steps383 on GPU 0
+12-25 13:16 E383 second variant (one yes is enough; 838 got one yes, one no) queued before any comparison answer was written
+12-25 13:18 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5b1_author333s exit 0
+12-25 13:18 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5d2_steps383b on GPU 1
+12-25 13:20 submission-v96.csv written: 5 answers differ from V95 (106 387 513 534 614), blind reading 0 better 4 worse 1 open -> not recommended; V95 stays
+12-25 13:40 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5d_steps383 exit 0
+12-25 13:40 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5e_author385 on GPU 0
+12-25 13:41 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5d2_steps383b exit 0
+12-25 13:41 gpuq: 02c6e1zzw1bzjhea_zb_qa97g6_grades381a on GPU 1
+12-25 13:42 E383 first variant (steps, both answers yes) passed: reading list 169 -> 170 (899), nothing worse; E384 (sets) changes no answer for the better -> not included; E386 (likelihood of the short sentence) dropped after a check with saved scores (0.48-0.69 against 0.80)
+12-25 13:44 E383 second variant passed as well (899 right, 838 wrong -> wrong), version 97 = version 95 + steps with one yes; E387 (second round for replaced answers) rule written
+12-25 13:49 submission-v97.csv made (version 95 + steps): differs in 838 (still wrong) and 899 (now right); notebook of version 97 built, execution started; E387 queued
+12-25 13:49 E388 (proof by steps for the short descriptions too): rule written, dry run started
+12-25 13:52 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5e_author385 exit 0
+12-25 13:52 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5f_round387 on GPU 0
+12-25 13:52 E385 (author question to Qwen3-8B / Coder-7B) failed: separation 0.736 / 0.620, needed 0.77
+12-25 14:03 notebook of version 97 (steps) executed with the saved answers, all 16 checks OK, same CSV as submission-v97.csv; two sentences made more exact afterwards (text cells only)
+12-25 14:04 gpuq: 02c6e1zzw1bzjhea_zb_qa97g6_grades381a exit 0
+12-25 14:04 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5g_steps388 on GPU 1
+12-25 14:04 E381 (b) grades failed on the labelled tasks (separation 0.720 against 0.869); practice part taken out of the queue
+12-25 14:14 E389 queued: settings of Coder-7B's plain completions (temperature 0.4/0.6/1.0/1.2, 4/16/32 examples), rule written first
+12-25 14:16 thinking temperature of Qwen3-8B (E359 half): 0.6 against 1.0 makes no difference, no task gets a new right result
+12-25 14:21 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5g_steps388 exit 0
+12-25 14:21 gpuq: 02c6e1zzw1bzjhea_zb_qa97i_more359s_q35 on GPU 1
+12-25 14:22 E388 (steps for short descriptions) failed: only 1 of 146 short test descriptions tells of steps, practice 154 -> 153, no test answer changes
+12-25 14:35 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5f_round387 exit 0
+12-25 14:35 gpuq: 02c6e1zzw1bzjhea_zb_qa97j_params389 on GPU 0
+12-25 14:35 E387 (second round) failed: 391 becomes wrong, 838 stays wrong; version 97 stays as it is and is ready to upload
+12-25 14:39 E390 queued: exhaustive-search programs for descriptions with steps (Qwen3.5-9B), rule written first
+12-25 15:18 gpuq: 02c6e1zzw1bzjhea_zb_qa97i_more359s_q35 exit 0
+12-25 15:18 gpuq: 02c6e1zzw1bzjhea_zb_qa97k_search390 on GPU 1
+12-25 15:18 E359 short part failed: 1,360 more programs of the two reasoning models give no new right result, vote 105 -> 105; temperature 1.0 is not better (Qwen3.5-9B 0.629 against 0.650)
+12-25 15:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97k_search390 exit 0
+12-25 15:50 gpuq: 02c6e1zzw1bzjhea_zb_qa98c_reword311 on GPU 1
+12-25 15:51 E390 passed (use A): 838 becomes right (7 of 8 search programs), 8 of 8 agreements right; goes into version 98
+12-25 15:54 submission-v98.csv built (version 97 + programs that try every step): only 838 changes, wrong to right; notebook running
+12-25 16:08 version 98 notebook executed with saved answers, 16 of 16 checks OK (v98nb/nb98_final.ipynb)
+12-25 16:12 gpuq: 02c6e1zzw1bzjhea_zb_qa98c_reword311 exit 0
+12-25 16:12 gpuq: 02c6e1zzw1bzjhea_zb_qa98d_reword311b on GPU 1
+12-25 16:16 E391 queued: a different set of solved examples for every plain completion of Coder-7B, rule written first
+12-25 16:17 E311 (rewording of short descriptions by Qwen3.5-9B) failed: Coder-7B's share of right programs falls from 0.551 to 0.466 (labelled) and 0.507 to 0.475 (practice)
+12-25 16:22 E392/E393 (CPU only): second final file candidate = V98 with the sum rule for short descriptions (only 534 differs); weighting prompts with and without examples half and half changes no test answer
+12-25 16:40 main notebook switched to version 98 (user's request), 16 of 16 checks OK on the copied file; commit and push

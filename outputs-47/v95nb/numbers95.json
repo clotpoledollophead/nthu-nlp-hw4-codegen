@@ -53,7 +53,7 @@
  "SUMO": 107,
  "OWNGAIN": 2,
  "PAPERS": "- Zhang et al. (2022). Coder Reviewer Reranking for Code Generation. arXiv:2211.16490.\n- Allamanis, Panthaplackel, Yin (2024). Unsupervised Evaluation of Code LLMs with Round-Trip Correctness. ICML 2024. arXiv:2402.08699.\n- Cao et al. (2025). Pragmatic Reasoning improves LLM Code Generation. arXiv:2502.15835.\n- Yuviler, Drachsler-Cohen (2025). ExPairT-LLM: Exact Learning for LLM Code Selection by Pairwise Queries. arXiv:2511.10855.\n- Zhou et al. (2026). OpenDeepThink: Parallel Reasoning via Bradley–Terry Aggregation. arXiv:2605.15177.\n- Richter, Papadakis (2026). Underspecification does not imply Incoherence: The Risks of Semantic Collapse in Coding Models. arXiv:2607.01953.\n- Balasubramanian, Podkopaev, Kasiviswanathan (2026). Dependence-Aware Label Aggregation for LLM-as-a-Judge via Ising Models. ICML 2026. arXiv:2601.22336.\n",
- "SCORE95": "（尚未上傳）",
+ "SCORE95": "0.9550",
  "NEW95": "簡短敘述的接續程式取六種開頭的平均、補上推理沒有寫到的最後一行",
  "DIFF95": 1
 }

@@ -3,14 +3,15 @@ plus the labelled tasks without the rule tasks is taken; a nested check (5 parts
 Evidence: J, EP (with precedents), T (slower look, where it was asked), M = plain completions: P (step 8) alone or its mean with E337 (ps) and the tutorial pages of E368 (page, header, recite).
 J0: the comparison without the sentence (E377, Qwen3.5-9B, weight 0.54).
 J8, EP8, M8: the quick comparison of Qwen3-8B (E344) without and with precedents and their mean, another model, so weight 1, at most one of them in a rule.
-I35, I7: the given calls after the programs of the two results (E379; Qwen3.5-9B weight 0.54, Coder-7B weight 1). ER, ES: which of the two functions did the author write (E333, Qwen3.5-9B, weight 0.54). Env JFIELD=look or formcheck: this verdict takes the place of J wherever it was asked.
+I35, I7: the given calls after the programs of the two results (E379; Qwen3.5-9B weight 0.54, Coder-7B weight 1). ER, ES: which of the two functions did the author write (E333, Qwen3.5-9B, weight 0.54). ER8, ER7: the same question to Qwen3-8B / Coder-7B (E385, weight 1). Env JFIELD=look or formcheck: this verdict takes the place of J wherever it was asked.
 Env MEAN=1: the plain evidence is fixed to the mean of P and all named forms (rule 2b of E368/E370, the evidence of version 95), also in the present rule, so only the other kinds of evidence are chosen.
+Env DROP="838 143 ...": practice tasks to leave out because their label (version 89's answer to the exact description) is doubtful: another answer in version 95, or shown to be wrong by exhaustive counting.
 Usage: choose369.py SHORT2_TAG ORIG_TAG TEST_TAG [pool] [page] [header] [recite] [middle] [cpp] [J8] [EP8] [M8] [J0]   (the further names: join comp_MODE{_s2 for pool, _wpage, _wheader, _wrecite}.json, field ps). Written with Claude."""
 import itertools, json, math, os, sys
 import numpy as np
-A = sys.argv[1:]; TAGS = dict(zip(("short2", "orig", "test"), A[:3])); SECOND = [a for a in A[3:] if a in ("J8", "EP8", "M8", "I7")]; EXTRA = SECOND + [a for a in A[3:] if a in ("J0", "I35", "JI", "FC", "ER", "ES")]; MORE = [a for a in A[3:] if a not in EXTRA]; os.environ["TAG"] = TAGS["orig"]; sys.argv = ["x"]; H = os.path.dirname(os.path.abspath(__file__)); O = os.path.dirname(H); sys.path.insert(0, f"{O}/v89nb")
+A = sys.argv[1:]; TAGS = dict(zip(("short2", "orig", "test"), A[:3])); SECOND = [a for a in A[3:] if a in ("J8", "EP8", "M8", "I7", "ER8", "ER7")]; EXTRA = SECOND + [a for a in A[3:] if a in ("J0", "I35", "JI", "FC", "ER", "ES")]; MORE = [a for a in A[3:] if a not in EXTRA]; os.environ["TAG"] = TAGS["orig"]; sys.argv = ["x"]; H = os.path.dirname(os.path.abspath(__file__)); O = os.path.dirname(H); sys.path.insert(0, f"{O}/v89nb")
 from score89 import *
-KEEP = set(json.load(open(f"{O}/e308/kept308_form.json"))); JOIN = {"pool": "_s2", "page": "_wpage", "header": "_wheader", "recite": "_wrecite", "middle": "_wmiddle", "cpp": "_wcpp"}
+KEEP = set(json.load(open(f"{O}/e308/kept308_form.json"))) - {f"MBPP/{x}" for x in os.environ.get("DROP", "").split()}; JOIN = {"pool": "_s2", "page": "_wpage", "header": "_wheader", "recite": "_wrecite", "middle": "_wmiddle", "cpp": "_wcpp"}
 name = lambda k, c: (k.split("|")[0], c["new"], c["old"]); D = {}
 for m, tag in TAGS.items():
     comp = json.load(open(f"{O}/v89nb/cache/comp_{m}{tag}.json")); D[m] = {k: c for k, c in comp.items() if (m != "short2" or k.split("|")[0] in KEEP) and (m != "test" or c["own"])}

@@ -1,0 +1,13 @@
+"""Numbers of version 96 for the report -> numbers96.json. Only the short descriptions can change (step 11b), so version 95's numbers stay, and the counts of the short descriptions come from the notebook's own runs (../v89nb/cache/log_v96_{test,style,orig}.log: collect89.py with this version's source) and from the CSVs.
+measured96.json: "NEW96" (table of versions), "STEP96" (table of steps), after an upload "score96". Usage: numbers96.py. Generative AI usage: written with Claude."""
+import json, os, re, sys; from pathlib import Path
+H = Path(__file__).resolve().parent; O = H.parent; M = json.load(open(H / "measured96.json")); N = json.load(open(O / "v95nb/numbers95.json")); sys.path.insert(0, str(O / "v89nb")); os.environ.setdefault("TAG", "_v95"); sys.argv = ["x"]
+from score89 import V, read, BE
+own = json.load(open(O / "v89nb/own89.json")); new, v95, v87 = (read(str(O / f"submission-v{n}.csv")) for n in (96, 95, 87)); diff = lambda a, b: sorted((t for t in a if V.K(a[t]) != V.K(b[t])), key=lambda t: int(t[5:]))
+last = {m: re.findall(rf"(?m)^{m}: V87 (\d+) -> (\d+) of 128 \| better ([\d ]*)\| worse ?([\d ]*)$", (O / f"v89nb/cache/log_v96_{m}.log").read_text())[-1] for m in ("style", "orig")}
+assert int(last["style"][1]) == N["V89S"], "the exact descriptions must not change"; assert int(last["orig"][0]) == N["V87O"]; better, worse = ({"MBPP/" + x for x in last["orig"][i].split()} for i in (2, 3)); assert not worse, f"the report says that no labelled short description gets worse: {worse}"
+assert all(own[t] for t in diff(new, v95)), "only short descriptions may change"; ch = diff(new, v87)
+N.update(V89O=int(last["orig"][1]), V89OX=N["V87OX"] + len(better - BE), OWNGAIN=len(better), CHANGED=len(ch), OWNCH=sum(own[t] for t in ch), DIFF96=len(diff(new, v95)), NEW96=M["NEW96"], SCORE96=M.get("score96", "（尚未上傳）"))
+rows = N["ABLATION"].split("\n"); cells = lambda row: [x.strip().strip("*") for x in row.strip("|").split(" | ")]; before = cells(rows[-1]); assert before[0].endswith("（最終系統）"), before
+N["ABLATION"] = "\n".join(rows[:-1] + ["| " + " | ".join([before[0].replace("（最終系統）", "（版本 95）")] + before[1:]) + " |", "| " + " | ".join([f"**＋{M['STEP96']}（最終系統）**", *(f"**{x}**" for x in before[1:3]), f"**{N['V89O']}**"]) + " |"])
+json.dump(N, open(H / "numbers96.json", "w"), ensure_ascii=False, indent=1); print("different from version 95:", " ".join(t[5:] for t in diff(new, v95)) or "none", "| from version 87:", len(ch), "| labelled short descriptions:", last["orig"]); print("\n".join(N["ABLATION"].split("\n")[-3:])); print({k: N[k] for k in ("SCORE95", "SCORE96", "DIFF96", "OWNCH", "CHANGED", "OWNGAIN", "V89O", "V89OX", "V89S")})

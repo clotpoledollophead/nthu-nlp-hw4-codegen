@@ -23,6 +23,7 @@ def signal(c, k):
     if k == "PN": return c.get("neutral7")
     if k == "PM": return mean([x for x in (c.get("plain"), c.get("neutral7")) if x is not None])
     if k == "E": return c.get("shots")
+    if k in ("ER8", "ER7"): return c.get({"ER8": "au_q3", "ER7": "au_7b"}[k])  # E385: the author question answered by Qwen3-8B / Coder-7B
     if k in ("ER", "ES", "ET"): return c.get({"ER": "au_room", "ES": "au_code", "ET": "au_think"}[k])  # E333: better versions of the author question
     if k == "H": return c.get("hand")
     if k == "JE": return c.get("easy")  # E352: the same question on easier calls (added by e352/score352.py)
