@@ -2097,3 +2097,11 @@ Capturing CUDA graphs (FULL):   9%|▊         | 3
 12-25 22:57 版本 101 的 CSV 完成（2a562d63，只有 26 改變，標註 107）；筆記本檢查中。版本 99、100 已推送（6616e35）
 12-25 22:59 使用者：要上傳 101 還是 100、推送到 GitHub → 建議 101；先推送版本 101 的 CSV 和程式，筆記本檢查完再推送
 12-25 23:10 主要的筆記本換成版本 101（65de4774，16／16 檢查通過，分數留空）；E416 找規律：沒有新的錯誤
+12-25 23:14 E416（續）：參數作用、長度參數、相似題比對：沒有找到新的錯誤；使用者第三次問 100 或 101 → 101
+12-25 23:15 使用者回報：版本 101 public 0.9650（遵守規則的最好版本）；分數已填進主要的筆記本（84ee9ea1）
+12-25 23:27 E417 (extra calls: nothing to change; kept sentences are a strict selection), E418 rules written before any result
+12-25 23:28 gpuq: a418_q35.sh on GPU 0
+12-25 23:28 gpuq: a418_q3.sh on GPU 1
+12-25 23:42 gpuq: a418_q3.sh exit 0
+12-25 23:49 gpuq: a418_q35.sh exit 0
+12-25 23:50 E418 finished: rule 1 not met (kept~rewritten 0.66 < 0.70), not used. New complete report installed in the main notebook (no numbering inside answers, all descriptions moved into the report, appendices A and B); verify101 16/16. User: keep testing until 12-26 08:00.
