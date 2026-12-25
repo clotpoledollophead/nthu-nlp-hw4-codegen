@@ -1,0 +1,5 @@
+"""E396, reading only: the close comparisons of the test's short descriptions by zone, with the evidence that exists already. Written with Claude."""
+import os, sys, json; H7 = os.path.dirname(os.path.abspath(__file__)); O7 = os.path.dirname(H7); __file__ = f"{H7}/count396.py"; exec(compile(open(__file__).read().split("if __name__ == \"__main__\":")[0], "count396", "exec"), globals())
+R = [(t, k, J, P, T, D["test"][k].get("prec")) for t, k, y, J, P, T, tot in rows("test") if lo(J) + lo(P) >= math.log(1 / 9) - 1e-9 or tot >= math.log(1 / 9) - 1e-9]
+for name, f in (("P > 0 >= J", lambda J, P: P > 0 >= J), ("J > 0 >= P", lambda J, P: J > 0 >= P), ("both > 0", lambda J, P: J > 0 and P > 0), ("none > 0", lambda J, P: J <= 0 and P <= 0)):
+    Z = [r for r in R if f(r[2], r[3])]; print(f"{name}: {len(Z)} comparisons, {len({r[0] for r in Z})} tasks |", " ".join(f"{r[0][5:]}(J{r[2]:+.2f} P{r[3]:+.2f}{'' if r[4] is None else f' T{r[4]:+.1f}'} EP{'?' if r[5] is None else format(r[5], '+.1f')})" for r in sorted(Z, key=lambda r: -(lo(r[2]) * SAME + lo(r[3])))))

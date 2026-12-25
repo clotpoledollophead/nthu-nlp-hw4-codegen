@@ -1,0 +1,16 @@
+"""Measured numbers of version 99 for the report -> numbers99.json: those of version 98 (../v98nb/numbers98.json), changed by the short descriptions in which version 99 differs, and a new last row in the table of steps. Version 99 only changes how short descriptions are compared, so everything about the exact descriptions has to stay as it is (checked here).
+The counts come from the CSVs, the logs of collect89.py (TAG _v99) and the comparisons. measured99.json: "NEW99" (table of versions), "STEP99" (table of steps), "SCORE98", after an upload "score99". Usage: numbers99.py. Generative AI usage: written with Claude."""
+import json, os, re, sys; from pathlib import Path
+H = Path(__file__).resolve().parent; O = H.parent; os.environ["TAG"] = "_v99"; sys.argv = ["x"]; sys.path.insert(0, str(O / "v89nb"))
+from score89 import *
+N = json.load(open(O / "v98nb/numbers98.json")); M = json.load(open(H / "measured99.json")); v87, v92, v98, v99 = (read(str(O / f"submission-v{n}.csv")) for n in (87, 92, 98, 99)); K = V.K
+differ = lambda a, b: sorted((t for t in a if K(a[t]) != K(b[t])), key=lambda t: int(t[5:])); diff = differ(v99, v98); own_ = json.load(open(O / "v89nb/own89.json")); assert all(own_[t] for t in diff), "version 99 only concerns short descriptions"
+C98, C99 = (json.load(open(O / f"v89nb/cache/comp_{'test'}{t}.json")) for t in ("_v98", "_v99")); assert C98.keys() == C99.keys() and all(C98[k]["evidence"] == C99[k]["evidence"] for k in C98 if not C98[k]["own"]), "the signals of the exact descriptions are not those of version 98"
+changed = differ(v99, v87); assert N["EXCH"] == sum(not own_[t] for t in changed)
+N.update(CHANGED=len(changed), OWNCH=sum(own_[t] for t in changed), DIFF99=len(diff), KN89=sum(K(v99[t]) == K(V.V85[t]) for t in KN), DIFF94=len(differ(v99, v92)))
+read_ok = sum(K(v99[t]) in OK[t] for t in READ); lab = {m: re.findall(rf"(?m)^{m}: V87 (\d+) -> (\d+) of 128 \| better ([\d ]*)\| worse ?([\d ]*)$", (O / f"v89nb/cache/log_v99_{m}.log").read_text())[-1] for m in ("style", "orig")}; assert not lab["orig"][3].strip(), "a labelled short description gets worse"
+style, orig = int(lab["style"][1]), int(lab["orig"][1]); assert style == N["V89S"] and orig >= N["V89O"] and read_ok == N["READ"], (style, orig, read_ok); better = {"MBPP/" + t for t in lab["orig"][2].split()}; assert N["V87OX"] + len(better - BE) == N["V89OX"] or orig > N["V89O"]
+N.update(V89O=orig, V89OX=N["V87OX"] + len(better - BE), OWNGAIN=orig - N["V87O"]); before = N["ABLATION"].split("\n"); last = [x.strip().strip("*") for x in before[-1].strip("|").split(" | ")]; assert last[0].endswith("（最終系統）")
+N["ABLATION"] = "\n".join(before[:-1] + ["| " + " | ".join([last[0].replace("（最終系統）", "（版本 98）")] + last[1:]) + " |", f"| **＋{M['STEP99']}（最終系統）** | **{read_ok}** | **{style}** | **{orig}** |"])
+N.update(SCORE98=M["SCORE98"], SCORE99=M.get("score99", "（尚未上傳）"), NEW99=M["NEW99"]); json.dump(N, open(H / "numbers99.json", "w"), ensure_ascii=False, indent=1); print("different from version 98:", " ".join(t[5:] for t in diff) or "none"); print("\n".join(N["ABLATION"].split("\n")[-3:]))
+print({k: N[k] for k in ("SCORE97", "SCORE98", "SCORE99", "KN89", "CHANGED", "DIFF94", "DIFF99", "EXCH", "OWNCH", "V89O", "V89OX", "V89S", "OWNGAIN")})

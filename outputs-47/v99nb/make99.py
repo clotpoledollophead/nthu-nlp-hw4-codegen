@@ -1,0 +1,27 @@
+"""Version 99 = version 98 plus (a) up to four differing calls in the quick comparison of the short descriptions (E399, ../v89nb/var83.py) and, if measured99.json names a "RULE" (for example "T TP 6"), (b) the slower looks for short descriptions on which the comparison and the plain programs disagree (E396, ../v89nb/var84.py). Here the version number, the text cells and the table of steps follow.
+Usage: make99.py -> nb99_src.py (from ../v98nb/nb98_src.py). Generative AI usage: written with Claude."""
+import json, os, subprocess, sys; from pathlib import Path
+H = Path(__file__).resolve().parent; V = H.parent / "v89nb"; OUT = H / os.environ.get("OUT99", "nb99_src.py"); M = json.load(open(H / "measured99.json")); RULE = os.environ.get("RULE", M.get("RULE", "")); py = lambda *a: subprocess.run([sys.executable, *map(str, a)], check=True)
+py(V / "var83.py", H.parent / "v98nb/nb98_src.py", OUT)
+if RULE: py(V / "var84.py", OUT, OUT, RULE)
+s = OUT.read_text()
+def sub(a, b):
+    global s; assert s.count(a) == 1, (s.count(a), a[:90]); s = s.replace(a, b)
+sub("# Code Generation (version 98: ", "# Code Generation (version 99: ")
+sub("then compares the answer of step 6 with every other result; for exact descriptions that tell", "then compares the answer of step 6 with every other result, on two of the calls where they differ, for a short description on up to four; for exact descriptions that tell")
+sub("Both orders of the results are asked, with two answers each. The judge sees two of the calls on which the results differ: the two shortest ones, unless another rival of the task returns the same for both; then the first two that tell the rivals apart. Without this, two rivals that differ only on a longer call would get word for word the same comparison.",
+    "Both orders of the results are asked, with two answers each. The judge sees two of the calls on which the results differ: the two shortest ones, unless another rival of the task returns the same for both; then the first two that tell the rivals apart. Without this, two rivals that differ only on a longer call would get word for word the same comparison. For a short description the comparison shows the next shortest calls as well, up to four: the sentence leaves much open, and several results show better what kind of function each one is. For the exact descriptions more calls made the judge a little worse in our tests, so it stays at two there, as in the choice of the rules and in the slower look.")
+if RULE:
+    *kinds, limit = RULE.split(); both = kinds == ["T", "TP"]; assert "TP" in kinds
+    sub("| 11 | Qwen3.5-9B (thinking) | compares the two results once more if the other result still has a chance of 1 in 10 | 4 answers per pair |",
+        "| 10b | Qwen3-8B (thinking) and Qwen3.5-9B | write the missing second wording: the exact sentence of every solved task and a short form of every exact test description, only as examples for step 11 | 1 and 2 answers |\n"
+        "| 11 | Qwen3.5-9B (thinking) | compares the two results once more if the other result still has a chance of 1 in 10; for a short description " + ("also " if both else "") + "with twelve similar tasks in both wordings as examples | 4 answers per pair" + (", 2 more for a short description" if both else "") + " |")
+    sub("the best other result replaces the answer if the odds are at least 3 : 1, and for a short description every kind of evidence has to agree;", f"the best other result replaces the answer if the odds are at least 3 : 1; for a short description {limit} : 1, and the plain programs and the slower look have to favour it;")
+    sub("The short descriptions leave the author's habits open, so every single kind of evidence can be sure and wrong: the comparison may follow a rule that does not fit, and reasoning cannot find a habit. There a rival stays in only if every kind of evidence speaks for it.",
+        "The short descriptions leave the author's habits open, so every single kind of evidence can be sure and wrong: the comparison may follow a rule that does not fit, and reasoning cannot find a habit. There a rival stays in only if the plain programs speak for it. The quick comparison may be against it, because the slower look can correct it" + (". This look is asked twice: " if both else ": ") +
+        ("once with the chosen rules, like for the exact descriptions, and once " if both else "it is asked ") + "with the twelve most similar tasks that exist in both wordings (step 10b). They show what the authors of this collection meant by such a sentence.")
+    sub("For a short description the rival also needs the support of every kind of evidence, the slower look included.", f"For a short description the odds have to be at least {limit} : 1, and the plain programs and the slower look" + ("s together" if both else "") + " have to favour the rival.")
+    sub("## 15b. Examples of both wordings", "## 15b. Step 10b: examples of both wordings")
+    if both: sub("The slower look of step 11 is the fourth kind of evidence. Three of the four kinds come from Qwen3.5-9B,", "The slower look of step 11 is the fourth kind of evidence; for a short description its two readings are two kinds. All of them except the plain programs come from Qwen3.5-9B,")
+    if both: sub("So each of the three gets the weight", "So each of them gets the weight")
+OUT.write_text(s); print("version 99:", RULE or "four calls only", len(s), "characters")
