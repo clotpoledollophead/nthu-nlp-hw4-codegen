@@ -2105,3 +2105,35 @@ Capturing CUDA graphs (FULL):   9%|▊         | 3
 12-25 23:42 gpuq: a418_q3.sh exit 0
 12-25 23:49 gpuq: a418_q35.sh exit 0
 12-25 23:50 E418 finished: rule 1 not met (kept~rewritten 0.66 < 0.70), not used. New complete report installed in the main notebook (no numbering inside answers, all descriptions moved into the report, appendices A and B); verify101 16/16. User: keep testing until 12-26 08:00.
+12-25 23:57 commit 59c981b pushed (report rewrite, scored notebook, E416-E418)
+12-26 00:00 loop until 12-26 08:00 started; both GPUs idle
+12-26 00:04 E419 queued (kept/rewritten with 40 and 120 examples)
+12-26 00:04 gpuq: a419_q35.sh on GPU 1
+12-26 00:04 gpuq: a419_q3.sh on GPU 0
+12-26 00:12 gpuq: a419_q35.sh exit 0
+12-26 00:12 all 600 V101 answers re-read; E420 queued (named order, exact descriptions, second final file only)
+12-26 00:12 gpuq: b420_order.sh on GPU 1
+12-26 00:17 gpuq: a419_q3.sh exit 0
+12-26 00:25 E419 rejected (0.672, needed 0.70). User: queue all tests at once until 07:00, no step-by-step research. Batch E421, E423, E424, E426, E427 designed, rules written
+12-26 00:25 gpuq: a421_forms.sh on GPU 0
+12-26 00:29 gpuq: b420_order.sh exit 0
+12-26 00:29 gpuq: b423_cases.sh on GPU 1
+12-26 00:30 E420 passed for the second file: only 490 changes (set order), style 119. New second candidate e420/second101_order.csv = V101 + 534 + 490
+12-26 00:48 gpuq: a421_forms.sh exit 0
+12-26 00:48 gpuq: b424_quick.sh on GPU 0
+12-26 00:48 E421 rejected: 8 new comparisons on the test, the judge is against all of them; labelled 0 right, practice 1 lost
+12-26 01:18 gpuq: b423_cases.sh exit 0
+12-26 01:18 gpuq: b426_forms.sh on GPU 1
+12-26 01:18 gpuq: b426_forms.sh exit 1
+12-26 01:18 gpuq: b427_looks.sh on GPU 1
+12-26 01:19 E423 rejected (R -0.002, C +0.014, needed +0.02). E426 failed at its first start (6 stop texts, 4 allowed), corrected and queued again
+12-26 03:17 gpuq: b424_quick.sh exit 0
+12-26 03:17 gpuq: b426b_forms.sh on GPU 0
+12-26 04:24 gpuq: b427_looks.sh exit 0
+12-26 04:24 gpuq: c424_q35.sh on GPU 1
+12-26 04:31 gpuq: b426b_forms.sh exit 0
+12-26 04:31 gpuq: c424_q3.sh on GPU 0
+12-26 07:02 gpuq: c424_q3.sh exit 143
+12-26 07:02 gpuq: c424_q35.sh exit 143
+12-26 07:02 07:00 reached: E424 thinking part stopped at 256/577 (9B) and 384/577 (8B) tasks, E428 not started (hold20)
+12-26 07:05 batch finished: E426 passed (nine prompt forms, +0.034, practice and labelled 7 right 0 wrong) but changes no test answer; E424 rejected; E427 no change. Finals: submission-v101.csv + e420/second101_order.csv
