@@ -2006,3 +2006,21 @@ Capturing CUDA graphs (FULL):   9%|▊         | 3
 12-25 16:17 E311 (rewording of short descriptions by Qwen3.5-9B) failed: Coder-7B's share of right programs falls from 0.551 to 0.466 (labelled) and 0.507 to 0.475 (practice)
 12-25 16:22 E392/E393 (CPU only): second final file candidate = V98 with the sum rule for short descriptions (only 534 differs); weighting prompts with and without examples half and half changes no test answer
 12-25 16:40 main notebook switched to version 98 (user's request), 16 of 16 checks OK on the copied file; commit and push
+12-25 16:44 gpuq: 02c6e1zzw1bzjhea_zb_qa97j_params389 exit 0
+12-25 16:44 gpuq: 02c6e1zzw1bzjhea_zb_qa98e_sets391 on GPU 0
+12-25 16:45 gpuq: 02c6e1zzw1bzjhea_zb_qa98d_reword311b exit 0
+12-25 16:45 gpuq: 02c6e1zzw1bzjhea_zb_qa99d_learn339 on GPU 1
+12-25 16:46 version 98 got 0.9600 on the public leaderboard (user); score filled into the main notebook, 16 of 16 checks OK, not committed yet
+12-25 16:46 E389 failed: none of seven settings of the plain completions (temperature 0.4-1.2, 4-32 examples) is 0.02 better on the practice set; settings stay as they are
+12-25 16:53 E311b failed too (0.551 -> 0.453); E394 (constant results) and E395 (choosing among all results) not useful; E396 designed: slower look also when the two quick kinds of evidence disagree, rule written first
+12-25 17:02 E396 first stage queued as 02c6e1zzw1bzjhea_zb_qa99e_look396 (slower look when the two quick signals disagree; 79 + 26 comparisons)
+12-25 17:04 E397 (programs from the short sentence as evidence for precise descriptions): V98 right 18, other result right 1 of 23 differing labelled tasks -> not used
+12-25 17:11 E398 (trust the comparison with collection examples only when a very similar task exists): separation not higher -> not used. E391 rand: practice +0.010 (needed +0.02)
+12-25 17:11 gpuq: 02c6e1zzw1bzjhea_zb_qa98e_sets391 exit 143
+12-25 17:11 gpuq: 02c6e1zzw1bzjhea_zb_qa99e_look396 on GPU 0
+12-25 17:11 E391 paused after the first half (near: 32 of 292 tasks, 6.9 min per 32) and requeued behind E396; its script exit 143 is my stop
+12-25 17:14 E398 b/c (Coder-7B's plain programs minus those of the other two models): with the comparison 0.873 -> 0.888, but not with the original prompt form (0.888 already) -> not used
+12-25 17:15 E399 rule written (the quick comparison sees up to four calls instead of two)
+12-25 17:16 E399 first stage queued as 02c6e1zzw1bzjhea_zb_qa99ea_calls399 (888 new questions)
+12-25 17:27 E400 queued: the judge's verdict at earlier points of its text (rule written before the result)
+12-25 17:33 commit + push: main notebook with the public score 0.9600 of V98, E394-E400 (user: yes, git push)
