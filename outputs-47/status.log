@@ -2137,3 +2137,10 @@ Capturing CUDA graphs (FULL):   9%|▊         | 3
 12-26 07:02 gpuq: c424_q35.sh exit 143
 12-26 07:02 07:00 reached: E424 thinking part stopped at 256/577 (9B) and 384/577 (8B) tasks, E428 not started (hold20)
 12-26 07:05 batch finished: E426 passed (nine prompt forms, +0.034, practice and labelled 7 right 0 wrong) but changes no test answer; E424 rejected; E427 no change. Finals: submission-v101.csv + e420/second101_order.csv
+12-26 07:19 pushed 284d92e (night batch E419-E428)
+[12-26 07:31] other methods: E429 (new rivals from the forms with solved tasks), E430 (random/quirk/24/100/names-only/9B/8B continuations), E431 (recall by the two reasoning models on the open tasks): rules written, nothing queued yet
+12-26 07:33 gpuq: a430_rand1.sh on GPU 0
+12-26 07:33 gpuq: b430_long.sh on GPU 1
+[12-26 07:38] queued: a430_rand1 + b430_long (running), c429_rivals (110 new comparisons), c432_score (14,524 programs), d430_rand2, e430_q35, f430_q3, g431_q35, h431_q3; no test answer looked at with the new methods
+[12-26 07:46] public LB (user): e420/second101_order.csv 0.9650 (= version 101). Free submission before the 08:00 reset: e433/third101_looser.csv (V101 + 490 534 22 819); after the reset the last 5 submissions
+[12-26 07:46] git push requested by the user (scripts and rules of E429-E433, score of the second final file)
