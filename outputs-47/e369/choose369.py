@@ -1,23 +1,30 @@
 """E369: rule for the short descriptions as a plain sum of log-odds with the notebook's fixed weights (Qwen3.5-9B's kinds of evidence 0.54 each, the plain completions 1, scaled back to the number of kinds), with or without the demand that every kind agrees ("U"). All candidates are listed here; the best one on the filtered practice set
 plus the labelled tasks without the rule tasks is taken; a nested check (5 parts of the tasks of both sets, 20 shuffles) shows what this procedure gains on tasks that took no part in the choice. The test takes no part; its changes are only listed.
 Evidence: J, EP (with precedents), T (slower look, where it was asked), M = plain completions: P (step 8) alone or its mean with E337 (ps) and the tutorial pages of E368 (page, header, recite).
-Usage: choose369.py SHORT2_TAG ORIG_TAG TEST_TAG [pool] [page] [header] [recite]   (the further names: join comp_MODE{_s2 for pool, _wpage, _wheader, _wrecite}.json, field ps). Written with Claude."""
+J0: the comparison without the sentence (E377, Qwen3.5-9B, weight 0.54).
+J8, EP8, M8: the quick comparison of Qwen3-8B (E344) without and with precedents and their mean, another model, so weight 1, at most one of them in a rule.
+I35, I7: the given calls after the programs of the two results (E379; Qwen3.5-9B weight 0.54, Coder-7B weight 1). ER, ES: which of the two functions did the author write (E333, Qwen3.5-9B, weight 0.54). Env JFIELD=look or formcheck: this verdict takes the place of J wherever it was asked.
+Env MEAN=1: the plain evidence is fixed to the mean of P and all named forms (rule 2b of E368/E370, the evidence of version 95), also in the present rule, so only the other kinds of evidence are chosen.
+Usage: choose369.py SHORT2_TAG ORIG_TAG TEST_TAG [pool] [page] [header] [recite] [middle] [cpp] [J8] [EP8] [M8] [J0]   (the further names: join comp_MODE{_s2 for pool, _wpage, _wheader, _wrecite}.json, field ps). Written with Claude."""
 import itertools, json, math, os, sys
 import numpy as np
-A = sys.argv[1:]; TAGS = dict(zip(("short2", "orig", "test"), A[:3])); MORE = A[3:]; os.environ["TAG"] = TAGS["orig"]; sys.argv = ["x"]; H = os.path.dirname(os.path.abspath(__file__)); O = os.path.dirname(H); sys.path.insert(0, f"{O}/v89nb")
+A = sys.argv[1:]; TAGS = dict(zip(("short2", "orig", "test"), A[:3])); SECOND = [a for a in A[3:] if a in ("J8", "EP8", "M8", "I7")]; EXTRA = SECOND + [a for a in A[3:] if a in ("J0", "I35", "JI", "FC", "ER", "ES")]; MORE = [a for a in A[3:] if a not in EXTRA]; os.environ["TAG"] = TAGS["orig"]; sys.argv = ["x"]; H = os.path.dirname(os.path.abspath(__file__)); O = os.path.dirname(H); sys.path.insert(0, f"{O}/v89nb")
 from score89 import *
-KEEP = set(json.load(open(f"{O}/e308/kept308_form.json"))); JOIN = {"pool": "_s2", "page": "_wpage", "header": "_wheader", "recite": "_wrecite"}
+KEEP = set(json.load(open(f"{O}/e308/kept308_form.json"))); JOIN = {"pool": "_s2", "page": "_wpage", "header": "_wheader", "recite": "_wrecite", "middle": "_wmiddle", "cpp": "_wcpp"}
 name = lambda k, c: (k.split("|")[0], c["new"], c["old"]); D = {}
 for m, tag in TAGS.items():
     comp = json.load(open(f"{O}/v89nb/cache/comp_{m}{tag}.json")); D[m] = {k: c for k, c in comp.items() if (m != "short2" or k.split("|")[0] in KEEP) and (m != "test" or c["own"])}
+    if os.environ.get("JFIELD"):
+        for c in D[m].values():
+            if c.get(os.environ["JFIELD"]) is not None: c["with"], c["without"] = c[os.environ["JFIELD"]], None
     for f in MORE:
         p = f"{O}/v89nb/cache/comp_{m}{JOIN[f]}.json"; other = {name(k, c): c.get("ps") for k, c in json.load(open(p)).items()} if os.path.exists(p) else {}
         for k, c in D[m].items(): c[f"m_{f}"] = other.get(name(k, c))
     print(m, tag, len(D[m]), "comparisons;", {f: sum(c.get(f"m_{f}") is not None for c in D[m].values()) for f in MORE})
-FORMS = [("P",)] + [("P", f) for f in MORE] + ([("P", *[f for f in MORE if f != "pool"])] if len([f for f in MORE if f != "pool"]) > 1 else []) + ([("P", *MORE)] if len(MORE) > 1 else []); FORMS = list(dict.fromkeys(FORMS))
+FORMS = [("P",)] + [("P", f) for f in MORE] + ([("P", *[f for f in MORE if f != "pool"])] if len([f for f in MORE if f != "pool"]) > 1 else []) + ([("P", *MORE)] if len(MORE) > 1 else []); FORMS = list(dict.fromkeys(FORMS)); FORMS = FORMS[-1:] if os.environ.get("MEAN") else FORMS
 def memory(c, form):
     v = [signal(c, "P") if f == "P" else c.get(f"m_{f}") for f in form]; return None if any(x is None for x in v) else sum(v) / len(v)
-CAND = [(form, kinds, lim, u) for form in FORMS for kinds in (("J",), ("J", "T"), ("J", "EP"), ("J", "EP", "T")) for lim in (3, 6, 10, 20) for u in (True, False)]; NOW = (("P",), ("J", "T"), 3, True)
+CAND = [(form, kinds, lim, u) for form in FORMS for kinds in [k + x for x in [()] + [(e,) for e in EXTRA] for k in (("J",), ("J", "T"), ("J", "EP"), ("J", "EP", "T"))] for lim in (3, 6, 10, 20) for u in (True, False)]; NOW = (FORMS[0], ("J", "T"), 3, True)
 def changes(m, cand):
     """{task: new result} for one rule."""
     form, kinds, lim, u = cand; best = {}
@@ -25,7 +32,7 @@ def changes(m, cand):
         p = memory(c, form); s = {x: signal(c, x) for x in kinds}
         if p is None or s["J"] is None: continue
         if u and (p <= 0 or any(v is None or v <= 0 for v in s.values())): continue
-        got = [v for v in s.values() if v is not None]; e = (lo(p) + SAME * sum(map(lo, got))) * (1 + len(got)) / (1 + SAME * len(got)); t = k.split("|")[0]  # scaled back to the number of kinds, as in the notebook
+        got = [v for x, v in s.items() if v is not None and x not in SECOND]; other = [v for x, v in s.items() if v is not None and x in SECOND]; e = (lo(p) + sum(map(lo, other)) + SAME * sum(map(lo, got))) * (1 + len(other) + len(got)) / (1 + len(other) + SAME * len(got)); t = k.split("|")[0]  # scaled back to the number of kinds, as in the notebook
         if e >= math.log(lim) and e > best.get(t, (-9,))[0]: best[t] = (e, c)
     return {t: c for t, (e, c) in best.items()}
 def outcome(m, cand):
@@ -41,7 +48,7 @@ def pick(cols):
 def show(i):
     form, kinds, lim, u = CAND[i]; r = {m: OUT[CAND[i]][m] for m in OUT[CAND[i]]}; f = lambda d, v: sum(x == v for x in d.values()); clean = {t: x for t, x in r["orig"].items() if t not in BE}; rule = {t: x for t, x in r["orig"].items() if t in BE}
     return f"{'+'.join(form):28} {' '.join(kinds):7} {lim:2}:1 {'all agree' if u else 'sum only '} | practice +{f(r['short2'], 1)} -{f(r['short2'], -1)} | labelled +{f(clean, 1)} -{f(clean, -1)} (rule tasks +{f(rule, 1)} -{f(rule, -1)}) | net {(RIGHT[i] * 1.0).sum() - (X[i] < 0).sum():+.0f}, with the test's share {X[i].sum():+.2f} | test {len(changes('test', CAND[i]))}"
-print("now:", show(now)); print("the best rules:")
+print("now:", show(now)); print("rule 2b, the present rule with the mean of all forms:", show(CAND.index((FORMS[-1], ("J", "T"), 3, True)))); print("the best rules:")
 for i in sorted(range(len(CAND)), key=lambda i: (-round(X[i].sum(), 6), size[i], -CAND[i][2]))[:16]: print("  ", show(i))
 gain, base, seen = [], [], {}
 for s in range(20):

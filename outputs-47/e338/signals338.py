@@ -16,6 +16,7 @@ if "named" in ARG: take(ARG["named"], lambda c: c.get("shots"), "named")
 if "jstate" in ARG: take(ARG["jstate"], lambda c: c.get("jstate"), "jstate")
 if "jm" in ARG: take(ARG["jm"], lambda c: (c["with"] if c["with"] is not None else c["without"]) if c["own"] else (lambda v: sum(v) / len(v))([x for x in (c["with"], c["without"]) if x is not None]), "jm")
 if "au" in ARG: take(ARG["au"], lambda c: c.get("au_room"), "au_room"); take(ARG["au"], lambda c: c.get("au_code"), "au_code")
+if "inputs" in ARG: take(ARG["inputs"], lambda c: c.get("inputs35"), "inputs35"); take(ARG["inputs"], lambda c: c.get("inputs7"), "inputs7")  # E379 (a)
 if "tp" in ARG: take(ARG["tp"], lambda c: c.get("tp"), "tp")  # E354
 if "ps" in ARG:
     cwd = os.getcwd(); sys.path[:0] = [str(O / x) for x in ("e241", "e213", "e221", "e216")]; os.chdir(O / "e244"); from common213 import ROW, g; from imports241 import add_imports; os.chdir(cwd); D = {}

@@ -29,6 +29,10 @@ def signal(c, k):
     if k == "JJ": return mean([x for x in (signal(c, "J"), c.get("easy")) if x is not None])
     if k == "JL": return c.get("learned")  # E339: the comparison with a rule that the model learned from its own mistakes on the practice set (added by e339/learn339.py)
     if k in ("EP", "PS", "JM", "EN", "X", "XJ"): return c.get({"EP": "prec", "PS": "ps", "JM": "jm", "EN": "named", "X": "states", "XJ": "jstate"}[k])  # E338 the judge with precedents, E337 plain completions with the larger pool, E336 the comparison's verdict averaged over five points, E343 the judge with precedents it named itself (added by e338/signals338.py), E340 / E342 classifiers on internal states of Coder-7B / of the judge (added by e340)
+    if k in ("I35", "I7"): x = c.get({"I35": "inputs35", "I7": "inputs7"}[k]); return None if x is None else math.tanh(x / 8)  # E379 (a): how much more likely the given calls are after the programs of the other result (same scale as R)
+    if k == "JI": return c.get("look")  # E379 (b): the comparison that looks at the inputs first
+    if k == "FC": return c.get("formcheck")  # E380: the checker for order, nesting, letter case; only for pairs with the same values
+    if k == "J0": return c.get("nosent")  # E377: the comparison without the sentence, only name, parameters and calls (added by e377/signals377.py)
     if k == "SS": return c.get("sentence")  # E357: a precise sentence written for a typical program of each result, compared with the given sentence (added by e357/sent357.py)
     if k == "JW": return c["with"] if c["with"] is not None else c["without"]  # E350, use (a'): only the reading with the chosen rules; without rules only if none was chosen
     if k == "HE": return c.get("easy_hand")  # E352, second step: the easier calls worked out by hand, without seeing the results (added by e352/hand352.py)

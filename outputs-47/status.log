@@ -1895,3 +1895,49 @@
 12-25 06:52 V94 notebook and report: the passages about versions 45-86 (rules, rewritten descriptions) and about the 7 dropped rules taken out on the user's request (plain94.py, part of the build); 16 of 16 checks OK
 12-25 07:01 E368, first form (header): one new right result on the labelled tasks (574), not enough on its own; the other two forms are still running
 12-25 07:01 the user edited the main notebook at 06:53 ('Answer:' now above 'Language Model List:'; the template has it the other way round); committed as saved, the user is told
+12-25 07:02 git push: commit 7f1cb29 (one notebook in the main folder, report without the old versions, E370-E372); the main notebook as the user saved it at 06:53
+12-25 07:18 E368, second form (page): more right programs (0.689 against 0.653) but no new right result with a tenth of the programs; as a source neither form passes so far; third form running
+12-25 07:22 version 95: build tools ready and tried with complete saved data (v95nb/: make95, first95.sh, numbers95, build95, exec95.sh, verify95, second95.sh); contents so far: version 94 + completed last lines (E366), second look (E363) if it passes
+12-25 07:23 E373 planned (rule written first): a result that the 7B prefers in every form of the plain completions replaces the answer of a short description even against the judge
+12-25 07:25 queue order: the extra reasoning programs for short descriptions (E359, labelled tasks) moved up behind E370, because most of what is left has no right candidate; the rewording jobs follow
+12-25 07:58 gpuq: 02c6e1zzw1bzjhea_zb_qa97d_tutorial368 exit 0
+12-25 07:58 gpuq: 02c6e1zzw1bzjhea_zb_qa97e0_again_newl on GPU 0
+12-25 07:59 gpuq: 02c6e1zzw1bzjhea_zb_qa98_again_v92 exit 0
+12-25 07:59 gpuq: 02c6e1zzw1bzjhea_zb_qa97e_pool337 on GPU 1
+12-25 07:59 E363 on V92 fails: reading list 167 -> 164, 24 tasks 14 -> 12 (857 gained, 243 652 899 lost; labelled +722). V94's own second look runs since 07:58 on GPU 0
+12-25 08:04 E368 (three tutorial-page forms) fails as a source (only 574 is new) and as evidence (practice set better, labelled tasks worse); E373 (agreement of all forms) fails on the practice set (0 right, 2 wrong); E369 with the new forms chooses the same rule and fails its nested check
+12-25 08:27 gpuq: 02c6e1zzw1bzjhea_zb_qa97e_pool337 exit 0
+12-25 08:27 gpuq: 02c6e1zzw1bzjhea_zb_qa97f_second344o on GPU 1
+12-25 08:31 E337 (8 more solved examples from the test's own exact descriptions) misses its rule narrowly (+0.016 instead of +0.020); as a source only 574 is new (36 of 40 programs, the constant for pi); strong preferences still cannot overrule the judge
+12-25 08:38 E375 trial logged: V92 is a weak second final by the blind reading (V94 better in 143 452 851 857, V92 only in 899); V94 with the sum rule for short descriptions (e372/second_JPEPT10.csv) differs in 106+ 534+ 614-; decision after the second look
+12-25 08:44 gpuq: 02c6e1zzw1bzjhea_zb_qa97f_second344o exit 0
+12-25 08:44 gpuq: 02c6e1zzw1bzjhea_zb_qa97g_middle370 on GPU 1
+12-25 08:48 E344 on the labelled short descriptions: Qwen3-8B as second judge separates 0.829 without the rule tasks (limit 0.80) -> practice part queued first (zb_qa97g2_second344p), then choose369 with J8 EP8 M8
+12-25 08:48 E376 prepared (not queued): the version 94 notebook with a free seed (HW4_SEED) and all GPUs for steps 8-10; asked the user whether to run it tonight as second final file
+12-25 08:52 E376: with the saved answers the notebook with a free seed gives exactly version 94's file (0 new prompts); waiting for the user's yes before a live run
+12-25 09:52 E377 queued (zb_qa97g3_nosentence377): the judge without the sentence, only name, parameters and calls; labelled short descriptions, then the practice set
+12-25 09:53 literature round (11 searches): E377 (judge without the sentence) queued; E333 (author question, labelled part and practice part) moved forward behind it
+12-25 10:00 gpuq: 02c6e1zzw1bzjhea_zb_qa97e0_again_newl exit 0
+12-25 10:00 gpuq: 02c6e1zzw1bzjhea_zb_qa97g2_second344p on GPU 0
+12-25 10:01 E363 on version 94 failed (reading list 169 -> 168, style 119 -> 118, orig 106 -> 107; the only test change, 895, is wrong): no version 95 from the second look. E375: the file picked by the tool passes its rule formally, but 895 143 452 851 speak against its probabilities -> not recommended
+12-25 10:05 E378 routing by general kind of problem: no gain on left-out tasks (-1.27 against -0.76 for the present rule); Qwen3.5-9B voting on every kind changes nothing that later steps don't already fix; 12 of the 22 errors on short labelled descriptions are list/tuple/dict answers
+12-25 10:13 gpuq: 02c6e1zzw1bzjhea_zb_qa97g_middle370 exit 0
+12-25 10:13 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3_nosentence377 on GPU 1
+12-25 10:21 E368/E370 five forms evaluated: rule 2b (mean of six forms as plain evidence) passes its first part, 9 slower looks missing; E369/E373 with five forms not met
+12-25 10:29 queued: 9 missing slower looks, E380 form checker, E379a likelihood of the calls, E379b inputs first (user's questions)
+12-25 10:47 gpuq: 02c6e1zzw1bzjhea_zb_qa97g2_second344p exit 0
+12-25 10:47 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3a_forms_think on GPU 0
+12-25 10:48 E344 second judge on the practice set: not met (nested -1.95 / -1.18 with the averaged evidence), not adopted
+12-25 10:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3_nosentence377 exit 0
+12-25 10:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3b_form380 on GPU 1
+12-25 10:51 E377 judge without the sentence: 0.645 / 0.509, stopped at rule 1
+12-25 10:56 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3a_forms_think exit 0
+12-25 10:56 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3c_inputs379a on GPU 0
+12-25 10:56 rule 2b passed with the complete looks: averaged prompt forms go into version 95 (only test change: 106)
+12-25 10:59 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3b_form380 exit 0
+12-25 10:59 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3d_inputs379b on GPU 1
+12-25 11:01 E380 form checker: not adopted (rule needs +0.5, got +0.31; it prefers the right form in 2 of 12, the judge in 5 of 12); submission-v95.csv built (184642061edcac3d7e496d66b8d9d553), differs from v94 only in task 106
+12-25 11:23 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3c_inputs379a exit 0
+12-25 11:23 gpuq: 02c6e1zzw1bzjhea_zb_qa97g4_author333 on GPU 0
+12-25 11:23 E379a likelihood of the given calls: failed at its first check (0.51-0.57, needed 0.60 on both sets); not asked on the test
+12-25 11:31 main notebook = version 95 (4e50051f27f0c93f559c04b58f832b3a), the user's position of the Answer line kept; commit and push on the user's request
