@@ -360,6 +360,42 @@ t.s += refs(15, "austin hui yang qwen35 seed lora prompt grpo debug algo tos wra
 # last reading on 12-26: the 108 in this paragraph was measured before version 89 was finished, the table above it later (109)
 t.sub("只把證據相加時（當時接續程式只有一種開頭），", "只把證據相加時（版本 89 定案之前的測量，當時接續程式只有一種開頭；上表是後來重算的，同樣的做法是 109 題），")
 t.sub("| 平均多 −0.002（看結果）與 +0.014（看程式），需要 0.020 |", "| 分離度平均變化 −0.002（看結果）與 +0.014（看程式），需要 +0.020 |")
+# 12-26: the link to the GitHub repository, asked for by the user, with what was really tested (outputs-47/v101nb2/repro)
+REPO = "[github.com/clotpoledollophead/nthu-nlp-hw4-codegen](https://github.com/clotpoledollophead/nthu-nlp-hw4-codegen)"
+t.sub("心得與限制 (14)；參考文獻 (15)。", "心得與限制 (14)；GitHub 與重現 (15)；參考文獻 (16)。")
+t.after("- 離線分數常常無法預測 public 分數，這是整份作業最難的地方。\n", f"- 程式碼與存下的模型回答都在 GitHub：{REPO}。不需要 GPU 就能重現兩個提交的檔案，做法在 (15)。\n")
+t.sub("**(15) 參考文獻**", f"""**(15) GitHub 與重現**
+
+程式碼、三個模型的全部回答，以及重現的測試都在 GitHub：{REPO}
+
+| 檔案 | 內容 |
+|---|---|
+| `NLP_HW4_NTHU_115065538.ipynb` | 本 notebook |
+| `outputs-47/v101nb2/saved_answers.tar.xz` | 三個模型在每個步驟的回答（5.8 MB；解開後 44 個檔案，約 65 MB） |
+| `outputs-47/submission-v101.csv` | 主要的檔案 |
+| `outputs-47/e420/second101_order.csv` | 第二個檔案 |
+| `outputs-47/v101nb2/repro/` | 下面兩個測試的腳本 |
+
+**方法一：用存下的回答，約 14 分鐘，不需要 GPU。** 不啟動任何模型，其他部分（產生 prompt、在沙箱中執行程式、投票、證據的計算）都照常執行，會得到完全相同的檔案。把 notebook、壓縮檔放在同一個資料夾，執行：
+
+```text
+pip install torch nbconvert ipykernel transformers==5.17.0 accelerate==1.15.0 wasi-python==0.1.6 wasmtime==51.0.0
+tar -xf saved_answers.tar.xz
+export HW4_SKIP_INSTALL=1 HW4_REUSE_DIR=$PWD/saved_answers
+export HW4_DATA_DIR=競賽資料的資料夾 HW4_OUTPUT_DIR=$PWD/out
+jupyter nbconvert --to notebook --execute NLP_HW4_NTHU_115065538.ipynb --output executed.ipynb
+```
+
+**方法二：從頭產生，約 13 小時，兩張 24 GB 的 GPU。** 不設定 `HW4_REUSE_DIR`，notebook 會自己下載模型並重新取樣。取樣有隨機性，所以會有少數答案不同，分數應該接近，但不會完全相同。
+
+| 測試 | 結果 |
+|---|---|
+| 照方法一執行（套件是先裝好的，沒有重新安裝）：只用 CPU，模型的資料夾是空的，也不能下載 | 沒有用到任何模型，兩個檔案和提交的檔案逐位元組相同 |
+| 照方法二執行，但每次用 vLLM 執行模型時，改由替身程式重播存下的回答；不經過 vLLM 的步驟 1 與步驟 7，檔案事先放好 | 41 個步驟、16,421 個 prompt 都由 notebook 自己的程式產生，沒有錯誤，兩個檔案也相同 |
+
+這兩個測試檢查的是程式，不是取樣的變化。開發時，真的模型是一個步驟、一個版本分開執行的，沒有把整個 notebook 用真的模型從頭跑過一次，所以沒有量過重新取樣會改變多少題。
+
+**(16) 參考文獻**""")
 t.save("s4.md")
 
 # ================================================================ question 5

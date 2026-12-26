@@ -2175,3 +2175,5 @@ Capturing CUDA graphs (FULL):   9%|▊         | 3
 12-26 12:23 E438 failed (labelled +0.014, practice -0.030); final files unchanged; nothing running
 12-26 12:42 E439 (all example-based prompts agree): 7 right, 16 wrong on known tasks -> not used; final files unchanged
 12-26 13:29 hand-in: main notebook = v101nb2/nb2_final.ipynb (writes submission.csv = version 101 and submission_second.csv), every report question stands alone, NLP_HW4_NTHU_115065538.zip made (only the .ipynb); private score still blank
+12-26 13:50 reproducibility test: notebook from the zip run from scratch on the CPU with a stand-in that replays the recorded answers: 41 steps, 16421 prompts, no error, all three CSVs byte-identical; real-model run from scratch not done (user asked, no answer yet)
+12-26 14:34 overview tables in EXPERIMENTS.md repaired (3 tables, generated part: outputs-47/batch/overview.py); saved answers packed (saved_answers.tar.xz), GitHub link and both ways to reproduce added to question 4; documented saved-answers commands tested on the CPU: 12.8 min, all CSVs byte-identical, no model used; notebook + zip rebuilt; full run with real models not wanted by the user
