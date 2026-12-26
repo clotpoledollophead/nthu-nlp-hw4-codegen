@@ -125,6 +125,10 @@ t.sub("步驟 7–12 用 train 與 dev 中可以用 JSON 比對的 128 題評估
 t.sub("步驟 13 的第二個檔案再改變 2 題，public 同樣是 0.9650。每一題改了什麼、為什麼改，列在第 4 題 (6)。",
       "這 19 題中，5 題是簡短的敘述，14 題是精確的敘述；9 題差在結果的形式（字串或 list、有沒有攤平、順序、大小寫），10 題差在算的是什麼（個數、次數、定義、特殊情況）。步驟 13 的第二個檔案再改變 2 題，public 同樣是 0.9650。")
 t.s += refs(11, "austin hui yang qwen35 vllm debug recite expair deep wray tos reviewer rsa round ising")
+# 12-26, 15:15: the notebook carries the saved answers itself (asked for by the user; the homework allows only the .ipynb in the zip)
+t.sub("- **顯示的輸出**：本 notebook 顯示的輸出，是用存下的模型回答重新執行得到的（設定 `HW4_REUSE_DIR`）。沙箱執行", "- **直接執行就能重現**：這份 notebook 的第二個程式格 `SAVED_ANSWERS` 內含三個模型的回答，所以直接執行就會得到提交的檔案，不需要 GPU，約 13 分鐘。這裡顯示的輸出就是這樣得到的。沙箱執行")
+t.sub("- **存下的回答**：這些回答是逐版累積的，prompt 改過的題目才重新生成。每一個 prompt 都與本 notebook 產生的相同，沒有缺少的回答。", "- **內含的回答**：這些回答是逐版累積的，prompt 改過的題目才重新生成。每一個 prompt 都與本 notebook 產生的相同，沒有缺少的回答。每份回答只留下 notebook 會讀的部分（程式、機率或最後的選擇）；逐一檢查過，讀出來的內容和完整的回答相同。")
+t.sub("- **隨機性**：不設定 `HW4_REUSE_DIR` 時，所有步驟都從頭執行，取樣差異會改變少數題目。", "- **從頭產生**：把第一個程式格的 `USE_SAVED_ANSWERS` 改成 `False`，三個模型就會重新寫出所有的回答。取樣有隨機性，會改變少數題目。")
 t.save("s1.md")
 
 # ================================================================ question 2
@@ -363,35 +367,34 @@ t.sub("| 平均多 −0.002（看結果）與 +0.014（看程式），需要 0.0
 # 12-26: the link to the GitHub repository, asked for by the user, with what was really tested (outputs-47/v101nb2/repro)
 REPO = "[github.com/clotpoledollophead/nthu-nlp-hw4-codegen](https://github.com/clotpoledollophead/nthu-nlp-hw4-codegen)"
 t.sub("心得與限制 (14)；參考文獻 (15)。", "心得與限制 (14)；GitHub 與重現 (15)；參考文獻 (16)。")
-t.after("- 離線分數常常無法預測 public 分數，這是整份作業最難的地方。\n", f"- 程式碼與存下的模型回答都在 GitHub：{REPO}。不需要 GPU 就能重現兩個提交的檔案，做法在 (15)。\n")
+t.after("- 離線分數常常無法預測 public 分數，這是整份作業最難的地方。\n", f"- 這份 notebook 內含三個模型的回答，不需要 GPU，直接執行約 13 分鐘就能重現兩個提交的檔案。做法在 (15)；完整的程式碼與回答在 GitHub：{REPO}。\n")
 t.sub("**(15) 參考文獻**", f"""**(15) GitHub 與重現**
 
-程式碼、三個模型的全部回答，以及重現的測試都在 GitHub：{REPO}
+程式碼、三個模型的完整回答，以及重現的測試都在 GitHub：{REPO}
 
 | 檔案 | 內容 |
 |---|---|
-| `NLP_HW4_NTHU_115065538.ipynb` | 本 notebook |
-| `outputs-47/v101nb2/saved_answers.tar.xz` | 三個模型在每個步驟的回答（5.8 MB；解開後 44 個檔案，約 65 MB） |
+| `NLP_HW4_NTHU_115065538.ipynb` | 本 notebook，內含重現需要的模型回答 |
+| `REPRODUCE.md` | 重現的指令、設定，以及應該看到的數字 |
+| `outputs-47/v101nb2/saved_answers.tar.xz` | 三個模型在每個步驟的完整回答（5.8 MB；解開後 44 個檔案，約 65 MB） |
 | `outputs-47/submission-v101.csv` | 主要的檔案 |
 | `outputs-47/e420/second101_order.csv` | 第二個檔案 |
 | `outputs-47/v101nb2/repro/` | 下面兩個測試的腳本 |
 
-**方法一：用存下的回答，約 14 分鐘，不需要 GPU。** 不啟動任何模型，其他部分（產生 prompt、在沙箱中執行程式、投票、證據的計算）都照常執行，會得到完全相同的檔案。把 notebook、壓縮檔放在同一個資料夾，執行：
+**方法一：直接執行這份 notebook，約 13 分鐘，不需要 GPU。** 第二個程式格 `SAVED_ANSWERS` 內含三個模型對每個 prompt 的回答（壓縮後寫成文字，約 3 MB）。每份回答只留下 notebook 會讀的部分：程式、機率或最後的選擇。不啟動任何模型，其他部分（產生 prompt、在沙箱中執行程式、投票、證據的計算）都照常執行，會得到完全相同的兩個檔案。只需要 notebook 和競賽的資料：
 
 ```text
-pip install torch nbconvert ipykernel transformers==5.17.0 accelerate==1.15.0 wasi-python==0.1.6 wasmtime==51.0.0
-tar -xf saved_answers.tar.xz
-export HW4_SKIP_INSTALL=1 HW4_REUSE_DIR=$PWD/saved_answers
+pip install torch nbconvert ipykernel
 export HW4_DATA_DIR=競賽資料的資料夾 HW4_OUTPUT_DIR=$PWD/out
 jupyter nbconvert --to notebook --execute NLP_HW4_NTHU_115065538.ipynb --output executed.ipynb
 ```
 
-**方法二：從頭產生，約 13 小時，兩張 24 GB 的 GPU。** 不設定 `HW4_REUSE_DIR`，notebook 會自己下載模型並重新取樣。取樣有隨機性，所以會有少數答案不同，分數應該接近，但不會完全相同。
+**方法二：從頭產生，約 13 小時，兩張 24 GB 的 GPU。** 把第一個程式格的 `USE_SAVED_ANSWERS` 改成 `False`，notebook 會自己下載模型並重新取樣。取樣有隨機性，所以會有少數答案不同，分數應該接近，但不會完全相同。
 
 | 測試 | 結果 |
 |---|---|
-| 照方法一執行（套件是先裝好的，沒有重新安裝）：只用 CPU，模型的資料夾是空的，也不能下載 | 沒有用到任何模型，兩個檔案和提交的檔案逐位元組相同 |
-| 照方法二執行，但每次用 vLLM 執行模型時，改由替身程式重播存下的回答；不經過 vLLM 的步驟 1 與步驟 7，檔案事先放好 | 41 個步驟、16,421 個 prompt 都由 notebook 自己的程式產生，沒有錯誤，兩個檔案也相同 |
+| 照方法一執行（套件是先裝好的，沒有重新安裝）：只有 notebook 和競賽的資料，只用 CPU，模型的資料夾是空的，也不能下載 | 沒有用到任何模型，兩個檔案和提交的檔案逐位元組相同 |
+| 照方法二執行，並刪掉內含的回答；每次用 vLLM 執行模型時，改由替身程式重播存下的回答；不經過 vLLM 的步驟 1 與步驟 7，檔案事先放好 | 41 個步驟、16,421 個 prompt 都由 notebook 自己的程式產生，沒有錯誤，兩個檔案也相同 |
 
 這兩個測試檢查的是程式，不是取樣的變化。開發時，真的模型是一個步驟、一個版本分開執行的，沒有把整個 notebook 用真的模型從頭跑過一次，所以沒有量過重新取樣會改變多少題。
 

@@ -9035,3 +9035,19 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - repo 由使用者自己設成公開（14:24 查到時已經是公開）。
 - 檢查：verify2.py 18 項全部通過；報告沒有題號以外的「1.」編號，也沒有指向其他題目的文字。主要的 notebook（md5 `521c950c2d7abfa700da16f6759e599e`）= [nb2_final.ipynb](outputs-47/v101nb2/nb2_final.ipynb)；覆蓋之前確認使用者沒有修改（md5 還是 78a98832…）。zip 已重做，只有這個 .ipynb。
 - 還沒有做的：private 分數（競賽結束後才知道）；上傳 zip 到 NTU COOL（使用者自己做）。
+
+
+### Notebook 內含模型的回答、每一題最後的感謝、REPRODUCE.md（12-26 15:03–15:31，使用者的要求）
+
+使用者（15:03）：「if there are caches we need, provide them in the zip. then git push. and at the end of every problem, write "辛苦助教了~感謝大家，祝新年快樂" (rewrite a different ver for each problem, and append cute emoticons). also, update reproduce.md」。不是新的實驗，兩個最終檔案的答案都不變，沒有用 GPU。
+
+- **回答放在 notebook 裡，不是另外的檔案**：作業的 PDF 第 15 頁規定只收 .ipynb（「No other formats are allowed」），第 18 頁寫了扣分。所以 zip 仍然只有 .ipynb，回答在它的第二個程式格。
+- **短版的回答**（[pack_answers.py](outputs-47/v101nb2/pack_answers.py)）：每份回答只留 notebook 會讀的部分（程式、機率或最後的選擇）。143,498 份文字逐一用 notebook 自己的函式讀過，和完整的回答讀出來的內容全部相同。44 個檔案 65 MB → 33 MB，xz 之後 2.3 MB，寫成 base64 是 3.1 MB。完整的回答仍在 [saved_answers.tar.xz](outputs-47/v101nb2/saved_answers.tar.xz)。
+- **notebook 的程式**（[make3.py](outputs-47/v101nb2/make3.py)）只改了開頭，步驟 1–13 一字不改：第一個程式格多了開關 `USE_SAVED_ANSWERS`（預設 `True`，這時不安裝 vLLM）、新的一格 `SAVED_ANSWERS`、讀資料的那一格多了解開回答的幾行。改成 `False` 就從頭產生；輸出資料夾裡還有存下的回答時會停下來提醒。
+- **測試一**（[saved.sh](outputs-47/v101nb2/repro/saved.sh)）：像助教一樣執行：資料夾裡只有 notebook，加上競賽的資料；只用 CPU，模型的資料夾是空的，也不能下載。15:12:37–15:26:21，結束代碼 0，13.7 分鐘（兩個測試同時跑）。三個 CSV 都和提交的檔案逐位元組相同，模型的資料夾裡還是 0 個檔案。
+- **測試二**（[trial.sh](outputs-47/v101nb2/repro/trial.sh)）：開關改成 `False`，並刪掉有回答的那一格；每次用 vLLM 執行模型時，由替身程式重播存下的回答；步驟 1 與步驟 7 用 transformers，檔案事先放好。15:12:37–15:27:44，結束代碼 0。41 個步驟、16,421 個 prompt 都由 notebook 自己的程式產生，沒有錯誤，三個 CSV 也都逐位元組相同。
+- **和之前的輸出比較**（[same_prints.py](outputs-47/v101nb2/repro/same_prints.py)）：上一版的 notebook 和測試一各印出 78 行，只有說明回答來源的那一行不同。測試二和測試一相比，除了「0 of N prompts」變成「N of N prompts」，也只差那一行。
+- **報告**（[build_report3.py](outputs-47/v101nb2/report/build_report3.py)）：第 1 題 (10) 與第 4 題的摘要、(15) 改成「直接執行就能重現」；五題的最後各有一句不同的感謝與新年祝福。
+- **REPRODUCE.md**：原本寫的是版本 47（含微調的 1.5B），現在寫提交的版本：兩種重現的方法、模型、步驟、設定、投票與決定的規則、驗收的數字、環境變數、測試過與沒有測試過的事。競賽的資料不在 repo 裡（`data/` 在 `.gitignore`），要從 Kaggle 下載。
+- **檢查**：verify3.py 20 項全部通過。主要的 notebook（md5 `505fae294353f0f8e01f61f1caed40df`，3.4 MB）= [nb3_final.ipynb](outputs-47/v101nb2/nb3_final.ipynb)；覆蓋之前確認使用者沒有修改（md5 還是 521c950c…）。zip 已重做（2.4 MB，裡面只有 .ipynb）。
+- 還沒有做的：private 分數（競賽結束後才知道）；上傳 zip 到 NTU COOL（使用者自己做）。
