@@ -1,0 +1,14 @@
+[
+ "- Write a function to check if a regex pattern matches a string. -> Write a function to return 'Found a match!' if regex ab* occurs, otherwise 'Not matched!'.",
+ "- Write a function to find the common elements in nested lists. -> Write a function to return sorted distinct elements common to every nested list.",
+ "- Write a function to find all words of five characters in the given text. -> Write a function to return all five-character regex words in occurrence order.",
+ "- Write a function to find the first longest even length word in a string. -> Write a function to return the first longest even-length whitespace-separated word, or the string '-1' if absent.",
+ "- Write a function to find the first character that appears twice in a string. -> Write a function to return the first character encountered for a second time, or the null character '\\0' if absent.",
+ "- Write a function to find the most frequent character in a given string. -> Write a function to return the most frequent character, breaking ties by first occurrence.",
+ "- Write a python function to find the last occurrence of a character in a string. -> Write a function to return a character's last one-based string position, or None if absent.",
+ "- Write a function to find the first adverb ending in ly and return its start, end, and word. -> Write a function to return (start,end,word) for the first regex word ending in 'ly', using zero-based indices and exclusive end, or None.",
+ "- Write a function to remove multiple spaces in a string. -> Write a function to remove multiple spaces in a string by using regex.",
+ "- Write a function to find the second most frequent string in a list. -> Write a function to return the second-ranked distinct string by decreasing frequency and first occurrence on ties, or None if fewer than two exist.",
+ "- Write a function to check if the given text matches the given pattern. -> Write a function to return 'Matched!' if any supplied regex occurs in the text, otherwise 'Not Matched!'.",
+ "- Write a function to check if any regex pattern matches the given text. -> Write a function to return 'Matched!' if any supplied regex matches the text, otherwise 'Not Matched!'."
+]

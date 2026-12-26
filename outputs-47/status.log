@@ -2144,3 +2144,34 @@ Capturing CUDA graphs (FULL):   9%|▊         | 3
 [12-26 07:38] queued: a430_rand1 + b430_long (running), c429_rivals (110 new comparisons), c432_score (14,524 programs), d430_rand2, e430_q35, f430_q3, g431_q35, h431_q3; no test answer looked at with the new methods
 [12-26 07:46] public LB (user): e420/second101_order.csv 0.9650 (= version 101). Free submission before the 08:00 reset: e433/third101_looser.csv (V101 + 490 534 22 819); after the reset the last 5 submissions
 [12-26 07:46] git push requested by the user (scripts and rules of E429-E433, score of the second final file)
+[12-26 07:48] public LB (user): e433/third101_looser.csv 0.9650 (= version 101) -> finals stay submission-v101.csv + e420/second101_order.csv
+[12-26 07:51] hand comparison of the three final files (user's request): second101_order.csv slightly best (490, 534), third worst (22, 819); finals unchanged
+12-26 08:06 E434 rules written (closest exercises of the collection as evidence for the meaning of a word), prompts are being built
+12-26 08:08 E434 queued first (546 prompts); rule M2 written
+12-26 08:21 gpuq: a430_rand1.sh exit 0
+12-26 08:21 gpuq: c000_usage.sh on GPU 0
+12-26 08:42 gpuq: c000_usage.sh exit 0
+12-26 08:42 gpuq: c429_rivals.sh on GPU 0
+12-26 08:43 E434 failed (labelled+practice 2 right 2 wrong, test 570 clearly worse); 411 stays
+12-26 09:05 gpuq: c429_rivals.sh exit 0
+12-26 09:05 gpuq: c430_rand2.sh on GPU 0
+12-26 09:06 E429 done: rule 3 passed (practice +2), no test answer changes
+12-26 09:35 gpuq: b430_long.sh exit 0
+12-26 09:35 gpuq: c432_score.sh on GPU 1
+12-26 09:38 rule M2 failed (its only test change, task 5, is clearly worse); 22 stays None
+12-26 09:47 gpuq: c430_rand2.sh exit 143
+12-26 09:47 gpuq: c432_score.sh exit 143
+12-26 09:48 all jobs stopped on the user's request, four queued ones set aside in e214/hold21
+12-26 10:01 all 600 answers of version 101 checked again: no further error that a general rule could fix; finals unchanged
+12-26 10:17 E435 (form of the result from Coder-7B with solved examples) failed: 0 right, 3 wrong, 5 neither; finals unchanged
+12-26 10:36 user asked to try to fix 246 387 544 613 696 819: E430 header35 and header3 taken back from hold21 and queued
+12-26 10:36 gpuq: e430_q35.sh on GPU 1
+12-26 10:36 gpuq: f430_q3.sh on GPU 0
+12-26 10:39 gpuq: f430_q3.sh exit 143
+12-26 10:39 gpuq: e430_q35.sh exit 143
+12-26 10:39 the two restarted E430 jobs stopped again (the user had stopped that batch at 09:46), back in hold21; no output lost
+12-26 10:47 E436 (same-style solved tasks, GPU 0) and E437 (Chinese page, GPU 1) start; rules written in EXPERIMENTS.md first
+12-26 11:42 E436/E437 failed (logged); same_main.csv = version 101, same_loose.csv 3 changes (not recommended); E438 (judge with Chinese sentences) started on both GPUs
+12-26 12:23 E438 failed (labelled +0.014, practice -0.030); final files unchanged; nothing running
+12-26 12:42 E439 (all example-based prompts agree): 7 right, 16 wrong on known tasks -> not used; final files unchanged
+12-26 13:29 hand-in: main notebook = v101nb2/nb2_final.ipynb (writes submission.csv = version 101 and submission_second.csv), every report question stands alone, NLP_HW4_NTHU_115065538.zip made (only the .ipynb); private score still blank

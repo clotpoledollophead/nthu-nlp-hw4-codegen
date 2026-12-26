@@ -1,6 +1,7 @@
 .ipynb_checkpoints/
 __pycache__/
 *.zip
+!NLP_HW4_NTHU_115065538.zip
 data/
 .venv/
 .venv5/
