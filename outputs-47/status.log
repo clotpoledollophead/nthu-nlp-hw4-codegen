@@ -2178,3 +2178,179 @@ Capturing CUDA graphs (FULL):   9%|▊         | 3
 12-26 13:50 reproducibility test: notebook from the zip run from scratch on the CPU with a stand-in that replays the recorded answers: 41 steps, 16421 prompts, no error, all three CSVs byte-identical; real-model run from scratch not done (user asked, no answer yet)
 12-26 14:34 overview tables in EXPERIMENTS.md repaired (3 tables, generated part: outputs-47/batch/overview.py); saved answers packed (saved_answers.tar.xz), GitHub link and both ways to reproduce added to question 4; documented saved-answers commands tested on the CPU: 12.8 min, all CSVs byte-identical, no model used; notebook + zip rebuilt; full run with real models not wanted by the user
 12-26 15:31 hand-in: the notebook now carries the saved answers itself (switch USE_SAVED_ANSWERS, default True; 505fae294353f0f8e01f61f1caed40df, 3.4 MB; zip 2.4 MB, only the .ipynb); both ways tested on the CPU, all CSVs byte-identical; a different line of thanks after each of the five questions; REPRODUCE.md rewritten for version 101; private score still blank
+12-26 17:31 user (about 17:27): "actually, continue ... line up tests all at once until tomorrow 7am" -> the batch stopped at 09:46 goes back into the queue (E432, E430 names near24 header35 header3, E431)
+12-26 17:31 gpuq: a1_e432_score.sh on GPU 0
+12-26 17:31 gpuq: a2_e430_names_near24.sh on GPU 1
+[12-26 17:49] queued: E440 hand (a2x, a2y) moved to the front; additions with rules written before any output: E446 (Qwen3-8B as second judge, exact descriptions), E442 by the two other models and its new rivals, E444 page and middle, E448, E447
+12-26 17:58 user (about 17:54): "just queue up tests and finish queueing them as soon as possible. read the results of all tests tomorrow at 7:01am" -> queue complete: 18 jobs waiting + 2 running (E430 E431 E432 E440 E441 E442 E444 E446 E447), second rounds of E442 and E448 are queued by night/loop.sh when their inputs are ready; stop at 07:00 (night/stop.sh); one-shot wake-up at 07:01
+12-26 17:59 night: shares e430/names exit 0
+12-26 18:13 user (about 18:09): "queue up one more test that will help" -> E449 queued (a2xx_e449_slower_look.sh, about 40 minutes on one GPU, starts when E432 is complete); rule in EXPERIMENTS.md; scored by night/loop449.sh into night/e449.txt
+12-26 18:13 gpuq: a2_e430_names_near24.sh exit 0
+12-26 18:13 gpuq: a2x_e440_hand_q35.sh on GPU 1
+12-26 18:15 night: shares e430/near24 exit 0
+12-26 18:15 night: scored e430 (eval430.py) exit 0
+12-26 18:15 night: scored e430 (_bPall) exit 0
+12-26 18:39 gpuq: a1_e432_score.sh exit 0
+12-26 18:39 gpuq: a2xx_e449_slower_look.sh on GPU 0
+12-26 18:39 night: scored e432 (eval432.py) exit 0
+12-26 18:39 night: scored e432 (ER) exit 0
+12-26 18:56 gpuq: a2x_e440_hand_q35.sh exit 0
+12-26 18:56 gpuq: a2y_e440_hand_q3.sh on GPU 1
+12-26 19:14 gpuq: a2xx_e449_slower_look.sh exit 0
+12-26 19:14 gpuq: a2z_e446_second_judge.sh on GPU 0
+12-26 19:14 night: scored e449 (Coder-7B's likelihood) exit 0
+12-26 19:22 gpuq: a2y_e440_hand_q3.sh exit 0
+12-26 19:22 gpuq: a3_e430_header35.sh on GPU 1
+12-26 19:47 gpuq: a3_e430_header35.sh exit 0
+12-26 19:47 gpuq: a4_e430_header3.sh on GPU 1
+12-26 19:48 night: shares e430/header35 exit 0
+12-26 19:55 gpuq: a2z_e446_second_judge.sh exit 0
+12-26 19:55 gpuq: a4z_e440_rest.sh on GPU 0
+12-26 19:55 night: scored e446 (J8) exit 0
+12-26 20:03 gpuq: a4_e430_header3.sh exit 0
+12-26 20:03 gpuq: a5_e431_q35.sh on GPU 1
+12-26 20:04 night: shares e430/header3 exit 0
+12-26 20:04 night: scored e430 (eval430.py) exit 0
+12-26 20:04 night: scored e430 (_bPmore) exit 0
+12-26 20:39 gpuq: a4z_e440_rest.sh exit 0
+12-26 20:39 gpuq: a6_e431_q3.sh on GPU 0
+12-26 20:39 night: scored e440 (changed.py) exit 0
+12-26 20:50 gpuq: a5_e431_q35.sh exit 0
+12-26 20:50 gpuq: b1_e441_like_q35.sh on GPU 1
+12-26 21:29 gpuq: a6_e431_q3.sh exit 0
+12-26 21:29 gpuq: b2_e441_like_q3.sh on GPU 0
+12-26 21:29 night: scored e431 (shares_q35.json) exit 0
+12-26 21:29 night: scored e431 (shares_q3.json) exit 0
+12-26 21:29 night: scored e431 (shares_q3.json) exit 0
+12-26 21:29 night: scored e431 (ER) exit 0
+12-26 21:32 gpuq: b1_e441_like_q35.sh exit 0
+12-26 21:32 gpuq: b3_e442_exact_forms.sh on GPU 1
+12-26 21:51 night: shares e442/header exit 0
+12-26 22:09 night: shares e442/page exit 0
+12-26 22:13 night: scored e449 (with the likelihood of all three models) exit 0
+12-26 22:13 gpuq: b2_e441_like_q3.sh exit 0
+12-26 22:13 gpuq: b4_e442_exact_q35.sh on GPU 0
+12-26 22:13 night: scored e441 (eval441.py) exit 0
+12-26 22:13 night: scored e441 (ER) exit 0
+12-26 22:25 night: shares e442/middle exit 0
+12-26 22:35 gpuq: b3_e442_exact_forms.sh exit 0
+12-26 22:35 gpuq: b5_e442_exact_q3.sh on GPU 1
+12-26 22:36 night: shares e442/names exit 0
+12-26 22:39 gpuq: b4_e442_exact_q35.sh exit 0
+12-26 22:39 gpuq: d1_e444_free_q35.sh on GPU 0
+12-26 22:41 night: shares e442/header35 exit 0
+12-26 22:49 gpuq: b5_e442_exact_q3.sh exit 0
+12-26 22:49 gpuq: d2_e444_free_q3.sh on GPU 1
+12-26 22:50 night: shares e442/header3 exit 0
+12-26 22:50 night: scored e442 (prep442.py) exit 0
+12-26 22:50 night: queued c9_e442_rivals.sh
+12-26 23:05 night: shares e444/rand35 exit 0
+12-26 23:06 night: shares e444/rand3 exit 0
+12-26 23:21 night: shares e444/page3 exit 0
+12-26 23:35 night: shares e444/page35 exit 0
+12-26 23:36 gpuq: d2_e444_free_q3.sh exit 0
+12-26 23:36 gpuq: c9_e442_rivals.sh on GPU 1
+12-26 23:37 night: shares e444/names3 exit 0
+12-27 00:02 gpuq: d1_e444_free_q35.sh exit 0
+12-27 00:02 gpuq: e91_e447_like_q35.sh on GPU 0
+12-27 00:04 night: shares e444/names35 exit 0
+12-27 00:04 night: scored e448 (prep448.py) exit 0
+12-27 00:04 night: scored e445 (eval445.py) exit 0
+12-27 00:04 night: queued e1_e448_round2.sh
+12-27 00:23 gpuq: e91_e447_like_q35.sh exit 0
+12-27 00:23 gpuq: e1_e448_round2.sh on GPU 0
+12-27 00:50 gpuq: c9_e442_rivals.sh exit 0
+12-27 00:50 gpuq: e92_e447_like_q3.sh on GPU 1
+12-27 00:51 night: scored e442 (changed.py) exit 0
+12-27 00:51 night: scored e442 (changed.py) exit 0
+12-27 01:03 gpuq: e1_e448_round2.sh exit 0
+12-27 01:03 gpuq: e93_e447_like_7b.sh on GPU 0
+12-27 01:03 night: scored e445 (eval445.py) exit 0
+12-27 01:07 gpuq: e92_e447_like_q3.sh exit 0
+12-27 01:19 gpuq: e93_e447_like_7b.sh exit 0
+12-27 01:19 night: scored e447 (LX) exit 0
+12-27 07:00 night: 07:00, queue stopped; jobs not started: 
+12-27 07:00 night: 07:00: scoring loop ended
+12-27 07:05 E430-E432, E440-E449 read: nothing passed with a changed test answer; finals stay submission-v101.csv and e420/second101_order.csv; logged in EXPERIMENTS.md
+12-27 08:12 queue started again for E451 (user: line up methods, closes 23:59)
+12-27 08:12 gpuq: a1_e451_7b.sh on GPU 0
+12-27 08:12 gpuq: a2_e451_q3.sh on GPU 1
+12-27 08:22 e455/e456: rules written before any output (second round of the new results; slower judge after both advocates)
+12-27 08:26 e457: rule written before any output (other readings of the precise descriptions)
+12-27 08:27 e451: shares file3 exit 0
+12-27 08:28 queued: c4_e457_q35.sh, c5_e457_q3.sh (other readings of the precise descriptions)
+12-27 08:37 e451: shares file7 exit 0
+12-27 08:44 gpuq: a2_e451_q3.sh exit 0
+12-27 08:44 gpuq: a3_e451_q35.sh on GPU 1
+12-27 08:45 e451: shares calls3 exit 0
+12-27 09:07 e451: shares calls7 exit 0
+12-27 09:10 e451: shares file35 exit 0
+12-27 09:27 gpuq: a1_e451_7b.sh exit 0
+12-27 09:27 gpuq: b1_e452_q35.sh on GPU 0
+12-27 09:29 e451: shares train7 exit 0
+12-27 09:35 gpuq: a3_e451_q35.sh exit 0
+12-27 09:35 gpuq: b2_e452_q3.sh on GPU 1
+12-27 09:37 e451: shares calls35 exit 0
+12-27 09:38 e451: rule 1 failed (-0.004), rule 3 failed (0 right, 2 wrong), rule 2 go on (572 626 p475 p642) -> E455
+12-27 10:17 new order: E452 of Qwen3-8B stops after the first block, E453 next, E455 in two parts, E456 one look per order
+12-27 10:24 queued: b5_e459.sh (neutral descriptions of both programs for the judge); E457 with 2048 thinking tokens
+12-27 10:33 gpuq: b2_e452_q3.sh exit 143
+12-27 10:33 e452: Qwen3-8B stopped after 256 prompts, the rest comes later
+12-27 10:33 queued: c7_e452_q3_rest.sh
+12-27 10:34 gpuq: b3_e453_a.sh on GPU 1
+12-27 10:34 gpuq: b1_e452_q35.sh exit 143
+12-27 10:34 gpuq: b4_e453_b.sh on GPU 0
+12-27 10:35 e452: stopped early: only 572 and p475 found, both already found by E451; rest not run
+12-27 11:23 gpuq: b4_e453_b.sh exit 143
+12-27 11:23 e453: judge after q35 stopped at 512 answers, known tasks go on
+12-27 11:23 gpuq: a9_e453_judge3.sh on GPU 0
+12-27 11:24 e460: failed (-0.002); e461: rule written before any practice output
+12-27 11:26 gpuq: b3_e453_a.sh exit 143
+12-27 11:26 e453: judge after q3 stopped at 1024 answers, known tasks go on
+12-27 11:26 gpuq: a9_e453_judge35.sh on GPU 1
+12-27 12:04 gpuq: a9_e453_judge35.sh exit 0
+12-27 12:04 gpuq: b5_e459_a.sh on GPU 1
+12-27 12:05 gpuq: a9_e453_judge3.sh exit 0
+12-27 12:05 gpuq: b5y_e455a_round2.sh on GPU 0
+12-27 12:05 e453: scored exit 0
+12-27 12:08 logged: e453, e460, e461, e458 failed; e456 dropped
+12-27 12:12 e462: rule for the second final file written down (before e455a, e459, e457 are scored)
+12-27 12:15 e462: learned weights and 'both fit' answers give no further change for the second file
+12-27 12:34 e463: rule written down (is a program recited from memory? layout and verbatim repeats, CPU only)
+12-27 12:39 gpuq: b5y_e455a_round2.sh exit 0
+12-27 12:39 gpuq: b6_e459_b.sh on GPU 0
+12-27 12:39 e455a: scored exit 0
+12-27 12:39 e455a: rule passed on known tasks (1 right, 0 wrong), no test answer changes
+12-27 12:43 e463: failed (+0.017 of +0.020; odd layout is not a sign of a remembered reference)
+12-27 13:07 gpuq: b5_e459_a.sh exit 0
+12-27 13:07 gpuq: c4_e457_q35.sh on GPU 1
+12-27 13:30 gpuq: b6_e459_b.sh exit 0
+12-27 13:30 gpuq: c5_e457_q3.sh on GPU 0
+12-27 13:30 e459: scored exit 0
+12-27 13:30 e459 and e458 (last time): failed on the known tasks, test part not run
+12-27 14:02 gpuq: c4_e457_q35.sh exit 0
+12-27 14:22 gpuq: c5_e457_q3.sh exit 0
+12-27 14:23 e457: parsed exit 0
+12-27 14:24 e457: stopped at its first check (0 of 9 wrong labelled tasks got the right result); all tests of 12-27 finished, no version 102
+12-27 14:52 e464: queued (slips between sentence and function name; question of the user about task 603)
+12-27 14:52 gpuq: f1_e464_q35.sh on GPU 0
+12-27 14:52 gpuq: f1_e464_q3.sh on GPU 1
+12-27 14:57 gpuq: f1_e464_q3.sh exit 0
+12-27 15:01 gpuq: f1_e464_q35.sh exit 0
+12-27 15:03 gpuq: g1_e465_q35.sh on GPU 0
+12-27 15:03 gpuq: g1_e465_q3.sh on GPU 1
+12-27 15:03 E464: failed (603 flagged by 1 of 4 answers, no test task with a misread word); E465 queued (task 603, general instruction, longer thinking)
+12-27 15:12 gpuq: g1_e465_q35.sh exit 0
+12-27 15:18 gpuq: g1_e465_q3.sh exit 0
+12-27 15:30 gpuq: h1_e466_A.sh on GPU 0
+12-27 15:30 gpuq: h2_e466_page.sh on GPU 1
+12-27 15:30 E466 queued: kept original sentences as solved examples for Coder-7B (5 forms x 577 tasks x 40 programs)
+12-27 15:47 E466: evaluation scripts ready; CPU checks while waiting changed nothing
+12-27 16:24 gpuq: h2_e466_page.sh exit 0
+12-27 16:24 gpuq: h3_e466_Bh.sh on GPU 1
+12-27 16:24 gpuq: h1_e466_A.sh exit 0
+12-27 16:52 gpuq: h3_e466_Bh.sh exit 0
+12-27 16:54 E466: all three rules failed (P14 with J +0.006, needs +0.010; no new right result; second-file extras about 5.8 right / 5.8 wrong); consensus search: no change supported by all six kinds of evidence; finals unchanged
+12-27 17:09 manual reading of all 600 test tasks (user's request): about 20 tasks where the sentence leaves the result open, no calculation errors found; nothing changed
+12-27 17:36 yes/no form and two-meaning phrases checked (user's question): all evidence supports the present answers; nothing changed
+12-27 18:08 form-of-result tasks (user's question): no general method; second file stays the hedge; nothing changed
