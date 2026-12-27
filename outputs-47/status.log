@@ -2354,3 +2354,4 @@ Capturing CUDA graphs (FULL):   9%|▊         | 3
 12-27 17:09 manual reading of all 600 test tasks (user's request): about 20 tasks where the sentence leaves the result open, no calculation errors found; nothing changed
 12-27 17:36 yes/no form and two-meaning phrases checked (user's question): all evidence supports the present answers; nothing changed
 12-27 18:08 form-of-result tasks (user's question): no general method; second file stays the hedge; nothing changed
+12-27 18:34 report wording fixed after a strict reading (17 passages, report cell only, verify3 20/20 OK); notebook md5 90cb9a8f, zip ade871c1; NTU COOL zip must be uploaded again
