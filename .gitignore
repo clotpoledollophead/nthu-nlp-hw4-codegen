@@ -10,16 +10,16 @@ data/
 *.pt
 
 # larger than GitHub's 100 MB limit; written by outputs-47/e231/prep231.py
-outputs-47/e231/many_test_in.jsonl
-outputs-47/e231/MMS_test_in.jsonl
+experiments/outputs-47/e231/many_test_in.jsonl
+experiments/outputs-47/e231/MMS_test_in.jsonl
 
 # over 50 MB, kept on disk only (written by the experiment scripts)
-outputs-47/e340/sj_35.npy
-outputs-47/e340/st_7b_bare.npy
-outputs-47/e340/st_7b_ctx.npy
-outputs-47/e419/in_n120_0.jsonl
-outputs-47/e419/in_n120_1.jsonl
-outputs-47/e419/in_n120_2.jsonl
-outputs-47/e423/in_C.jsonl
-outputs-47/e423/in_R.jsonl
-outputs-47/e432/in432.jsonl
+experiments/outputs-47/e340/sj_35.npy
+experiments/outputs-47/e340/st_7b_bare.npy
+experiments/outputs-47/e340/st_7b_ctx.npy
+experiments/outputs-47/e419/in_n120_0.jsonl
+experiments/outputs-47/e419/in_n120_1.jsonl
+experiments/outputs-47/e419/in_n120_2.jsonl
+experiments/outputs-47/e423/in_C.jsonl
+experiments/outputs-47/e423/in_R.jsonl
+experiments/outputs-47/e432/in432.jsonl

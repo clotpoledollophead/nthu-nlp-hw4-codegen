@@ -4,9 +4,9 @@
 
 | Notebook 寫出的檔案 | 提交的檔案 | Public | md5 |
 |---|---|---:|---|
-| `submission.csv` | `outputs-47/submission-v101.csv`（主要的檔案） | 0.9650 | `2a562d63018206dd7ab6283a3417700f` |
-| `submission_second.csv` | `outputs-47/e420/second101_order.csv`（第二個檔案） | 0.9650 | `31c7fc414123343c2dedb6100afb8ef0` |
-| `submission_v87.csv` | `outputs-47/submission-v87.csv`（步驟 1–6 的答案，只用來比較） | 0.9300 | `41d33ce877859610e8ca13ca87f7a26a` |
+| `submission.csv` | `submissions/final/submission.csv`（主要的檔案） | 0.9650 | `2a562d63018206dd7ab6283a3417700f` |
+| `submission_second.csv` | `submissions/final/submission_second.csv`（第二個檔案） | 0.9650 | `31c7fc414123343c2dedb6100afb8ef0` |
+| `submission_v87.csv` | `submissions/versions/v087.csv`（步驟 1–6 的答案，只用來比較） | 0.9300 | `41d33ce877859610e8ca13ca87f7a26a` |
 
 需要的東西只有 notebook 和競賽的資料：`train.jsonl`、`dev.jsonl`、`test.jsonl`、`sample_submission.csv`。資料請從 Kaggle 的競賽頁面下載，不在這個 repo 裡。
 
@@ -23,7 +23,7 @@ md5sum out/submission.csv out/submission_second.csv
 
 也可以在 Jupyter 或 VS Code 中打開，設定同樣的環境變數之後全部執行。
 
-如果使用的平台不接受這麼大的 notebook（3.4 MB），可以刪掉 `SAVED_ANSWERS` 那一格，解開 `outputs-47/v101nb2/saved_answers.tar.xz`，再把 `HW4_REUSE_DIR` 設成解開的資料夾。讀到的是同樣的回答。
+如果使用的平台不接受這麼大的 notebook（3.4 MB），可以刪掉 `SAVED_ANSWERS` 那一格，解開 `experiments/outputs-47/v101nb2/saved_answers.tar.xz`，再把 `HW4_REUSE_DIR` 設成解開的資料夾。讀到的是同樣的回答。
 
 ## 方法二：從頭產生（兩張 24 GB 的 GPU，約 13 小時）
 
@@ -140,11 +140,11 @@ p = (1 + 證據)／2，限制在 0.02 到 0.98 之間；L = log(p／(1 − p))
 
 | 檔案 | 內容 |
 |---|---|
-| `outputs-47/v101nb2/saved_answers.tar.xz` | 三個模型的完整回答（44 個檔案，解開後約 65 MB）。解開之後可以用 `HW4_REUSE_DIR` 讀取，結果和方法一相同 |
-| `outputs-47/v101nb2/pack_answers.py` | 由完整的回答產生 notebook 內含的版本：每份回答只留下 notebook 會讀的部分（程式、機率、最後的選擇），並逐一檢查讀出來的內容相同 |
-| `outputs-47/v101nb2/nb3_src.py` | notebook 的程式碼，不含回答 |
-| `outputs-47/v101nb2/repro/saved.sh` | 測試方法一：空的資料夾，只有 notebook 和競賽的資料，沒有 GPU，也不能下載模型 |
-| `outputs-47/v101nb2/repro/trial.sh` | 測試方法二的程式：刪掉內含的回答，每次用 vLLM 執行模型時，由替身程式重播存下的回答 |
+| `experiments/outputs-47/v101nb2/saved_answers.tar.xz` | 三個模型的完整回答（44 個檔案，解開後約 65 MB）。解開之後可以用 `HW4_REUSE_DIR` 讀取，結果和方法一相同 |
+| `experiments/outputs-47/v101nb2/pack_answers.py` | 由完整的回答產生 notebook 內含的版本：每份回答只留下 notebook 會讀的部分（程式、機率、最後的選擇），並逐一檢查讀出來的內容相同 |
+| `experiments/outputs-47/v101nb2/nb3_src.py` | notebook 的程式碼，不含回答 |
+| `experiments/outputs-47/v101nb2/repro/saved.sh` | 測試方法一：空的資料夾，只有 notebook 和競賽的資料，沒有 GPU，也不能下載模型 |
+| `experiments/outputs-47/v101nb2/repro/trial.sh` | 測試方法二的程式：刪掉內含的回答，每次用 vLLM 執行模型時，由替身程式重播存下的回答 |
 
 ## 測試過的，和沒有測試過的
 

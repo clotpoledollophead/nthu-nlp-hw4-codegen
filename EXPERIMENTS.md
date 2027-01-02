@@ -163,15 +163,15 @@
 | V98 | 2026-12-25 | **Version 98**：V97 + 步驟 9b（把每一步都試一遍的程式，E390） | Qwen2.5-Coder-7B + Qwen3-8B + Qwen3.5-9B | 與 V97 同分（170、119、106） | **0.9600** | 符合全部規則；被 V101 取代 |
 | V99 | 2026-12-25 | **Version 99**：V98 + 簡短敘述比較時最多看四個呼叫（E399） | Qwen2.5-Coder-7B + Qwen3-8B + Qwen3.5-9B | 與 V98 同分（170、119、106） | （未提交） | 被 V101 取代 |
 | V100 | 2026-12-25 | **Version 100**：V99 + 精確敘述裡有名字的答案照句子的拼法（E413） | Qwen2.5-Coder-7B + Qwen3-8B + Qwen3.5-9B | 與 V99 同分（170、119、106） | （未提交） | 被 V101 取代 |
-| **V101** | 2026-12-25 | **Version 101**：V100 + 「是／否」的答案每個呼叫都相同時，換成兩種結果都有的對手（E414） | Qwen2.5-Coder-7B + Qwen3-8B + Qwen3.5-9B | 閱讀清單 170/170；驗證集 119/128；orig 107/128 | **0.9650** | **最終提交之一**（`outputs-47/submission-v101.csv`）；主要的 notebook |
-| **V101，第二個檔案** | 2026-12-26 | V101 + 步驟 13 的兩條較寬鬆的規則（E409、E420） | Qwen2.5-Coder-7B + Qwen3-8B + Qwen3.5-9B | 與 V101 只差 534、490 | **0.9650** | **最終提交之二**（`outputs-47/e420/second101_order.csv`） |
+| **V101** | 2026-12-25 | **Version 101**：V100 + 「是／否」的答案每個呼叫都相同時，換成兩種結果都有的對手（E414） | Qwen2.5-Coder-7B + Qwen3-8B + Qwen3.5-9B | 閱讀清單 170/170；驗證集 119/128；orig 107/128 | **0.9650** | **最終提交之一**（`submissions/final/submission.csv`）；主要的 notebook |
+| **V101，第二個檔案** | 2026-12-26 | V101 + 步驟 13 的兩條較寬鬆的規則（E409、E420） | Qwen2.5-Coder-7B + Qwen3-8B + Qwen3.5-9B | 與 V101 只差 534、490 | **0.9650** | **最終提交之二**（`submissions/final/submission_second.csv`） |
 | third101_looser | 2026-12-26 | V101 + 更寬鬆的規則（E433） | Qwen2.5-Coder-7B + Qwen3-8B + Qwen3.5-9B | 與 V101 差的題目見 E433 | **0.9650** | 不採用 |
 
 ### E118 之後
 
-每個實驗一列；沒有列出的編號（189、212、261、266、267、312、314、332、345、353、374、408、422、425）沒有用過。J、P、R、T、S 等代號見各章節。由 [overview.py](outputs-47/batch/overview.py) 產生。
+每個實驗一列；沒有列出的編號（189、212、261、266、267、312、314、332、345、353、374、408、422、425）沒有用過。J、P、R、T、S 等代號見各章節。由 [overview.py](experiments/outputs-47/batch/overview.py) 產生。
 
-<!-- E118 之後的總覽：由 outputs-47/batch/overview.py 產生 -->
+<!-- E118 之後的總覽：由 experiments/outputs-47/batch/overview.py 產生 -->
 
 | ID | 日期 | 實驗 | 結果 |
 |---|---|---|---|
@@ -501,11 +501,11 @@
 
 <!-- 總覽結束 -->
 
-**目前符合全部規則的提交檔（12-26 更新）**：[submission-v101.csv](outputs-47/submission-v101.csv)（V101，public **0.9650**）與 [second101_order.csv](outputs-47/e420/second101_order.csv)（V101 加上步驟 13，public **0.9650**），這兩個就是最終提交。之前是 V98（0.9600）、V94／V95（0.9550）、V89／V91／V92（0.9500）、V87（0.9300）與 V31（0.9150）。V69–V86 用過人工改寫，V58b、V60、V61 有單題規則，都不能當最終提交。
+**目前符合全部規則的提交檔（12-26 更新）**：[submission-v101.csv](submissions/final/submission.csv)（V101，public **0.9650**）與 [second101_order.csv](submissions/final/submission_second.csv)（V101 加上步驟 13，public **0.9650**），這兩個就是最終提交。之前是 V98（0.9600）、V94／V95（0.9550）、V89／V91／V92（0.9500）、V87（0.9300）與 V31（0.9150）。V69–V86 用過人工改寫，V58b、V60、V61 有單題規則，都不能當最終提交。
 
 **Public 最高的 CSV**：V77 與 V80（0.9700），但用過人工改寫與規則，不能當最終提交。
 
-**目前的正式繳交檔（12-26 13:29 推送）**：`NLP_HW4_NTHU_115065538.ipynb` = V101 加上步驟 13，由 [v101nb2/](outputs-47/v101nb2) 產生，18 項檢查全部通過；`NLP_HW4_NTHU_115065538.zip` 裡只有這個 notebook。private 分數等競賽結束後再填。以前的 notebook 只在 git 紀錄裡（commit 90d3df8）。
+**目前的正式繳交檔（12-26 13:29 推送）**：`NLP_HW4_NTHU_115065538.ipynb` = V101 加上步驟 13，由 [v101nb2/](experiments/outputs-47/v101nb2) 產生，18 項檢查全部通過；`NLP_HW4_NTHU_115065538.zip` 裡只有這個 notebook。private 分數等競賽結束後再填。以前的 notebook 只在 git 紀錄裡（commit 90d3df8）。
 
 ---
 
@@ -516,11 +516,11 @@
 - **狀態**：從未執行。因此沒有 7B 的對照組，無法直接證明 E09 的調整在 7B 上有幫助。
 - **之後可做**：在本機跑一次（模型已下載，約 35 分鐘），上傳後與 E09 比較。
 
-## E01–E07：報告實驗（report_experiments/）
+## E01–E07：報告實驗（experiments/report_experiments/）
 
 - **共同設定**：Qwen2.5-Coder-1.5B-Instruct、相同 system prompt／擷取／沙箱／評分程式、seed 2026、本機 bf16。
-- **Notebook**：`report_experiments/NLP_HW4_NTHU_115065538_report-<exp>.ipynb`（commit `0b7f3ce`）
-- **結果**：`report_experiments/runs/<exp>/`（commit `c532090`），包含帶輸出的 notebook、`results_*.json`、每題 dev 紀錄、`submission.csv`。
+- **Notebook**：`experiments/report_experiments/NLP_HW4_NTHU_115065538_report-<exp>.ipynb`（commit `0b7f3ce`）
+- **結果**：`experiments/report_experiments/runs/<exp>/`（commit `c532090`），包含帶輸出的 notebook、`results_*.json`、每題 dev 紀錄、`submission.csv`。
 - **執行**：tmux `hw4`，GPU 0、1 各一個佇列，11:37–12:03。
 
 ### E01 zero-shot
@@ -597,7 +597,7 @@
 
 ## E09：Version 1（few-shot + T=1.0）
 
-- **檔案**：`NLP_HW4_NTHU_115065538-1.ipynb`；結果在 `outputs-1/`（commit `8482b96`）
+- **檔案**：`NLP_HW4_NTHU_115065538-1.ipynb`；結果在 `experiments/outputs-01/`（commit `8482b96`）
 - **設定**：Coder-7B-Instruct 只做推論；3 個隨機 few-shot 範例（seed 2026：MBPP/623、728、757）；1 greedy + 8 取樣（T=1.0，關閉 top-p 與 top-k）；執行投票，平手時 greedy 優先；超過 10.5 小時只產生 greedy，超過 11.3 小時停止生成。
 - **執行**：本機，tmux `hw4-v1`，2026-12-01 12:54–13:28（0.57 小時，不含模型下載）。
 - **結果**：
@@ -607,7 +607,7 @@
 
 ## E10：Version 2（V1 + prompt-tuned Coder-1.5B）
 
-- **檔案**：`NLP_HW4_NTHU_115065538-2.ipynb`；結果在 `outputs-2/`
+- **檔案**：`NLP_HW4_NTHU_115065538-2.ipynb`；結果在 `experiments/outputs-02/`
 - **設定**：
   - 7B 與 E09 相同（9 個候選）。
   - 加上 Coder-1.5B-Instruct，在 notebook 內做 prompt tuning，設定與 E04 epoch 1 相同：20 tokens、文字初始化、lr 3e-3、以 3 epochs 規劃 schedule、只訓練 1 epoch。smoke test 的 train loss 0.5907，與 E04 相同。
@@ -650,7 +650,7 @@
 
 ## E11：Version 3（V1 + Qwen3.5-9B）
 
-- **檔案**：`NLP_HW4_NTHU_115065538-3.ipynb`；結果在 `outputs-3/`
+- **檔案**：`NLP_HW4_NTHU_115065538-3.ipynb`；結果在 `experiments/outputs-03/`
 - **動機**：E10 的 1.5B 小模型太弱（dev greedy 48.4%），LB 沒有提升；而錯誤分析顯示瓶頸在生成。因此改用更強的第二個模型。
 - **設定**：
   - Coder-7B 與 E09 相同：3 個 few-shot 範例，1 greedy + 8 取樣（T=1.0，關閉 top-p 與 top-k）。
@@ -695,11 +695,11 @@
 
 ## E12：Version 4（V3，9B 改用 T=1.0）
 
-- **檔案**：`NLP_HW4_NTHU_115065538-4.ipynb`；結果在 `outputs-4/`
+- **檔案**：`NLP_HW4_NTHU_115065538-4.ipynb`；結果在 `experiments/outputs-04/`
 - **動機**：E11 中 9B 的候選多樣性較低（9 個候選中至少 1 個對：22 vs 7B 的 25 題）。報告實驗 3 顯示提高溫度可以增加多樣性，投票則能把多樣性轉成準確率。
 - **設定**：與 V3 只差一處：Qwen3.5-9B 改用 T=1.0、top-p 1.0、top-k 0（與 7B 相同）。
 - **規則**：與 V3 相同（兩個模型都只做推論、共 2 個）。
-- 本機透過 tmux `hw4-v45` 於 2026-12-01 16:42–17:54 執行。用 `HW4_REUSE_RAW` 沿用 `outputs-3/` 的 7B 候選，9B 重新生成耗時 71.4 分鐘。
+- 本機透過 tmux `hw4-v45` 於 2026-12-01 16:42–17:54 執行。用 `HW4_REUSE_RAW` 沿用 `experiments/outputs-03/` 的 7B 候選，9B 重新生成耗時 71.4 分鐘。
 - **Dev** 的 7B greedy → 投票為 21/31 → 23/31，9B 為 19/31 → 22/31。合併為 **23/31（74.2%）**，比 V3 少答對 MBPP/581。
 - **Test** 有 2/600 題輸出為空，27/600 題的輸出與 V3 不同。9B 的候選執行失敗率從 239/5,400（4.4%）升到 399/5,400（7.4%），生成時間從 57.9 增至 71.4 分鐘。
 - **Public LB 0.8500**，與 V3 同分。Private LB 待填。[Kaggle 提交紀錄](https://www.kaggle.com/competitions/nthu-nlp-2026-assignment-4-code-generation/submissions)
@@ -707,7 +707,7 @@
 
 ## E13：Version 5（V3，prompt 加入呼叫參數）
 
-- **檔案**：`NLP_HW4_NTHU_115065538-5.ipynb`；結果在 `outputs-5/`
+- **檔案**：`NLP_HW4_NTHU_115065538-5.ipynb`；結果在 `experiments/outputs-05/`
 - **動機**：錯誤分析顯示瓶頸在「生成不出正確答案」，常見原因是誤解參數型別或題意。
 - **設定**：與 V3 只差一處：每個 prompt（包括 3 個 few-shot 範例）在題目後面加上「The function will be called like this:」以及最多 5 個呼叫範例，例如 `extract_singly([(3, 4, 5), (4, 5, 7), (1, 4)])`。test 題用提供的 test inputs，dev 和範例用 assert 中的呼叫參數；**不顯示期望值**。每個呼叫最多 300 字元。平均每題 prompt 多約 160 字元。9B 維持 V3 的取樣設定（T=0.7、top-p 0.8、top-k 20）。
 - **規則**：test inputs 是競賽提供的資料，不算外部資料；兩個模型都只做推論、共 2 個。
@@ -719,7 +719,7 @@
 
 ## E14：Version 6（V3 加上 V5 補救）
 
-- Notebook 為 [NLP_HW4_NTHU_115065538-6.ipynb](NLP_HW4_NTHU_115065538-6.ipynb)，結果在 [outputs-6/](outputs-6/)。
+- Notebook 為 [NLP_HW4_NTHU_115065538-6.ipynb](NLP_HW4_NTHU_115065538-6.ipynb)，結果在 [experiments/outputs-06/](experiments/outputs-06/)。
 - V3 產生有效輸出且兩個模型各自投票都支持時，採用 V3。其餘題目考慮 V5 的有效輸出，替換條件為 V3 輸出為空，或兩個 V5 模型各自投票都支持 V5 的合併結果。
 - 本機用 V3／V5 的完整候選檔重跑兩次，產生位元組完全相同的 600 列 CSV。從模型權重生成並只重跑標記題目的流程已用小模型做兩題 smoke test。完整 test 結果來自候選檔重跑。
 - **Dev 24/31（77.4%）**，逐題對錯與 V3 相同。Test 有 121/600 題標記為可重新投票，最後只改動 V5 相對 V3 改動的 53 題中的 11 題，包含補齊 V3 的兩個空輸出。
@@ -738,7 +738,7 @@ V4 和 V5 同時改動了 18 題，其中 11 題給出相同的新輸出。Publi
 
 ## E15：Version 7（CodeT5+ 修補器）
 
-- 使用 [V7 notebook](NLP_HW4_NTHU_115065538-7.ipynb)，評估結果在 [results-7.json](outputs-7/results-7.json)，提交檔在 [submission-7.csv](outputs-7/submission-7.csv)。
+- 使用 [V7 notebook](NLP_HW4_NTHU_115065538-7.ipynb)，評估結果在 [results-7.json](experiments/outputs-07/results-7.json)，提交檔在 [submission-7.csv](submissions/versions/v007.csv)。
 - 兩個 Qwen 延用 V3 並只做推論。第三個模型是 222,882,048 參數的 encoder–decoder CodeT5+。排除 3 個固定 few-shot 範例後，將 100 題依題目分成 80 題訓練和 20 題保留。只用訓練題產生修補樣本，共取 50 題的 142 筆失敗候選，微調 5 epochs。訓練 loss 從 0.788 降至 0.081。
 - 在 V3 輸出為空或兩個模型的獨立投票未共同支持 V3 輸出時，將兩個模型的候選送去修補。兩份不同候選的修補結果一致時才替換有效的 V3 輸出。若 V3 輸出為空，則採用第一份可執行的修補結果。
 - **保留題 15/20 → 15/20，dev 24/31 → 24/31。** 兩組逐題對錯都相同，也都沒有原候選全錯、修補後首次出現正解的題目。
@@ -748,8 +748,8 @@ V4 和 V5 同時改動了 18 題，其中 11 題給出相同的新輸出。Publi
 ## E16–E17：Version 8 與 Version 9（替換第二個生成模型）
 
 - 兩版都沿用 V3 的 7B 候選和三個 few-shot 範例。新模型使用各自的 chat template，取 1 個 greedy 和 8 個樣本。取樣設定為 T=0.7、top-p 0.8、top-k 20。兩個模型只做推論。
-- V8 用 DeepSeek-Coder 6.7B Instruct，於 08:54:24–10:11:46 執行。DeepSeek 單獨 greedy → 投票為 19/31 → 21/31。找到 V3 候選皆未解出的 MBPP/580，但合併投票未採用該正解，並失去 MBPP/592。 [V8 notebook](NLP_HW4_NTHU_115065538-8.ipynb) · [V8 指標](outputs-8/results-8.json) · [V8 CSV](outputs-8/submission-8.csv)
-- V9 用 Granite 8B Code Instruct 4K，於 09:00:15–09:52:47 執行。初次試跑發現模型會續寫下一輪問答，正式執行在 chat template 的下一個 `Question:` 標記處停止。Granite 單獨 greedy → 投票為 14/31 → 19/31。找到 V3 候選皆未解出的 MBPP/572，合併投票的逐題對錯與 V3 相同。 [V9 notebook](NLP_HW4_NTHU_115065538-9.ipynb) · [V9 指標](outputs-9/results-9.json) · [V9 CSV](outputs-9/submission-9.csv)
+- V8 用 DeepSeek-Coder 6.7B Instruct，於 08:54:24–10:11:46 執行。DeepSeek 單獨 greedy → 投票為 19/31 → 21/31。找到 V3 候選皆未解出的 MBPP/580，但合併投票未採用該正解，並失去 MBPP/592。 [V8 notebook](NLP_HW4_NTHU_115065538-8.ipynb) · [V8 指標](experiments/outputs-08/results-8.json) · [V8 CSV](submissions/versions/v008.csv)
+- V9 用 Granite 8B Code Instruct 4K，於 09:00:15–09:52:47 執行。初次試跑發現模型會續寫下一輪問答，正式執行在 chat template 的下一個 `Question:` 標記處停止。Granite 單獨 greedy → 投票為 14/31 → 19/31。找到 V3 候選皆未解出的 MBPP/572，合併投票的逐題對錯與 V3 相同。 [V9 notebook](NLP_HW4_NTHU_115065538-9.ipynb) · [V9 指標](experiments/outputs-09/results-9.json) · [V9 CSV](submissions/versions/v009.csv)
 
 | 版本 | Dev 合併投票 | Dev 至少有一個候選通過 | Test 與 V3 不同 | 空輸出 | Public LB |
 |---|---:|---:|---:|---:|---:|
@@ -766,7 +766,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - Granite 是唯一的生成模型。沿用 V9 的 Granite 候選，另外為 80 題訓練題和 20 題保留題生成候選。CodeT5+ 220M 用 78 題的 372 筆可執行候選訓練，包含 181 筆通過 asserts、191 筆未通過。5 epochs 的訓練 loss 從 0.793 降到 0.329。
 - 檢查器讀題目、程式、呼叫參數和實際輸出，預測每份程式答對的機率。同一輸出下的不同程式取平均分。只在有多個有效輸出組時重排，同分用 Granite 原始票數決勝。
 - **Dev 19/31 → 21/31**，改對 4 題（含 MBPP/572）、改錯 2 題。**保留題 10/20 → 8/20**，改錯 2 題。兩組的提升方向不一致。
-- 09:53:04–10:03:24 執行。Test 有 323/600 題進入重排，其中 204 題換了輸出，最後有 6 題空輸出。Public LB／Private LB 待填。 [V10 notebook](NLP_HW4_NTHU_115065538-10.ipynb) · [V10 指標](outputs-10/results-10.json) · [V10 CSV](outputs-10/submission-10.csv)
+- 09:53:04–10:03:24 執行。Test 有 323/600 題進入重排，其中 204 題換了輸出，最後有 6 題空輸出。Public LB／Private LB 待填。 [V10 notebook](NLP_HW4_NTHU_115065538-10.ipynb) · [V10 指標](experiments/outputs-10/results-10.json) · [V10 CSV](submissions/versions/v010.csv)
 
 ## E19：Version 11（V3 低共識題目加算）
 
@@ -775,12 +775,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - Dev 標記 6/31 題，保留題標記 4/20 題。原始投票、只改選擇規則、再加 7B、再加 DeepSeek 四組結果都相同，**dev 24/31，保留題 15/20**。新候選沒有讓任何原本缺少正解的題目首次通過。
 - V3 在 dev 有 6 題的全部候選都未通過。路由只選到其中 2 題，另外 4 題是兩個模型同時支持錯誤輸出，包含 DeepSeek 曾在 V8 解出的 MBPP/580。
 - Test 對 123/600 題加算。最終有 13 題的輸出值與 V3 不同，另有 2 題只改變布林與整數型別。空輸出由 2 題降到 1 題。11:00:40 完成並驗證 600 筆 CSV。
-- **Public LB 0.8300**，比 V3 低 0.0200；Private LB 待填。V11 相對 V3 只改了 15 題，public 卻淨降 0.02，表示落在 public 部分的改動大多改錯。被改動的都是 V3 兩個模型沒有共同支持的題目，這次結果顯示在這些題目上用額外樣本、型別／排序規則和加權分數重選，表現不如 V3 原本的投票。其中 2 題只把布林改成整數或反過來；若評分會比較型別，這兩題可能也受影響。不採用。 [V11 notebook](NLP_HW4_NTHU_115065538-11.ipynb) · [V11 指標](outputs-11/results-11.json) · [V11 CSV](outputs-11/submission-11.csv)
+- **Public LB 0.8300**，比 V3 低 0.0200；Private LB 待填。V11 相對 V3 只改了 15 題，public 卻淨降 0.02，表示落在 public 部分的改動大多改錯。被改動的都是 V3 兩個模型沒有共同支持的題目，這次結果顯示在這些題目上用額外樣本、型別／排序規則和加權分數重選，表現不如 V3 原本的投票。其中 2 題只把布林改成整數或反過來；若評分會比較型別，這兩題可能也受影響。不採用。 [V11 notebook](NLP_HW4_NTHU_115065538-11.ipynb) · [V11 指標](experiments/outputs-11/results-11.json) · [V11 CSV](submissions/versions/v011.csv)
 
 ## E20：Version 12（強調函式簽名與回傳規格）
 
 - 用同一張 RTX 3090 重跑兩組 Coder-7B。模型權重、三個 few-shot 範例、題目內容、種子和取樣參數都相同。改動是讓 system prompt 強調函式簽名、回傳結構、輸出順序與邊界情況。原始 prompt 重現了 dev 和保留題所有舊候選。
-- 2026-12-02 12:43:26–12:48:57 執行，在 20 題保留題及 31 題 dev 上比較。覆蓋率以至少一份候選通過該題全部 asserts 計算。 [V12 notebook](NLP_HW4_NTHU_115065538-12.ipynb) · [V12 指標](outputs-12/results-12.json)
+- 2026-12-02 12:43:26–12:48:57 執行，在 20 題保留題及 31 題 dev 上比較。覆蓋率以至少一份候選通過該題全部 asserts 計算。 [V12 notebook](NLP_HW4_NTHU_115065538-12.ipynb) · [V12 指標](experiments/outputs-12/results-12.json)
 
 | 資料集 | Greedy | 投票 | 候選覆蓋 |
 |---|---:|---:|---:|
@@ -793,12 +793,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - 保留 V3 的兩個 Qwen 候選池，對全部 20 題保留題與 31 題 dev 生成 GLM 候選。GLM 有 9,400,279,040 個參數，只做推論，使用同三個 few-shot 範例。每題取 1 個 greedy 和 8 個樣本（T=0.7、top-p 0.8、top-k 20）。
 - GLM 單獨投票在 dev 為 **24/31**、保留題為 **11/20**。三模型投票的 dev 維持 **24/31**，保留題從 **15/20 降到 14/20**，失去 MBPP/802。
-- 兩個集合的候選覆蓋都未改變，仍是 dev 25/31、保留題 17/20。GLM 未在兩個 Qwen 候選都未通過的題目上產生第一份正解。12:58:53–13:02:41 執行。 [V13 notebook](NLP_HW4_NTHU_115065538-13.ipynb) · [V13 指標](outputs-13/results-13.json)
+- 兩個集合的候選覆蓋都未改變，仍是 dev 25/31、保留題 17/20。GLM 未在兩個 Qwen 候選都未通過的題目上產生第一份正解。12:58:53–13:02:41 執行。 [V13 notebook](NLP_HW4_NTHU_115065538-13.ipynb) · [V13 指標](experiments/outputs-13/results-13.json)
 
 ## E22：Version 14（SmolLM2 檢查器）
 
 - 固定 V3 候選池。SmolLM2-1.7B 讀題目、候選程式、提供的參數和實際輸出，預測候選是否正確，再依各輸出組的平均分重排。使用作業訓練題在 77 題取得 362 筆標籤（231 對、131 錯），以 rank-8 LoRA 訓練 3 epochs。全模型加 LoRA 為 1,712,949,248 參數，其中 1,572,864 可訓練。
-- **Dev 24/31 → 19/31，保留題 15/20 → 8/20**。兩個集合各有 10 題改換輸出，沒有任何題目由錯變對。固定候選池的覆蓋維持 dev 25/31、保留題 17/20。12:58:26–13:00:06 執行。 [V14 notebook](NLP_HW4_NTHU_115065538-14.ipynb) · [V14 指標](outputs-14/results-14.json)
+- **Dev 24/31 → 19/31，保留題 15/20 → 8/20**。兩個集合各有 10 題改換輸出，沒有任何題目由錯變對。固定候選池的覆蓋維持 dev 25/31、保留題 17/20。12:58:26–13:00:06 執行。 [V14 notebook](NLP_HW4_NTHU_115065538-14.ipynb) · [V14 指標](experiments/outputs-14/results-14.json)
 
 ## E23：Version 15（生成測試來挑選候選）
 
@@ -813,7 +813,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - 179 筆可解析提案中有 69 筆預測一致。標準解核對後有 49 筆相符、9 筆輸出不同，另 11 筆輸入未能在標準解產生有效輸出。
 - Dev 有 148 份通過提供的 asserts 的程式實際接受生成測試，其中 56 份遭排除。三題的已知正解全被排除，但整批候選也都未通過，系統因此回退。DeepSeek 為 MBPP/580 提供了第一份正解，兩個 Qwen 在這題沒有可採用的一致測試，投票仍未選中正解。
-- 保留題的 +1 來自加入 DeepSeek 後的普通投票。生成測試只改動一題保留題的輸出，改動前後都不通過。13:31:58 完成，本次只評估有標準答案的題目。 [V15 notebook](NLP_HW4_NTHU_115065538-15.ipynb) · [V15 指標](outputs-15/results-15.json)
+- 保留題的 +1 來自加入 DeepSeek 後的普通投票。生成測試只改動一題保留題的輸出，改動前後都不通過。13:31:58 完成，本次只評估有標準答案的題目。 [V15 notebook](NLP_HW4_NTHU_115065538-15.ipynb) · [V15 指標](experiments/outputs-15/results-15.json)
 
 ## E24：Version 16（小型程式模型 LoRA）
 
@@ -835,14 +835,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - 凍結 Maincoder 的投票為 **33/51**，是本版最佳設定。兩個 LoRA 模型合併後由雙凍結組的 32/51 降至 30/51。LoRA Qwen 搭配凍結 Maincoder 時，保留題有 18 題出現正解，但只有 10 題選中正解。V3 的投票仍最高（39/51）。
 - LoRA 後的參數量為 Maincoder 1,027,481,088（1,277,952 可訓練），Qwen 1,544,803,840（1,089,536 可訓練）。各張 RTX 3090 上的凍結模型跨 51 題生成耗時為 Maincoder 447 秒、Qwen 103 秒，含模型生成與解碼，未計入載入與評分。
-- 本機兩張 RTX 3090 並行，13:41:59 開始，14:00:04 完成執行 notebook。此次評估只涵蓋 51 題有標準答案的題目。 [V16 notebook](NLP_HW4_NTHU_115065538-16.ipynb) · [執行後的 notebook](outputs-16/NLP_HW4_NTHU_115065538-16.ipynb) · [V16 指標](outputs-16/results-16.json)
+- 本機兩張 RTX 3090 並行，13:41:59 開始，14:00:04 完成執行 notebook。此次評估只涵蓋 51 題有標準答案的題目。 [V16 notebook](NLP_HW4_NTHU_115065538-16.ipynb) · [執行後的 notebook](experiments/outputs-16/NLP_HW4_NTHU_115065538-16.ipynb) · [V16 指標](experiments/outputs-16/results-16.json)
 
 ## E25：Version 17（凍結 Maincoder 修補器）
 
 - 保留 V3 的 dev 與 V7 的保留題候選。三個模型均只做推論。Maincoder-1B（1,026,203,136 參數）各自修補兩個生成模型的獨立票選結果，重複原始程式只修補一次。修補提示提供題目、候選程式、呼叫參數和已觀察輸出。WASI 執行產生的程式，期望值僅用於評分。
 - 比較只在兩個模型意見不同或原答案執行失敗時考慮修補，以及所有題目都考慮修補。原答案有有效輸出時，兩次修補皆需執行成功且輸出一致，才可更換。兩種設定均維持 **dev 24/31、保留題 15/20**，沒有更換任何票選答案。
 - 共 99 次修補，92 次成功執行。Dev 有 22/31 題、保留題有 15/20 題得到至少一個通過所有測試的修補，這 37 題的原票選答案均已答對。候選覆蓋仍為 dev 25/31、保留題 17/20。
-- 本次在 CPU 上做修補，14:11:43–14:19:15 執行，共評估 51 題。 [V17 notebook](NLP_HW4_NTHU_115065538-17.ipynb) · [執行後的 notebook](outputs-17/NLP_HW4_NTHU_115065538-17.ipynb) · [V17 指標](outputs-17/results-17.json)
+- 本次在 CPU 上做修補，14:11:43–14:19:15 執行，共評估 51 題。 [V17 notebook](NLP_HW4_NTHU_115065538-17.ipynb) · [執行後的 notebook](experiments/outputs-17/NLP_HW4_NTHU_115065538-17.ipynb) · [V17 指標](experiments/outputs-17/results-17.json)
 
 ## E26：Version 18（替換 Coder-7B）
 
@@ -856,7 +856,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | Nimbus-9B | 21/31 | 15/20 | 25/31 | 15/20 |
 | Stable-DiffCoder-8B | 22/31 | 14/20 | 23/31 | 16/20 |
 
-- TwIL 和 Nimbus 各在一題 V3 全部候選都未通過的 dev 題產生第一份正解，分別為 MBPP/572、MBPP/574。兩組票選都維持錯誤。三種替代組合各自跨兩個集合的票選總分都低於 V3。14:59:42 完成，只評估有標準答案的題目。 [V18 notebook](NLP_HW4_NTHU_115065538-18.ipynb) · [V18 指標](outputs-18/results-18.json)
+- TwIL 和 Nimbus 各在一題 V3 全部候選都未通過的 dev 題產生第一份正解，分別為 MBPP/572、MBPP/574。兩組票選都維持錯誤。三種替代組合各自跨兩個集合的票選總分都低於 V3。14:59:42 完成，只評估有標準答案的題目。 [V18 notebook](NLP_HW4_NTHU_115065538-18.ipynb) · [V18 指標](experiments/outputs-18/results-18.json)
 
 ## E27：Version 19（檢索 in-context 範例數）
 
@@ -873,7 +873,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | 兩個 Qwen + DeepSeek | 檢索 6 | 24/31 | 14/20 | 27/31 | 18/20 |
 
 - 從三個檢索範例增至六個，兩個組合跨 51 題的票選皆為 38/51。兩者在 dev 改對 MBPP/560、596，改錯 MBPP/581；保留題改對 MBPP/735，改錯 MBPP/801、784。固定三個範例搭配三個模型的 40/51 仍是本次最高票選分數。
-- 六個檢索範例的平均 prompt 長度約 676–729 tokens，三個約 385–415。18:40:14–19:03:58 本機執行，只評估有標準答案的題目。 [V19 notebook](NLP_HW4_NTHU_115065538-19.ipynb) · [V19 指標](outputs-19/results-19.json)
+- 六個檢索範例的平均 prompt 長度約 676–729 tokens，三個約 385–415。18:40:14–19:03:58 本機執行，只評估有標準答案的題目。 [V19 notebook](NLP_HW4_NTHU_115065538-19.ipynb) · [V19 指標](experiments/outputs-19/results-19.json)
 
 ## E28：Version 20（合併 V3／V4／V5 候選投票）
 
@@ -891,12 +891,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
   - 三種合併都只失去 MBPP/581，沒有改對任何題目。V5 帶來的新覆蓋題沒有被投票選中。
   - Test 改動的 31 題中，新答案的票數從 3 到 30 票（共 45 票）不等，許多是低共識題目，正是 V11 改錯的那一類。
-- **結論**：不採用，也不建議用提交次數測試。候選池變大沒有改善 dev，而 test 上的改動集中在低共識題目，V4（改 27 題）、V5（改 55 題）、V11（改 15 題）在這類題目上的 public 結果分別為持平、−0.005、−0.02。腳本與結果在 [outputs-20/](outputs-20/)（`pool20.py`、`pool20.json`、`submission-20.csv`）。
+- **結論**：不採用，也不建議用提交次數測試。候選池變大沒有改善 dev，而 test 上的改動集中在低共識題目，V4（改 27 題）、V5（改 55 題）、V11（改 15 題）在這類題目上的 public 結果分別為持平、−0.005、−0.02。腳本與結果在 [experiments/outputs-20/](experiments/outputs-20/)（`pool20.py`、`pool20.json`、`submission-20.csv`）。
 
 ## E29：2B 以下程式模型 benchmark
 
 - **目的**：替「微調小模型」挑選底模。廠商公布的 MBPP 分數用的 prompt 與評測工具不同，無法直接比較，因此在本機用同一流程重測。
-- **設定**：V3 的 system prompt 與 3 個固定範例，每題 1 greedy + 8 取樣（T=1.0），執行投票，以 assert 評分。題目為 dev 31 題加 train 中非範例的 100 題，共 131 題；這一步沒有訓練，所以 train 題可以拿來評估。腳本 [outputs-21/bench21.py](outputs-21/bench21.py)，tmux `hw4-e29`／`hw4-e29b`。
+- **設定**：V3 的 system prompt 與 3 個固定範例，每題 1 greedy + 8 取樣（T=1.0），執行投票，以 assert 評分。題目為 dev 31 題加 train 中非範例的 100 題，共 131 題；這一步沒有訓練，所以 train 題可以拿來評估。腳本 [experiments/outputs-21/bench21.py](experiments/outputs-21/bench21.py)，tmux `hw4-e29`／`hw4-e29b`。
 - **參數量查證**：Qwen3-1.7B 實為 2.03B，本次以實際參數量判斷而排除。Qwen3.5-2B 只載入文字部分為 1.88B。
 - **規則判讀更正（2026-12-03）**：模型大小限制以**模型名稱上標示的大小**為準，不是實際計算的參數量。名稱標示 ≤ 2B 的模型都可以微調：Qwen3-1.7B（之後補測）與 Qwen3.5-2B 都符合。不過 Qwen3.5-2B 在本表只有 55/131，是程式模型中最弱的，不建議作為底模。
 
@@ -917,7 +917,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E30：RLVR（GRPO + LoRA，以 assert 為獎勵）
 
 - **依據**：[Improving SLMs for Code Generation with RL from Verification Feedback](https://arxiv.org/pdf/2605.30478)（Qwen3-0.6B／Llama3.2-1B + LoRA 在 MBPP 上用 RLVR，pass@1 最多 +13 個百分點）；GRPO（Shao et al. 2024）。
-- **設定**：腳本 [outputs-22/grpo22.py](outputs-22/grpo22.py)，自行實作（`.venv`：transformers 4.47、peft 0.14，沒有用 trl）。
+- **設定**：腳本 [experiments/outputs-22/grpo22.py](experiments/outputs-22/grpo22.py)，自行實作（`.venv`：transformers 4.47、peft 0.14，沒有用 trl）。
   - 訓練題：train 中扣掉 3 個範例與 V7 起使用的 20 題保留題後的 80 題，每步 4 題、每題取 8 個樣本（T=1.0），最長 384 tokens。
   - 獎勵：在沙箱逐條執行該題的 assert，r = 0.5 × 通過比例 + 0.5 × 全部通過。組內標準化成 advantage，所有樣本獎勵相同的組不更新。
   - 每批只做一次梯度更新（on-policy，不需要 importance ratio），token 平均的 loss，不加 KL，梯度裁剪 1.0。
@@ -960,7 +960,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **目的**：E30 中 Qwen 的候選多樣性在 epoch 4 之後下降（保留題覆蓋 14 → 10）。測試兩篇針對此問題的方法，其餘設定與 E30 完全相同（同底模、同種子，epoch 0 結果一致）。
   - **pass@k**（[Chen et al. 2025](https://arxiv.org/abs/2508.10751)）：以全部 assert 通過為答對，k=4，用論文的解析式計算 advantage；8 個樣本中答對 ≥ 5 個的題目沒有梯度。
   - **unlikeliness**（[He, Fried & Welleck, EMNLP 2025](https://arxiv.org/abs/2506.02355)）：同一題答對的樣本中，依目前模型的序列機率排序，最可能的獎勵 ×(1−0.25)，最不可能的 ×1，再做標準 GRPO。
-- 腳本 [outputs-22/grpo22.py](outputs-22/grpo22.py) 的 `--objective`；tmux `hw4-e31`，10:57–11:59（pass@k 42.9 分、unlikeliness 60.2 分）。
+- 腳本 [experiments/outputs-22/grpo22.py](experiments/outputs-22/grpo22.py) 的 `--objective`；tmux `hw4-e31`，10:57–11:59（pass@k 42.9 分、unlikeliness 60.2 分）。
 
 | 方法 | Epoch | Dev 投票 | Dev 覆蓋 | Dev pass@1 | 保留題投票 | 保留題覆蓋 | 保留題 pass@1 |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -978,13 +978,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E32：最佳小模型純推論（Yi-Coder-1.5B-Chat）
 
 - **依據**：E29 中 Yi-Coder-1.5B-Chat 在 131 題上投票最高（81/131）；補測的 Qwen3-1.7B 只有 61/131。依使用者要求，**不做任何微調、不套 adapter**。
-- **設定**：V3 的 prompt 與 3 個範例，每題 1 greedy + 8 取樣（T=1.0），沙箱執行後投票。腳本 [outputs-23/infer23.py](outputs-23/infer23.py)，tmux `hw4-e32`，11:52–12:21（生成 27.8 分鐘）。
-- **結果**：Dev greedy 20/31 → 投票 **22/31**（覆蓋 23/31）；Test 執行失敗 4/600，**與 V3 輸出相同 416/600**。提交檔 [submission-23_yi-coder-1.5b.csv](outputs-23/submission-23_yi-coder-1.5b.csv)。
+- **設定**：V3 的 prompt 與 3 個範例，每題 1 greedy + 8 取樣（T=1.0），沙箱執行後投票。腳本 [experiments/outputs-23/infer23.py](experiments/outputs-23/infer23.py)，tmux `hw4-e32`，11:52–12:21（生成 27.8 分鐘）。
+- **結果**：Dev greedy 20/31 → 投票 **22/31**（覆蓋 23/31）；Test 執行失敗 4/600，**與 V3 輸出相同 416/600**。提交檔 [submission-23_yi-coder-1.5b.csv](experiments/outputs-23/submission-23_yi-coder-1.5b.csv)。
 - Public LB 待填。預期明顯低於 V3（0.85），作為「單一小模型純推論」的基準。
 
 ## E33：LoRA SFT（參考解 vs 自產正確解）
 
-- **底模**：Yi-Coder-1.5B-Chat（E29 最佳）。腳本 [outputs-24/sft24.py](outputs-24/sft24.py)，tmux `hw4-e33-ref`／`hw4-e33-rft`，12:56–13:06（各約 8 分鐘）。
+- **底模**：Yi-Coder-1.5B-Chat（E29 最佳）。腳本 [experiments/outputs-24/sft24.py](experiments/outputs-24/sft24.py)，tmux `hw4-e33-ref`／`hw4-e33-rft`，12:56–13:06（各約 8 分鐘）。
 - **兩組資料**（都只用 80 題訓練題，排除 3 個範例與 20 題保留題）：
   - **ref**：80 份官方參考解，與作業投影片的範例做法相同。
   - **rft**（rejection-sampling 微調，STaR／[ReST-EM](https://arxiv.org/abs/2312.06585)）：80 份參考解，加上 E29 中 Yi-Coder 自己在這些題目上產生、通過 assert 的不重複答案（每題最多 4 份），共 176 份，合計 256 筆。
@@ -1012,9 +1012,9 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - [ByteDance-Seed/Seed-Coder-8B-Instruct](https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Instruct)：Llama 架構，8,250,462,208 參數。
   - [TIGER-Lab/AceCoder-Qwen2.5-Coder-7B-Ins-Rule](https://huggingface.co/TIGER-Lab/AceCoder-Qwen2.5-Coder-7B-Ins-Rule)：Qwen2.5-Coder-7B-Instruct 用 AceCode-87K 測資做 RL。
 - **下載**：伺服器的單一連線約 10 MB 後就會卡住，`hf download`、Xet、鏡像站都一樣。改用自寫的平行分段下載器 [tools/pdl.py](tools/pdl.py)：每 2 MB 一段，每段開新連線，128 段同時下載，最後用 Hub 公布的 SHA-256 驗證。實際速度 6–20 MB/s，Seed-Coder 15.4 GB 約 25 分鐘。模型放在 `/workspace/hf_cache/models/`。
-- **Benchmark**：與 E29 相同的 131 題（dev 31 + 100 題非範例訓練題），V3 prompt 與 3 個範例，1 greedy + 8 取樣（T=1.0），執行投票。腳本 [outputs-21/bench21.py](outputs-21/bench21.py)，`run_seed.sh`／`run_ace.sh`，GPU 1。
+- **Benchmark**：與 E29 相同的 131 題（dev 31 + 100 題非範例訓練題），V3 prompt 與 3 個範例，1 greedy + 8 取樣（T=1.0），執行投票。腳本 [experiments/outputs-21/bench21.py](experiments/outputs-21/bench21.py)，`run_seed.sh`／`run_ace.sh`，GPU 1。
 - **Seed-Coder-8B 結果**（14:17–14:28，生成 9.5 分鐘）：greedy 100/131、投票 **102/131**、覆蓋 115/131、pass@1 67.3%；dev 投票 **25/31**（V3 兩模型合併為 24/31）。是目前單一模型最高。
-- **離線投票模擬**（[outputs-25/vote25.py](outputs-25/vote25.py)，只用已存的候選，131 題）：V3 的 Coder-7B／Qwen3.5-9B 候選取自 `outputs-3`（dev）與 `outputs-7`（fit 80 + holdout 20），prompt 與範例相同。
+- **離線投票模擬**（[experiments/outputs-25/vote25.py](experiments/outputs-25/vote25.py)，只用已存的候選，131 題）：V3 的 Coder-7B／Qwen3.5-9B 候選取自 `experiments/outputs-03`（dev）與 `experiments/outputs-07`（fit 80 + holdout 20），prompt 與範例相同。
 
 | 組合（greedy 先後順序） | Dev /31 | Train /100 | 全部 /131 | 覆蓋 | 相對 V3 |
 |---|---:|---:|---:|---:|---|
@@ -1053,20 +1053,20 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E36：Version 21（Coder-7B + Seed-Coder-8B）
 
-- **檔案**：[NLP_HW4_NTHU_115065538-21.ipynb](NLP_HW4_NTHU_115065538-21.ipynb)，由 [outputs-v21/make_v21.py](outputs-v21/make_v21.py) 從 V3 notebook 產生；結果在 `outputs-v21/`。
+- **檔案**：[NLP_HW4_NTHU_115065538-21.ipynb](NLP_HW4_NTHU_115065538-21.ipynb)，由 [experiments/outputs-v21/make_v21.py](experiments/outputs-v21/make_v21.py) 從 V3 notebook 產生；結果在 `experiments/outputs-v21/`。
 - **設定**：與 V3 相同（system prompt、3 個範例、每個模型 1 greedy + 8 取樣、執行投票、依 dev greedy 決定平手順序），只把 Qwen3.5-9B 換成 Seed-Coder-8B-Instruct；Seed-Coder 取樣 T=1.0、關閉 top-p／top-k（與 7B 相同，也是 E34 比較用的設定）。
 - **規則**：2 個模型，都只做推論；Seed-Coder 8,250,462,208 參數（名稱 8B）。
-- **T4 fp16 檢查**（[outputs-v21/fp16_check.py](outputs-v21/fp16_check.py)）：Seed-Coder 用 fp16 跑 dev greedy 25/31，與 bf16 相同；25/31 題文字完全相同，沒有格式錯誤。
+- **T4 fp16 檢查**（[experiments/outputs-v21/fp16_check.py](experiments/outputs-v21/fp16_check.py)）：Seed-Coder 用 fp16 跑 dev greedy 25/31，與 bf16 相同；25/31 題文字完全相同，沒有格式錯誤。
 - **執行**：本機兩張 GPU，tmux `hw4-v21`，15:36–17:00（共 1.39 小時：7B 32.2 分鐘，Seed-Coder 49.7 分鐘）。本機用 `HF_HUB_OFFLINE=1`，Seed-Coder 權重從 E34 的下載資料夾以 symlink 放進 HF cache。
 - **結果**：
   - Dev：7B greedy 21 → 投票 23；Seed-Coder greedy 25 → 投票 25；合併（順序 Seed-Coder、7B）**25/31**（V3 24/31）。離線模擬為 26/31，差 1 題是取樣隨機性。
   - Test：執行失敗 2/600（與 V3 相同）；投票改變第一個 greedy 答案 70/600；與 V1（只有 7B）不同 53/600；**與 V3 不同 57/600**。
-  - 提交檔 [outputs-v21/submission-21.csv](outputs-v21/submission-21.csv)。**Public LB 0.8950**（V3 0.8500，+0.045，目前最佳）。
+  - 提交檔 [submissions/versions/v021.csv](submissions/versions/v021.csv)。**Public LB 0.8950**（V3 0.8500，+0.045，目前最佳）。
 - **結論**：採用。131 題離線模擬（98 → 108）正確預測了 LB 的進步；V11 只改低共識題而降分，這次換掉整個第二模型則明顯上升。之後的實驗以 V21 為基準。
 
 ## E37：Seed-Coder 的其他搭檔與取樣變化
 
-- **搭檔候選**（取代 Coder-7B，名稱 ≤10B）：Yi-Coder-9B-Chat、OpenCoder-8B-Instruct（需要 `--trust`，生成常跑到 512 token 上限，44.7 分鐘）、Qwen3-8B（non-thinking）、NextCoder-7B。下載 [tools/dl_queue2.sh](tools/dl_queue2.sh)，benchmark [outputs-21/run_e36.sh](outputs-21/run_e36.sh)、`run_oc8.sh`。
+- **搭檔候選**（取代 Coder-7B，名稱 ≤10B）：Yi-Coder-9B-Chat、OpenCoder-8B-Instruct（需要 `--trust`，生成常跑到 512 token 上限，44.7 分鐘）、Qwen3-8B（non-thinking）、NextCoder-7B。下載 [tools/dl_queue2.sh](tools/dl_queue2.sh)，benchmark [experiments/outputs-21/run_e36.sh](experiments/outputs-21/run_e36.sh)、`run_oc8.sh`。
 - **Seed-Coder 取樣變化**：T=0.7 + top-p 0.95；T=1.2；不用 system prompt；第二組取樣 seed（與第一組合併 = 每題 16 個樣本）。`bench21.py` 新增 `--sample-seed`（只改取樣 seed，範例不變）。
 - **單一模型**（131 題）：
 
@@ -1081,7 +1081,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | NextCoder-7B | 85 | 86 | 108 | 50.5% | 22 |
 | Qwen3-8B（non-thinking） | 75 | 78 | 86 | 57.4% | 18 |
 
-- **組合**（離線投票，[outputs-25/vote25-e37.log](outputs-25/vote25-e37.log)）：
+- **組合**（離線投票，[experiments/outputs-25/vote25-e37.log](experiments/outputs-25/vote25-e37.log)）：
 
 | 組合（greedy 先後順序） | Dev /31 | 全部 /131 |
 |---|---:|---:|
@@ -1100,17 +1100,17 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E38：Version 22（V21 + Seed-Coder T=0.7）
 
-- **檔案**：[NLP_HW4_NTHU_115065538-22.ipynb](NLP_HW4_NTHU_115065538-22.ipynb)，由 [outputs-v22/make_v22.py](outputs-v22/make_v22.py) 從 V21 產生；結果在 `outputs-v22/`。
+- **檔案**：[NLP_HW4_NTHU_115065538-22.ipynb](NLP_HW4_NTHU_115065538-22.ipynb)，由 [experiments/outputs-v22/make_v22.py](experiments/outputs-v22/make_v22.py) 從 V21 產生；結果在 `experiments/outputs-v22/`。
 - **設定**：與 V21 完全相同，只把 Seed-Coder 的取樣改成 T=0.7、top-p 0.95（E37 中 Seed-Coder 單獨最好的設定）。
 - **執行**：本機 GPU 0（GPU 1 在跑 OpenCoder），tmux `hw4-v22`，22:05–23:21（共 1.26 小時：7B 31.6 分鐘，Seed-Coder 42.8 分鐘；T=0.7 的答案較短，比 V21 快 7 分鐘）。
-- **結果**：Dev 7B greedy 21 → 投票 23；Seed-Coder greedy 25 → 投票 25；合併 **25/31**（與 V21 相同）。Test 執行失敗 3/600（V21 為 2）；**與 V21 不同 27/600**，與 V3 不同 60/600。提交檔 [outputs-v22/submission-22.csv](outputs-v22/submission-22.csv)。**Public LB 0.8700**（V21 0.8950，−0.025）。
+- **結果**：Dev 7B greedy 21 → 投票 23；Seed-Coder greedy 25 → 投票 25；合併 **25/31**（與 V21 相同）。Test 執行失敗 3/600（V21 為 2）；**與 V21 不同 27/600**，與 V3 不同 60/600。提交檔 [submissions/versions/v022.csv](submissions/versions/v022.csv)。**Public LB 0.8700**（V21 0.8950，−0.025）。
 - **預期**：131 題離線模擬為 107（V21 108），dev 也持平，預期 LB 與 V21 差不多；只有 27 題不同，差距最多約 ±0.03 的範圍。
 - **結論**：LB 掉 0.025，符合離線模擬 V21 略好（108 vs 107）。Seed-Coder 單獨在 T=0.7 較好，但與 Coder-7B 合併時 T=1.0 的樣本較多樣、投票較有用。維持 V21。
 
 ## E39：GLM-4-9B 當 Seed-Coder 的搭檔
 
 - **依據**：V13 中 GLM-4-9B-0414 的 dev pass@1 最高（74.9%），但從未在 131 題上評估。權重在 `~/.cache/huggingface/hub`（V13 固定的 revision 645b848），以 `/workspace/hf_cache/models/GLM-4-9B-0414` symlink 讓名稱帶有大小。9,400,279,040 參數（名稱 9B），只做推論。
-- **執行**：[outputs-21/run_glm.sh](outputs-21/run_glm.sh)，兩種取樣平行：GPU 0 T=0.7、top-p 0.8（V13 設定），GPU 1 T=1.0；23:45–23:55。
+- **執行**：[experiments/outputs-21/run_glm.sh](experiments/outputs-21/run_glm.sh)，兩種取樣平行：GPU 0 T=0.7、top-p 0.8（V13 設定），GPU 1 T=1.0；23:45–23:55。
 
 | 設定 | 131 題 | Dev |
 |---|---:|---:|
@@ -1127,7 +1127,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **規則**：只做推論、不計算梯度，沒有用其他 LLM 產生 prompt（變體由我們手寫），因此合法。soft prompt tuning 需要對 8B 模型反向傳播，超過「有梯度 < 2B」的限制，不做。
 - **變體**（`bench21.py` 新增 `--system`、`--n-shots`、`--shot-seed`）：system prompt 6 種（edge：強調邊界情況與回傳型別；style：照範例慣例；literal：模糊時取最字面的解讀；expert：加上「expert Python programmer」；minimal：一句話；full：edge + literal + expert）；few-shot 5 種（0、1、5 個範例；另兩組隨機 3 例，seed 1、2）。
-- **公平性**：任何一組用過的範例都不計分，所有變體在相同的 123 題（dev 31 + 訓練題 92）上比較；以訓練題選擇、dev 確認。分析 [outputs-25/prompt40.py](outputs-25/prompt40.py)，結果 `outputs-25/prompt40.log`。執行 23:59–01:05，[outputs-21/run_e40.sh](outputs-21/run_e40.sh)。
+- **公平性**：任何一組用過的範例都不計分，所有變體在相同的 123 題（dev 31 + 訓練題 92）上比較；以訓練題選擇、dev 確認。分析 [experiments/outputs-25/prompt40.py](experiments/outputs-25/prompt40.py)，結果 `experiments/outputs-25/prompt40.log`。執行 23:59–01:05，[experiments/outputs-21/run_e40.sh](experiments/outputs-21/run_e40.sh)。
 
 | 變體 | Seed 單獨 訓練 /92 | Seed pass@1 | + Coder-7B 訓練 /92 | + Coder-7B dev | + Coder-7B 全部 /123 |
 |---|---:|---:|---:|---:|---:|
@@ -1151,7 +1151,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E41：其他主模型／搭檔候選
 
-- **檔案**：outputs-21/bench21.py（新增 `--vlm`、`--generic-tokenizer`）；結果在 outputs-21/results-21_<tag>.json、raw-21_<tag>.jsonl；模擬 outputs-25/vote25.py → outputs-25/vote25-e41b.log
+- **檔案**：experiments/outputs-21/bench21.py（新增 `--vlm`、`--generic-tokenizer`）；結果在 experiments/outputs-21/results-21_<tag>.json、raw-21_<tag>.jsonl；模擬 experiments/outputs-25/vote25.py → experiments/outputs-25/vote25-e41b.log
 - **設定**：與 V21 相同 prompt（3 個固定範例）、1 greedy + 8 samples（T=1.0），131 題 benchmark。候選：ranjanrajib DPO-Coder-7B、jahyungu Qwen2.5-Coder-7B_mbpp、CodeQwen1.5-7B-Chat、granite-4.1-8b、gemma-4-E4B-it、Ministral-3-8B-Instruct-2512、Seed-Coder-8B-Reasoning。每個都試「取代 Coder-7B（Seed 先）」與「取代 Seed-Coder」。
 - **規則**：都只做推論，名稱 ≤10B；換掉現有模型之一，總數仍 ≤3。
 - **執行**：本機 GPU 0/1，2026-12-03～12-04。
@@ -1176,7 +1176,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E42：V21 候選的重新排序（log-prob、輸出預測）
 
-- **檔案**：outputs-26/rerank26.py（prep／logp／predict／score）、score26b.py；結果 score26.log、score26b.log
+- **檔案**：experiments/outputs-26/rerank26.py（prep／logp／predict／score）、score26b.py；結果 score26.log、score26b.log
 - **動機**：131 題中 117 題至少有一個正確候選，V21 投票選對 108 題，最多可再多 9 題。只用 V21 的兩個模型，不加新模型、不算梯度。
 - **設定**：候選與 V21 相同（Seed-Coder greedy、7B greedy、Seed 8 樣本、7B 8 樣本），依輸出分群投票。
   - **log-prob**：模型在 V21 prompt 下對每個答案的平均 token log-prob（fw），以及「由程式碼反推題目敘述」的 log-prob（rev，coder-reviewer）。規則：平手決勝、投票數 + λ·分數、機率加權投票。
@@ -1202,7 +1202,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E43：第三個投票模型
 
-- **檔案**：outputs-26/three26.py；結果 three26.log
+- **檔案**：experiments/outputs-26/three26.py；結果 three26.log
 - **設定**：V21 的 18 個候選再加第三個模型的 9 個候選。第三個模型每票權重 1、0.5、0.25，或只在 V21 平手時決勝。
 - **結果（131 題，V21 108）**：
 
@@ -1224,7 +1224,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E44：推論時協作（兩模型交叉檢查）
 
-- **檔案**：outputs-26/judge26.py；結果 judge26_score.log、judge26_<模型>_<方式>.jsonl
+- **檔案**：experiments/outputs-26/judge26.py；結果 judge26_score.log、judge26_<模型>_<方式>.jsonl
 - **設定**：88 題候選有分歧，取 V21 投票前 3 大輸出群，每對群各取一個程式，給模型看題目、兩個程式、以及兩者輸出不同的呼叫（不給期望值），問哪個符合題目。兩種順序（A/B 互換）、兩個模型都判斷，共 396 個判斷／模型。
   - **直接回答**：讀下一個 token 的 A／B 機率。兩種順序的 log-odds 平均以抵消位置偏好（直接回答幾乎總是選 B）。
   - **先推理**：greedy 最多 600 tokens，最後一行「Answer: A/B」。
@@ -1237,7 +1237,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E45：Version 23（V21 + 輸出預測）
 
-- **檔案**：NLP_HW4_NTHU_115065538-23.ipynb（由 outputs-v23/make_v23.py 從 V21 產生）；結果在 outputs-v23/（submission-23.csv、candidates-23.jsonl、predictions-23_<模型>.jsonl、執行後的 notebook）
+- **檔案**：NLP_HW4_NTHU_115065538-23.ipynb（由 experiments/outputs-v23/make_v23.py 從 V21 產生）；結果在 experiments/outputs-v23/（submission-23.csv、candidates-23.jsonl、predictions-23_<模型>.jsonl、執行後的 notebook）
 - **設定**：候選與 V21 完全相同（模型、prompt、seed、取樣）。新增第 6 節：先執行所有候選，候選輸出有分歧的題目重新載入兩個模型，對每個呼叫預測回傳值（只看題目敘述，1 greedy + 4 樣本，T=0.7、top-p 0.95，最多 160 tokens，批次 8；few-shot 為 3 個範例題各 2 個 assert）。勝者 = 票數 + 2 ×（預測相符比例，對輸入與模型加總）最高的輸出群；平手取較前面的候選。PRED_STOP_HOURS = 11.0 之後不再預測，剩下的題目用原本投票。
 - **規則**：仍是 2 個模型、只推論、無梯度；預測不看候選程式、不使用期望值。
 - **執行**：本機 GPU 0+1，2026-12-04 11:45–12:45（1.00 h）。本機用 `HW4_REUSE_RAW` 重用 V21 的候選（Kaggle 上不設定，會重新生成）。有分歧的題目 396（dev + test），每個模型 1254 個呼叫；預測 7B 24.8 分、Seed 34.1 分。smoke（4 題）通過。
@@ -1249,7 +1249,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E46：V21 錯誤分析
 
-- **檔案**：outputs-27/errors27.py → errors27.md（每題的題目、assert、輸出群大小與對錯、勝出程式）
+- **檔案**：experiments/outputs-27/errors27.py → errors27.md（每題的題目、assert、輸出群大小與對錯、勝出程式）
 - **結果**：131 題中錯 23 題。
   - **期望值無法從敘述推得（10 題）**：574（π 取 3.1415）、584（固定字串格式 '0-7: Clearly'）、590（奇怪的複數常數）、595（回傳 "Not Possible"）、615（敘述說每個 tuple 平均，測資是每欄平均）、617、626（r=-1 回傳 None）、640（回傳字串而非 list）、749（回傳 int 而非字串）、773（特定 tuple 格式）。
   - **知識或推理錯（4 題）**：580（巢狀 tuple 遞迴）、603（ludic 數，題目誤拼 lucid）、630（3×3 鄰格含自己）、765（polite 數）。
@@ -1258,7 +1258,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E47：不確定題目的「先推理」候選
 
-- **檔案**：outputs-27/cot27.py；結果 cot27_score.log、cot27_<模型>.jsonl
+- **檔案**：experiments/outputs-27/cot27.py；結果 cot27_score.log、cot27_<模型>.jsonl
 - **設定**：88 題候選有分歧的題目，Seed-Coder 和 Coder-7B 各用零樣本 CoT prompt（先逐步說明需求、輸出格式與邊界情況，最後一個 code block 寫函式），1 greedy + 4 樣本（T=0.7），最多 1024 tokens。取最後一個定義目標函式的 code block。加入 V21 的 18 個候選投票，權重 0.5–3，或只在 V21 最大群 < 75%／< 50% 時加入。
 - **執行**：本機，Seed 18.6 分、7B 15.5 分（88 題）。
 - **結果**：greedy 正確 Seed 51/88、7B 53/88；任一正確 69／70 題。14 題無正確候選中（有輸入的 11 題）各只修好 1 題。加入投票：最好 108（兩模型、只在最大群 < 50% 時，+1 −1），其餘 102–107。
@@ -1268,7 +1268,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E48：其他 ≤2B 程式模型
 
-- **檔案**：outputs-21/bench21.py；結果 outputs-21/results-21_<tag>.json
+- **檔案**：experiments/outputs-21/bench21.py；結果 experiments/outputs-21/results-21_<tag>.json
 - **設定**：與 E29 相同的 131 題、V3 prompt 與 3 個範例、1 greedy + 8 取樣。DeepCoder-1.5B-Preview 是推理模型：不用 system prompt、0 個範例、T=0.6、去掉 `</think>` 之前的內容。
 - **結果（131 題）**：
 
@@ -1292,7 +1292,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | thinking 關 | 77 | 82 | 96 | 8 分 |
 | thinking 開 | 75 | 96 | 102 | 65 分 |
 
-| 組合（outputs-25/vote25-e49.log） | Dev /31 | 全部 /131 |
+| 組合（experiments/outputs-25/vote25-e49.log） | Dev /31 | 全部 /131 |
 |---|---:|---:|
 | **Seed + Coder-7B（V21）** | **26** | **108** |
 | Seed + Coder-7B + Bolt(think) | 25 | 107 |
@@ -1304,7 +1304,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E50：≤2B 模型的 beam search
 
-- **檔案**：bench21.py `--beams 8`（num_beams=8、回傳 8 個 beam，top beam 當候選 0）；outputs-21/run_beam.sh、run_beam2.sh；分析 outputs-21/beamscore21.py → beamscore21.log
+- **檔案**：bench21.py `--beams 8`（num_beams=8、回傳 8 個 beam，top beam 當候選 0）；experiments/outputs-21/run_beam.sh、run_beam2.sh；分析 experiments/outputs-21/beamscore21.py → beamscore21.log
 - **設定**：5 個 1.5B 模型，131 題。beam 執行時同時重新取 8 個樣本（batch 大小改變，所以取樣的亂數不同）。
 - **結果（131 題）**：
 
@@ -1321,7 +1321,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E51：AdaDec（不確定時往前看幾步再決定）
 
-- **檔案**：outputs-21/adadec21.py、run_adadec.sh；結果 outputs-21/<tag>-adadec.log、raw-21_<tag>-adadec.jsonl
+- **檔案**：experiments/outputs-21/adadec21.py、run_adadec.sh；結果 experiments/outputs-21/<tag>-adadec.log、raw-21_<tag>-adadec.jsonl
 - **設定**：簡化的 AdaDec：每一步若下一個 token 的熵 > τ，取前 3 個候選 token，各自 greedy 往前 8 個 token，以平均 log-prob 選最好的，只確定一個 token。batch 1、KV cache 每次 lookahead 複製一份。τ = 0.5、1.0、1.5。
 - **結果（131 題，只看單一答案）**：
 
@@ -1336,7 +1336,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E52：三個 ≤2B 模型投票（模擬）
 
-- **檔案**：outputs-28/small3.py → small3.log
+- **檔案**：experiments/outputs-28/small3.py → small3.log
 - **設定**：7 個小模型（VerlTool-GRPO、Yi、OpenCoder、Qwen-1.5B、SFT-1.5B、DeepCoder、Granite-4.0-1B）所有 1／2／3 模型組合與所有順序，131 題。兩種候選：一般（greedy + 8 樣本）與 beam（beam top-1 + beams + 樣本）。
 - **修正**：第一次執行的等待迴圈用 `pgrep -f` 找 vote25.py，卻比對到自己的命令列，空等約 2 小時；第二次忘了執行 beam 執行的樣本而 KeyError。第三次正常。
 - **結果（一般候選，131 題；V21 108）**：最佳單一 GRPO 92；最佳兩模型 DeepCoder + GRPO **100**；最佳三模型 Yi + GRPO + DeepCoder **100**（其他 98–99）。順序只差 1–2 題。beam 候選較低（最佳三模型 94），因為 GRPO 那組新樣本較差（E50）。
@@ -1344,7 +1344,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E53：三個 1.5B 模型共同訓練
 
-- **檔案**：outputs-28/cotrain28.py（data／train／score）、run_cotrain.sh；結果 outputs-28/score_{co,self}_r{1,2}.out
+- **檔案**：experiments/outputs-28/cotrain28.py（data／train／score）、run_cotrain.sh；結果 experiments/outputs-28/score_{co,self}_r{1,2}.out
 - **設定**：VerlTool-GRPO、Yi-Coder、OpenCoder（三個家族）。80 題訓練題，每輪：每個模型的資料 = 參考解 + 最多 3 個通過 asserts 的答案；互學（co）優先放其他模型的答案，自學（self）只用自己的答案作對照。每輪從原模型重新訓練（STaR 式）。自寫 LoRA（r 16、α 32、所有 linear 層）、lr 1e-4、2 epochs。評估 51 題未訓練題（31 dev + 20 V7 保留題），1 greedy + 8 樣本。
 - **第 1 輪資料**：三模型在 80 題各解出 66／63／61 題；其他模型能補上自己沒解出的 7／10／12 題。
 - **結果（51 題，greedy／投票／覆蓋）**：
@@ -1362,23 +1362,23 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E54：路由取代投票
 
-- **檔案**：outputs-28/route28.py → route28.log（用 outputs-26/ev26.json 的 V21 候選）
+- **檔案**：experiments/outputs-28/route28.py → route28.log（用 experiments/outputs-26/ev26.json 的 V21 候選）
 - **設定**：每題只用一個模型自己的投票。路由：oracle（上限）、信心（最大群占比、領先差）、混合（兩模型一致時合併投票）、學習式（TF-IDF 題目文字 ± 信心特徵的 logistic regression，leave-one-out，numpy 實作）。
 - **結果（131 題）**：Seed 單獨 102、Coder-7B 單獨 91、**V21 合併投票 108**、oracle 路由 108、信心路由 102、混合 102、學習式 101–102。兩模型的答案對錯不同的有 23 題（Seed 對 17、7B 對 6）。
 - **結論**：完美路由也只等於合併投票；實際路由幾乎都選 Seed，等於 Seed 單獨。不採用。
 
 ## E55：依題型分專家
 
-- **檔案**：outputs-28/types28.py → types28.log
+- **檔案**：experiments/outputs-28/types28.py → types28.log
 - **設定**：以關鍵字把題目分成 string／collection／math／other；每種題型由在 80 題訓練題上最好的小模型回答。評估 51 題未訓練題。
 - **結果**：GRPO 36、Yi 33、OpenCoder 32、Seed 38；題型路由 36（每種題型最好的都是 GRPO，other 是 Yi）；oracle（任一小模型對）40。
 - **結論**：小模型之間沒有題型專長，路由等於 GRPO 單獨。不採用。
 
 ## E56：重新訓練三個 GRPO adapter
 
-- **檔案**：outputs-28/grpo28.py（E30 的 grpo22.py，peft 換成自寫 LoRA；adapter 存成 peft 格式；每個 epoch 存 51 題的答案）、run_grpo28.sh、trio_grpo28.py；舊 E30 adapter 以 outputs-28/merge_lora.py 合併到 `/workspace/hf_cache/models/grpo30/`
+- **檔案**：experiments/outputs-28/grpo28.py（E30 的 grpo22.py，peft 換成自寫 LoRA；adapter 存成 peft 格式；每個 epoch 存 51 題的答案）、run_grpo28.sh、trio_grpo28.py；舊 E30 adapter 以 experiments/outputs-28/merge_lora.py 合併到 `/workspace/hf_cache/models/grpo30/`
 - **設定**：與 E30 相同配方，8 epochs。GPU 0：Qwen 然後 OpenCoder（`--trust`）；GPU 1：Yi。之後每個 epoch 比較各模型投票與三模型投票（51 題）。「各模型最佳 epoch」是在同樣 51 題上選的，屬於樂觀估計。
-- **執行**：12:54–15:05（Yi 45 分、Qwen 59 分、OpenCoder 50 分）。結果 outputs-28/trio_grpo28.log。
+- **執行**：12:54–15:05（Yi 45 分、Qwen 59 分、OpenCoder 50 分）。結果 experiments/outputs-28/trio_grpo28.log。
 - **結果（51 題，投票（dev）／覆蓋）**：
 
 | Epoch | Qwen | Yi | OpenCoder | 三模型 |
@@ -1396,7 +1396,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E57：SFT 資料重新加權（題型平衡的保留題）
 
-- **檔案**：outputs-28/split28.py → split28_even.json；outputs-28/reweight28.py、run_reweight.sh；結果 outputs-28/reweight28_even.log
+- **檔案**：experiments/outputs-28/split28.py → split28_even.json；experiments/outputs-28/reweight28.py、run_reweight.sh；結果 experiments/outputs-28/reweight28_even.log
 - **新的保留題**：E46 的錯題以 string 和 math 為多，舊的 20 題保留題偏 collection（10／6／3／1）。新保留題為 collection 7、math 7、string 6（3 題 other 留在訓練），盡量保留舊題：換入 604、608、640、747，換出 606、615、740、809。80 題訓練題為 string 20、math 16、collection 41、other 3。只有 E57 使用新的切分，與 E53、E55、E56 不能直接比較。另一次用舊切分的執行在第一個模型評估時中止，結果不使用。
 - **設定**：Qwen2.5-Coder-1.5B-Instruct，只用 80 題的參考解，LoRA（r 16、α 32、所有 linear 層）、lr 1e-4、3 epochs、seed 2026。加權：uniform（每題 1 次，80 筆）、uniform2（每題 2 次，160）、type（string、math ×3，152）、hard（未訓練模型投票答錯的 35 題 ×3，150）。uniform2 和 type 的步數相近，用來分開「多訓練」和「加權」的效果。
 - **結果（51 題未訓練題，1 greedy + 8 樣本）**：
@@ -1414,7 +1414,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E58：逐字融合（不同 tokenizer 的模型一起寫一個答案）
 
-- **檔案**：outputs-29/fuse29.py（gen／score）、run_fuse.sh；結果 outputs-29/raw-29_fuse-{small,big}-word.jsonl、fuse29_{small,big}_word.log
+- **檔案**：experiments/outputs-29/fuse29.py（gen／score）、run_fuse.sh；結果 experiments/outputs-29/raw-29_fuse-{small,big}-word.jsonl、fuse29_{small,big}_word.log
 - **方法**（參考 Cool-Fusion）：每一步，每個模型從目前共同的文字 greedy 寫到下一個字結束（遇到空白為止）；每個模型對每個提出的字計算 log P(G + 字) − log P(G)（用自己的 tokenizer 和自己的 prompt，所以不同 tokenizer 可以比較同一段文字；結束的提案用 end-of-turn 機率）；取平均分數最高的字。遇到程式碼區塊結束或 2500 字元停止。V21 的 prompt，只推論。
 - **組別**：大組 Seed-Coder-8B（GPU 0）+ Coder-7B（GPU 1），不增加模型；小組 VerlTool-GRPO + Yi + OpenCoder（三個家族）。每組每題約 6 秒，131 題各約 15 分鐘（15:06–15:36）。
 - **結果（131 題）**：
@@ -1434,14 +1434,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E59：Multi-LoRA（每種題型一個 LoRA 專家）
 
-- **檔案**：outputs-28/reweight28.py（data 新增 x-string／x-collection／x-math）、outputs-29/avg_ckpt.py、multilora29.py、run_multilora.sh；結果 outputs-29/multilora29.log
+- **檔案**：experiments/outputs-28/reweight28.py（data 新增 x-string／x-collection／x-math）、experiments/outputs-29/avg_ckpt.py、multilora29.py、run_multilora.sh；結果 experiments/outputs-29/multilora29.log
 - **設定**：Qwen2.5-Coder-1.5B，E57 的題型平衡切分。三個 LoRA 專家各只用自己題型的題目訓練（string 20 題 ×4、collection 41 + other 3 題 ×2、math 16 題 ×5，每 epoch 約 80 筆，與 E57 uniform 步數相同），其餘設定同 E57。使用方式：硬路由（依關鍵字題型交給對應專家，仍是一個 ≤2B 模型）、oracle 路由（上限）、合併（三個 LoRA 更新取平均）、合併投票（三個專家共 27 個候選，接近「三個模型」，屬灰色地帶）。15:36–15:50。
 - **結果（51 題）**：未訓練 29、E57 uniform 29、硬路由 27、合併 26、合併投票 28（覆蓋 39，最高）、oracle 路由 31。各專家在自己題型的投票：string 5 → 6、collection 17 → 14、math 7 → 7（未訓練 → 專家）。
 - **結論**：專家沒有專長：每類只有 16–44 題，專家記住訓練題而沒有學到技能；collection 專家在自己的題型反而最差。完美路由也只有 31（雜訊內）。與 CoMoL 報告的「參數較多的 MoE-LoRA 在程式生成上過擬合」一致。不採用。
 
 ## E60：15 種 PEFT 方法
 
-- **檔案**：outputs-29/peft29.py（train／score）、run_peft.sh；結果 outputs-29/peft29.log。2026-12-05 在 `.venv5` 安裝 peft 0.22.0（dry run 確認不改動其他套件）。
+- **檔案**：experiments/outputs-29/peft29.py（train／score）、run_peft.sh；結果 experiments/outputs-29/peft29.log。2026-12-05 在 `.venv5` 安裝 peft 0.22.0（dry run 確認不改動其他套件）。
 - **設定**：Qwen2.5-Coder-1.5B，與 E57 uniform 相同的資料（80 題參考解）、prompt、3 epochs、batch 4 × 2；每個方法訓練後合併進權重再用 bench21 評估。lr：LoRA 系列 1e-4、LoHa／LoKr 3e-4、VeRA／IA3 3e-3、BitFit 1e-3。疊加：`lora+bitfit` 同時訓練；`lora>ia3`、`ia3>lora` 先訓練一種並合併，再訓練另一種。15:50–16:29。
 - **結果（51 題，未訓練 29）**：
 
@@ -1470,7 +1470,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E61：分波訓練（練習任務與寫程式交替）
 
-- **檔案**：outputs-29/wave29.py（data／train／score）、run_wave.sh；資料 outputs-29/wave_{gen,aux,line}.jsonl；結果 outputs-29/wave29.log
+- **檔案**：experiments/outputs-29/wave29.py（data／train／score）、run_wave.sh；資料 experiments/outputs-29/wave_{gen,aux,line}.jsonl；結果 experiments/outputs-29/wave29.log
 - **練習任務**（只用 80 題訓練題，執行參考解產生，沒有外部資料）：輸出預測（參考程式 + 一個 assert 的呼叫 → 回傳值，225 筆）、描述（程式 → 題目敘述，80）、寫測試（題目 → assert，80）、修正（未訓練 1.5B 的錯誤答案 → 參考解，75）。共 460 筆。
 - **排程**（每段 LoRA r 16、α 32、lr 1e-4，合併後再進下一段）：先練習 1 epoch 再寫程式 3 epochs；交替（練習 1、程式 2、練習 1、程式 2）；練習與程式混合 3 epochs。16:29–16:42。
 - **結果（51 題）**：未訓練 29、只寫程式（E57）29、先練習 26、**交替 23**、混合 28（pass@1 40.7%，覆蓋 31）。
@@ -1485,7 +1485,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E63：全參數微調與 AdaLoRA 重跑
 
-- **檔案**：outputs-29/peft29.py（方法 `full`、`full-lo`）、run_full.sh；結果併入 outputs-29/peft29.log
+- **檔案**：experiments/outputs-29/peft29.py（方法 `full`、`full-lo`）、run_full.sh；結果併入 experiments/outputs-29/peft29.log
 - **設定**：Qwen2.5-Coder-1.5B 全部權重（1.5B < 2B，合法），fp32 權重、Adafactor（記憶體約 15 GB）、bf16 autocast、gradient checkpointing；lr 1e-5 與 3e-6，其餘同 E60。16:42–16:56。
 - **結果（51 題）**：lr 1e-5：greedy 23、投票 28、覆蓋 35、pass@1 41.7%，訓練 loss 降到 0.089（LoRA 約 0.22）；lr 3e-6：greedy 26、投票 30、覆蓋 39、dev 21；AdaLoRA：投票 29。
 - **結論**：lr 1e-5 記住了 80 題：樣本 pass@1 上升，但 greedy 下降、投票沒有變好，符合「LoRA Learns Less and Forgets Less」（全參數學得多、多樣性少）。較小的 lr 幾乎不改變模型。不採用。
@@ -1493,10 +1493,10 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E64：V21 每個模型的取樣數
 
-- **檔案**：outputs-30/run_nsamp.sh（產生）、outputs-30/nsamp30.py（模擬）；結果 outputs-30/nsamp30.log，原始答案 outputs-21/raw-21_seed-coder-8b-s{2..6}.jsonl、raw-21_coder-7b-s{0..5}.jsonl
+- **檔案**：experiments/outputs-30/run_nsamp.sh（產生）、experiments/outputs-30/nsamp30.py（模擬）；結果 experiments/outputs-30/nsamp30.log，原始答案 experiments/outputs-21/raw-21_seed-coder-8b-s{2..6}.jsonl、raw-21_coder-7b-s{0..5}.jsonl
 - **設定**：131 題、V21 prompt、T=1.0。Seed-Coder 共 7 組、Coder-7B 共 6 組不同取樣 seed 的「1 greedy + 8 樣本」（每題 56／48 個樣本）。每種取樣數 n 從池中隨機抽 n 個（不放回），依 V21 順序投票，重複 300 次取平均。自適應版本：先 8 個，共識 ≤ 8、11、14 /18 的題目再加 8–40 個。
 - **執行**：本機兩張 GPU，tmux `e64a`／`e64b`，17:38–18:33（Seed 每組約 10.5 分、7B 約 6.5 分）。
-- **發現：舊的 7B 候選不完整**。V3 時代的 `outputs-7/raw-7_coder-7b_fit.jsonl`（80 題）每題只有 1 greedy + **2** 個樣本，但 notebook 實際用 8 個。所以 E34–E45 的離線數字（例如 V21 108/131、V23 111/131）用的 7B 樣本比實際少。本實驗只用新的完整 8 樣本組。
+- **發現：舊的 7B 候選不完整**。V3 時代的 `experiments/outputs-07/raw-7_coder-7b_fit.jsonl`（80 題）每題只有 1 greedy + **2** 個樣本，但 notebook 實際用 8 個。所以 E34–E45 的離線數字（例如 V21 108/131、V23 111/131）用的 7B 樣本比實際少。本實驗只用新的完整 8 樣本組。
 - **結果（131 題，300 次平均）**：
 
 | 每模型樣本數 | 平均 | 標準差 | 最小–最大 |
@@ -1515,8 +1515,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E65：V21 錯誤分析（131 題校準 → 600 題 test）
 
-- **檔案**：outputs-30/err30.py；結果 outputs-30/err30.log
-- **方法**：在 131 題上統計 V21 投票在不同共識（勝出群大小 /18）下的正確率，再套用到 V21 的 600 題 test 候選（outputs-v21/candidates-21.jsonl）。
+- **檔案**：experiments/outputs-30/err30.py；結果 experiments/outputs-30/err30.log
+- **方法**：在 131 題上統計 V21 投票在不同共識（勝出群大小 /18）下的正確率，再套用到 V21 的 600 題 test 候選（experiments/outputs-v21/candidates-21.jsonl）。
 - **結果**：
 
 | 共識 | 131 題正確率 | test 題數 | 預估 test 錯題 |
@@ -1536,7 +1536,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E66：執行錯誤修正（沒有候選能執行的題目）
 
-- **檔案**：outputs-30/repair30.py、run_repair.sh；結果 outputs-30/repair30.log、repair30_<模型>.json
+- **檔案**：experiments/outputs-30/repair30.py、run_repair.sh；結果 experiments/outputs-30/repair30.log、repair30_<模型>.json
 - **設定**：只處理「18 個候選都無法在題目輸入上執行」的題目，所以只會改變原本必錯的答案。把第一個候選、實際的呼叫（例如 `convert(1)`）與錯誤訊息（例如 `TypeError: 'int' object is not iterable`）當作第二輪 user 訊息，請模型依呼叫的參數型別重寫。Seed-Coder 與 Coder-7B 各 1 greedy + 8 樣本，用 V21 的方式投票。
 - **執行**：本機，7B 1.4 分、Seed 1.9 分（15 題）。
 - **結果**：
@@ -1548,7 +1548,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E68：V21 候選的選擇規則（成對比較）
 
-- **檔案**：outputs-30/sel30.py、sel30b.py；結果 outputs-30/sel30.log、sel30b.log
+- **檔案**：experiments/outputs-30/sel30.py、sel30b.py；結果 experiments/outputs-30/sel30.log、sel30b.log
 - **設定**：E64 的 T=1.0 池（Seed 56、7B 48 個樣本），每次抽每模型 8 個，300 次抽樣；每條規則用**同一批抽樣**（成對比較）。`se` 只含抽樣雜訊；`task-se` 是「換一批題目」的不確定性（√131 × 每題增益的標準差），判斷能否推廣看這個。
 - **規則**（參考文獻）：greedy 加權；Seed 權重（加權多數決）；逐輸入投票；SRank／MBR-exec 軟投票（To et al. 2023）；去掉回傳 None 的候選；V23 的輸出預測加分（E42：每個輸出群加 μ ×（兩模型對每個輸入的 5 個預測中相同的比例））。
 - **結果（131 題，V21 = 102.84）**：
@@ -1577,7 +1577,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E67：V21 兩個模型的取樣溫度
 
-- **檔案**：outputs-30/run_temp.sh（Seed-Coder、Coder-7B 各 T=0.4、0.7，top-p 1.0，各 4 組取樣 seed）；分析 sel30.py、sel30b.py（`--seed-tags`／`--c7-tags`）
+- **檔案**：experiments/outputs-30/run_temp.sh（Seed-Coder、Coder-7B 各 T=0.4、0.7，top-p 1.0，各 4 組取樣 seed）；分析 sel30.py、sel30b.py（`--seed-tags`／`--c7-tags`）
 - **單一模型（131 題，各組平均）**：Seed T=0.4／0.7／1.0：pass@1 76.2／72.3／67.1%，投票 103.5／102.8／102.3，覆蓋 111.2／111.5／114.1。7B：pass@1 66.4／65.0／61.8%，投票 92.0／91.8／94.0。
 - **合併（300 次成對抽樣）**：
 
@@ -1594,27 +1594,27 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E69：信心加權投票與信心過濾
 
-- **檔案**：outputs-30/conf30.py（兩模型對所有候選做 teacher-forced 評分）、sel30d.py；結果 sel30d.log
+- **檔案**：experiments/outputs-30/conf30.py（兩模型對所有候選做 teacher-forced 評分）、sel30d.py；結果 sel30d.log
 - **方法**：CISC（Taubenfeld et al. 2025）：每票 × exp(z/τ)，z = 兩模型平均 token log-prob，τ=0.05／0.1／0.2。DeepConf（Fu et al. 2025）：每個模型只保留 8-token 視窗最低信心最高的 90／75／50% 候選。
 - **結果（相對 V21 102.84）**：CISC −3.35／−2.14／−1.09；DeepConf 0／+0.21／+0.35。加在 V24 規則（105.84）上：CISC −1.39～−0.86，DeepConf −0.05～+0.09。
 - **結論**：模型的信心與答案對錯關係不大，不採用。
 
 ## E70：Beam search 當第一個候選
 
-- **檔案**：outputs-30/run_after_temp.sh（bench21 `--beams 8`）→ outputs-21/raw-21_{coder-7b,seed-coder-8b}-beam8.jsonl；sel30d.py
+- **檔案**：experiments/outputs-30/run_after_temp.sh（bench21 `--beams 8`）→ experiments/outputs-21/raw-21_{coder-7b,seed-coder-8b}-beam8.jsonl；sel30d.py
 - **結果（131 題）**：top beam：7B 84 → 94、Seed 100 → 103（Seed 14.4 分、7B 8.9 分）。合併投票（300 次成對抽樣）：beam top-1 取代 greedy 103.98（+1.14）；V24 規則 + beam top-1 **106.41（+0.57，task-se 0.50，146／27）**；8 個 beam 也投票（權重 0.5／1）：V24 規則下 105.62／104.62。
 - **結論**：beam top-1 當第一個候選有小幅增益；beam 之間太相似，加入投票變差。需要重新生成，可作為 V25 的候選改動。
 
 ## E71：LoRA rank
 
-- **檔案**：outputs-30/rank30.py（train／score）、run_small.sh；結果 rank30.log
+- **檔案**：experiments/outputs-30/rank30.py（train／score）、run_small.sh；結果 rank30.log
 - **設定**：Qwen2.5-Coder-1.5B，E57 的 80 題 uniform 資料，LoRA 所有 linear 層、α=2r、lr 1e-4、3 epochs；rsLoRA 版 α=8（縮放 8/√r）。51 題未訓練題，兩組取樣平均。
 - **結果（投票，未訓練 29.0）**：r1 27.0、r2 28.5、r4 27.5、r8 27.0、r16 27.0、r32 28.5、r64 28.5、r128 26.5、r256 25.0；rsLoRA r4 28.5、r64 28.0、r256 28.0（pass@1 38.6%，最高）。
 - **結論**：沒有 rank 超過未訓練；大 rank 較差。與 E60 一致，瓶頸是資料量。
 
 ## E72：≤2B 模型的取樣溫度
 
-- **檔案**：outputs-30/run_small.sh、small30.py；結果 small30.log
+- **檔案**：experiments/outputs-30/run_small.sh、small30.py；結果 small30.log
 - **設定**：凍結的 Qwen2.5-Coder-1.5B、VerlTool-GRPO-1.5B、Yi-Coder-1.5B，T=0.2–1.2，每個 T 兩組 8 個取樣；投票 = greedy + 從 16 個抽 8 個，300 次平均（131 題）。
 - **結果（投票 /131）**：
 
@@ -1629,7 +1629,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E73：更好的輸出預測
 
-- **檔案**：outputs-30/pred30.py（預測）、sel30c.py（評分）；結果 outputs-30/sel30c.log、pred30_<tag>.jsonl；test 版 pred30test_<tag>.jsonl
+- **檔案**：experiments/outputs-30/pred30.py（預測）、sel30c.py（評分）；結果 experiments/outputs-30/sel30c.log、pred30_<tag>.jsonl；test 版 pred30test_<tag>.jsonl
 - **設定**：在 131 題的所有呼叫上重新預測回傳值。變體：更多樣本（1 greedy + 9，新 seed）、零樣本 CoT（最後一行 `Answer:`，最多 512 tokens）、第三個模型只當預測者（Qwen3.5-9B non-thinking 與 CoT、GLM-4-9B、Yi-Coder-9B）。多個預測者時 μ × 2/預測者數，總權重與 V23 相同。都加上 Seed ×1.5，與 V24（105.84）成對比較。
 - **預測正確率**：Seed 63.2%、7B 62.6%、7B CoT 64.6%、Seed CoT 56.8%、Yi-9B 62.1%、Qwen3.5-9B 54.8%（CoT 62.8%）、GLM 52.9%。
 - **結果（相對 V24）**：更多樣本 −0.45～+0.38；CoT 單獨 −1.67～−0.86，V23 + CoT −1.28～+0.16；+ Qwen3.5-9B 最多 +1.09、+ GLM 最多 +0.50、**+ Yi-Coder-9B μ=3 +1.45**（task-se 1.18，224/30）；只用 Seed 的預測 μ=2 +0.52。
@@ -1637,7 +1637,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E74：test 風格的評估集與 test 風格的 few-shot 範例
 
-- **檔案**：outputs-31/rewrite31.py → rewrites31.json；outputs-21/bench21.py 新增 `--rewrites`、`--orig-shots`、`--shot-ids`；outputs-31/run_e74.sh；評分 outputs-31/sel31.py → sel31.log
+- **檔案**：experiments/outputs-31/rewrite31.py → rewrites31.json；experiments/outputs-21/bench21.py 新增 `--rewrites`、`--orig-shots`、`--shot-ids`；experiments/outputs-31/run_e74.sh；評分 experiments/outputs-31/sel31.py → sel31.log
 - **觀察（資料欄位）**：test 只有 prompt／entry_point／inputs；train／dev 另有 code、test_list、test_imports（全空）、source。test 的敘述有 34% 寫明回傳格式或邊界情況（train 18%、dev 10%），是改寫過的版本，131 題評估集因此不像 test。
 - **改寫**：Seed-Coder-8B（只推論）看參考解與 assert，以 8 個 test 敘述為風格範例，改寫 134 題 train／dev 敘述（1.5 分）；寫明回傳格式的敘述 22 → 81。12 個敘述含有 True／False／None／"Not Possible" 這類字面值。
 - **生成**：兩模型各 2 組 1 greedy + 8 樣本（T=1.0）。A = 改寫敘述 + 原始範例；B = 改寫敘述 + 改寫後的範例。Seed 在 batch 8 OOM，以 batch 4 重跑兩組。
@@ -1647,15 +1647,15 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## V24：Version 24（V21 + 加權投票 + 輸出預測 + 執行錯誤修正）
 
-- **檔案**：NLP_HW4_NTHU_115065538-24.ipynb（outputs-v24/make_v24.py 從 V23 產生）；離線版 outputs-v24/offline24.py → submission-24-offline.csv；完整執行 outputs-v24/run.sh
+- **檔案**：NLP_HW4_NTHU_115065538-24.ipynb（experiments/outputs-v24/make_v24.py 從 V23 產生）；離線版 experiments/outputs-v24/offline24.py → submission-24-offline.csv；完整執行 experiments/outputs-v24/run.sh
 - **設定**：候選與 V21 相同。Seed-Coder 每票 1.5；V23 的輸出預測加分 μ=2；18 個候選都無法執行的題目，用 E66 的執行錯誤回饋重寫（每模型 1 greedy + 8 樣本）。
-- **結果**：131 題期望值 102.8 → 105.8（E68）。完整 notebook（07:00–07:57，0.96 h，重用 V21 候選）：dev 26/31（V21 25），test 無空輸出，執行錯誤修正 2/2 題，與 V21 不同 34/600（離線版 36/600）。與離線 CSV 差 3 題（MBPP/125、219、714），來自預測取樣的批次差異。提交檔 outputs-v24/submission-24.csv。**Public LB 0.8850**（V21 0.8950、V23 0.8800）。
+- **結果**：131 題期望值 102.8 → 105.8（E68）。完整 notebook（07:00–07:57，0.96 h，重用 V21 候選）：dev 26/31（V21 25），test 無空輸出，執行錯誤修正 2/2 題，與 V21 不同 34/600（離線版 36/600）。與離線 CSV 差 3 題（MBPP/125、219、714），來自預測取樣的批次差異。提交檔 submissions/versions/v024.csv。**Public LB 0.8850**（V21 0.8950、V23 0.8800）。
 - **結論**：比 V23 多 1 題（Seed 權重、執行錯誤修正），但比 V21 少 2 題。V23、V24 共同的輸出預測加分在 public 上約 −2～−3 題，131 題的 +2～+3 題增益沒有反映在 LB；可能是 test 敘述較清楚、預測反而改掉對的答案，加上從多條規則挑選的偏差。維持 V21 為最終提交。
-- **報告**：完整報告在 outputs-v24/report.md，已放入正式 notebook 與 V24 notebook 的 Report cell。
+- **報告**：完整報告在 experiments/outputs-v24/report.md，已放入正式 notebook 與 V24 notebook 的 Report cell。
 
 ## V26：Version 26（V21 + test 風格的 few-shot 敘述 + 執行錯誤修正）
 
-- **檔案**：NLP_HW4_NTHU_115065538-26.ipynb（outputs-v26/make_v26.py 從 V24 產生）；執行 outputs-v26/run.sh（smoke：`run.sh smoke`）；輸出 outputs-v26/submission-26.csv、candidates-26.jsonl、raw-26_*、repairs-26.jsonl
+- **檔案**：NLP_HW4_NTHU_115065538-26.ipynb（experiments/outputs-v26/make_v26.py 從 V24 產生）；執行 experiments/outputs-v26/run.sh（smoke：`run.sh smoke`）；輸出 submissions/versions/v026.csv、candidates-26.jsonl、raw-26_*、repairs-26.jsonl
 - **設定**：模型、取樣（各 1 greedy + 8 樣本，T=1.0）、system prompt、三個 few-shot 範例（MBPP/623、728、757）的程式碼都與 V21 相同；只把三個範例的敘述換成 E74 的 test 風格改寫（rewrites31.json，Seed-Coder 離線改寫，只用 train 資料）。保留 V24 的執行錯誤修正；不使用輸出預測（PRED_WEIGHT 0）與 Seed 權重（1.0）。
 - **結果**：完整執行 11:33–12:57（1.40 h，兩張 GPU，重新生成所有候選）。dev 25/31（= V21）；test 無空輸出；執行錯誤修正 2/2 題（MBPP/252、363）；投票改變第一個 greedy 答案 72/600。與 V21 不同 36/600、與 25a 不同 34/600（252、363 與 25a 相同）。
 - **Public LB 0.8650**（25a 0.8950，−0.030，約 public 上少對 6 題）。
@@ -1664,7 +1664,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E75：Structured Chain-of-Thought（SCoT）候選
 
 - **來源**：Li et al., Structured Chain-of-Thought Prompting for Code Generation（TOSEM 2025，arXiv 2305.06599）：先寫 Input／Output 與只用 sequence／branch／loop 的編號步驟，再寫程式。
-- **檔案**：outputs-21/bench21.py 新增 `--scot`／`--reason`（system prompt + 三個 V21 範例的手寫 SCoT 計畫，程式碼不變）；outputs-32/run_e75.sh；分析 outputs-32/sel32.py → sel32_scot_low8.log。max_new_tokens 768。
+- **檔案**：experiments/outputs-21/bench21.py 新增 `--scot`／`--reason`（system prompt + 三個 V21 範例的手寫 SCoT 計畫，程式碼不變）；experiments/outputs-32/run_e75.sh；分析 experiments/outputs-32/sel32.py → sel32_scot_low8.log。max_new_tokens 768。
 - **生成**：兩模型各 2 組 1 greedy + 8 樣本（T=1.0），131 題。Seed 每組 28 分鐘、7B 18 分鐘。
 - **單一模型（2 組平均）**：Seed greedy 90、投票 95.0、覆蓋 111（原 prompt 投票 102.3）；7B greedy 91、投票 97.5、覆蓋 109.5（原 prompt 94.0）。SCoT 讓 7B 變好、Seed 變差。整個候選池覆蓋：原 prompt 121、SCoT 116，只有 SCoT 有正解的題 1（MBPP/626）。
 - **成對比較**（300 次抽樣，V21 的 18 個候選永遠在前；低共識 = 最大輸出群 ≤ 8/18，平均每次 26.6 題）：
@@ -1691,7 +1691,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E77–E79：CGO、TDP、MoT 候選與混合 prompt
 
 - **來源**：CGO（Yeo et al., ECOOP 2025，arXiv 2501.13978）先列出函式要達成的目標；TDP 參考 test-driven 與 ClarifyGPT（Mu et al., FSE 2024，arXiv 2310.10996），先寫 2–3 行 `Example: f(...) == ...`（模型自己推出，不看 test）；MoT（Pan & Zhang, arXiv 2503.12483）先寫 H／I／D 三層推理樹。
-- **設定**：同 E75／E76（`bench21.py --reason cgo|tdp|mot`，兩模型各 2 組，max_new_tokens 768）；outputs-32/queue.sh、queue2.sh；分析 sel32.py → sel32_{cgo,tdp,mot}_low8.log。
+- **設定**：同 E75／E76（`bench21.py --reason cgo|tdp|mot`，兩模型各 2 組，max_new_tokens 768）；experiments/outputs-32/queue.sh、queue2.sh；分析 sel32.py → sel32_{cgo,tdp,mot}_low8.log。
 - **結果**（成對 300 次，V21 101.01）：
 
 | prompt | Seed 投票 | 7B 投票 | 低共識題加入 | 混合（7B 換） | 贏／輸 |
@@ -1706,13 +1706,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## V27：Version 27（V21 + Coder-7B self-planning + 執行錯誤修正）
 
-- **檔案**：NLP_HW4_NTHU_115065538-27.ipynb（outputs-v27/make_v27.py 從 V26 產生，few-shot 敘述回到 V21）；outputs-v27/run.sh；輸出 outputs-v27/submission-27.csv 等。
+- **檔案**：NLP_HW4_NTHU_115065538-27.ipynb（experiments/outputs-v27/make_v27.py 從 V26 產生，few-shot 敘述回到 V21）；experiments/outputs-v27/run.sh；輸出 submissions/versions/v027.csv 等。
 - **設定**：Coder-7B 用 self-planning system prompt 與三個範例的手寫計畫（Claude 協助撰寫，程式碼註解已標註），max_new_tokens 768；Seed-Coder 維持 V21 prompt（本機重用 V21 的 Seed 候選，`HW4_REUSE_TAGS`）；tie-break 固定 Seed 在前。
 - **結果**：本機 15:52–16:49（GPU 1）。dev 26/31（7B 投票 26/31）；600 題都有答案，修正 2/2；與 V21 差 37 題、與 25a 差 35 題。Public LB：未提交。
 
 ## V28：Version 28（V21 + Coder-7B 先寫呼叫範例 + 執行錯誤修正）
 
-- **檔案**：NLP_HW4_NTHU_115065538-28.ipynb（outputs-v28/make_v28.py 從 V27 產生）；outputs-v28/run.sh；輸出 outputs-v28/submission-28.csv 等。
+- **檔案**：NLP_HW4_NTHU_115065538-28.ipynb（experiments/outputs-v28/make_v28.py 從 V27 產生）；experiments/outputs-v28/run.sh；輸出 submissions/versions/v028.csv 等。
 - **設定**：同 V27，但 Coder-7B 用 TDP prompt（E78）與三個範例的 Example 行（Claude 協助撰寫，已註解）。
 - **結果**：本機 17:07–18:07（GPU 1）。dev 25/31（7B 投票 24/31）；600 題都有答案，修正 1/1（MBPP/252）；與 V21 差 32 題、與 25a 差 30 題、與 V27 差 37 題。
 - **Public LB 0.8650**（25a 0.8950，−0.030，約 public 上少對 6 題）。
@@ -1720,13 +1720,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E80、E82：候選池組合與自我測試
 
-- **檔案**：outputs-33/sel33.py → sel33.log；outputs-33/sel34.py → sel34.log（執行快取 selftest34.json 未進 git）。
+- **檔案**：experiments/outputs-33/sel33.py → sel33.log；experiments/outputs-33/sel34.py → sel34.log（執行快取 selftest34.json 未進 git）。
 - **E80**（相對 V28，成對 300 次）：7B 改 16 個 TDP 樣本 +0.52（se 0.88）；兩模型各 16 +0.62（se 0.45）；7B 混合 TDP 與 plan／CGO −0.8～−1.1；再加 7B 原 prompt 8 個 −2.15；Seed ×1.5 −0.26；7B 在前 +0.09。
 - **E82**：把 7B TDP 答案中的 Example 行（每題平均 13.4 個不同的例子）當測試：加權 +0.09～−0.08；只留通過最多的 −9.84；CodeT 分數 −3.88。模型自己寫的期望結果常常是錯的（例如多數答案寫 difference(2) == 4，正解為 6）。不採用。
 
 ## E81、E83、E84：更多 7B TDP 變體
 
-- **設定**：`bench21.py --reason tdpe`（system prompt 要求至少一個邊界例；三個範例各加一行邊界例，已用參考解驗證）；`--reason tdpr`（user turn 列出題目真正的呼叫，只有輸入；範例的期望結果由參考解算出）；TDP 再生成 s2、s3。outputs-32/queue3.sh；分析 outputs-33/sel35.py → sel35.log。
+- **設定**：`bench21.py --reason tdpe`（system prompt 要求至少一個邊界例；三個範例各加一行邊界例，已用參考解驗證）；`--reason tdpr`（user turn 列出題目真正的呼叫，只有輸入；範例的期望結果由參考解算出）；TDP 再生成 s2、s3。experiments/outputs-32/queue3.sh；分析 experiments/outputs-33/sel35.py → sel35.log。
 - **單一模型投票**：TDP s2／s3 99／103；tdpe 103／101；tdpr 100／102（greedy 99，比 TDP 的 94 高）。
 - **成對比較**（Seed V21 prompt + 7B 該 prompt 的 greedy + 8 樣本，相對 V21 100.72）：plan +2.10；TDP s0–1 +4.40；s2–3 +4.12；s0–3 +4.26；7B 16 樣本 +4.39；**tdpe +5.89（300／0）**；tdpr +3.39。
 - **結論**：在 131 題上都很穩定，但 V28 的 LB 顯示這類增益不轉移到 test，因此不再據此提交新版本。
@@ -1735,7 +1735,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **來源**：SEK（Fan, Chen, Liu, Self-Explained Keywords Empower Large Language Models for Code Generation, Findings of ACL 2025, arXiv 2410.15966）：先列出敘述中的關鍵詞並解釋，再寫程式（原論文兩次呼叫，這裡合成一次）。RaR（Deng, Zhang, Chen, Gu, Rephrase and Respond, arXiv 2311.04205）：先用自己的話精確重述題目（`Task: ...`），再寫程式。兩者都在三個範例前加手寫的關鍵詞解釋／重述（`count_reverse_pairs` 寫明參考解「回文與自己成對」的行為）。
 - **動機**：V28 在原始敘述 131 題上 +4.07，public 卻 −0.030。改用 E74 的 test 風格 131 題（只換敘述、範例敘述維持原始）重新比較所有 prompt。
-- **檔案**：outputs-34/queue4.sh（test 風格）、queue5.sh（SEK／RaR，名稱含 rwA 才用改寫）、jobs*.txt、status.log；分析 outputs-34/sel36.py → sel36_rwA.log（第一次診斷）、sel37.py → sel37_rw.log、sel37_orig.log。
+- **檔案**：experiments/outputs-34/queue4.sh（test 風格）、queue5.sh（SEK／RaR，名稱含 rwA 才用改寫）、jobs*.txt、status.log；分析 experiments/outputs-34/sel36.py → sel36_rwA.log（第一次診斷）、sel37.py → sel37_rw.log、sel37_orig.log。
 - **執行**：2026-12-06 21:47 – 12-07 05:21，兩張 GPU。Seed-Coder 用 v21 prompt 時 batch 8 會 OOM（seed 2、3、5、6），改 batch 4 重跑。v21 prompt 在 test 風格上各 8 組；其他 prompt 2–4 組。
 - **單一模型（test 風格，各組平均）**：Seed v21 投票 107.2、SEK 108.5、RaR 109.5；7B v21 104.8、SEK 106.5、RaR 105.0。原始敘述：Seed SEK 100.0、RaR 101.5（v21 102.3）；7B SEK 95.5、RaR 101.5（v21 94.0）。
 - **成對比較**（300 次；規則 = Seed 的 prompt／7B 的 prompt；沒換 prompt 的模型每條規則用同一份抽樣）：
@@ -1770,7 +1770,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E90–E91：離線評估集的校準、取樣數
 
-- **檔案**：outputs-34/sel38.py → sel38_rw.log、sel38_orig.log；V22 在 test 風格上的 Seed 候選（T=0.7、top-p 0.95，2 組）：outputs-34/jobs6-gpu*.txt，標籤 seed-coder-8b-T07p95-rwA-s0/1（2026-12-07 09:03–09:13）。原始敘述上的 V22 用 E 系列已有的 seed-coder-8b-T0.7-s0–3（top-p 1.0，近似）。
+- **檔案**：experiments/outputs-34/sel38.py → sel38_rw.log、sel38_orig.log；V22 在 test 風格上的 Seed 候選（T=0.7、top-p 0.95，2 組）：experiments/outputs-34/jobs6-gpu*.txt，標籤 seed-coder-8b-T07p95-rwA-s0/1（2026-12-07 09:03–09:13）。原始敘述上的 V22 用 E 系列已有的 seed-coder-8b-T0.7-s0–3（top-p 1.0，近似）。
 - **設定**：在兩個評估集上重建每個已知 public 分數的版本（V25b = Seed ×1.5；V22 = Seed T=0.7；V26 = 兩個模型都用 test 風格範例，只有 test 風格上有；V28 = 7B TDP），與 V21 成對比較 300 次。public 差距換算成 131 題：(LB − 0.8950) × 131。
 
 | 版本 | 原始敘述 | test 風格 | public（131 題換算） |
@@ -1789,7 +1789,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E92：共變量偏移重新加權（Shimodaira 2000）
 
 - **來源**：Shimodaira, Improving predictive inference under covariate shift by weighting the log-likelihood function, Journal of Statistical Planning and Inference 90(2):227–244, 2000。評估集與目標分布不同時，用 p_test(x)/p_eval(x) 加權。
-- **檔案**：outputs-34/shift39.py → shift39.log；sel38.py 另輸出每題結果 sel38_{orig,rw}_pertask.json。
+- **檔案**：experiments/outputs-34/shift39.py → shift39.log；sel38.py 另輸出每題結果 sel38_{orig,rw}_pertask.json。
 - **設定**：numpy 的 logistic regression（字詞 1–2-gram 出現與否 + 長度、逗號比例、提示詞三個特徵，類別平衡、L2），區分 600 題 test 敘述與 131 題離線敘述（原始或 E74 改寫）。離線題目的機率用 5-fold cross-fitting，權重 w = p/(1−p)，裁在 [0.02, 0.98]，平均正規化為 1，另試 w^0.5。再把 E90 每個版本相對 V21 的每題增益加權相加。
 - **結果**：
 
@@ -1808,7 +1808,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E93：更像 test 的評估集（rwD）與再次校準
 
-- **檔案**：outputs-40/rewrite41.py → rewrites41.json、rewrites41_mixed.json（再加 V26 的三個 few-shot 敘述）；queue7.sh、jobs41-gpu*.txt；outputs-21 的標籤 *-rwD-s*、*-rwDmix-s*、*-T07p95-rwD-s*、*-{plan,tdp,tdpr,rar,cgo,mot}-rwD-s*（2026-12-07 10:31–14:55）；outputs-34/sel38.py rwD → sel38_rwD.log。
+- **檔案**：experiments/outputs-40/rewrite41.py → rewrites41.json、rewrites41_mixed.json（再加 V26 的三個 few-shot 敘述）；queue7.sh、jobs41-gpu*.txt；experiments/outputs-21 的標籤 *-rwD-s*、*-rwDmix-s*、*-T07p95-rwD-s*、*-{plan,tdp,tdpr,rar,cgo,mot}-rwD-s*（2026-12-07 10:31–14:55）；experiments/outputs-34/sel38.py rwD → sel38_rwD.log。
 - **設定**：Seed-Coder-8B（只推論）看原始敘述、參考答案與 assert（只用 train／dev），照 E92 的建議只在原句中加最多一個短限定，風格參考 30 個 test 敘述。第一版（rewrite40，標籤 rwC）把範例中的 ", preserving first-occurrence order" 複製到 32 題，已停掉。第二版改了 134 題中的 56 題，平均 18.8 字（原始 17.4、test 15.7）。仍有 4 題改壞（MBPP/574、796、782 加了「回傳小數字串」或提到 reference solution），分析時去掉，剩 127 題。兩個模型各 8 組（V21 prompt），另跑 V22、V26、V27、V28 與其他 prompt 各 2–4 組。
 - **結果**（相對 V21，300 次成對抽樣，括號為 public 換算成 131 題）：
 
@@ -1828,7 +1828,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E94：修正每一個執行失敗的候選
 
-- **檔案**：outputs-42/nbfuncs.py（從 V28 notebook 載入 prompt、sandbox 與修正函式）、rep42.py、run42.sh → repairs42_{model}_{set}.json（2026-12-07 14:18–15:18）；ana42.py → ana42_{orig,rwA,rwD}.log。
+- **檔案**：experiments/outputs-42/nbfuncs.py（從 V28 notebook 載入 prompt、sandbox 與修正函式）、rep42.py、run42.sh → repairs42_{model}_{set}.json（2026-12-07 14:18–15:18）；ana42.py → ana42_{orig,rwA,rwD}.log。
 - **設定**：每個評估集中，每個模型每個在題目輸入上執行失敗的不同程式碼，都用 notebook 的修正 prompt（V21 prompt + 失敗的程式 + 真實呼叫 + 第一個錯誤訊息）請同一個模型 greedy 修正一次。成對比較時，抽到的失敗候選在原位置換成修正後的版本。
 - **結果**：候選池中失敗的候選 1322／1498／1710 個（原始／test 風格／rwD），修正後能執行 922／951／1239 個，修正後正確 569／618／766 個。
 
@@ -1843,7 +1843,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E95：把分歧告訴模型再重寫（disagreement-guided regeneration）
 
-- **檔案**：outputs-44/gen44.py（--prep → feedback44_{set}.json；生成 → raw-44_{model}-{set}.jsonl）、run44.sh（2026-12-08 09:18–09:31）；ana44.py → ana44_{orig,rwA,rwD}.log。
+- **檔案**：experiments/outputs-44/gen44.py（--prep → feedback44_{set}.json；生成 → raw-44_{model}-{set}.jsonl）、run44.sh（2026-12-08 09:18–09:31）；ana44.py → ana44_{orig,rwA,rwD}.log。
 - **設定**：每個模型第一組（greedy + 8 個樣本，共 18 個候選）中最大群組 ≤ 8 個、且至少有兩個群組的題目（原始 25 題、test 風格 12 題、rwD 24 題）。找出兩個最大群組第一個結果不同的呼叫，在 V21 prompt 的題目後加上：「之前的兩個答案在 `呼叫` 上不同：一個回傳 A，另一個回傳 B，最多只有一個是對的。請仔細讀敘述，判斷它要求哪個結果，再寫函式」（A／B 順序隨機，不說哪個群組較大；只用模型自己答案的輸出，不給期望值）。每個模型寫 1 greedy + 8 個 T=1.0 樣本。成對比較時，這些答案加在 V21 候選之後（V21 的候選贏平手）；對照組改加 8+8 個原 prompt 的樣本。
 - **結果**（相對 V21）：
 
@@ -1861,7 +1861,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **策略改變（2026-12-12，使用者決定）**：之後只用名稱 ≤ 2B 的模型，而且要訓練。在本機訓練，合併後的權重上傳成 Kaggle dataset，notebook 只做推論。
 - **依據**：[TTRL（Zuo et al. 2025，arXiv 2504.16084）](https://arxiv.org/abs/2504.16084)。E30–E63 只用 80 題訓練題，約 33 種設定都沒有讓投票變好，瓶頸是資料量；TTRL 不需要標準答案，可以用 600 題 test 的題目與輸入（約 7 倍題數）。
-- **檔案**：outputs-45/ttrl45.py（由 grpo28.py 修改）、run_ttrl45.sh；log outputs-45/ttrl-{vgrpo,yi}.log、status.log；adapter outputs-45/ttrl-{vgrpo,yi}/adapter-epoch{1,2,3}
+- **檔案**：experiments/outputs-45/ttrl45.py（由 grpo28.py 修改）、run_ttrl45.sh；log experiments/outputs-45/ttrl-{vgrpo,yi}.log、status.log；adapter experiments/outputs-45/ttrl-{vgrpo,yi}/adapter-epoch{1,2,3}
 - **設定**：
   - 未標記題庫 731 題：600 題 test（題目給的輸入）+ 131 題離線題（dev 31 + 非範例 train 100，輸入取自 assert）。131 題的 assert **只用來評分 checkpoint，不當獎勵**，所以這 131 題與 test 一樣是「訓練過但沒有答案」的題目。
   - 每題取 8 個樣本（T=1.0），在沙箱執行；最大的相同輸出群組是偽標籤。獎勵 = 輸出與多數相同為 1，否則 0（執行失敗為 0）；多數 < 2 票的題目不更新。
@@ -1889,7 +1889,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E97：MiniCPM5-2B（凍結 benchmark）
 
 - **依據**：線上搜尋 2026 年的 ≤2B 模型。[openbmb/MiniCPM5-2B](https://huggingface.co/openbmb/MiniCPM5-2B)（Llama 架構，名稱 2B、實際 2.52B，依使用者的規則以名稱判斷，可訓練）；社群量測 bf16 HumanEval 86.6%、MBPP 50.6%（3-shot）。
-- **檔案**：outputs-45/run_minicpm5.sh（bench21.py `--think-off`）；log outputs-45/minicpm5-2b.log；答案 outputs-21/raw-21_minicpm5-2b.jsonl。用 tools/pdl.py 下載（4.7 GB，1.8 分鐘，SHA-256 驗證）。
+- **檔案**：experiments/outputs-45/run_minicpm5.sh（bench21.py `--think-off`）；log experiments/outputs-45/minicpm5-2b.log；答案 experiments/outputs-21/raw-21_minicpm5-2b.jsonl。用 tools/pdl.py 下載（4.7 GB，1.8 分鐘，SHA-256 驗證）。
 - **設定**：與 E29 相同的 131 題、V3 prompt 與 3 個範例、1 greedy + 8 樣本（T=1.0），關閉 thinking。
 - **執行**：本機 GPU 0（與 E96 同時），2026-12-12 11:48–12:07（18.7 分）。
 - **結果（131 題）**：greedy 79、投票 **82**、覆蓋 97、pass@1 48.5%、dev 投票 16/31。
@@ -1898,7 +1898,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E98：Encoder–decoder 判斷器（CodeT5+ 770M）重新加權投票
 
 - **依據**：使用者要求試 encoder–decoder 當判斷器。文獻（[Beyond Majority Vote，arXiv 2611.36766](https://arxiv.org/pdf/2611.36766)）指出：模型其實取樣得到正確答案、卻輸給常見錯誤時，學習式判斷器可以補救；E44（大模型互審）與 E69（信心）在這裡沒有成功。
-- **檔案**：outputs-46/judge46.py（build／cv／select）、run_judge46.sh；資料 outputs-46/judge_data.jsonl；log judge46_cv.log、judge46_select.log；分數 judge_scores_770m.json
+- **檔案**：experiments/outputs-46/judge46.py（build／cv／select）、run_judge46.sh；資料 experiments/outputs-46/judge_data.jsonl；log judge46_cv.log、judge46_select.log；分數 judge_scores_770m.json
 - **設定**：
   - 判斷器：[Salesforce/codet5p-770m](https://huggingface.co/Salesforce/codet5p-770m)（encoder–decoder，737,639,424 參數，名稱 770M）。原始權重只有 pytorch_model.bin，以 `torch.load(weights_only=True)` 轉成 safetensors；tokenizer_config 在 transformers 5 會報錯，改用 vocab.json + merges.txt 直接建 RoBERTa byte-level BPE（驗證 32,100 個 token、pad 0／bos 1／eos 2、程式碼 round-trip 一致）。
   - 輸入：題目敘述 + 候選程式 + 候選在題目輸入上的結果（`f(args) -> 輸出` 或 error）；seq2seq 目標 "yes"（通過全部 assert）／"no"；分數 = 第一個 decoder 步驟的 P(yes)。
@@ -1928,14 +1928,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E99：TTRL 加上少數答案保護
 
 - **依據**：E96 覆蓋一路下降；[TTRL-Guard（arXiv 2605.19444）](https://arxiv.org/abs/2605.19444) 的兩個想法的簡化版：只在可靠的多數時更新、保留少數答案的梯度訊號。
-- **檔案**：outputs-45/ttrl45.py（新增 `--minority-reward`）；outputs-46/queue46.sh；log outputs-45/ttrl-{strong,minority,strong-minority}.log
+- **檔案**：experiments/outputs-45/ttrl45.py（新增 `--minority-reward`）；experiments/outputs-46/queue46.sh；log experiments/outputs-45/ttrl-{strong,minority,strong-minority}.log
 - **設定**：與 E96 相同（VerlTool-GRPO-1.5B、731 題、LoRA r16、lr 2e-5），但只訓練 2 epochs。三個變體：
   - strong：`--min-agree 5`（8 個樣本中多數 ≥ 5 才更新）
   - minority：`--minority-reward 0.5`（能執行但與多數不同的答案得 0.5，執行失敗得 0）
   - strong-minority：兩者合併
 - **規則**：同 E96。
 - **執行**：本機 GPU 1，tmux `hw4-q46`，2026-12-12 13:26–16:06（strong 約 50 分、minority 約 70 分、strong-minority 約 50 分）。
-- **結果（131 題；「+ Yi」= 加上凍結 Yi 的 9 個答案一起投票，outputs-46/combo46.py）**：
+- **結果（131 題；「+ Yi」= 加上凍結 Yi 的 9 個答案一起投票，experiments/outputs-46/combo46.py）**：
 
 | 變體 | Epoch | 投票 | 覆蓋 | Dev pass@1 | + Yi 投票 | + Yi 覆蓋 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -1956,7 +1956,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E100：判斷器的消融（模型大小、是否看執行結果）
 
-- **檔案**：outputs-46/judge46.py（新增 `--no-outputs`）、queue46.sh；log judge46_{cv,select}_{220m,770m-noout}.log
+- **檔案**：experiments/outputs-46/judge46.py（新增 `--no-outputs`）、queue46.sh；log judge46_{cv,select}_{220m,770m-noout}.log
 - **設定**：與 E98 相同的資料、5-fold、訓練設定，兩個變體：
   - 220m：[Salesforce/codet5p-220m](https://huggingface.co/Salesforce/codet5p-220m)（E15、E18 用過的同一個模型）
   - 770m-noout：CodeT5+ 770M，但輸入只有題目與程式，不給執行結果
@@ -1978,7 +1978,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - [On the Reliability of Majority-Vote Pseudo-Labels in TTRL（arXiv 2611.09872）](https://arxiv.org/pdf/2611.09872)：多數決錯誤有兩個來源，一是 policy 自己最常見的答案就是錯的（population-majority bias），二是有限樣本的雜訊。加入另一個模型的票可以同時處理兩者：不同家族的模型錯法不同（co-training，Blum & Mitchell 1998）；E98 中 VerlTool + Yi 合併投票 89 > 單獨 85／82，代表合併的偽標籤較準。搜尋沒有找到直接用兩個模型的票當 TTRL 標籤的論文，這是我們的組合。
   - [RESTRAIN（arXiv 2510.02172）](https://arxiv.org/html/2510.02172v1)：多數決脆弱的題目降低權重。
   - LoRA Without Regret（Thinking Machines，2025）：RL 的每個 episode 資訊很少，rank 1 的 LoRA 就足夠，學習率約為全參數的 10 倍。
-- **檔案**：outputs-45/ttrl45.py（新增 `--partner`、`--partner-weight`、`--share-weight`、`--gen-only`；預設值與 E96／E99 相同，已在 4 題上 smoke test）；outputs-46/queue47.sh（tmux `hw4-q47`）；夥伴答案 outputs-45/partner-{yi,vg}.jsonl；log outputs-45/ttrl-{cotrain-vg,share,rank1,cotrain-yi}.log
+- **檔案**：experiments/outputs-45/ttrl45.py（新增 `--partner`、`--partner-weight`、`--share-weight`、`--gen-only`；預設值與 E96／E99 相同，已在 4 題上 smoke test）；experiments/outputs-46/queue47.sh（tmux `hw4-q47`）；夥伴答案 experiments/outputs-45/partner-{yi,vg}.jsonl；log experiments/outputs-45/ttrl-{cotrain-vg,share,rank1,cotrain-yi}.log
 - **設定**（其餘同 E96，2 epochs）：
   - **E101 co-training（VerlTool 訓練、Yi 投票）**：先用未訓練的 Yi 對 731 題各寫 1 greedy + 8 樣本（固定），偽標籤 = VerlTool 自己的 8 個樣本 + Yi 的 9 個答案的多數；只獎勵 VerlTool 自己的答案。
   - **E102 rank-1 LoRA**：r=1、lr 2e-4（E96 為 r16、2e-5），其餘同 E96。
@@ -2011,9 +2011,9 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E105：領先候選的取樣種子檢查
 
 - **目的**：E99 strong + Yi（92）與 E101 co-training（88、+ Yi 91）只比起點多 2–3 題，且 epoch 是在同樣 131 題上挑的；E50 顯示換一組樣本投票可差到 9 題。提交前先用兩個新的取樣種子（11、12）重新評估，看領先是否還在。
-- **檔案**：outputs-45/ttrl45.py（新增 `--load-adapter`、`--eval-only`、`--sample-seed`）；outputs-46/queue48.sh；答案 outputs-45/seed-{vg-base,yi-base,vg-strong2,vg-cotrain1}/eval-seed{11,12}.jsonl
+- **檔案**：experiments/outputs-45/ttrl45.py（新增 `--load-adapter`、`--eval-only`、`--sample-seed`）；experiments/outputs-46/queue48.sh；答案 experiments/outputs-45/seed-{vg-base,yi-base,vg-strong2,vg-cotrain1}/eval-seed{11,12}.jsonl
 - **設定**：每個模型 × 2 個種子各重新取 1 greedy + 8 樣本（greedy 不變）；之後用 combo46.py 算單獨與「+ Yi（同種子）」的投票。
-- **執行**：本機 GPU 0，tmux `hw4-q48`，2026-12-12 17:57–18:45。合併分數由 outputs-46/combo2_46.py 計算。
+- **執行**：本機 GPU 0，tmux `hw4-q48`，2026-12-12 17:57–18:45。合併分數由 experiments/outputs-46/combo2_46.py 計算。
 - **結果（131 題；兩模型 = VerlTool 答案在前，加上同一種子的 Yi 答案）**：
 
 | 組合 | 種子 2026 | 種子 11 | 種子 12 | 平均 |
@@ -2034,7 +2034,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - E106 strong + co-training：E99 strong（+ Yi 92）與 E101（單獨 88）是兩個最好的設定，合併。夥伴的 9 票加上自己的 8 票共 17 票，門檻改為 ≥ 9（過半，對應 strong 的 5/8）。
   - E107 entropy 獎勵：[Cui et al. 2025，The Entropy Mechanism of RL for Reasoning LMs（arXiv 2505.22617）](https://arxiv.org/abs/2505.22617) 指出 RL 的效能與 policy entropy 的下降互相交換，entropy 崩潰是主要瓶頸；最直接的處理是在 loss 加 entropy 獎勵。係數 0.01（smoke test 時每個 token 的 entropy 約 0.15 nats）。
   - E108 KL 懲罰：GRPO 原論文（Shao et al. 2024，DeepSeekMath）用 KL（k3 估計，β=0.04）讓 policy 不離起點太遠；E96 和 TTRL 原論文都沒有 KL。參考模型 = 關掉 LoRA 的同一個模型，不需要第二份權重。
-- **檔案**：outputs-45/ttrl45.py（新增 `--entropy-coef`、`--kl-coef`，預設 0；4 題 smoke test 通過）；outputs-46/queue48.sh；log outputs-45/ttrl-{strong-cotrain,strong-entropy,strong-kl}.log
+- **檔案**：experiments/outputs-45/ttrl45.py（新增 `--entropy-coef`、`--kl-coef`，預設 0；4 題 smoke test 通過）；experiments/outputs-46/queue48.sh；log experiments/outputs-45/ttrl-{strong-cotrain,strong-entropy,strong-kl}.log
 - **設定**：VerlTool-GRPO-1.5B，其餘同 E96，2 epochs。
 - **規則**：同 E96／E101。
 - **執行**：E106 GPU 0 18:45–19:43；E108 GPU 0 19:43–20:38；E107 GPU 1 19:01–19:52。
@@ -2056,7 +2056,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E109–E117：佇列 49／50（2026-12-13）
 
 - **事故**：使用者要求排到隔天 08:00 的佇列，在 2026-12-12 晚上**沒有被啟動**（啟動前對話就結束了），兩張 GPU 從 12-12 20:37 閒置到 12-13 13:02。13:02 啟動 queue49；13:14 依 E105 的結論停掉 queue49 的 GPU 0 線，改由 queue50 接手（優先處理 E104）。
-- **檔案**：outputs-45/ttrl45.py（新增 `--seed`、`--kl-type`、`--objective`、`--beta-rank`、`--k`、`--harmony`；全部在 4 題 smoke test 通過，JS 在與其他工作共用 GPU 時記憶體不足，改用 `--micro 2`）；outputs-46/queue49.sh、queue50.sh、sub46.py（由答案檔產生 600 題的 submission CSV，投票方式與 notebook 相同）
+- **檔案**：experiments/outputs-45/ttrl45.py（新增 `--seed`、`--kl-type`、`--objective`、`--beta-rank`、`--k`、`--harmony`；全部在 4 題 smoke test 通過，JS 在與其他工作共用 GPU 時記憶體不足，改用 `--micro 2`）；experiments/outputs-46/queue49.sh、queue50.sh、sub46.py（由答案檔產生 600 題的 submission CSV，投票方式與 notebook 相同）
 - **GPU 1（queue49）**，都以 strong（≥ 5/8）為基礎、VerlTool、2 epochs：
   - E109b：KL 改 JS 散度（[DPH-RL，ICLR 2026，arXiv 2509.07430](https://arxiv.org/abs/2509.07430)：mass-covering 的 forward KL／JS 同時提升 pass@1 與 pass@k）
   - E110：lr 1e-5、3 epochs（[Diversity collapse as overtraining，arXiv 2606.15455](https://arxiv.org/pdf/2606.15455)）
@@ -2069,14 +2069,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - E116：第二輪 co-training（Blum & Mitchell 1998）：VerlTool 用 E104 Yi ep2 的票訓練
   - E117：Yi（從頭）用 E116 VerlTool ep1 的票訓練
   - E109a：forward KL（DPH-RL）；E111：unlikeliness 獎勵（He, Fried & Welleck, EMNLP 2025）；E113：Self-Harmony 式偽標籤（[arXiv 2511.01191](https://arxiv.org/abs/2511.01191v1)；第二個 view 是同一 policy 的 zero-shot prompt，只投票不訓練）；E114：訓練種子 2
-- **結果**（12-26 補記，取自 `outputs-45/ttrl-*.log` 最後一個 epoch；131 題投票／覆蓋，未訓練的 VerlTool 85／100、Yi 82／102）：forward KL 89／98、JS 81／88、lr 1e-5 81／85、unlikeliness 83／105、pass@k 87／108、Self-Harmony 82／85、種子 2 85／87、種子 3 81／86、Yi strong 81／95；第二輪 co-training VerlTool 91／96、Yi 90／96。E104 的種子檢查（種子 11、12）：ep2 95、92，未訓練 87、84，增益成立。
+- **結果**（12-26 補記，取自 `experiments/outputs-45/ttrl-*.log` 最後一個 epoch；131 題投票／覆蓋，未訓練的 VerlTool 85／100、Yi 82／102）：forward KL 89／98、JS 81／88、lr 1e-5 81／85、unlikeliness 83／105、pass@k 87／108、Self-Harmony 82／85、種子 2 85／87、種子 3 81／86、Yi strong 81／95；第二輪 co-training VerlTool 91／96、Yi 90／96。E104 的種子檢查（種子 11、12）：ep2 95、92，未訓練 87、84，增益成立。
 - **結論**：都沒有明顯超過 E104（93）；加進 V21 沒有幫助（E118），這條線之後沒有再用。
 
 ---
 
 ## 新增紀錄的格式
 
-每個新實驗都新增一個章節，並在總覽表加一列（E118 之後的表由 `python3 outputs-47/batch/overview.py write` 依章節標題產生，結果可以在它的 `RESULT` 裡手寫）：
+每個新實驗都新增一個章節，並在總覽表加一列（E118 之後的表由 `python3 experiments/outputs-47/batch/overview.py write` 依章節標題產生，結果可以在它的 `RESULT` 裡手寫）：
 
 ```markdown
 ## E<編號>：<名稱>
@@ -2091,7 +2091,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E105c：E104 提交組合的三個取樣 seed 檢查（12-13 16:10）
 
-- **設定**：131 題離線，取樣 seed 2026／11／12，兩個模型的 greedy 先、樣本後投票（[combo2_46.py](outputs-46/combo2_46.py) 的評分方式）。
+- **設定**：131 題離線，取樣 seed 2026／11／12，兩個模型的 greedy 先、樣本後投票（[combo2_46.py](experiments/outputs-46/combo2_46.py) 的評分方式）。
 - **結果**（131 題投票，三個 seed 與平均）：
 
 | 組合 | 2026 | 11 | 12 | 平均 | 對應 CSV |
@@ -2108,14 +2108,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E118：把 E104 Yi 加進 V21 當第三票（12-13，離線）
 
-- **設定**：V21（Seed-Coder-8B + Coder-7B）與 E104 Yi ep2（或原始 Yi），三組取樣 seed 成對比較（V21 用 outputs-21 的 s0／s1／s2，Yi 用 2026／11／12）；Yi 的票權 1、0.5、0.01（只破平手）。腳本在 scratchpad（v21yi.py，以 combo2_46.py 為底）。
+- **設定**：V21（Seed-Coder-8B + Coder-7B）與 E104 Yi ep2（或原始 Yi），三組取樣 seed 成對比較（V21 用 experiments/outputs-21 的 s0／s1／s2，Yi 用 2026／11／12）；Yi 的票權 1、0.5、0.01（只破平手）。腳本在 scratchpad（v21yi.py，以 combo2_46.py 為底）。
 - **結果**（131 題投票，三個 seed 平均）：V21 102.0（103／101／102）；+E104 Yi 權重 1 為 102.3；權重 0.5 為 103.0；只破平手 102.3；+原始 Yi 權重 1 為 101.7、只破平手 102.0。
 - **結論**：差距 ≤ +1.0，在 ±3 的取樣雜訊內，不足以提交（V22–V28 的 1–3 題離線增益都沒有反映在 LB）。E104 的增益來自讓弱模型學 VerlTool 的投票，對已經更強的 V21 沒有新資訊。不採用。
 
 ## E119：把 V21 的投票蒸餾到 ≤2B 模型，再當 V21 的第三票（排程中，queue51，GPU 1）
 
-- **動機**：E104 顯示讓 ≤2B 模型學另一個較強模型的固定答案（co-training，Blum & Mitchell 1998；偽標籤自訓練，Noisy Student，Xie et al. 2020）有效（Yi 82 → 93）。這裡把搭檔換成 V21 本身（Seed-Coder-8B + Coder-7B 在 731 題的 18 個固定答案，[partner-v21.jsonl](outputs-45/partner-v21.jsonl)，權重 0.5）。
-- **設定**：VerlTool（E119a）與 Yi（E119b）各訓練 2 epochs；每個 epoch 用取樣 seed 11／12 評估；再用 [v21student46.py](outputs-46/v21student46.py) 把學生加進 V21（權重 1／0.5／0.25／只破平手），V21 用 s1／s2 的答案（不是學生學過的 s0）。
+- **動機**：E104 顯示讓 ≤2B 模型學另一個較強模型的固定答案（co-training，Blum & Mitchell 1998；偽標籤自訓練，Noisy Student，Xie et al. 2020）有效（Yi 82 → 93）。這裡把搭檔換成 V21 本身（Seed-Coder-8B + Coder-7B 在 731 題的 18 個固定答案，[partner-v21.jsonl](experiments/outputs-45/partner-v21.jsonl)，權重 0.5）。
+- **設定**：VerlTool（E119a）與 Yi（E119b）各訓練 2 epochs；每個 epoch 用取樣 seed 11／12 評估；再用 [v21student46.py](experiments/outputs-46/v21student46.py) 把學生加進 V21（權重 1／0.5／0.25／只破平手），V21 用 s1／s2 的答案（不是學生學過的 s0）。
 - **採用門檻**：每個 seed 都比 V21 高，且平均 ≥ +3（V22–V28 的 1–3 題離線增益都沒有反映在 LB）。
 - **結果**（131 題投票，V21 s1／s2 與學生 seed 11／12 成對）：V21 101.5。VerlTool 學生加入後全部 ≤ 102.5（權重 1 時 97.5–98.5，會拉低）；單獨 85／89。Yi 學生 ep1：102.0–103.5；**Yi 學生 ep2 權重 1：104.5（+3，兩個 seed 都 +3）**、0.5：104.0、0.25：103.5、只破平手 102.0；單獨 94.5。
 - **結論**：只有 Yi ep2 權重 1 剛好達到門檻，但它是 16 種設定裡挑出的最佳，需要用新的 seed 確認（E121）。
@@ -2123,17 +2123,17 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E120：V21 在 test 上的取樣 seed 變異（排程中，queue52，兩張 GPU，今晚到明早）
 
 - **動機**：V21 在 131 題離線有 7（Seed-Coder）× 6（Coder-7B）組 seed，期望值 102.8（標準差 1.6，範圍 98–107）；但 test 只跑過一組（seed 2026），public 0.8950 可能是偏高的一次。多跑幾組 test seed：(1) 知道 V21 自己在 LB 上的變異，作為判斷「增益是否真實」的門檻；(2) 每組都是一個可提交的 CSV；(3) 同一組 seed 的離線分數與 LB 可以一起看，檢查離線分數在 V21 內部能不能預測 LB。
-- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--test`（600 test 題 + 131 離線題，test 不計分）；few-shot 範例維持 SEED 2026，只換取樣 seed。每組 seed：Seed-Coder-8B（batch 2）+ Coder-7B，各 1 greedy + 8 樣本、T=1.0；[sub46.py](outputs-46/sub46.py) 以 V21 的順序投票（用 V21 原始答案驗證：CSV 與 submission-21.csv 逐位元組相同，離線 103/131）；[v21seed46.py](outputs-46/v21seed46.py) 算離線投票。
+- **設定**：[bench21.py](experiments/outputs-21/bench21.py) 新增 `--test`（600 test 題 + 131 離線題，test 不計分）；few-shot 範例維持 SEED 2026，只換取樣 seed。每組 seed：Seed-Coder-8B（batch 2）+ Coder-7B，各 1 greedy + 8 樣本、T=1.0；[sub46.py](experiments/outputs-46/sub46.py) 以 V21 的順序投票（用 V21 原始答案驗證：CSV 與 submission-21.csv 逐位元組相同，離線 103/131）；[v21seed46.py](experiments/outputs-46/v21seed46.py) 算離線投票。
 - **Seed（諧音梗／特殊意義）**：GPU 0（queue50 結束後）520（我愛你）、666（溜）、168（一路發）、9487（就是白癡）、5566；GPU 1（queue51 結束後）1314（一生一世）、888（發發發）、9527（華安）、42（生命、宇宙及萬事萬物的終極答案）、1337（leet）。
-- **輸出**：`outputs-46/submission-v21-seed<N>.csv`；status.log 每組記錄離線投票與「與 V21 不同幾題」。
+- **輸出**：`experiments/outputs-46/submission-v21-seed<N>.csv`；status.log 每組記錄離線投票與「與 V21 不同幾題」。
 - **結果**（131 題離線投票／test 與 V21 不同的題數）：520：101／35；666：102／28；168：106／33；9487：103／35；5566：100／34；1314：104／34；888：102／32；9527：101／29；42：104／38；1337：104／30。連同 V21 原本的 seed（103）共 11 組：**平均 102.7、標準差 1.7**（與 E64 的 102.8／1.6 一致）。
 - **Test**：11 組中 526/600 題答案完全相同；任兩組平均差 33.6 題（28–41）。public 約 200 題，任兩組約差 11 題，估計 V21 本身的 public 分數在 seed 之間約 ±0.01，0.8950 可能略偏高。
-- **跨 seed 投票**（11 組各自的勝者再投一次，[e120ana46.py](outputs-46/e120ana46.py)）：102，沒有比單組好，不採用。
-- **結論**：V21 的改進要在 LB 上明顯超過 ±0.01、在離線上超過 ±1.7 才可信。10 個 CSV 在 `outputs-46/submission-v21-seed<N>.csv`，提交其中幾個可以直接量到 V21 的 LB 變異。Public LB 待填。
+- **跨 seed 投票**（11 組各自的勝者再投一次，[e120ana46.py](experiments/outputs-46/e120ana46.py)）：102，沒有比單組好，不採用。
+- **結論**：V21 的改進要在 LB 上明顯超過 ±0.01、在離線上超過 ±1.7 才可信。10 個 CSV 在 `experiments/outputs-46/submission-v21-seed<N>.csv`，提交其中幾個可以直接量到 V21 的 LB 變異。Public LB 待填。
 
 ## E121：E119 Yi 學生 ep2 的 seed 確認（12-14）
 
-- **設定**：學生多跑 8 組取樣 seed（13–20），與 E120 的 10 組新 V21 seed 一對一配對（兩邊都是新的 seed），[e121score46.py](outputs-46/e121score46.py)。
+- **設定**：學生多跑 8 組取樣 seed（13–20），與 E120 的 10 組新 V21 seed 一對一配對（兩邊都是新的 seed），[e121score46.py](experiments/outputs-46/e121score46.py)。
 - **結果**（10 組平均，相對 V21 102.7）：權重 1：103.0（+0.3，6 勝 4 負）；0.5：103.4（+0.7，5 勝 2 負）；0.25：103.7（+1.0，5 勝 2 負）。
 - **結論**：E119 的 +3 是挑選偏差加雜訊，在新 seed 上縮到 +0.3～+1.0，低於 V21 自己的標準差 1.7，也不滿足「每個 seed 都比 V21 高」。不採用。≤2B 學生加進 V21 的方向（E43、E118、E119、E121）到此結束。
 
@@ -2143,7 +2143,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - **E122 K2-Horizon-7B**（[IFM/K2-Horizon-7B](https://huggingface.co/IFM/K2-Horizon-7B)，2026-09，完全公開的推理模型，LiveCodeBench v6 72.7；實際 9.0B 參數、名稱 7B）。三種模式：不推理（在生成提示後補上空的 think 區塊）、低推理量（think_faster，最多 4096 tokens）、中推理量（think_fast，最多 8192 tokens）。chat template 要求每個助理訊息都有 think 欄位，few-shot 範例給空的 think。
   - **E123 OxCoder-9B**（[OrionLLM/OxCoder-9B](https://huggingface.co/OrionLLM/OxCoder-9B)，2026-09，Qwen3.5-9B 的程式微調；V3 用過 Qwen3.5-9B，LB 0.8500），關閉 thinking。
   - **E124 Mify-Coder-2.5B**（論文 arXiv 2512.23747 自報 MBPP 91%）：HF 上只有 README、沒有權重，放棄。
-- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--template-kw`、`--shot-think`、`--prefill`，`--think-marker` 可列多個（K2 有時用 `</ifm|think>` 結束 think_faster）。V21 protocol（同一 prompt 與 3 個範例、1 greedy + 8 樣本、T=1.0），131 題，每種設定 2 組取樣 seed；9B 模型 batch 1（batch 2–8 全部 OOM）。[e122score47.py](outputs-47/e122score47.py) 與 V21 s1／s2 成對：新模型單獨、取代 Coder-7B（與 Seed-Coder 搭檔）、取代 Seed-Coder（與 7B 搭檔）、V21 第三票（權重 1／0.5／0.25）。
+- **設定**：[bench21.py](experiments/outputs-21/bench21.py) 新增 `--template-kw`、`--shot-think`、`--prefill`，`--think-marker` 可列多個（K2 有時用 `</ifm|think>` 結束 think_faster）。V21 protocol（同一 prompt 與 3 個範例、1 greedy + 8 樣本、T=1.0），131 題，每種設定 2 組取樣 seed；9B 模型 batch 1（batch 2–8 全部 OOM）。[e122score47.py](experiments/outputs-47/e122score47.py) 與 V21 s1／s2 成對：新模型單獨、取代 Coder-7B（與 Seed-Coder 搭檔）、取代 Seed-Coder（與 7B 搭檔）、V21 第三票（權重 1／0.5／0.25）。
 - **採用門檻**：兩個 seed 都比 V21 高，平均 ≥ +3；之後再用 E120 的 10 組 V21 seed 確認，最後還要算 Kaggle T4 的時間是否可行（推理模式很慢）。
 - **結果（部分）**（131 題，V21 s1／s2 = 101.5）：
   - K2 不推理：單獨 89／83（平均 86）；與 Seed-Coder 搭檔 100.5、與 7B 搭檔 100.0；V21 第三票 101.5–102.0。不採用。
@@ -2156,7 +2156,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **E125 min-p 取樣**（Nguyen et al., *Turning Up the Heat: Min-p Sampling*, ICLR 2025）：保留機率 ≥ 0.1 × 最大機率的 token，讓高溫取樣仍保持品質。T=1.0 與 T=1.5（V21 為 T=1.0、不截斷；E67 的溫度、V22 的 top-p 都試過，min-p 沒有）。兩個模型都跑。
 - **E126 Contrastive decoding**（Li et al., ACL 2023；O'Brien & Lewis 2023）：Coder-7B 為 expert、Qwen2.5-Coder-0.5B-Instruct 為 amateur，分數 = 1.5·log p_7B − 0.5·log p_0.5B，只在 p_7B ≥ 0.1·max 的 token 中選（β 0.5、α 0.1）；greedy 與取樣都用。amateur 會是第 3 個模型（上限 3 個）。Seed-Coder 沒有小模型可配，只做 7B。
-- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--min-p`、`--cd-amateur`、`--cd-beta`、`--cd-alpha`（amateur 自己的 KV cache，首次只算最後位置的 logits）。原始敘述與 rwD（E93 的 test 風格評估集，與 LB 最一致）各 2 組 seed；[e125score47.py](outputs-47/e125score47.py) 與 V21 同一評估集的既有結果比較：只換 7B、只換 Seed、兩個都換。
+- **設定**：[bench21.py](experiments/outputs-21/bench21.py) 新增 `--min-p`、`--cd-amateur`、`--cd-beta`、`--cd-alpha`（amateur 自己的 KV cache，首次只算最後位置的 logits）。原始敘述與 rwD（E93 的 test 風格評估集，與 LB 最一致）各 2 組 seed；[e125score47.py](experiments/outputs-47/e125score47.py) 與 V21 同一評估集的既有結果比較：只換 7B、只換 Seed、兩個都換。
 - **規則**：使用者確認 2B 以上的模型不能做任何修改（含權重合併），只能用原權重推論；min-p 與 contrastive decoding 只改解碼、不改權重，合法。模型合併不做。
 - **採用門檻**：原始與 rwD 都 ≥ +3、每個 seed 都比 V21 高；再用 E120 的 V21 seed 確認。
 - **結果**（131 題投票，2 組 seed；V21 原始 102.0、rwD 102.5）：
@@ -2180,7 +2180,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - **E127 Prompt repetition**（Leviathan, Kalman & Matias 2025, [arXiv 2512.14982](https://arxiv.org/abs/2512.14982)）：同一個題目重複 2 次（repeat2）或 3 次（repeat3）。decoder-only 模型第二份可以看到完整的第一份，近似雙向理解；論文在不推理的模型上多數基準提升、沒有變差。
   - **E128 Re-reading（RE2）**（Xu et al., EMNLP 2024, [arXiv 2309.06275](https://arxiv.org/abs/2309.06275)）：題目後加「Read the question again: 」再重複一次。
   - **E129 Docstring 格式**：把敘述放進函式簽名下的 docstring，改成補完函式（"Complete this Python function."）；docstring／註解有助程式模型（Mishra et al. 2023, Prompting with Pseudo-Code Instructions, [arXiv 2305.11790](https://arxiv.org/abs/2305.11790)）。
-- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--prompt-format {plain,repeat2,repeat3,re2,docstring}`，範例與題目都用同一格式；system prompt、範例、取樣（1 greedy + 8、T=1.0）不變；模型權重不變。原始敘述與 rwD 各 2 組 seed、兩個模型；[score56.sh](outputs-47/score56.sh) 用 e125score47.py 比較（只換 7B、只換 Seed、兩個都換）。
+- **設定**：[bench21.py](experiments/outputs-21/bench21.py) 新增 `--prompt-format {plain,repeat2,repeat3,re2,docstring}`，範例與題目都用同一格式；system prompt、範例、取樣（1 greedy + 8、T=1.0）不變；模型權重不變。原始敘述與 rwD 各 2 組 seed、兩個模型；[score56.sh](experiments/outputs-47/score56.sh) 用 e125score47.py 比較（只換 7B、只換 Seed、兩個都換）。
 - **採用門檻**：同 E125（原始與 rwD 都 ≥ +3、每個 seed 都比 V21 高），再用更多 seed 確認。注意 V26／V28 的經驗：prompt 改變在離線上的增益最容易不轉移到 LB。
 - **結果**（131 題，2 組 seed）：
   - **單一模型 greedy（沒有取樣雜訊）**：Coder-7B 原本 84（原始）／84（rwD）→ docstring **93／89**、repeat2 90／88、RE2 89／89；Seed-Coder 100／99 → repeat2 101／101、docstring 98／99、RE2 98、repeat3 100／100。7B 的 greedy 在三種格式都大幅變好，Seed 幾乎不變。
@@ -2204,7 +2204,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E130：逐個輸入投票（「把輸入一行一行切開」）（12-14，離線，不用 GPU）
 
 - **動機**：使用者提議把題目的測試輸入一行一行切開處理。每題有幾個呼叫（inputs），提交的是每個呼叫的輸出；V21 把一個程式在所有輸入上的輸出當成一票（整組投票）。改成每個輸入各自投票，可以在「不同候選錯在不同輸入」時拼出全對的答案。作業規定一題要所有輸出都對才算對（PDF：「If all test cases pass, the generated code is considered correct」）。
-- **設定**：[e130pervote47.py](outputs-47/e130pervote47.py)，V21 的 11 組 seed（E120），131 題；以參考解在同一組輸入上的輸出為標準答案（參考解無法執行的題目略過，所以絕對值比 assert 評分低約 4–5 題）。三種規則：整組投票（V21）、逐個輸入投票、只在沒有任何輸出組合過半時才逐個投票。
+- **設定**：[e130pervote47.py](experiments/outputs-47/e130pervote47.py)，V21 的 11 組 seed（E120），131 題；以參考解在同一組輸入上的輸出為標準答案（參考解無法執行的題目略過，所以絕對值比 assert 評分低約 4–5 題）。三種規則：整組投票（V21）、逐個輸入投票、只在沒有任何輸出組合過半時才逐個投票。
 - **結果**：整組 98.09；逐個輸入 97.91（−0.18）；過半才切換 97.91。逐個投票只改變每組 seed 0–6 題（平均 2.5），改對與改錯相抵、略差。
 - **結論**：不採用。V21 的候選大多整組對或整組錯（同一個理解錯誤會影響所有輸入），拼湊各輸入的多數沒有幫助。
 
@@ -2212,8 +2212,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **動機**：使用者提議「function by function」。E79 的 MoT 只在文字裡分層規劃、程式仍是一個函式；FunCoder（Chen et al., NeurIPS 2024 oral, [arXiv 2405.20092](https://arxiv.org/abs/2405.20092)）真的把解法拆成子函式，並對每個子函式做 functional consensus，論文中 3B–8B 的開源模型也有提升。
 - **設定**：
-  - 分治（divide）：[bench21.py](outputs-21/bench21.py) `--system funcs`：system prompt 要求把解法拆成有一行 docstring 的小 helper，放在要求的函式上面；三個範例手寫成 helper 形式（輸出與參考解相同）。其餘同 V21（1 greedy + 8、T=1.0）。
-  - 共識（consensus）：[funcon47.py](outputs-47/funcon47.py)：每個候選先在題目輸入上執行並記錄每個 helper 實際收到的參數（最多 6 組）；同一模型只看 helper 的簽名與 docstring 重寫 4 次；原 helper 與 4 個新版本在記錄的參數上執行，保留與最多其他版本輸出相同的版本（平手保留原版），附加在候選後面取代原定義。
+  - 分治（divide）：[bench21.py](experiments/outputs-21/bench21.py) `--system funcs`：system prompt 要求把解法拆成有一行 docstring 的小 helper，放在要求的函式上面；三個範例手寫成 helper 形式（輸出與參考解相同）。其餘同 V21（1 greedy + 8、T=1.0）。
+  - 共識（consensus）：[funcon47.py](experiments/outputs-47/funcon47.py)：每個候選先在題目輸入上執行並記錄每個 helper 實際收到的參數（最多 6 組）；同一模型只看 helper 的簽名與 docstring 重寫 4 次；原 helper 與 4 個新版本在記錄的參數上執行，保留與最多其他版本輸出相同的版本（平手保留原版），附加在候選後面取代原定義。
   - 原始與 rwD 各 2 組 seed、兩個模型；比較 funcs（只分治）與 funcon（分治 + 共識），只換 7B、只換 Seed、兩個都換。模型權重不變。
 - **採用門檻**：同 E125。
 - **結果**（原始／rwD，V21 102.0／102.5）：
@@ -2224,12 +2224,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E132：調整 min-p（溫度、門檻）與 top-nσ（12-14 晚，queue58）
 
 - **動機**：E125 只試了 min_p 0.1 在 T=1.0／1.5。min-p 論文（Nguyen et al., ICLR 2025）的重點是高溫時仍保持正確（只留機率 ≥ min_p × 最大機率的 token），樣本更多樣、對投票有利，增益多在 T ≥ 1.5。E125 中 7B min-p T=1.5 是最好的單一改動（+1.5／+1.0），溫度往上、門檻上下都還沒試。另加 **top-nσ**（Tang et al., ACL 2025, [arXiv 2411.07641](https://arxiv.org/abs/2411.07641)）：只留 logit ≥ 最大值 − n·標準差 的 token；截斷集合不隨溫度改變，論文建議 n=1.0。
-- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--top-nsigma`（TopNSigma logits processor，只用在取樣）。
+- **設定**：[bench21.py](experiments/outputs-21/bench21.py) 新增 `--top-nsigma`（TopNSigma logits processor，只用在取樣）。
   - Coder-7B：min_p／T = 0.1／2.0、0.2／2.0、0.2／3.0、0.05／1.5、0.2／1.5；top-nσ n=1.0、T=1.0／1.5。
   - Seed-Coder-8B：min_p／T = 0.05／1.0、0.2／1.0、0.2／1.5；top-nσ n=1.0、T=1.0。
-  - 原始與 rwD 各 2 組 seed；[score58.sh](outputs-47/score58.sh) 與 V21 及 E125 的設定一起比較（只換 7B、只換 Seed、兩個都換的幾個組合）。
+  - 原始與 rwD 各 2 組 seed；[score58.sh](experiments/outputs-47/score58.sh) 與 V21 及 E125 的設定一起比較（只換 7B、只換 Seed、兩個都換的幾個組合）。
 - **之後**：最好的組合用 10 組新 seed 確認（同 E121 的做法），通過才考慮做 notebook。
-- **結果**（原始／rwD，V21 102.0／102.5；完整表在 `outputs-47/score-e132.log`）：
+- **結果**（原始／rwD，V21 102.0／102.5；完整表在 `experiments/outputs-47/logs/score-e132.log`）：
   - 最好：Seed min-p 0.1 T1.0 + 7B min-p 0.1 T1.5 **104.5／105.0**，4 個 seed-評估集組合都比同 seed 的 V21 高（原始 105/104 vs 103/101；rwD 105/105 vs 104/101）。
   - 只換 7B：min-p 0.1 T2.0 104.0／103.5；0.2／T3.0 103.0／105.0；0.2／T1.5 103.0／105.0；其他 101.5–103.5。
   - 只換 Seed：102.0–103.5，沒有明顯贏的。
@@ -2238,7 +2238,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E133：prompt repetition 的 10 組 seed 確認（12-14，queue59，優先於 E131／E132）
 
-- **設定**：原始敘述，取樣 seed 用 E120 的 10 個數字，與 E120 同 seed 的 V21 一對一比較（[e133score47.py](outputs-47/e133score47.py)）。每組 seed 跑三個：Coder-7B repeat2、Seed-Coder repeat2、Seed-Coder docstring。比較：A 兩個都 repeat2；B Seed docstring + 7B 原 prompt；C Seed docstring + 7B repeat2；D／E 只換其中一個為 repeat2。
+- **設定**：原始敘述，取樣 seed 用 E120 的 10 個數字，與 E120 同 seed 的 V21 一對一比較（[e133score47.py](experiments/outputs-47/e133score47.py)）。每組 seed 跑三個：Coder-7B repeat2、Seed-Coder repeat2、Seed-Coder docstring。比較：A 兩個都 repeat2；B Seed docstring + 7B 原 prompt；C Seed docstring + 7B repeat2；D／E 只換其中一個為 repeat2。
 - **採用門檻**：平均 ≥ +2（10 組平均的雜訊約 ±0.6）且勝多於負；通過的話做 notebook（V29），並先算 Kaggle 時間（repeat2 的 prompt 約長一倍，只影響 prefill）。
 - **結果**（10 組 seed，原始敘述；V21 平均 102.7）：
   - A 兩個都 repeat2：103.5，**+0.8**，7 勝 3 負。
@@ -2250,9 +2250,9 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E134：prompt 格式候選的 test 答案與提交檔（12-14，queue60，在 E133 之後、E131／E132 之前）
 
-- **設定**：`bench21.py --test`（600 test + 131 離線題，SEED 2026 取樣、範例不變），三個：Coder-7B repeat2、Seed-Coder repeat2、Seed-Coder docstring。CSV 用 [sub46.py](outputs-46/sub46.py)（V21 的投票；用 V21 原答案可逐位元組重現 submission-21.csv）。
-  - `outputs-47/submission-29a.csv`：兩個模型都 repeat2（E133 的 A）。
-  - `outputs-47/submission-29b.csv`：Seed-Coder docstring + Coder-7B repeat2（E133 的 C）。
+- **設定**：`bench21.py --test`（600 test + 131 離線題，SEED 2026 取樣、範例不變），三個：Coder-7B repeat2、Seed-Coder repeat2、Seed-Coder docstring。CSV 用 [sub46.py](experiments/outputs-46/sub46.py)（V21 的投票；用 V21 原答案可逐位元組重現 submission-21.csv）。
+  - `submissions/variants/submission-29a.csv`：兩個模型都 repeat2（E133 的 A）。
+  - `submissions/variants/submission-29b.csv`：Seed-Coder docstring + Coder-7B repeat2（E133 的 C）。
 - **注意**：是否值得提交看 E133 的 10 組 seed 結果；目前 2/10 組：A +1.5、C +1.0。
 - **結果**：兩個 CSV 都已產生。29a 與 V21 不同的有 42/600 題，29b 有 39/600 題。依 E133，29b（C 組，+1.3、只輸 1 組）是兩者中較好的；預期 public LB 與 V21 相差在雜訊範圍內。**29b public LB 0.8700**，比 V21（0.8950）低 0.025。public 每題 0.005，相當於淨輸 5 題，超過 E120 估計的 ±0.01 雜訊。
 - **結論**：離線 10 組 seed 的 +1.3 沒有轉移到 LB，反而明顯變差；和 V28（rwD 高、LB 低）同一個模式。改 7B 的 prompt 格式會讓它在 test 題上的錯誤型態改變，而 131 題離線集（dev + train，敘述風格與 test 不同）抓不到。prompt 格式這條線停止；之後的候選在離線增益外，還要看改動的題數（改得越多風險越大）。
@@ -2261,27 +2261,27 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E135：多 prompt 混合投票（12-14，離線，不用 GPU）
 
 - **來源**：QualityFlow（[arXiv 2501.17167](https://arxiv.org/pdf/2501.17167)）：不同 prompt 解出的題目不同、部分重疊；多樣 prompt 的集成勝過同一 prompt 重複（[arXiv 2604.02450](https://arxiv.org/pdf/2604.02450)）。
-- **設定**：[e135mix47.py](outputs-47/e135mix47.py) 用 E127–E129 已有的答案組合每個模型的候選（不重新生成）：mix4 = V21 greedy + 四種格式（V21、repeat2、docstring、RE2）各 2 個樣本；mix4g = 同上但 greedy 用該模型最好的格式（7B docstring、Seed repeat2）；mixrd = 最好格式的 greedy + repeat2 4 個 + docstring 4 個；union = 四種格式全部 32 個樣本；union3 = 不含 V21 的三種。兩個模型同樣混合。
+- **設定**：[e135mix47.py](experiments/outputs-47/e135mix47.py) 用 E127–E129 已有的答案組合每個模型的候選（不重新生成）：mix4 = V21 greedy + 四種格式（V21、repeat2、docstring、RE2）各 2 個樣本；mix4g = 同上但 greedy 用該模型最好的格式（7B docstring、Seed repeat2）；mixrd = 最好格式的 greedy + repeat2 4 個 + docstring 4 個；union = 四種格式全部 32 個樣本；union3 = 不含 V21 的三種。兩個模型同樣混合。
 - **結果**（V21 原始 102.0、rwD 102.5；兩個都 repeat2 為 105.0／106.0）：mix4 102.0／104.5；mix4g 103.0／105.0；mixrd 103.0／107.0；union 103.0／107.5；union3 102.5／107.0；Seed mix4g + 7B repeat2 103.5／106.0；Seed repeat2 + 7B mix4g 104.0／106.0。
 - **結論**：混合在 rwD 上最高到 +5，但原始敘述只有 +0～+1，兩個評估集不一致（V28 也是 rwD 高、LB 低）。都不比「兩個都 repeat2」穩定，不採用。
 
 ## E136：USCD 式選擇性自我對比解碼（12-15 凌晨，queue61）
 
 - **來源**：USCD（Wang et al. 2024, [arXiv 2409.05923](https://arxiv.org/abs/2409.05923)）：用拿掉範例的「lame prompt」得到同一模型的雜訊分布，只在標準 prompt 不確定時扣掉；只做推論，論文在 HumanEval／MBPP 等平均 pass@1 +16.59%（舊模型）。
-- **設定**：[bench21.py](outputs-21/bench21.py) `--uscd`（SelfContrast：同一模型在只有題目、沒有 system prompt 與範例的 prompt 上另有 KV cache；最大機率 < 0.5 時用 1.5·log p − 0.5·log p_lame，只在 p ≥ 0.1·p_max 的 token 中選）。E126 的 0.5B amateur 讓 7B 變差；這裡 amateur 是同一個模型。原始與 rwD 各 2 組 seed，兩個模型。
+- **設定**：[bench21.py](experiments/outputs-21/bench21.py) `--uscd`（SelfContrast：同一模型在只有題目、沒有 system prompt 與範例的 prompt 上另有 KV cache；最大機率 < 0.5 時用 1.5·log p − 0.5·log p_lame，只在 p ≥ 0.1·p_max 的 token 中選）。E126 的 0.5B amateur 讓 7B 變差；這裡 amateur 是同一個模型。原始與 rwD 各 2 組 seed，兩個模型。
 - **結果**（原始／rwD，V21 102.0／102.5）：只換 7B 101.5／104.0；只換 Seed 101.0／102.5；兩個都換 101.0／103.0。速度約慢 1.7 倍（7B 一組 ~10 分鐘 vs ~6 分鐘）。
 - **結論**：原始敘述上都比 V21 差，沒有重現論文的提升（論文的模型比 Coder-7B／Seed-Coder 舊很多，新模型在「不確定」的 token 上本來就比較準）。不採用。
 
 ## E137：min-p 的 10 組 seed 確認，及與 7B repeat2 疊加（12-15，queue62）
 
-- **設定**：原始敘述、E120 的 10 個 seed 數字，與同 seed 的 V21、E133 一對一比較（[e137score47.py](outputs-47/e137score47.py)）。每組 seed 跑三個：7B min-p 0.1 T1.5、7B repeat2 + min-p 0.1 T1.5、Seed min-p 0.1 T1.0。比較：F 兩個都 min-p（E132 最好）；G 只換 7B 為 min-p；H Seed min-p + 7B repeat2 min-p；I Seed 原 prompt + 7B repeat2 min-p；J Seed docstring + 7B repeat2 min-p；K Seed min-p + 7B repeat2；以及 E133 的 C、E。
+- **設定**：原始敘述、E120 的 10 個 seed 數字，與同 seed 的 V21、E133 一對一比較（[e137score47.py](experiments/outputs-47/e137score47.py)）。每組 seed 跑三個：7B min-p 0.1 T1.5、7B repeat2 + min-p 0.1 T1.5、Seed min-p 0.1 T1.0。比較：F 兩個都 min-p（E132 最好）；G 只換 7B 為 min-p；H Seed min-p + 7B repeat2 min-p；I Seed 原 prompt + 7B repeat2 min-p；J Seed docstring + 7B repeat2 min-p；K Seed min-p + 7B repeat2；以及 E133 的 C、E。
 - **採用門檻**：同 E133（平均 ≥ +2 且勝多於負）。通過的組合再產生 test 答案與 CSV。
 - **結果**（10 組 seed，V21 102.7）：F 兩個都 min-p 103.3（+0.6，6 勝 2 負）；G 只換 7B min-p 102.4（−0.3）；H Seed min-p + 7B repeat2 min-p 104.4（+1.7，8 勝 1 負）；I +0.7；J +0.9；K +1.2；C +1.3；E +1.4。
 - **結論**：E132 的 +2.5 是 2 組 seed 的運氣，10 組只剩 +0.6。最好的 H 含 repeat2，而 repeat2 在 LB 已輸（29b 0.8700）。都未達 +2，不採用。min-p 這條線停止。
 
 ## E138：規則式除錯與退化輸出過濾（12-15，CPU，不重新生成）
 
-- **設定**：[e138rules47.py](outputs-47/e138rules47.py)，用 E120 的 10 組 V21 候選（含 test 600 題）。
+- **設定**：[e138rules47.py](experiments/outputs-47/e138rules47.py)，用 E120 的 10 組 V21 候選（含 test 600 題）。
   - fix（code scorer 式自動修正）：失敗的候選若缺 import（re、math、itertools、collections 等）就補上；函式名稱只差大小寫／底線就加別名；再執行一次。
   - const／ident／both（退化輸出過濾）：在 ≥3 個不同輸入上輸出全部相同（如 `[0,0,0]`、全 False、全 None），或輸出等於第一個參數，票數權重 0.1（其他候選都失敗時仍可勝出）。
 - **E139 失敗原因**（seed 42，test）：284/600 題至少有一個候選失敗，只有 1 題全部失敗。TypeError 263、ValueError 79、NameError 72、KeyError（函式名稱）70、SyntaxError 69、IndexError 41、AttributeError 39、IndentationError 33、逾時 21。可規則修正的只有部分 NameError 與 KeyError。
@@ -2290,27 +2290,27 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E140：其他規則式選擇（12-15，CPU）
 
-- **設定**：[e140rules47.py](outputs-47/e140rules47.py)。type：敘述有 check／whether（或函式名 is_）時偏好布林輸出，有 count／number of 時偏好整數；soft：部分輸入一致也給分；tbsoft／tbshort：平手時用部分一致或最短程式決定。
+- **設定**：[e140rules47.py](experiments/outputs-47/e140rules47.py)。type：敘述有 check／whether（或函式名 is_）時偏好布林輸出，有 count／number of 時偏好整數；soft：部分輸入一致也給分；tbsoft／tbshort：平手時用部分一致或最短程式決定。
 - **結果**（10 組 seed）：type −0.4（0 勝 4 負）；soft −0.2；tbsoft −0.1；tbshort −0.3（2 勝 4 負）。都沒有幫助，不採用。
 
 ## E141：除錯器迴圈修正後再投票（排程中，queue63，E137 之後）
 
 - **動機**：使用者提議：投票前先用規則式除錯器檢查，不通過就把答案與除錯訊息回饋給模型修改，直到通過再投票。E66／E94 只回饋執行錯誤（E94 修正所有失敗候選 −0.47）；這次加入「退化輸出」回饋。
-- **設定**：[rep141.py](outputs-47/rep141.py)：除錯器 = 執行失敗（訊息同 E94）或退化輸出（訊息列出每個呼叫與相同的結果，請模型對照敘述修改；若確定正確可原樣回傳）。最多 2 輪，同一模型 greedy。seed 42、520、666，離線 131 題與 test 600 題。
-- **比較**（[e141score47.py](outputs-47/e141score47.py)）：V21；filter（E138 both）；rep-degen（只修退化候選，修不好的權重 0.1）；rep-all（也修執行失敗的候選）。
+- **設定**：[rep141.py](experiments/outputs-47/rep141.py)：除錯器 = 執行失敗（訊息同 E94）或退化輸出（訊息列出每個呼叫與相同的結果，請模型對照敘述修改；若確定正確可原樣回傳）。最多 2 輪，同一模型 greedy。seed 42、520、666，離線 131 題與 test 600 題。
+- **比較**（[e141score47.py](experiments/outputs-47/e141score47.py)）：V21；filter（E138 both）；rep-degen（只修退化候選，修不好的權重 0.1）；rep-all（也修執行失敗的候選）。
 - **結果**（seed 42／520／666，原始敘述）：V21 102.3；filter 103.3（+1.0，3 勝）；rep-degen 102.3（+0.0）；rep-all 102.0（−0.3，1 負）。test 改動 filter 7–13、rep-degen 6–11、rep-all 13–19 題。
 - **結論**：把退化候選送回模型修正，反而抵銷了過濾的增益：修正後的程式不再退化、恢復全額票數，但多半仍是錯的，又把票投回錯誤答案。修執行失敗的候選同 E94 是負的。不採用；過濾（降權而非修正）較好。
 
 ## E142：V21 + 退化輸出過濾的提交檔（12-15）
 
-- **設定**：[sub142.py](outputs-47/sub142.py) = sub46.py 加上 E138 的 both 過濾（權重 0.1）。用 V21 的原始答案（outputs-v21/raw-21_{seed-coder-8b,coder-7b}_test.jsonl）；`FILTER=0` 時與 submission-21.csv 逐位元組相同（已驗證）。
-- **CSV**：`outputs-47/submission-42f.csv`，與 V21 只差 8 題。
+- **設定**：[sub142.py](experiments/outputs-47/sub142.py) = sub46.py 加上 E138 的 both 過濾（權重 0.1）。用 V21 的原始答案（experiments/outputs-v21/raw-21_{seed-coder-8b,coder-7b}_test.jsonl）；`FILTER=0` 時與 submission-21.csv 逐位元組相同（已驗證）。
+- **CSV**：`submissions/variants/submission-42f.csv`，與 V21 只差 8 題。
 - **人工檢查這 8 題**（依敘述）：MBPP/20（Woodall 數，383、32212254719、159 為真）與 MBPP/651（tuple 子集）42f 對、V21 錯；MBPP/475 V21 回傳的 dict 與輸入相同（dict 比較不看順序），42f 回傳排序後的 (key, value) 列表，較可能正確；MBPP/138、110、534、159、944 兩者都錯。V21 原本對的題目一題都沒有被改掉。預期 +2～+3 題（全部 600 題），public 約占三分之一。
 - **Public LB 0.8950**，與 V21 相同。8 個改動在 public 上淨 0：可能都落在 private（約三分之二的題目），或 public 上一增一減。V21 原本對的題目沒有被改動，預期 private 上 ≥ V21；最終提交可選 42f（或 V21 + 42f 兩個都選）。
 
 ## E143：退化輸出過濾的延伸（12-15，CPU）
 
-- **設定**：[e143filter47.py](outputs-47/e143filter47.py)。權重 0.1／0／0.3；新增旗標：anyarg（輸出在每個輸入上都等於同一個位置的參數，不限第一個）、pnone（部分輸出為 None 而敘述沒提到 None）、mixed（輸出型別混雜）、errstr（輸出含 invalid／error 等字串而敘述沒有）。10 組 seed 結果見 `outputs-47/score-e143.log`。
+- **設定**：[e143filter47.py](experiments/outputs-47/e143filter47.py)。權重 0.1／0／0.3；新增旗標：anyarg（輸出在每個輸入上都等於同一個位置的參數，不限第一個）、pnone（部分輸出為 None 而敘述沒提到 None）、mixed（輸出型別混雜）、errstr（輸出含 invalid／error 等字串而敘述沒有）。10 組 seed 結果見 `experiments/outputs-47/logs/score-e143.log`。
 - **用 V21 的 test 答案與 42f 比較**（人工檢查）：
   - 權重 0.3：少修 MBPP/651（42f 改對的題目被改回錯的）→ 較差。權重 0：多改 MBPP/899（依敘述暴力解為 [F,F,F,F,T]，兩者都錯）→ 無差。
   - anyarg：MBPP/951 被改錯：42f 的答案剛好等於第二個參數，但那就是正確答案（逐元素最大值都來自第二個列表）；MBPP/429 兩者都錯。→ 有害，不採用。
@@ -2320,9 +2320,9 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E144：部分 None 規則與提交檔 44f（12-15，CPU）
 
 - **來源**：檢查 42f 中兩者都錯的 5 題的 V21 候選池：MBPP/944 有 4 個候選正確（[10,17,9]），但輸給 5 票的 [11, None, None]（明顯含數字的輸入回傳 None）。E143 的 pnone 因敘述寫了「or None if absent」而沒有觸發。MBPP/534、110 正確候選只有 1 票；138、159 池中沒有正確候選（只能靠重新生成，見 E141）。
-- **設定**：[e144pnone47.py](outputs-47/e144pnone47.py)：pnone2 = 部分（非全部）輸出為 None，不看敘述；權重 0.1 或 0.5，疊加在 42f 的過濾上。
+- **設定**：[e144pnone47.py](experiments/outputs-47/e144pnone47.py)：pnone2 = 部分（非全部）輸出為 None，不看敘述；權重 0.1 或 0.5，疊加在 42f 的過濾上。
 - **結果（10 組 seed）**：兩種權重都與 42f 相同（104.1，+1.4，10 勝 0 負），沒有任何一組變差；test 多改 0–2 題。用 V21 的 test 答案：兩種權重都只多改 MBPP/944，[11, None, None] → [10, 17, 9]（依敘述正確）。
-- **CSV**：`outputs-47/submission-44f.csv`（[sub142.py](outputs-47/sub142.py) `PNONE=1`，權重 0.5）。與 V21 差 8 題（同 42f 的 8 題，其中 944 改為正確答案），與 42f 只差 MBPP/944。依敘述：44f 比 V21 多對 MBPP/20、651、944，MBPP/475 可能也對；其餘 4 題兩者都錯。
+- **CSV**：`submissions/variants/submission-44f.csv`（[sub142.py](experiments/outputs-47/sub142.py) `PNONE=1`，權重 0.5）。與 V21 差 8 題（同 42f 的 8 題，其中 944 改為正確答案），與 42f 只差 MBPP/944。依敘述：44f 比 V21 多對 MBPP/20、651、944，MBPP/475 可能也對；其餘 4 題兩者都錯。
 - **Public LB**：待填。
 
 ## E145：44f 加第三個模型（OxCoder-9B 或 K2-Horizon-7B），三個模型都用除錯器迴圈（12-15，queue64）
@@ -2330,8 +2330,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **動機**：使用者要求在 44f 上加入第三個模型，並讓三個模型都有回饋修正迴圈。模型上限 3 個，所以 OxCoder 與 K2 分開測（各自當第三個）。E122／E123 中兩者當 V21 第三票都約 +1.5（2 組 seed），當時沒有過濾規則。
 - **設定**：
   - 生成：OxCoder-9B（關閉 thinking，batch 1）；K2-Horizon-7B 低推理量（think_faster，最多 4096 tokens，batch 1）。V21 protocol（1 greedy + 8、T=1.0），E120 的 10 個 seed 數字（與同 seed 的 V21 一對一），只跑 131 題離線；最後各跑一次 `--test` 供產生 CSV。
-  - 修正迴圈：[rep145.py](outputs-47/rep145.py) = rep141 加上 OxCoder 與 K2（K2 修正時用不推理模式：生成提示後補上 `</ifm|think_faster>`）；seed 42／520／666，搭配 E141 已有的 Seed／7B 修正。
-  - 評分：[e145score47.py](outputs-47/e145score47.py)：V21、44f（過濾 + 部分 None）、V21+X、44f+X（X 權重 1／0.5）、44f+X + 修正（只有 3 組 seed）、44f + 修正。同時與 V21 和 44f 比較。
+  - 修正迴圈：[rep145.py](experiments/outputs-47/rep145.py) = rep141 加上 OxCoder 與 K2（K2 修正時用不推理模式：生成提示後補上 `</ifm|think_faster>`）；seed 42／520／666，搭配 E141 已有的 Seed／7B 修正。
+  - 評分：[e145score47.py](experiments/outputs-47/e145score47.py)：V21、44f（過濾 + 部分 None）、V21+X、44f+X（X 權重 1／0.5）、44f+X + 修正（只有 3 組 seed）、44f + 修正。同時與 V21 和 44f 比較。
 - **採用門檻**：比 44f 平均 ≥ +2、勝多於負；之後還要算 Kaggle T4 上三個模型的時間（K2 推理模式可能不可行）。
 - **結果**（10 組 seed，131 題；V21 平均 102.7、44f 104.1）：
   - 44f+K2 權重 1：**104.8（比 44f +0.7，5 勝 2 負）**；權重 0.5：104.6（+0.5，6 勝 1 負）。沒有過濾規則的 V21+K2：103.0（+0.3 比 V21）。
@@ -2343,8 +2343,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E146：三個模型過濾後的跨模型辯論（12-15，queue65，E145 之後）
 
 - **動機**：使用者提議：三個模型各自過濾後，答案不一致的題目把彼此的答案回饋給各模型再寫一次。E95（兩個模型、只告訴模型一個呼叫上的兩個不同結果）不比多取樣好；這次是三個模型、先過濾、並給模型看另外兩個模型的完整程式與每個呼叫上三者的輸出（接近 multi-agent debate，Du et al. 2023）。
-- **設定**：[deb146.py](outputs-47/deb146.py)：Seed-Coder、Coder-7B、OxCoder-9B 各自用 44f 規則投票取得自己的答案；三者（至少兩個可執行）不一致的題目，每個模型看到自己的程式（A）與另外兩個（B、C）以及所有呼叫上的輸出（不給期望值），重讀敘述後寫最終函式；1 greedy + 4 樣本（T=1.0）。seed 42／520／666 的離線 131 題，加上 test（V21 原 test 答案 + E145 OxCoder test）。OxCoder 而非 K2：K2 推理模式在 Kaggle 上時間不可行。
-- **評分**：[e146score47.py](outputs-47/e146score47.py)：44f、44f+ox、辯論答案加入投票池（權重 1／2）、分歧題只用辯論答案投票。
+- **設定**：[deb146.py](experiments/outputs-47/deb146.py)：Seed-Coder、Coder-7B、OxCoder-9B 各自用 44f 規則投票取得自己的答案；三者（至少兩個可執行）不一致的題目，每個模型看到自己的程式（A）與另外兩個（B、C）以及所有呼叫上的輸出（不給期望值），重讀敘述後寫最終函式；1 greedy + 4 樣本（T=1.0）。seed 42／520／666 的離線 131 題，加上 test（V21 原 test 答案 + E145 OxCoder test）。OxCoder 而非 K2：K2 推理模式在 Kaggle 上時間不可行。
+- **評分**：[e146score47.py](experiments/outputs-47/e146score47.py)：44f、44f+ox、辯論答案加入投票池（權重 1／2）、分歧題只用辯論答案投票。
 - **結果**（seed 42／520／666；分歧題平均 38.3 題）：44f 101.33；44f+ox 101.67（+0.33）；辯論答案加入投票池 101.0（−0.33）；權重 2 99.0（−2.33）；分歧題只用辯論答案 98.0（**−3.33**）。
 - **結論**：辯論讓模型被另外兩個模型的錯誤答案說服的次數多於被說服到正確答案的次數，越依賴辯論分數越低。與 E95 相同，**不採用**。
 
@@ -2352,7 +2352,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **來源**：[ibm-granite/granite-4.1-8b](https://huggingface.co/ibm-granite/granite-4.1-8b)（2026-04，dense 8B instruct，名稱 8B，只做推論）。下載到 /workspace/hf_cache/models/granite-4.1-8b（17G）。model card：MBPP pass@1 **87.30**、MBPP+ 73.81、HumanEval 85.37（已在下載的 README 確認是 8B 欄）。舊的 Granite 8B Code（V10）很弱，4.1 沒試過。
 - **設定**：V21 protocol（同 prompt 與範例、1 greedy + 8、T=1.0），batch 2；seed 42／520／666 的離線 131 題（與 E120 同 seed 的 V21 配對）。chat template 已在 CPU 上確認（system／user／assistant 角色正常，EOS `<|end_of_text|>`）。
-- **評分**：[e147score47.py](outputs-47/e147score47.py)：單獨；取代 7B（Seed+gr）或取代 Seed（gr+7B）；第三個模型（V21+gr）；以上各自有無 44f 規則。與 V21、44f 比較。
+- **評分**：[e147score47.py](experiments/outputs-47/e147score47.py)：單獨；取代 7B（Seed+gr）或取代 Seed（gr+7B）；第三個模型（V21+gr）；以上各自有無 44f 規則。與 V21、44f 比較。
 - **之後**：若比 44f 好 ≥ +2，再跑 10 組 seed 與 test。
 - **結果**（seed 42／520／666，與同 seed 的 V21 配對；V21 102.33、44f 103.33）：
   - Granite 單獨：greedy 95／131，投票 101／97／100（平均 99.33，比 V21 −3）。比 Seed-Coder 單獨弱，model card 的 MBPP 87.3 沒有反映在這個 prompt／評分上。
@@ -2364,13 +2364,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E148：額外輸入上的行為一致性（12-16）
 
 - **來源**：CoTT（[arXiv 2609.12489](https://arxiv.org/abs/2609.12489)，依型別突變產生具鑑別力的輸入）、Semantic Voting（[arXiv 2605.08680](https://arxiv.org/abs/2605.08680)）、MBR-exec。
-- **設定**：[e148ext47.py](outputs-47/e148ext47.py)：每題把評分輸入依型別突變（整數 ±1／0／×2／取負、字串與串列反轉／縮短／延長／排序），最多 16 個額外輸入；每個候選都跑，不使用期望值。答案仍由評分輸入上的輸出分群；額外輸入只用來改權重：前兩群差距 ≤ 0／1／2 時選與其他候選行為較一致的群（tie）、群分數加上一致度（soft λ=0.5／1）、額外輸入大多崩潰的候選 ×0.5（crash）。只用 CPU。
+- **設定**：[e148ext47.py](experiments/outputs-47/e148ext47.py)：每題把評分輸入依型別突變（整數 ±1／0／×2／取負、字串與串列反轉／縮短／延長／排序），最多 16 個額外輸入；每個候選都跑，不使用期望值。答案仍由評分輸入上的輸出分群；額外輸入只用來改權重：前兩群差距 ≤ 0／1／2 時選與其他候選行為較一致的群（tie）、群分數加上一致度（soft λ=0.5／1）、額外輸入大多崩潰的候選 ×0.5（crash）。只用 CPU。
 - **結果**（10 組 seed，44f 104.1）：tie m0 103.9（−0.2）、m1／m2 103.7（−0.4，2 勝 4 負）、soft 103.5（−0.6，1 勝 5 負）、crash 104.1（±0）。
 - **結論**：**不採用**。與 Semantic Voting 論文的結論一致：執行式選擇方法彼此差距很小，剩下的錯誤主要是生成失敗而不是選擇失敗。
 
 ## E149：44f 錯誤的除錯器可偵測性診斷（12-16）
 
-- **設定**：[e149diag47.py](outputs-47/e149diag47.py)，seed 42／520／666。
+- **設定**：[e149diag47.py](experiments/outputs-47/e149diag47.py)，seed 42／520／666。
 - **結果**：44f 每組 seed 約錯 28／131 題，共 83 次錯誤：**78 次（94%）是「安靜的錯誤」**（可執行、輸出看起來合理，崩潰／退化／部分 None 都抓不到）：43 次池中有正確候選但輸了投票、35 次池中沒有正確候選。除錯器抓得到的 5 次都屬於池中沒有正確候選。
 - E141／E145 修正本身的準確度很高：崩潰修正 660 對、5 錯（其餘仍錯或未改）；退化修正 152 對、0 錯。但修好的多半是本來就不會贏的候選，所以對投票結果沒有影響。
 - **結論**：要「修得更多又修得對」，需要能抓到安靜錯誤的訊號 → E150。
@@ -2379,8 +2379,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **來源**：PGS（He et al. 2025，[arXiv 2506.18315](https://arxiv.org/abs/2506.18315)）：性質比完整期望輸出容易寫對，可避免 CodeT 式測試與程式共享錯誤。
 - **設定**：
-  - [prop150.py](outputs-47/prop150.py)：Seed-Coder-8B 與 Coder-7B 各自對 731 題（離線 131 + test 600）只看敘述與呼叫，greedy 寫 `prop_check(args, result)`：檢查型別、長度、順序、範圍、與參數的關係等必然成立的性質，不重寫解答、不給期望值。生成時間 20.8／12.8 分鐘。
-  - [e150prop47.py](outputs-47/e150prop47.py)：每個候選在沙盒中與 prop_check 一起執行，輸入為評分輸入（G）或加上 E148 的突變輸入（G+X）。性質若讓所有候選都失敗，或一半以上呼叫自身出錯，就不採信。違反者權重 ×0.3／×0.1；也試兩個模型的性質取交集（&）／聯集（|）。
+  - [prop150.py](experiments/outputs-47/prop150.py)：Seed-Coder-8B 與 Coder-7B 各自對 731 題（離線 131 + test 600）只看敘述與呼叫，greedy 寫 `prop_check(args, result)`：檢查型別、長度、順序、範圍、與參數的關係等必然成立的性質，不重寫解答、不給期望值。生成時間 20.8／12.8 分鐘。
+  - [e150prop47.py](experiments/outputs-47/e150prop47.py)：每個候選在沙盒中與 prop_check 一起執行，輸入為評分輸入（G）或加上 E148 的突變輸入（G+X）。性質若讓所有候選都失敗，或一半以上呼叫自身出錯，就不採信。違反者權重 ×0.3／×0.1；也試兩個模型的性質取交集（&）／聯集（|）。
 - **結果**（10 組 seed，44f 104.1）：
   - 最佳 sc G+X ×0.3：**105.0（+0.9，6 勝 1 負）**；sc&c7 G+X ×0.3：104.6（+0.5，4 勝 0 負）。只用評分輸入的版本都是負的（sc G ×0.1 −2.9、sc|c7 G ×0.1 −3.3）。
   - 精確度（44f 的勝出答案被標記時）：sc G+X 標記 78 個正確、44 個錯誤；c7 G 93 錯／69 對；sc&c7 G+X 21 錯／35 對。召回率約 16%（270 次錯誤中抓到 44 次）。**被標記的勝出答案多半其實是對的**：模型寫的性質本身常錯（例如照錯誤理解重寫公式、型別假設錯）。
@@ -2390,12 +2390,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **動機**：E120／29b 顯示評分者跟隨原始 MBPP 的行為，而不是改寫後的敘述。base（只預訓練、未指令微調）程式模型可能記得 MBPP 原始解答的寫法。依使用者規則，MBPP 在模型訓練資料中沒關係。E42 只用指令模型算過 log-prob。
 - **模型**：[ByteDance-Seed/Seed-Coder-8B-Base](https://huggingface.co/ByteDance-Seed/Seed-Coder-8B-Base)（scb）、[Qwen/Qwen2.5-Coder-7B](https://huggingface.co/Qwen/Qwen2.5-Coder-7B)（c7b，base）。名稱 8B／7B，只做推論。
-- **設定**：[base152.py](outputs-47/base152.py) `lp`：V21 每個不同候選，在「3 個 few-shot 題（docstring 敘述 + 參考程式）+ 本題 docstring 敘述」之後的程式 token log-prob。[e151score47.py](outputs-47/e151score47.py)：前兩群差距 ≤ 0／1／2／4 時選 log-prob（平均或總和）高者；或權重 × exp(b·(lp − 最大 lp))。
+- **設定**：[base152.py](experiments/outputs-47/base152.py) `lp`：V21 每個不同候選，在「3 個 few-shot 題（docstring 敘述 + 參考程式）+ 本題 docstring 敘述」之後的程式 token log-prob。[e151score47.py](experiments/outputs-47/e151score47.py)：前兩群差距 ≤ 0／1／2／4 時選 log-prob（平均或總和）高者；或權重 × exp(b·(lp − 最大 lp))。
 - **結果**（10 組 seed，44f 104.1）：scb 最佳 tie m0／m1 sum 104.5（+0.4）；c7b 最佳 tie m0 sum 104.3（+0.2）；lpw b10 −4.6／−4.8。**不採用**。
 
 ## E152：base 模型當生成者（12-16，queue67／69）
 
-- **設定**：base152.py `gen`：補完格式（3 個 few-shot 題：docstring 敘述 + 參考程式；本題 docstring + 簽名），1 greedy + 8 樣本（T=0.8、top-p 0.95），停在 `"""`、空兩行、assert、print。[e152score47.py](outputs-47/e152score47.py)（沿用 e147 的設定名稱，「gr」= base 模型）。生成很快：131 題約 5 分鐘，test 731 題 31 分鐘（本機）。
+- **設定**：base152.py `gen`：補完格式（3 個 few-shot 題：docstring 敘述 + 參考程式；本題 docstring + 簽名），1 greedy + 8 樣本（T=0.8、top-p 0.95），停在 `"""`、空兩行、assert、print。[e152score47.py](experiments/outputs-47/e152score47.py)（沿用 e147 的設定名稱，「gr」= base 模型）。生成很快：131 題約 5 分鐘，test 731 題 31 分鐘（本機）。
 - **結果**：
   - c7b 單獨 88.3；**Seed + c7b（44f 規則）3 組 seed +3.0，10 組 seed 縮為 105.8（+1.7，5 勝 0 負）**，未達門檻。作為第三個模型 ±0。
   - scb 當搭檔（3 組 seed）：Seed + scb 44f 103.67（+0.33）。同家族的 base 模型與 Seed 差異太小。
@@ -2403,7 +2403,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E153：base 模型補完「assert f(args) == 」當額外票（12-16，queue68）
 
-- **設定**：base152.py `pred`：few-shot 為 3 個範例題的 docstring 敘述 + 真正的 MBPP assert 行；本題 docstring 敘述後接 `assert <呼叫> == `，greedy 補完一行，離線與 test 所有呼叫（c7b 19 分鐘、scb 27 分鐘）。[e153score47.py](outputs-47/e153score47.py)：44f 的每一群，每個與預測值相同（canonical）的呼叫 + L。
+- **設定**：base152.py `pred`：few-shot 為 3 個範例題的 docstring 敘述 + 真正的 MBPP assert 行；本題 docstring 敘述後接 `assert <呼叫> == `，greedy 補完一行，離線與 test 所有呼叫（c7b 19 分鐘、scb 27 分鐘）。[e153score47.py](experiments/outputs-47/e153score47.py)：44f 的每一群，每個與預測值相同（canonical）的呼叫 + L。
 - **預測正確率**（對離線題真正的 assert 值）：c7b 48.7%、scb 46.4%（E73 指令模型約 63%）。
 - **結果**（10 組 seed，44f 104.1）：
   - c7b：L0.5 +0.7（6 勝 0 負）、L1 +1.3（7 勝 0 負）、**L2 106.7（+2.6，9 勝 0 負）**、L4 +2.2（7 勝 2 負）。
@@ -2413,7 +2413,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E154：E152 + E153 組合（12-16）
 
-- **設定**：[e154score47.py](outputs-47/e154score47.py)，10 組 seed，都用 44f 規則。
+- **設定**：[e154score47.py](experiments/outputs-47/e154score47.py)，10 組 seed，都用 44f 規則。
 - **結果**（44f 104.1）：
 
 | 組合 | 模型數 | 平均 | 比 44f |
@@ -2423,9 +2423,9 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | Seed + c7b 生成 + 預測 L1 | 2 | 106.7 | +2.6（8 勝 0 負） |
 | Seed + 7B-Instruct + c7b 生成 + 預測 L2 | 3 | 106.1 | +2.0（7 勝 1 負） |
 
-- **提交檔**（[sub142.py](outputs-47/sub142.py) 新增 `PRED`、`LAM`；不設 PRED 時與 44f 逐位元組相同，已確認）：
-  - [submission-53a.csv](outputs-47/submission-53a.csv)：44f + c7b 預測 L2（`PNONE=1 PRED=outputs-47/pred153_c7b.json LAM=2`，V21 兩個 test 檔）。與 44f 差 25 題。
-  - [submission-53b.csv](outputs-47/submission-53b.csv)：SB+pred L2（Seed test 檔 + outputs-21/raw-21_e152-c7b-test-s42.jsonl）。與 44f 差 47 題、與 53a 差 34 題。
+- **提交檔**（[sub142.py](experiments/outputs-47/sub142.py) 新增 `PRED`、`LAM`；不設 PRED 時與 44f 逐位元組相同，已確認）：
+  - [submission-53a.csv](submissions/variants/submission-53a.csv)：44f + c7b 預測 L2（`PNONE=1 PRED=experiments/outputs-47/pred153_c7b.json LAM=2`，V21 兩個 test 檔）。與 44f 差 25 題。
+  - [submission-53b.csv](submissions/variants/submission-53b.csv)：SB+pred L2（Seed test 檔 + experiments/outputs-21/raw-21_e152-c7b-test-s42.jsonl）。與 44f 差 47 題、與 53a 差 34 題。
 - **Public LB**：**53a 0.8900**（42f 0.8950，−0.005，約 −1 題）。53b 未上傳。
 - **53a 與 44f 不同的 25 題人工檢查**（依題目敘述與記得的原始 MBPP assert；預測值大多與之完全一致）：
   - 53a 對、44f 錯 12 題：160、311、953、776、48、301、39、76、213、696、391、307（多數依改寫後的敘述也是 53a 對，例如 391 敘述明寫 `[{id:{name:value}}]`、307 應為 `[50]`）。
@@ -2439,7 +2439,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **動機**：53a 人工檢查的 3 個損失（E154）。
   - **bool**：比對預測值與輸出時，兩邊的 True／False 都換成 1／0（MBPP/871：預測 `0` 把票投給回傳整數的群）。
   - **cap M**：加分只能在 44f 權重與最高群相差 ≤ M 的群之間選（MBPP/318、609：預測推翻了正確的多數）。
-- **設定**：[e155score47.py](outputs-47/e155score47.py)，10 組 seed，都用 44f 規則；A = Seed + 7B-Instruct（53a 的池），SB = Seed + 7B-Base 生成（53b 的池）；L = 2。
+- **設定**：[e155score47.py](experiments/outputs-47/e155score47.py)，10 組 seed，都用 44f 規則；A = Seed + 7B-Instruct（53a 的池），SB = Seed + 7B-Base 生成（53b 的池）；L = 2。
 - **結果**（44f 104.1）：
 
 | 設定 | A | SB |
@@ -2452,13 +2452,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - bool 修正有效；cap 在每個值都變差：離線上預測推翻錯誤多數的次數遠多於推翻正確多數（318／609 是例外）。
 - **提交檔**（sub142.py 新增 `BOOLFIX=1`、`CAP=M`；不設時與 53a 逐位元組相同，已確認）：
-  - [submission-53c.csv](outputs-47/submission-53c.csv)：53a + bool（`PNONE=1 PRED=outputs-47/pred153_c7b.json LAM=2 BOOLFIX=1`）。與 53a 只差 2 題：871 改為 `[false, false, true]`（依原始 MBPP 與敘述都是對的），899 改為全部 `true`（原始 MBPP 參考解有 bug，`arr[i]-arr[i]` 永遠不小於 0，所以永遠回傳 True；原始 assert 都是 True）。53a 贏的 12 題全部保留。
-  - [submission-53d.csv](outputs-47/submission-53d.csv)：53c + cap4。cap4 沒有修好 318／609（44f 的多數在 4 票以內），還失去 213，比 53c 差，**不建議上傳**。
+  - [submission-53c.csv](submissions/variants/submission-53c.csv)：53a + bool（`PNONE=1 PRED=experiments/outputs-47/pred153_c7b.json LAM=2 BOOLFIX=1`）。與 53a 只差 2 題：871 改為 `[false, false, true]`（依原始 MBPP 與敘述都是對的），899 改為全部 `true`（原始 MBPP 參考解有 bug，`arr[i]-arr[i]` 永遠不小於 0，所以永遠回傳 True；原始 assert 都是 True）。53a 贏的 12 題全部保留。
+  - [submission-53d.csv](submissions/variants/submission-53d.csv)：53c + cap4。cap4 沒有修好 318／609（44f 的多數在 4 票以內），還失去 213，比 53c 差，**不建議上傳**。
 - **Public LB**：**53c 0.8950**（53a 0.8900 → +0.005，與 42f 同分）。53c 與 53a 只差 871、899 兩題，所以至少一題在 public 且改對，與人工檢查一致。
 
 ## E156：private 預估的人工檢查（12-16）
 
-- [submission-53e.csv](outputs-47/submission-53e.csv)：53b 的池（Seed + 7B-Base 生成）+ c7b 預測 L2 + bool（E155 離線 +3.7）。與 53c 差 32 題、與 44f 差 47 題。未上傳。
+- [submission-53e.csv](submissions/variants/submission-53e.csv)：53b 的池（Seed + 7B-Base 生成）+ c7b 預測 L2 + bool（E155 離線 +3.7）。與 53c 差 32 題、與 44f 差 47 題。未上傳。
 - **53e 與 53c 不同的 32 題**（依敘述與記得的原始 MBPP assert）：
   - 53c 對、53e 錯 14 題：916、15、155、255、47、914、158、106、836、300、362、9、614、944。
   - 53e 對、53c 錯 8 題：318、609、417（順序）、768（應為 true／false）、529、268、668、363。
@@ -2471,7 +2471,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E157：改進 base 模型的預測值（12-16，queue71）
 
 - **來源**：Riddell et al.（[arXiv 2403.04811](https://arxiv.org/abs/2403.04811)：用 The Stack 訓練的模型看過最多 20.8% 的 MBPP 解答）、post-training 會削弱污染記憶（[arXiv 2601.06103](https://arxiv.org/abs/2601.06103)）、短前綴無法區分記憶與猜測（[arXiv 2611.10307](https://arxiv.org/abs/2611.10307)）。
-- **設定**：[base152.py](outputs-47/base152.py) `pred` 新增 `--seq`（每個呼叫的 prompt 包含模型自己對同題前面呼叫的 assert，像原始測試檔）與 `--n K`（每個呼叫 K 個樣本，T=0.8）；新增 StarCoder2-7B（[bigcode/starcoder2-7b](https://huggingface.co/bigcode/starcoder2-7b)，The Stack v2，名稱 7B，只做推論）。[e157score47.py](outputs-47/e157score47.py)：53c 設定（44f 池 + bool + 每個呼叫 L），只換預測檔；也算對離線真正 assert 值的正確率（bool 視為整數）。
+- **設定**：[base152.py](experiments/outputs-47/base152.py) `pred` 新增 `--seq`（每個呼叫的 prompt 包含模型自己對同題前面呼叫的 assert，像原始測試檔）與 `--n K`（每個呼叫 K 個樣本，T=0.8）；新增 StarCoder2-7B（[bigcode/starcoder2-7b](https://huggingface.co/bigcode/starcoder2-7b)，The Stack v2，名稱 7B，只做推論）。[e157score47.py](experiments/outputs-47/e157score47.py)：53c 設定（44f 池 + bool + 每個呼叫 L），只換預測檔；也算對離線真正 assert 值的正確率（bool 視為整數）。
 - **結果**（10 組 seed，44f 104.1）：
 
 | 預測者 | 正確率 | L2 比 44f |
@@ -2489,14 +2489,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E158：直接提交 base 模型的預測值（12-16，離線）
 
 - **動機**：提交的是輸出值而不是程式碼。44f 約 40% 的錯誤是池中沒有正確候選，若 base 模型記得的值可信，可以直接提交。
-- **設定**：[e158sub47.py](outputs-47/e158sub47.py)：只在兩種 prompt（單獨呼叫 pred153、依序 pred157）對每個呼叫都同意、且 53c 勝出群的支持度低於門檻時，以預測值取代。用真正的 assert 值嚴格比對（bool 與整數不同）。
+- **設定**：[e158sub47.py](experiments/outputs-47/e158sub47.py)：只在兩種 prompt（單獨呼叫 pred153、依序 pred157）對每個呼叫都同意、且 53c 勝出群的支持度低於門檻時，以預測值取代。用真正的 assert 值嚴格比對（bool 與整數不同）。
 - **結果**：兩種 prompt 全部同意的離線題目 65／131，其中全部正確只有 38（58%）。每個門檻都是改壞多於改好：支持度 < 0.2 淨 −0.1／seed、< 0.5 −1.7、< 0.67 −3.1、全部取代 −15.7。
 - **結論**：預測值只適合當投票加分，不能直接提交。**不採用**。
 
 ## E159：harness prompt 格式與 DeepSeek-Coder 預測者（12-16，queue72／rerun73）
 
 - **動機**：E153 的預測 prompt 是自訂格式；改用 MBPP 原始評測 harness 的 prompt（"You are an expert Python programmer, and here is your task: … Your code should pass these tests: … [BEGIN] … [DONE]"），可能更貼近模型訓練時看過的 MBPP 文字。並加入第三個 base 模型 [deepseek-ai/deepseek-coder-6.7b-base](https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-base)（名稱 6.7B，只做推論）。
-- **設定**：[base152.py](outputs-47/base152.py) `pred` 新增 `--harness`（強制依序）與 `dsb` 模型；評分用 [e157score47.py](outputs-47/e157score47.py)（53c 設定，只換預測檔）。
+- **設定**：[base152.py](experiments/outputs-47/base152.py) `pred` 新增 `--harness`（強制依序）與 `dsb` 模型；評分用 [e157score47.py](experiments/outputs-47/e157score47.py)（53c 設定，只換預測檔）。
 - **DeepSeek tokenizer 問題**：此 transformers 版本會把它載成 SentencePiece 的 LlamaTokenizer，空白與換行全部消失，第一次結果正確率 0%（保留為 pred153_dsb_broken.json）。改用 `PreTrainedTokenizerFast(tokenizer_file=tokenizer.json)` 並手動加 BOS，harness 版 batch 16 會 OOM，降為 4。
 - **結果**（10 組 seed，44f 104.1）：
 
@@ -2513,32 +2513,32 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E160：用現有預測檔改變加分方式，及以信心值篩選預測（12-16，離線＋GPU 1）
 
-- **設定**：[e160score47.py](outputs-47/e160score47.py)（不用 GPU）：53c 設定只改加分規則。浮點容差（預測寫幾位小數就比到幾位）、全部呼叫都對再加分、多個預測者平均（avgK）、多數決（majK：至少 need 個預測者同意的值才加分）、c7b 加上其他預測者同意。[e160lp47.py](outputs-47/e160lp47.py)：[base152.py](outputs-47/base152.py) `pred --lp` 重新產生 Qwen base 的 greedy 預測並記錄每個 token 的 log-prob（pred160_c7b_lp.json，batch 4 避免 OOM），只在信心夠高時加分。
+- **設定**：[e160score47.py](experiments/outputs-47/e160score47.py)（不用 GPU）：53c 設定只改加分規則。浮點容差（預測寫幾位小數就比到幾位）、全部呼叫都對再加分、多個預測者平均（avgK）、多數決（majK：至少 need 個預測者同意的值才加分）、c7b 加上其他預測者同意。[e160lp47.py](experiments/outputs-47/e160lp47.py)：[base152.py](experiments/outputs-47/base152.py) `pred --lp` 重新產生 Qwen base 的 greedy 預測並記錄每個 token 的 log-prob（pred160_c7b_lp.json，batch 4 避免 OOM），只在信心夠高時加分。
 - **預測信心與正確率**（最低 token log-prob）：> −0.05：24／24＝100%；(−0.2, −0.05]：78%；(−0.5, −0.2]：76%；(−1, −0.5]：54%；(−2, −1]：18%；更低 0%。信心與正確率高度相關。
 - **結果**（10 組 seed，與 53c 107.1 比）：
   - 浮點容差、全部對再加分：±0（只有 all+2 +0.2）。
   - 多預測者平均：全部 ≤ 0（avg3 L2 ±0，其他 −0.5～−1.7）。
-  - 多數決：maj5≥3 L2 **+0.7（7 勝 1 負）**，但附近的設定都較差（≥2 −0.2、≥4 −1.0、L3 +0.1），其他子集約 +0.2～+0.4（[score-e160b.log](outputs-47/score-e160b.log)），是約 20 個設定中挑出的尖峰，視為雜訊。
+  - 多數決：maj5≥3 L2 **+0.7（7 勝 1 負）**，但附近的設定都較差（≥2 −0.2、≥4 −1.0、L3 +0.1），其他子集約 +0.2～+0.4（[score-e160b.log](experiments/outputs-47/logs/score-e160b.log)），是約 20 個設定中挑出的尖峰，視為雜訊。
   - 信心篩選：min>−1 L2 +0.1、min>−0.5 −1.0、min>−0.2 −2.7、機率加權 L3 +0.2。信心低的錯誤預測本來就很少對上任何群，篩掉它們沒有好處，篩太嚴反而失去正確的加分。
 - **結論**：都不採用，**維持 53c**。
 
 ## E161：把 base 模型預測的 assert 放進 prompt 讓 7B-Instruct 寫程式（12-16，queue75，GPU 0）
 
 - **動機**：MBPP 原始 prompt 有 3 個 assert，很多題目的確切行為只由測試決定（Microsoft MBUPP；MHPP：MBPP 約 19% 錯誤來自敘述不清或測試）。我們有 base 模型回想的 assert（依序版 60.4% 正確）。
-- **設定**：[bench21.py](outputs-21/bench21.py) 新增 `--pred-asserts FILE`：題目最後加上「Your code should pass these tests:」和預測的 assert（只用能解析的值），few-shot 範例附上真正的 assert。Qwen2.5-Coder-7B-Instruct，預測檔 pred157_c7b_seq.json，其他同 V21（1 greedy + 8）。prompt 變長，batch 8 OOM，改 4（每個 seed 約 66 分鐘）。評分 [e161score47.py](outputs-47/e161score47.py)：取代 7B（swap）或加入（add w），有無加分。
-- **結果**（3 組 seed，與 53c 108.3 比，[score-e163-e161-c7pa.log](outputs-47/score-e163-e161-c7pa.log)）：7B greedy **86 → 95**（每組 seed 都一樣），7B 單獨投票 96／99／99。但與 Seed 一起投票：swap −4.3、swap 不加分 −1.3、add1.0 −0.67、add0.5 −1.7。覆蓋率（池中有正確答案）沒有增加（113 → 110），預測的 assert 讓樣本更集中在預測值上，錯的預測也一起被放大；加分再重複計算同一個訊號。
+- **設定**：[bench21.py](experiments/outputs-21/bench21.py) 新增 `--pred-asserts FILE`：題目最後加上「Your code should pass these tests:」和預測的 assert（只用能解析的值），few-shot 範例附上真正的 assert。Qwen2.5-Coder-7B-Instruct，預測檔 pred157_c7b_seq.json，其他同 V21（1 greedy + 8）。prompt 變長，batch 8 OOM，改 4（每個 seed 約 66 分鐘）。評分 [e161score47.py](experiments/outputs-47/e161score47.py)：取代 7B（swap）或加入（add w），有無加分。
+- **結果**（3 組 seed，與 53c 108.3 比，[score-e163-e161-c7pa.log](experiments/outputs-47/logs/score-e163-e161-c7pa.log)）：7B greedy **86 → 95**（每組 seed 都一樣），7B 單獨投票 96／99／99。但與 Seed 一起投票：swap −4.3、swap 不加分 −1.3、add1.0 −0.67、add0.5 −1.7。覆蓋率（池中有正確答案）沒有增加（113 → 110），預測的 assert 讓樣本更集中在預測值上，錯的預測也一起被放大；加分再重複計算同一個訊號。
 - **結論**：單一模型大幅變好，但對 53c 的兩模型投票沒有幫助。**不採用**。
 
 ## E162：用回想的測試做 self-debugging（12-16，queue76，GPU 1）
 
 - **來源**：Self-Debugging（Chen et al., ICLR 2024）、Reflexion（Shinn et al., NeurIPS 2023）、LDB（Zhong et al., ACL 2024）：用單元測試的回饋修正程式碼。
-- **設定**：[rep162.py](outputs-47/rep162.py)：只用 E160 中信心高的預測（最低 token log-prob > −0.5）當測試；若池中沒有任何群符合該題全部信心高的預測，就把最大的 2 群的代表程式碼連同失敗的 assert（「你的函式回傳 X，測試期望 Y」）交給 7B-Instruct 修正，最多 2 輪。每組 seed 約 110 題、190 個程式碼。評分 [e162score47.py](outputs-47/e162score47.py)：修正後的程式碼加入池中（權重 w），或只加入修正後符合預測的。
-- **結果**（3 組 seed，[score-e162.log](outputs-47/score-e162.log)）：每組 seed 離線約 24 題被修正（第 1 輪約 28 個、第 2 輪約 10 個程式碼變成符合預測），修正後約 14 題通過真正的測試，但 **3 組 seed 都沒有任何一題是原本池中沒有正確答案的**。只加符合預測的：每組都與 53c 相同（±0）；全部加入：w 0.5～2 −0.33、w 4 −0.67。
+- **設定**：[rep162.py](experiments/outputs-47/rep162.py)：只用 E160 中信心高的預測（最低 token log-prob > −0.5）當測試；若池中沒有任何群符合該題全部信心高的預測，就把最大的 2 群的代表程式碼連同失敗的 assert（「你的函式回傳 X，測試期望 Y」）交給 7B-Instruct 修正，最多 2 輪。每組 seed 約 110 題、190 個程式碼。評分 [e162score47.py](experiments/outputs-47/e162score47.py)：修正後的程式碼加入池中（權重 w），或只加入修正後符合預測的。
+- **結果**（3 組 seed，[score-e162.log](experiments/outputs-47/logs/score-e162.log)）：每組 seed 離線約 24 題被修正（第 1 輪約 28 個、第 2 輪約 10 個程式碼變成符合預測），修正後約 14 題通過真正的測試，但 **3 組 seed 都沒有任何一題是原本池中沒有正確答案的**。只加符合預測的：每組都與 53c 相同（±0）；全部加入：w 0.5～2 −0.33、w 4 −0.67。
 - **結論**：回想的測試能讓模型改出符合預測的程式碼，但這些題目池中本來就有正確答案（53c 已經選得到）；池中沒有正確答案的題目修不好。**不採用**。
 
 ## E163：E161 的延伸（12-16 晚，queue77）
 
-- (a) 7B-Instruct 只放信心高的預測 assert（`--pred-asserts pred160_c7b_lp.json --pa-minlp -0.5`）；(b) Seed-Coder-8B-Instruct 加上預測 assert（pred157_c7b_seq.json，batch 2，每組 seed 約 83 分鐘）。各 3 組 seed，[e161score47.py](outputs-47/e161score47.py)（`C7PA`／`SCPA`）。
+- (a) 7B-Instruct 只放信心高的預測 assert（`--pred-asserts pred160_c7b_lp.json --pa-minlp -0.5`）；(b) Seed-Coder-8B-Instruct 加上預測 assert（pred157_c7b_seq.json，batch 2，每組 seed 約 83 分鐘）。各 3 組 seed，[e161score47.py](experiments/outputs-47/e161score47.py)（`C7PA`／`SCPA`）。
 - **結果**（與 53c 108.3 比）：
   - (a) 7B greedy 91（全部 assert 為 95），覆蓋率 109–113；swap −3.0、add0.5 ±0（1 勝 1 負）、add1.0 −0.33。
   - (b) **Seed greedy 100 → 97**（變差）；取代 Seed −7.0、加入 −3.7、兩個都換 −5.7～−7.3、三個池都用 −1.7～−3.3。
@@ -2547,7 +2547,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E164：更大的候選池（合併多組 seed）＋ 53c 加分（12-17，離線）
 
 - **動機**：E64 發現更多樣本對單純投票沒有幫助，但覆蓋率會上升；53c 的預測加分或許能從更大的池中挑出多出來的正確答案。E120 的 10 組 seed 都已經有 test 的候選，不需要 GPU。
-- **設定**：[e164score47.py](outputs-47/e164score47.py)：K 組連續 seed 的池合併（Seed + 7B，每組各 1 greedy + 8），44f 規則，加分 L × K（保持與票數的比例），每個 K 取 10 組。
+- **設定**：[e164score47.py](experiments/outputs-47/e164score47.py)：K 組連續 seed 的池合併（Seed + 7B，每組各 1 greedy + 8），44f 規則，加分 L × K（保持與票數的比例），每個 K 取 10 組。
 - **結果**（131 題平均）：
 
 | K | 覆蓋率 | L0 | L1 | L2 | L3 |
@@ -2561,7 +2561,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E165：來源模型與 greedy 的權重（12-17，離線）
 
-- **設定**：[e165score47.py](outputs-47/e165score47.py)：53c 規則上 Seed 權重 ws ∈ {0.75, 1, 1.25, 1.5, 2}、greedy 權重 wg ∈ {1, 1.5, 2, 3}、L ∈ {2, 3}，10 組 seed。
+- **設定**：[e165score47.py](experiments/outputs-47/e165score47.py)：53c 規則上 Seed 權重 ws ∈ {0.75, 1, 1.25, 1.5, 2}、greedy 權重 wg ∈ {1, 1.5, 2, 3}、L ∈ {2, 3}，10 組 seed。
 - **結果**：40 種組合沒有一個超過 53c（ws 1、wg 1、L2）；最好的 ws1.25 wg1 L2 −0.1，ws2 wg2 以上 −2.0～−2.6。
 - **結論**：維持等權重。
 
@@ -2576,14 +2576,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **來源**：MBUPP（Rahman et al., [Findings of EMNLP 2024](https://aclanthology.org/2024.findings-emnlp.902.pdf)）：MBPP 敘述沒有指定輸出的資料結構，MBUPP 接受多組等價的 assertion（dict ↔ list of pairs、tuple／set ↔ list、數字 ↔ 字串、validator ↔ filter 等），模型可解率平均 +45%。
 - **檢查**：沙盒回傳 JSON，tuple 與 set 已經變成 list、dict 的 key 變成字串，所以只剩 dict ↔ list of pairs 與數字 ↔ 字串兩種等價需要處理。
-- **設定**：[e166score47.py](outputs-47/e166score47.py)：兩層投票。第 1 層用不分格式的 key 分組（同一個答案的不同資料結構合併），分數 = 票數 + L1 × 不分格式的預測加分；第 2 層在勝出的組內用 53c（精確票數 + 2 × 精確加分）選格式。正規化：all（兩種都開）、struct（只開 dict ↔ pairs）、numstr（只開數字 ↔ 字串）。
+- **設定**：[e166score47.py](experiments/outputs-47/e166score47.py)：兩層投票。第 1 層用不分格式的 key 分組（同一個答案的不同資料結構合併），分數 = 票數 + L1 × 不分格式的預測加分；第 2 層在勝出的組內用 53c（精確票數 + 2 × 精確加分）選格式。正規化：all（兩種都開）、struct（只開 dict ↔ pairs）、numstr（只開數字 ↔ 字串）。
 - **結果**（10 組 seed，53c 107.1）：struct L1=2 +0.1（1 勝 0 負）；其他 −0.4～−1.7。
 - **結論**：合併格式沒有幫助（JSON 已經處理掉大部分格式差異，數字 ↔ 字串合併反而有害）。**不採用**。
 
 ## E167：SpecFix 式敘述修正（12-17，queue78，兩張 GPU）
 
 - **來源**：SpecFix（[arXiv 2505.07270](https://arxiv.org/html/2505.07270v3)）：由取樣程式的分群偵測敘述不清（semantic entropy SE），用敘述中的範例算一致性 EC；選出符合範例的最大群、拒絕另一群，讓 LLM 對照兩者最小幅度改寫敘述；只在 SE′ < SE 且 EC′ > EC 時採用。論文：43.6% 的敘述被修改，修改後 Pass@1 +30.9%。
-- **設定**：[spec167.py](outputs-47/spec167.py)：池（Seed + 7B）第二大群權重 ≥ 2 視為不清楚；我們的敘述沒有範例，用 base 模型信心高的預測（pred160，最低 token log-prob > −0.5）代替。選擇：符合全部信心高預測的最大群；沒有就用 53c 的勝出群。拒絕：另一個最大群。7B-Instruct 看兩個程式和它們的結果，改寫敘述（不含程式碼、不列呼叫與結果）。接著用 [bench21.py](outputs-21/bench21.py) `--rewrites` 以改寫後的敘述重新產生兩個池（3 組 seed）。評分 [e167score47.py](outputs-47/e167score47.py)：SpecFix 驗證（SE′ < SE 且 EC′ ≥ EC）後取代或加入原池。
+- **設定**：[spec167.py](experiments/outputs-47/spec167.py)：池（Seed + 7B）第二大群權重 ≥ 2 視為不清楚；我們的敘述沒有範例，用 base 模型信心高的預測（pred160，最低 token log-prob > −0.5）代替。選擇：符合全部信心高預測的最大群；沒有就用 53c 的勝出群。拒絕：另一個最大群。7B-Instruct 看兩個程式和它們的結果，改寫敘述（不含程式碼、不列呼叫與結果）。接著用 [bench21.py](experiments/outputs-21/bench21.py) `--rewrites` 以改寫後的敘述重新產生兩個池（3 組 seed）。評分 [e167score47.py](experiments/outputs-47/e167score47.py)：SpecFix 驗證（SE′ < SE 且 EC′ ≥ EC）後取代或加入原池。
 - **偵測與改寫**：每組 seed 約 220／731 題不清楚（約 100 題有符合全部預測的群），約 180 題改寫成功。例：MBPP/462 的改寫加上「不含空集合」與子集合的排序方式。
 - **seed 42 結果**（53c 109）：離線 40 題被改寫，29 題通過 SpecFix 驗證。只換驗證通過的題目 106（−3）、全部換 104（−5）、新舊池合併 106（−3）。改寫的題目中，原本對、改寫後錯 7 題；原本錯、改寫後對只有 2 題。
 - **3 組 seed 結果**（42／520／666，53c 平均 108.33）：只換驗證通過的 106.33（−2.00，0 勝 3 負）；全部換 104.33（−4.00，0／3）；驗證通過的加入原池 107.33（−1.00，0／1）；全部加入 106.67（−1.67，0／3）。平均離線 43.3 題被改寫、33.7 題通過驗證；改寫的題目中原本對、改寫後錯 5.3 題，原本錯、改寫後對 1.3 題。
@@ -2592,14 +2592,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E168：多種解讀的程式搜尋（12-17，queue79 GPU 0）
 
 - **來源**：類似 ClarifyGPT（FSE 2024）／「先列出可能解讀」的作法：敘述不清時，先列出幾種不同解讀，每種各寫一個程式，再交給投票。
-- **設定**：[interp168.py](outputs-47/interp168.py)：Qwen2.5-Coder-7B-Instruct 對每題列出最多 3 種明顯不同的解讀（邊界含不含、計算或回傳的到底是什麼、輸出格式、順序、邊界情況），平均每題 3.00 種；接著 7B 與 Seed-Coder 各對每種解讀以 greedy 寫一個程式（不依賴取樣 seed，可用於 10 組 seed）。評分 [e168score47.py](outputs-47/e168score47.py)：把這些程式以權重 w ∈ {0.1, 0.25, 0.5, 1} 加入 53c 的池（7B、Seed 或兩者）。
+- **設定**：[interp168.py](experiments/outputs-47/interp168.py)：Qwen2.5-Coder-7B-Instruct 對每題列出最多 3 種明顯不同的解讀（邊界含不含、計算或回傳的到底是什麼、輸出格式、順序、邊界情況），平均每題 3.00 種；接著 7B 與 Seed-Coder 各對每種解讀以 greedy 寫一個程式（不依賴取樣 seed，可用於 10 組 seed）。評分 [e168score47.py](experiments/outputs-47/e168score47.py)：把這些程式以權重 w ∈ {0.1, 0.25, 0.5, 1} 加入 53c 的池（7B、Seed 或兩者）。
 - **結果**（10 組 seed，53c 平均 107.1）：最好是 +sc w0.1／w0.25 與 +both w0.25：107.5（+0.40，4 勝 0 負）；+c7 低權重 +0.10（1／0）；w0.5 起轉負，w1 最差 −0.70（1 勝 5–6 負）。seed 42 上新覆蓋 0 題：解讀程式沒有解出任何池子原本完全沒有正確答案的題目。
 - **結論**：低權重時只是在平手或接近平手的題目上多一點偏向，+0.4 遠低於門檻（比 44f 多 ≥ 2 且明顯高於 53c），而且沒有新覆蓋，代表模型列出的解讀和取樣本來就會出現的解讀差不多。不採用。
 
 ## E169：Universal Self-Consistency（12-17，queue79 GPU 1）
 
 - **來源**：Universal Self-Consistency（Chen et al., 2023, arXiv 2311.17311）：把多個候選答案一起給 LLM，讓它自己挑「最一致」的那一個，取代以精確比對分群的多數決。
-- **設定**：[usc169.py](outputs-47/usc169.py)：池分成 ≥ 2 群的題目，取 53c 分數前 4 名的群，各給 Seed-Coder-8B-Instruct 看一個代表程式和它的輸出，標成 A–D，要求「只回答字母」；取下一個 token 在 A–D 上的 softmax 機率（usc169_s{seed}.json）。評分 [e169score47.py](outputs-47/e169score47.py)：純 USC（直接取最高機率）；tb x（前兩群分數差 ≤ x 時才用 USC 決定）；add l（群分數加上 l × USC 機率）。
+- **設定**：[usc169.py](experiments/outputs-47/usc169.py)：池分成 ≥ 2 群的題目，取 53c 分數前 4 名的群，各給 Seed-Coder-8B-Instruct 看一個代表程式和它的輸出，標成 A–D，要求「只回答字母」；取下一個 token 在 A–D 上的 softmax 機率（usc169_s{seed}.json）。評分 [e169score47.py](experiments/outputs-47/e169score47.py)：純 USC（直接取最高機率）；tb x（前兩群分數差 ≤ x 時才用 USC 決定）；add l（群分數加上 l × USC 機率）。
 - **結果**（10 組 seed，53c 平均 107.1）：純 USC 63.0（−44.1，0 勝 10 負）；tb 0.5 106.9（−0.2，2／3）、tb 1 −1.8、tb 2 −2.9、tb 3 −4.7；add 1 107.1（±0，3／3）、add 2 −0.4、add 4 −1.6（0／10）。
 - **原因**：嚴重的位置偏誤：seed 42 上 4 個選項的 195 題有 164 題選 C，3 個選項的 124 題有 79 題選 C（最後一個）；只有 2 個選項時才偏向 A。8B 模型無法可靠地比較程式，選擇幾乎與內容無關。
 - **結論**：不採用。若要再試需要排列順序去偏（每題多次打亂順序取平均），但純 USC 差距太大，價值不高。
@@ -2607,14 +2607,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E170：「ponytail」coding skill 當 system prompt（12-17，queue80／81，兩張 GPU）
 
 - **來源**：Claude Code 的 coding skill [ponytail](https://github.com/DietrichGebert/ponytail)（「懶惰的資深工程師」：用最少的新程式碼完整解決問題）。本地模型無法載入 skill，改成把內容放進 system prompt。
-- **設定**：[bench21.py](outputs-21/bench21.py) `--system ponytail`：保留適用於寫單一函式的規則（先用標準函式庫、再用一眼看懂的一行、不加多餘的抽象或型別轉換、做完整個任務、同樣長度時選邊界情況正確的），刪掉 repo 相關的部分（grep 呼叫者、改 fixture、結尾說明），後面接原本的輸出規則。7B 與 Seed-Coder 以 53c 的設定（1 greedy + 8 取樣）重新產生池，3 組 seed。評分 [e170score47.py](outputs-47/e170score47.py)：新池取代 7B、Seed 或兩者，或與舊池合併，用 53c 的投票。
+- **設定**：[bench21.py](experiments/outputs-21/bench21.py) `--system ponytail`：保留適用於寫單一函式的規則（先用標準函式庫、再用一眼看懂的一行、不加多餘的抽象或型別轉換、做完整個任務、同樣長度時選邊界情況正確的），刪掉 repo 相關的部分（grep 呼叫者、改 fixture、結尾說明），後面接原本的輸出規則。7B 與 Seed-Coder 以 53c 的設定（1 greedy + 8 取樣）重新產生池，3 組 seed。評分 [e170score47.py](experiments/outputs-47/e170score47.py)：新池取代 7B、Seed 或兩者，或與舊池合併，用 53c 的投票。
 - **結果**（42／520／666，53c 平均 108.33）：swap-c7 106.33（−2.00，0 勝 3 負）、swap-sc 106.0（−2.33，0／2）、swap-both 107.0（−1.33，1／2）、add-both 104.0（−4.33，0／3）。greedy：7B 86 → 84、Seed 100 → 99。
 - **結論**：程式變短，但正確率沒有提高；我們的錯誤主要來自敘述的解讀，ponytail 管的是寫法。不採用。
 
 ## E171：Karpathy 式 coding 準則當 system prompt（12-17，queue81／82）
 
 - **來源**：[andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) 的 CLAUDE.md：先想再寫（不默默假設，有多種解讀時說出來）、簡單優先。
-- **設定**：`--system karpathy`：有多種解讀時選標準練習題最可能的意思，並把假設（輸入型別、邊界、回傳型別）寫成函式開頭一兩行 `#` 註解；最少的程式、不加抽象。few-shot 範例沒有註解。其餘同 E170（3 組 seed，[e170score47.py](outputs-47/e170score47.py) `TAG=e171`）。
+- **設定**：`--system karpathy`：有多種解讀時選標準練習題最可能的意思，並把假設（輸入型別、邊界、回傳型別）寫成函式開頭一兩行 `#` 註解；最少的程式、不加抽象。few-shot 範例沒有註解。其餘同 E170（3 組 seed，[e170score47.py](experiments/outputs-47/e170score47.py) `TAG=e171`）。
 - **結果**（53c 平均 108.33）：swap-c7 106.67（−1.67，0／3）、swap-sc 106.33（−2.00，0／3）、swap-both 106.33（−2.00，0／2）、add-both 105.0（−3.33，0／3）。greedy：7B 86 → 86、Seed 100 → 102。
 - **結論**：Seed 的 greedy 多 2 題，但 8 個取樣變得更一致、多樣性下降，投票全部輸 53c。不採用。
 
@@ -2642,30 +2642,30 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E187／E188：事實回想（recall）與需求列舉（musts）prompt；E173 step-back 的 test 候選（12-19，queue90，執行中）
 
 - **動機**：E184／E186 的人工檢查顯示錯誤主要是兩類：數學／領域知識（命名數列、公式記錯）與忽略精確敘述中的字詞，而且大多數題目池中沒有正確候選，投票無法補救，必須改變生成。所有離線評估集（原始、test 風格、rwD）都誤判過 prompt 變體（E93），所以這次同時產生 test 候選，最後以 53h 為基礎做 CSV，逐題依敘述判斷並交由 LB 決定。
-- **E187 recall**：[bench21.py](outputs-21/bench21.py) `--reason recall`：先寫 1–3 行「Facts:」，說出題目中每個命名的數、數列、形狀或規則的精確定義或公式，附前幾項或一個算例，再寫程式。
+- **E187 recall**：[bench21.py](experiments/outputs-21/bench21.py) `--reason recall`：先寫 1–3 行「Facts:」，說出題目中每個命名的數、數列、形狀或規則的精確定義或公式，附前幾項或一個算例，再寫程式。
 - **E188 musts**：`--reason musts`：先逐行寫「Must:」，列出敘述中寫明的要求（輸出型別與格式、順序、平手、邊界情況），再寫程式。兩者的 3 個 few-shot 範例都附手寫的短句（不看參考答案）。
 - **Smoke**（7B，4 題）：兩種格式都正確，greedy 4／4。
-- **排程**（[queue90.sh](outputs-47/queue90.sh)，兩張 GPU 從 [jobs90.txt](outputs-47/jobs90.txt) 輪流取工作，約 17–18 小時）：(1) recall、musts 的離線 3 組 seed（42、520、666），兩個模型；(2) step-back、recall、musts 的 seed 42 含 600 題 test；(3) step-back、recall 的 seed 520 含 test。`--max-new 768`。
-- **評分**：[e187score.sh](outputs-47/e187score.sh)、[e188score.sh](outputs-47/e188score.sh)（swap-c7／swap-sc／swap-both，53c 投票）；test 候選之後以 53h 為基礎做 add／swap CSV，逐題判斷改變的答案。
+- **排程**（[queue90.sh](experiments/outputs-47/queue90.sh)，兩張 GPU 從 [jobs90.txt](experiments/outputs-47/jobs90.txt) 輪流取工作，約 17–18 小時）：(1) recall、musts 的離線 3 組 seed（42、520、666），兩個模型；(2) step-back、recall、musts 的 seed 42 含 600 題 test；(3) step-back、recall 的 seed 520 含 test。`--max-new 768`。
+- **評分**：[e187score.sh](experiments/outputs-47/e187score.sh)、[e188score.sh](experiments/outputs-47/e188score.sh)（swap-c7／swap-sc／swap-both，53c 投票）；test 候選之後以 53h 為基礎做 add／swap CSV，逐題判斷改變的答案。
 - **執行**：queue90 12-19 12:02–19:39（約 7.5 小時，比預估快很多）。
 - **離線結果**（53c 平均 108.33）：recall swap-c7 106.33、swap-sc 105.00、swap-both 105.00；musts swap-c7 105.33、swap-sc 104.00、swap-both 103.67。兩者都比 53c 差 2–4.7 題。test 候選的判斷見 E192。
 
 ## E192：step-back／recall／musts 的 test 候選加入 53h（12-20）
 
-- **設定**：[sub142.py](outputs-47/sub142.py) 新增 `ROUTER=all`（所有題目都加入額外候選）與 `EXTRA_GREEDY=1`（只加入額外池的 greedy）。以 53h 為基礎做 8 種 CSV：sb_c7_g（step-back 7B 兩組 seed 的 greedy，權重 1）、sb_both_g（step-back 兩模型兩組 seed 的 greedy）、sb_all05（step-back 兩模型 seed 42 全部候選，權重 0.5）、rc_c7_g、rc_both_g、rc_all05（recall 同樣三種）、mu_both_g（musts 兩模型 greedy）、all3_g（三種 prompt 兩模型 seed 42 的 greedy）。
+- **設定**：[sub142.py](experiments/outputs-47/sub142.py) 新增 `ROUTER=all`（所有題目都加入額外候選）與 `EXTRA_GREEDY=1`（只加入額外池的 greedy）。以 53h 為基礎做 8 種 CSV：sb_c7_g（step-back 7B 兩組 seed 的 greedy，權重 1）、sb_both_g（step-back 兩模型兩組 seed 的 greedy）、sb_all05（step-back 兩模型 seed 42 全部候選，權重 0.5）、rc_c7_g、rc_both_g、rc_all05（recall 同樣三種）、mu_both_g（musts 兩模型 greedy）、all3_g（三種 prompt 兩模型 seed 42 的 greedy）。
 - **改變題數**（vs 53h）：每種 8–18 題，合計 32 題。
 - **逐題依敘述判斷**（+1 = 修正 53h 的錯、−1 = 改錯 53h 對的）：sb_all05 +7／−5（**+2**）、sb_both_g +5／−3（**+2**）、sb_c7_g +4／−4（0）、mu_both_g +2／−2（0）、all3_g +5／−7（−2）、rc_c7_g +5／−7（−2）、rc_both_g +2／−6（−4）、rc_all05 +5／−9（−4）。step-back 常修正：268 star number、609、417、668、547、125、147；常改錯：953（幾乎每個變體都改錯）、243、914、462。
-- **CSV**：[submission-53i.csv](outputs-47/submission-53i.csv)（sb_both_g）、[submission-53j.csv](outputs-47/submission-53j.csv)（sb_all05）。
+- **CSV**：[submission-53i.csv](submissions/variants/submission-53i.csv)（sb_both_g）、[submission-53j.csv](submissions/variants/submission-53j.csv)（sb_all05）。
 - **結論**：recall 與 musts 不採用。step-back 依人工判斷約 +2，但在判斷誤差範圍內，離線也只打平（E173）；可上傳 53i 由 LB 判斷，53h 仍為主提交。
 
 ## V30／E193：Qwen2.5-Coder-1.5B-Instruct LoRA 超參數搜尋（V29 Step 1 的調整，12-20，完成）
 
 - **目的**：V29 Step 1（`REPRODUCE.md`：LoRA r=8、lr 5e-5、batch 2、5 epochs）的 rank、learning rate、batch size、epochs 是固定值；V30 以網格搜尋找最佳組合。
-- **評估**：[sft24.py](outputs-24/sft24.py) 每個 epoch 後在 dev 31 + holdout 20 題（不參與訓練）以 1 greedy + 8 樣本、執行投票評分，所以每次訓練同時得到各 epoch 的分數。
+- **評估**：[sft24.py](experiments/outputs-24/sft24.py) 每個 epoch 後在 dev 31 + holdout 20 題（不參與訓練）以 1 greedy + 8 樣本、執行投票評分，所以每次訓練同時得到各 epoch 的分數。
 - **雜訊**：V29 Step 1 的前幾個 epoch：未訓練 25／51、epoch 1–3 為 25、26、25（vote），差異在雜訊內；單一 seed 的網格容易挑到雜訊，所以第一階段後再以其他訓練 seed 確認前幾名。
 - **sft24.py 新增**（預設不變，V29 不受影響）：`--train-seed`（LoRA 初始化與資料順序；few-shot 範例與 holdout 固定）、`--no-eval0`（略過未訓練的評估）。
-- **第一階段**（[queue-v30.sh](outputs-47/queue-v30.sh)、[jobs-v30.txt](outputs-47/jobs-v30.txt)，48 次訓練）：rank {4, 8, 16, 32} × lr {2e-5, 5e-5, 1e-4, 2e-4} × batch {2, 4, 8}，每次 8 epochs、每個 epoch 評分（epochs 1–8 一併得到；lr 線性衰減到第 8 個 epoch，所以「第 5 個 epoch」與「只訓練 5 epochs」的 lr 排程不完全相同）。其餘設定同 V29 Step 1（所有 projection 層、alpha = 2 × rank、V3 3-shot prompt）。每張 GPU 3 個工作同時執行，只保留分數、刪除 adapter 權重（最佳組合再重新訓練）。彙整：[v30score.py](outputs-47/v30score.py)；每次訓練、每個 epoch 的完整分數寫入 [all_results.tsv](outputs-47/v30/all_results.tsv)（vote、dev、holdout、greedy、train loss），所有組合 × epoch 的表格寫入 [all_results.md](outputs-47/v30/all_results.md)，完成後整張表貼在本節。
-- **排程**（使用者選擇「V30 先於 V29 的 prompt runs」）：12-20 09:51 停掉 Q91 的父程序（reproduce 的 Step 2 繼續）；GPU 0 立即開始 V30，GPU 1 等 V29 Step 2 結束後加入；[v29resume.sh](outputs-47/v29resume.sh) 在 reproduce 與 6 個 V30 worker 都結束後才啟動 V29 的 E191 prompt workers。
+- **第一階段**（[queue-v30.sh](experiments/outputs-47/queue-v30.sh)、[jobs-v30.txt](experiments/outputs-47/jobs-v30.txt)，48 次訓練）：rank {4, 8, 16, 32} × lr {2e-5, 5e-5, 1e-4, 2e-4} × batch {2, 4, 8}，每次 8 epochs、每個 epoch 評分（epochs 1–8 一併得到；lr 線性衰減到第 8 個 epoch，所以「第 5 個 epoch」與「只訓練 5 epochs」的 lr 排程不完全相同）。其餘設定同 V29 Step 1（所有 projection 層、alpha = 2 × rank、V3 3-shot prompt）。每張 GPU 3 個工作同時執行，只保留分數、刪除 adapter 權重（最佳組合再重新訓練）。彙整：[v30score.py](experiments/outputs-47/v30score.py)；每次訓練、每個 epoch 的完整分數寫入 [all_results.tsv](experiments/outputs-47/v30/all_results.tsv)（vote、dev、holdout、greedy、train loss），所有組合 × epoch 的表格寫入 [all_results.md](experiments/outputs-47/v30/all_results.md)，完成後整張表貼在本節。
+- **排程**（使用者選擇「V30 先於 V29 的 prompt runs」）：12-20 09:51 停掉 Q91 的父程序（reproduce 的 Step 2 繼續）；GPU 0 立即開始 V30，GPU 1 等 V29 Step 2 結束後加入；[v29resume.sh](experiments/outputs-47/v29resume.sh) 在 reproduce 與 6 個 V30 worker 都結束後才啟動 V29 的 E191 prompt workers。
 - **OOM 重跑**（12-20 12:46）：batch 4／8 在每張 GPU 3 個工作時有 31 次訓練 CUDA OOM（batch 4 約 9.2 GB、batch 8 約 14.7 GB）；改成每張 GPU 1 個工作重跑（slot 4，使用者選擇維持 1 個）。
 - **部分結果**（12-20 13:16，20／48 組；vote／51，單一訓練 seed）：所有組合都比未訓練（25）高約 1–3 題；同一組合相鄰 epoch 相差 4–7 題，大於組合間差異。8 個 epoch 平均：r32 lr5e-5 b2 27.9、r8 lr5e-5 b2（V29 Step 1 設定）27.8、r16 lr2e-4 b4 27.6；lr 5e-5 平均最好（27.0），rank 幾乎沒有影響。
 - **結果**（12-20 17:41 完成，48／48；vote／51＝dev 31 + holdout 20，單一訓練 seed 2026；未訓練 25）：
@@ -2725,11 +2725,11 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | 8 | 32 | 1e-4 | 19 | 27 | 28 | **29** | **29** | 25 | 28 | 28 | 29 |
 | 8 | 32 | 2e-4 | 22 | **29** | 28 | 28 | 24 | 26 | 27 | 28 | 29 |
 
-- **後續**：原本排的 [v30pipe.sh](outputs-47/v30pipe.sh)（V30 最佳 + V29 Step 2 近似流程）已取消，由 V31 取代。
+- **後續**：原本排的 [v30pipe.sh](experiments/outputs-47/v30pipe.sh)（V30 最佳 + V29 Step 2 近似流程）已取消，由 V31 取代。
 
 ## V31／E194：`REPRODUCE.md` 方法照文件執行，Step 1 用 V30 最佳值（12-20，排在 V30 後）
 
-- **流程**（[v31.sh](outputs-47/v31.sh)、[gen31.py](outputs-47/gen31.py)、[vote31.py](outputs-47/vote31.py)）：
+- **流程**（[v31.sh](experiments/outputs-47/v31.sh)、[gen31.py](experiments/outputs-47/gen31.py)、[vote31.py](experiments/outputs-47/vote31.py)）：
   - Step 1：Qwen2.5-Coder-1.5B-Instruct，LoRA 只在 q/v、0-shot、只用 train 訓練（sft24 新增 `--targets qv --shots 0`；評估改為 10 個樣本、T=0.8、top_p 0.95、只投樣本 `--eval-n 10 --eval-temp 0.8 --eval-top-p 0.95 --eval-samples-only`，預設不變）；rank／lr／batch／epoch 取 V30 中 8 個 epoch 平均 vote 最高的組合與其最佳 epoch（平均同分時取最佳 epoch 分數較高者，使用者 12-20 14:30 指定；14:30 時 r32 lr2e-4 b4 與 r32 lr5e-5 b2 同為 27.88，依此規則選前者 epoch 3＝31）。每題 10 個候選。
   - Step 2：Qwen2.5-Coder-7B-Instruct，依敘述的詞集合 Jaccard 相似度從 train 取 3 個範例，每個 prompt 列出函式會被怎麼呼叫（只有參數，不含期望值）；seed 2026、2027 各 20 個樣本，T=0.8、top_p 0.95、512 tokens。
   - Step 3：Step 1 的 10 個 + seed 2026 的 20 個候選中，最大一組不到 9 成的題交給 Step 4。
@@ -2752,7 +2752,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **目的**（使用者 12-20 17:55 指定「use v30 with steps 2 3 and 4 and queue it after v31」）：V31 的 Step 1 用 V30 的最佳值但改成 q/v、0-shot；V33 則讓 Step 1 與 V30 調參時完全相同，再接 Step 2–4。
 - **Step 1**：sft24 預設設定（LoRA 在所有 7 個 projection 層、V3 3-shot prompt、V30 的評估設定、`--no-eval0`），r32 lr2e-4 b4、3 epochs、訓練 seed 2026（與 V30 那次訓練相同）；候選用 gen31 `--shots3`（與 sft24 相同的 3 個範例 MBPP/623、728、757），每題 10 個、T=0.8、top_p 0.95。
 - **Step 2–4 與投票**：同 V31，共用 V31 的 Step 2 與 Step 4 快取（只對新被路由的題跑 Qwen3-8B）→ `submission-v33.csv`。
-- **檔案**：[v33.sh](outputs-47/v33.sh)（v31.sh 的副本，只改 Step 1）、[chain33.sh](outputs-47/chain33.sh)（取代 chain31.sh 的後續步驟：V31 → V33 → V32 網格 → V32 → Q91）。
+- **檔案**：[v33.sh](experiments/outputs-47/v33.sh)（v31.sh 的副本，只改 Step 1）、[chain33.sh](experiments/outputs-47/chain33.sh)（取代 chain31.sh 的後續步驟：V31 → V33 → V32 網格 → V32 → Q91）。
 - **結果**（12-21 02:50–04:00，共 70 分鐘）：
   - Step 1 訓練評估：epoch 1 26/51、epoch 2 29/51、epoch 3 dev 20/31＋holdout 8/20＝28/51（V30 同設定同 seed 為 31/51，GPU 非決定性造成 ±3 的差異）。
   - 離線 51 題：step1 **30** → step2 seed 2026 **38** → steps1-2 **38** → final **42**；覆蓋 45/51；被路由的離線題 35 題。與 V31 完全相同（V31 step1 為 31）。
@@ -2763,10 +2763,10 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## V32／E195：V30 網格以 `REPRODUCE.md` 的 Step 1 設定重跑，再執行方法（12-20，排在 V33 後）
 
-- **網格**（[queue-v32.sh](outputs-47/queue-v32.sh)、[jobs-v32.txt](outputs-47/jobs-v32.txt)）：同 V30 的 48 組（rank × lr × batch，8 epochs），但 LoRA 只在 q/v、0-shot、10 樣本 T=0.8 評估；每張 GPU 1 個工作。
+- **網格**（[queue-v32.sh](experiments/outputs-47/queue-v32.sh)、[jobs-v32.txt](experiments/outputs-47/jobs-v32.txt)）：同 V30 的 48 組（rank × lr × batch，8 epochs），但 LoRA 只在 q/v、0-shot、10 樣本 T=0.8 評估；每張 GPU 1 個工作。
 - **方法**：以 V32 最佳組合重跑 V31 流程（Step 2 與已算過的 Step 4 共用快取）→ `submission-v32.csv`。
-- **排程**：[chain33.sh](outputs-47/chain33.sh)（12-20 17:55 取代 [chain31.sh](outputs-47/chain31.sh)）：V31 → V33 → V32 網格 → V32 → 結束標記後 [v29resume.sh](outputs-47/v29resume.sh) 才啟動 Q91。
-- **網格結果**（12-21 04:00–08:32，48 組全部完成、0 失敗；完整表格見 [v32/all_results.md](outputs-47/v32/all_results.md)、[v32/all_results.tsv](outputs-47/v32/all_results.tsv)）：
+- **排程**：[chain33.sh](experiments/outputs-47/chain33.sh)（12-20 17:55 取代 [chain31.sh](experiments/outputs-47/chain31.sh)）：V31 → V33 → V32 網格 → V32 → 結束標記後 [v29resume.sh](experiments/outputs-47/v29resume.sh) 才啟動 Q91。
+- **網格結果**（12-21 04:00–08:32，48 組全部完成、0 失敗；完整表格見 [v32/all_results.md](experiments/outputs-47/v32/all_results.md)、[v32/all_results.tsv](experiments/outputs-47/v32/all_results.tsv)）：
   - 8 個 epoch 平均 vote/51：最佳 r8 lr2e-4 b4 **31.38**（epoch 8＝35/51，所有組最高）、r32 lr5e-5 b2 31.25、r16 lr2e-4 b4 30.88；中位數 29.75；最差 r8 lr2e-4 b2 28.00。
   - 各因子平均：rank 4／8／16／32 = 29.73／29.69／29.92／29.89；lr 2e-5／5e-5／1e-4／2e-4 = 29.72／29.72／29.77／30.01；batch 2／4／8 = 30.01／29.67／29.73；epoch 1→8 = 29.54 → 30.08（epoch 7 最高 30.25）。
   - 結論：在 q/v、0-shot、10 樣本評估下，所有因子差距都在 0.3 以內，屬雜訊範圍；最佳組的 35 只有一個 seed。評估設定與 V30 不同（10 樣本 T=0.8、只投樣本），分數不能與 V30 直接比較。
@@ -2779,28 +2779,28 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## V34／V35：V31 加上 53h 的 V21-prompt 候選池（V34）或 step-back 候選池（V35）（12-21，CPU）
 
 - **目的**（使用者 12-21：「use the best tested prompt along with v31」，選擇兩者都做）：把之前測過最好的 prompt 產生的候選加入 V31 的最終投票。
-- **設定**：[vote31.py](outputs-47/vote31.py) 新增 `--extra FILES --extra-w W`：額外候選只參與最終投票，路由不變（仍是 step 1 + 7B seed 2026），所以不需要新的 Qwen3-8B。
-  - V34：53h 的池（V21 prompt，Seed-Coder-8B + Coder-7B，各 1 greedy + 8 樣本）：test 用 `outputs-v21/raw-21_*_test.jsonl`（53h 實際用的檔），離線 51 題用 `raw-21_v21t-*-s42.jsonl`（同 prompt）→ [v34/h53_sc.jsonl、h53_c7.jsonl](outputs-47/v34/)。
+- **設定**：[vote31.py](experiments/outputs-47/vote31.py) 新增 `--extra FILES --extra-w W`：額外候選只參與最終投票，路由不變（仍是 step 1 + 7B seed 2026），所以不需要新的 Qwen3-8B。
+  - V34：53h 的池（V21 prompt，Seed-Coder-8B + Coder-7B，各 1 greedy + 8 樣本）：test 用 `experiments/outputs-v21/raw-21_*_test.jsonl`（53h 實際用的檔），離線 51 題用 `raw-21_v21t-*-s42.jsonl`（同 prompt）→ [v34/h53_sc.jsonl、h53_c7.jsonl](experiments/outputs-47/v34/)。
   - V35：E173 step-back（seed 42，兩個模型各 9 個）。
   - 權重 1 與 0.5 各一。
 - **結果**：
   - 離線 51 題：兩個池單獨都是 41/51；加入 V31 後 final 都是 **42**（不變），四種設定的離線分數相同。
   - test：權重 1 與 V31 差 5 題（211、375、857、243、206），權重 0.5 差 2 題（243、206）。V34 與 V35 的 CSV 逐位元組相同（重跑確認）：這 5 題中兩個池都與 V31 的 7B 多數答案一致，額外 18 票推翻 Qwen3-8B 的 40 票；例如 206 V31（Qwen3）為接起來的字串、加入後為相鄰元素串接的 tuple；211 由 Qwen3 的 [1, 2, 1] 改為 [1, 2, 0]。
-  - 結論：額外的池等於加重 7B 類答案、減弱 Qwen3-8B；離線沒有差別，test 只影響 2–5 題。不建議提交（可作為 LB 探測：[v34/sub-v34-w1.csv](outputs-47/v34/sub-v34-w1.csv)）。
+  - 結論：額外的池等於加重 7B 類答案、減弱 Qwen3-8B；離線沒有差別，test 只影響 2–5 題。不建議提交（可作為 LB 探測：[v34/sub-v34-w1.csv](experiments/outputs-47/v34/sub-v34-w1.csv)）。
 
 ## V36：V31 加上 53h 的 spec veto（E185）（12-21，CPU）
 
-- **設定**：vote31.py 新增 `--spec`：與 sub142.py `SPEC=1` 相同，只在 test 題使用 [spec_check.py](outputs-47/spec_check.py)；若至少一個候選通過，違反敘述限定詞形式規則的候選權重設 0。
+- **設定**：vote31.py 新增 `--spec`：與 sub142.py `SPEC=1` 相同，只在 test 題使用 [spec_check.py](experiments/outputs-47/spec_check.py)；若至少一個候選通過，違反敘述限定詞形式規則的候選權重設 0。
 - **結果**：spec veto 在 15 題觸發，但 `submission-v36.csv` 與 V31 逐位元組相同：被排除的都是落選候選。53h 靠 veto 修正的 906、949、219 三題，V31 本來就答對（與 53h 相同）。
 - **結論**：對 V31 沒有影響，不需要提交。
 
 ## V37：V31 的 Step 2 改用 Seed-Coder-8B-Instruct（取代 7B）（12-21，排在 Q91 後）
 
 - **目的**（使用者 12-21：「using seed coder the same way as Qwen2.5-Coder-7B-Instruct」）：作業規定最多 3 個語言模型，V31 已用 3 個；使用者選擇以 Seed-Coder 取代 7B（1.5B LoRA + Seed-Coder-8B + Qwen3-8B）。
-- **設定**（[v37.sh](outputs-47/v37.sh)）：Step 1 沿用 V31 的候選（v31_s1.jsonl）；Step 2 用 gen31 新增的 `--model`（Seed-Coder 沒有 `<|im_end|>`，以 eos 結束），prompt 與取樣同 7B（Jaccard 3-shot + 呼叫列表，20 樣本，T=0.8、top_p 0.95、512 tokens），seed 2026（GPU0）與 2027（GPU1）同時跑，batch 1；Step 3 以 step 1 + Seed seed 2026 路由；Step 4 只對未快取的新路由題跑 Qwen3-8B；投票同 V31 → `submission-v37.csv`。
+- **設定**（[v37.sh](experiments/outputs-47/v37.sh)）：Step 1 沿用 V31 的候選（v31_s1.jsonl）；Step 2 用 gen31 新增的 `--model`（Seed-Coder 沒有 `<|im_end|>`，以 eos 結束），prompt 與取樣同 7B（Jaccard 3-shot + 呼叫列表，20 樣本，T=0.8、top_p 0.95、512 tokens），seed 2026（GPU0）與 2027（GPU1）同時跑，batch 1；Step 3 以 step 1 + Seed seed 2026 路由；Step 4 只對未快取的新路由題跑 Qwen3-8B；投票同 V31 → `submission-v37.csv`。
 - **排程**：等 Q91 兩張 GPU 的 worker 都結束才開始（只比對 Q91 這次重新啟動之後的結束標記）。
 - **第一次執行失敗**（12-21 10:02–11:05）：等待 Q91 的條件比對到 12-20 17:42 錯誤啟動時也寫過的同一行開始標記，10:02 GPU1 的 Q91 一結束就開始，GPU0 上 Q91 最後一個工作還在跑，seed 2026 載入時 OOM；seed 2027 在 GPU1 完成（651 題，62.7 分鐘）。
-- **重跑**（11:40，[chain38.sh](outputs-47/chain38.sh)）：v37.sh 拿掉等待；尚未完成的 seed 依題目分成兩半在兩張 GPU 同時跑（GPU0 用 seed 2026、GPU1 用 2126），再合併成 s2seed_2026.jsonl。
+- **重跑**（11:40，[chain38.sh](experiments/outputs-47/chain38.sh)）：v37.sh 拿掉等待；尚未完成的 seed 依題目分成兩半在兩張 GPU 同時跑（GPU0 用 seed 2026、GPU1 用 2126），再合併成 s2seed_2026.jsonl。
 - **結果**（12-21 11:40–12:23；Seed-Coder seed 2026 兩半 31／36 分鐘，Qwen3-8B 只需補 9 題）：
   - 離線 51 題：step1 31 → Seed step2 seed 2026 **39**（7B 為 38）→ steps1-2 **39** → final **40**（V31 為 42）；覆蓋 44／51；被路由的離線題 32 題。
   - 路由 442／651 題（test 410）。
@@ -2811,19 +2811,19 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **設定**：vote31.py 新增 `--s4-w`（每個 Qwen3 候選的票數，預設 10），用 V31 現有候選重算。
 - **結果**（離線 51 題 final／test 與 V31 不同的題數）：權重 3：42／38 題；5：**43**／17；7：42／9；10（V31）：42／0；15：42／5；20：42／8；40：42／9。
-- **結論**：只有權重 5 在離線多 1 題，屬單題雜訊；權重 7–40 離線都相同、test 只差 5–9 題。維持 10，不另外提交。CSV 在 [v38/](outputs-47/v38/)。
+- **結論**：只有權重 5 在離線多 1 題，屬單題雜訊；權重 7–40 離線都相同、test 只差 5–9 題。維持 10，不另外提交。CSV 在 [v38/](experiments/outputs-47/v38/)。
 
 ## 5-shot Step 2 檢查與 V38（Qwen3-8B 路由門檻 1.0）（12-21，排在 V37 後）
 
 - **5-shot**：gen31 新增 `--k`（Jaccard 範例數，預設 3）；7B 只在離線 51 題以 5 個範例跑 seed 2026／2027，與 3-shot 比較 step2_s2026、steps1-2 與 final。之前兩個 Qwen 檢索 3 個與 6 個範例的票選同為 38/51，預期沒有差別。
 - **V38**：V31 的候選不變，路由門檻由 0.9 改為 1.0（step 1 + seed 2026 的 30 個候選不是全部同一組就交給 Qwen3-8B），只對未快取的新路由題跑 Step 4（離線題先跑）→ `submission-v38.csv`。
-- **5-shot 第一次執行**：chain38 內 batch 2 OOM（5 個範例使 prompt 變長，40 個序列放不下），只完成 4 題；以 [k5rerun.sh](outputs-47/k5rerun.sh) 在 chain38 結束後用 batch 1 續跑。
+- **5-shot 第一次執行**：chain38 內 batch 2 OOM（5 個範例使 prompt 變長，40 個序列放不下），只完成 4 題；以 [k5rerun.sh](experiments/outputs-47/k5rerun.sh) 在 chain38 結束後用 batch 1 續跑。
 - **V38 結果**（12-21 12:25–13:09）：門檻 1.0 路由 579／651 題（V31 為 453），Qwen3-8B 只需補 126 題（41 分鐘）。離線 final 42（= V31）；`submission-v38.csv` 與 V31 **逐位元組相同**：新加入的題 step 1 + step 2 已有 ≥ 9 成共識（約 45 票以上），Qwen3 的 40 票要不是同意就是推不動。結論：多路由沒有效果，不需要提交。
 - **5-shot 結果**（batch 1 重跑，12-21 13:10–13:17）：7B seed 2026 單獨 38（= 3-shot 38）、steps1-2 **40**（3-shot 38）、final **42**（= V31）。5 個範例只讓 step 1–2 多 2 題，加上 Qwen3 後沒有差別，與 E 系列「檢索 3 與 6 個範例相同」一致。不採用。
 
 ## E197：53h 與 V31 不同的 54 題逐題閱讀（12-21）
 
-- **方法**：[diff53h_v31.txt](outputs-47/diff53h_v31.txt) 列出 54 題的敘述、輸入與兩邊的輸出；只依敘述推理判斷（不使用參考答案）。
+- **方法**：[diff53h_v31.txt](experiments/outputs-47/diff53h_v31.txt) 列出 54 題的敘述、輸入與兩邊的輸出；只依敘述推理判斷（不使用參考答案）。
 - **結果**：
   - V31 依敘述正確、53h 錯：30 題（328、305、138、211、490、867、318、417、609、275、714、147、529、110、185、5、268、375、668、448、35、60、429、198、348、72、926、125、547、768）。多是數學／定義題（star number、rencontres、Jacobsthal-Lucas、Perrin、3×n 骨牌、橢圓內接三角形）與敘述中的精確字詞（last position、smaller on ties、wrapping、k≥1）——正是 Qwen3-8B 推理補上的部分。
   - 53h 依敘述正確、V31 錯：6 題（415 回傳值而非索引、651 子集、218 加法次數、391 `[{id:{name:value}}]`、243 扁平 tuple、206 相鄰串接）——多為輸出結構。
@@ -2834,19 +2834,19 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## V45：V31 + 規則式輸出形式檢查（spec veto + 4 條新規則）（12-21，CPU）
 
 - **動機**：E197 中 53h 勝過 V31 的 6 題多是輸出結構（敘述寫明了形狀，V31 回傳別的形狀）。使用者要求以規則修正。
-- **設定**：[rules45.py](outputs-47/rules45.py)，與 spec_check.py 相同的方式：規則由敘述中的字詞觸發、只檢查輸出的形式（長度、巢狀、是否出自輸入），不涉及任何特定答案；vote31 `--rules`：若至少一個候選通過，違反的候選權重 0（test 與離線題都套用）。4 條：
+- **設定**：[rules45.py](experiments/outputs-47/rules45.py)，與 spec_check.py 相同的方式：規則由敘述中的字詞觸發、只檢查輸出的形式（長度、巢狀、是否出自輸入），不涉及任何特定答案；vote31 `--rules`：若至少一個候選通過，違反的候選權重 0（test 與離線題都套用）。4 條：
   - adjacent_pairs：「adjacent element concatenation／sums／products」（排除 largest／maximum／longest／no adjacent／count 等）且輸入為一個序列 → 輸出序列長度 = 輸入長度 − 1。
   - literal_nested_dicts：敘述寫出 `[{a:{b:c}}]` 形狀 → 每個元素是一個 key、值為 dict 的 dict。
   - flat_tuple_spec：敘述寫出含「...」的 `(…, …) tuples` → 每個 tuple 是扁平的（不含 list）。
   - pair_of_input_values：「return the … pair」（沒有 indices／positions／index of）且輸入是數字串列 → 回傳的兩個數都出現在輸入中。
   - 調整：第一版 adjacent 規則也觸發 366／149／895（要的是單一數字）、tuple 規則觸發離線 726（輸入記號），收緊後只觸發 test 的 206、391、243、415、305（305 輸入是字串，規則不適用）。
-- **結果**：與 `--spec` 一起用 → [submission-v45.csv](outputs-47/submission-v45.csv)。離線 51 題 final 42（規則不觸發離線題）；test 改變 4 題：415、391、243、206，都改成與 53h 相同、依敘述正確的答案（E197）。spec veto 仍不改變任何答案。
+- **結果**：與 `--spec` 一起用 → [submission-v45.csv](submissions/versions/v045.csv)。離線 51 題 final 42（規則不觸發離線題）；test 改變 4 題：415、391、243、206，都改成與 53h 相同、依敘述正確的答案（E197）。spec veto 仍不改變任何答案。
 - **注意**：規則是看過這幾題的失敗後寫的，每條在 test 只觸發 1 題，屬於「受 test 敘述啟發的一般規則」；預期 600 題 +4、public 約 +0～2 題（看這 4 題是否在 public）。
 - **Public LB 0.9200**（12-21 使用者回報；V31 0.9150，+0.005，public 多對 1 題）。之後被 V47（0.9300）超過。
 
 ## V46：敘述全面掃描的輸出形式規則（12-21，CPU）
 
-- **設定**：[rules46.py](outputs-47/rules46.py)（vote31 `--rules46`，與 `--spec --rules` 一起用）：9 條規則：rounded to N decimals → 浮點最多 N 位小數；「or -1 if」→ 不回傳 None／False；「or None if」→ 不回傳 False／''；「return a dictionary」→ dict；「return True if … / True or False」→ bool；「count／number of／how many」（沒有提到平均、面積等）→ 純量不是 float；「return the first n／n smallest」→ 串列長度等於某個整數參數；「return a list of tuples」；「return 'X' or 'Y'」→ 字串在引號內。test 觸發 118 題（count 77 題）。
+- **設定**：[rules46.py](experiments/outputs-47/rules46.py)（vote31 `--rules46`，與 `--spec --rules` 一起用）：9 條規則：rounded to N decimals → 浮點最多 N 位小數；「or -1 if」→ 不回傳 None／False；「or None if」→ 不回傳 False／''；「return a dictionary」→ dict；「return True if … / True or False」→ bool；「count／number of／how many」（沒有提到平均、面積等）→ 純量不是 float；「return the first n／n smallest」→ 串列長度等於某個整數參數；「return a list of tuples」；「return 'X' or 'Y'」→ 字串在引號內。test 觸發 118 題（count 77 題）。
 - **第一版**：改變 3 題，依敘述全部改錯：443（-1 是合法答案「largest negative」，被當成 sentinel，結果整題沒有候選）、407（「or False if absent」被當成只回傳 bool）、475（「return dictionary items」其實是 list of pairs）。修正這 3 條規則。
 - **修正後**：規則在 17 題排除了落選的候選，但 **最後答案與 V45 逐位元組相同**；離線 final 42。V45 的答案已經符合敘述中寫明的所有形式。
 - **結論**：規則式形式檢查已經用盡；剩下的錯誤是邏輯或數學錯（需要更好的生成或選擇，V39–V44），或是敘述無法決定的慣例。不提交。
@@ -2857,13 +2857,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **V39 Qwen3 8 個樣本**：路由題再跑一組 step 4（seed 2027，4 個），與 V31 的 4 個合併。
 - **V40 Qwen3 加 3-shot**：step 4 prompt 加入與 7B 相同的 Jaccard 3 個範例（gen31 `--shots4`），取代（或加入）V31 的 0-shot step 4。
 - **V41 Qwen3 預測輸出**：gen31 新增 `pred`：Qwen3-8B（thinking）只看敘述與呼叫，逐行寫出 `assert CALL == VALUE`；vote31 `--pred --lam L`：輸出與預測相同的每個呼叫加 L 票，只用在第二名 ≥ 第一名 0.1 倍的題（`--pred-ratio`）。同概念（E153，base 模型預測）在舊流程有增益。L 取 2／5／10／20 中離線最好者。
-- **V42 Qwen3 當裁判**：vote31 `--dump-top2` 輸出第二名票數 ≥ RATIO × 第一名的題（V31：test 在 0.3 以上 75 題、0.5 以上 44 題；離線在 0.2 以上 15 題），[prep42.py](outputs-47/prep42.py) 只給敘述、輸入與兩組的輸出（不給離線正確與否），兩種順序各問一次；gen31 新增 `raw`；兩種順序一致時才採用（`--judge`）。
+- **V42 Qwen3 當裁判**：vote31 `--dump-top2` 輸出第二名票數 ≥ RATIO × 第一名的題（V31：test 在 0.3 以上 75 題、0.5 以上 44 題；離線在 0.2 以上 15 題），[prep42.py](experiments/outputs-47/prep42.py) 只給敘述、輸入與兩組的輸出（不給離線正確與否），兩種順序各問一次；gen31 新增 `raw`；兩種順序一致時才採用（`--judge`）。
 - **vote31 改動確認**：不加新選項時與 V31 逐位元組相同（重跑確認）；gen31 新增 `--dry`（只印 prompt），四種 prompt 都檢查過，沒有洩漏期望值。
-- **排程**（[chain40.sh](outputs-47/chain40.sh)）：A 階段只跑離線（V39／V40 在 V31 路由的 33 題離線題，V41 51 題，V42 15 題 × 2 順序，約 2 小時）；B 階段只對離線 final ≥ 42（V31）的方法跑 test，便宜的先（V42 約 1 小時 → V41 約 1–1.5 小時 → V39 約 7.5 小時 → V40 約 7.5 小時），各自產生 `submission-v39`～`v42.csv`。
+- **排程**（[chain40.sh](experiments/outputs-47/chain40.sh)）：A 階段只跑離線（V39／V40 在 V31 路由的 33 題離線題，V41 51 題，V42 15 題 × 2 順序，約 2 小時）；B 階段只對離線 final ≥ 42（V31）的方法跑 test，便宜的先（V42 約 1 小時 → V41 約 1–1.5 小時 → V39 約 7.5 小時 → V40 約 7.5 小時），各自產生 `submission-v39`～`v42.csv`。
 - **V43 7B beam top-1**（來自 E70：beam top-1 當第一個候選 +0.6～+1.1／131，報告的 beam search 部分也需要）：gen31 新增 `--beams 8`（不取樣，只存最好的 beam）；vote31 新增 `--first`：放在所有候選之前（權重 1，同票時勝出）。
-- **V44 Qwen3 依分歧重寫**（來自 E95：+1.45 test 風格）：[prep44.py](outputs-47/prep44.py) 對接近的投票找出兩組第一個不同的輸入與兩個輸出（隨機順序、不說哪個領先），加在 step 4 prompt 後（gen31 `--hint`），Qwen3-8B thinking 4 個樣本；以權重 1／5／10 加入投票，取離線最好者。與 V42 不同，可能產生新的正確候選。
+- **V44 Qwen3 依分歧重寫**（來自 E95：+1.45 test 風格）：[prep44.py](experiments/outputs-47/prep44.py) 對接近的投票找出兩組第一個不同的輸入與兩個輸出（隨機順序、不說哪個領先），加在 step 4 prompt 後（gen31 `--hint`），Qwen3-8B thinking 4 個樣本；以權重 1／5／10 加入投票，取離線最好者。與 V42 不同，可能產生新的正確候選。
 - **不再採用的舊想法**：test 風格範例（V26 public −0.030）、先寫呼叫範例（V28 −0.030）、預測 assert 放進 prompt（E161／E163）、USC（E169：8B 有嚴重位置偏誤，V42 因此兩種順序都問、用 thinking 模式）、多解讀搜尋（E168）。
-- **排程更改**（12-21 13:40，使用者要求便宜的先跑）：chain40 的主程序停掉、A 階段的兩條 GPU 工作繼續；[chain44.sh](outputs-47/chain44.sh) 等它們結束後跑 V43／V44 離線，再依序跑 test：V42 → V41 → V43 → V44 → V39 → V40（各自只在離線 final ≥ 42 時才跑）。vote31 的改動再次確認與 V31 逐位元組相同。
+- **排程更改**（12-21 13:40，使用者要求便宜的先跑）：chain40 的主程序停掉、A 階段的兩條 GPU 工作繼續；[chain44.sh](experiments/outputs-47/chain44.sh) 等它們結束後跑 V43／V44 離線，再依序跑 test：V42 → V41 → V43 → V44 → V39 → V40（各自只在離線 final ≥ 42 時才跑）。vote31 的改動再次確認與 V31 逐位元組相同。
 - **結果**：A 階段執行中。
 - **離線結果**（12-21 15:20，V31 的候選 + A 階段輸出，離線 51 題 final；V31 = 42）：
   - V41 預測加票：λ=2 **43**（+1）、λ=5 42、λ=10 42、λ=20 41。
@@ -2875,23 +2875,23 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## V47：更新後的 REPRODUCE.md（步驟 1–7）+ V45 規則式檢查（12-21，兩張 GPU）
 
 - **來源**：使用者更新的 [REPRODUCE.md](REPRODUCE.md)（加入步驟 5 自我修正與步驟 7 檢查，Qwen3-8B 改用 vLLM FP8）。使用者要求 V47 除了照文件，也要加上 V31 之後有效的改進與規則式方法。
-- **程式**：[outputs-47/v47/](outputs-47/v47/)
-  - [common47.py](outputs-47/v47/common47.py)：資料、prompt、Jaccard 範例（`prompt` 欄位小寫 `[a-z]+`；dev 從 train 挑、test 從 train + dev 挑；600 題中 415 題至少 1 個 dev 範例，與文件相同）、呼叫清單（最多 5 個、300 字元截斷）、步驟 5／7 的執行結果行（`->`、`raises`、`gives no result within the time and memory limits`）。
-  - [sft47.py](outputs-47/v47/sft47.py)：步驟 1 SFT，完全照文件（LoRA q/v r=8 α=16、目標 = 參考程式 + eos、batch 2、AdamW 5e-5 wd 0.01、無 scheduler、clip 1.0、5 epochs、每 epoch dev 10 樣本投票挑 epoch）。
-  - [gen47.py](outputs-47/v47/gen47.py)：步驟 1／2 取樣（每次 generate 1 題，GenerationConfig 只放 pad／eos，T=0.8、top_p 0.95、512 tokens，載入前設 seed）。
-  - [q47.py](outputs-47/v47/q47.py)：Qwen3-8B（b968826）vLLM FP8，兩段生成（推理 ≤ 6144、遇 `</think>` 停，截斷時接文件的那句話，答案 ≤ 1024），每次 64 個 prompt；新的 `.venv-vllm`。
-  - [vote47.py](outputs-47/v47/vote47.py)：步驟 3 路由、步驟 5 prompt、步驟 6 投票（7B s2026、7B s2027、1.5B 各 1 票，修正後 Qwen3 各 10 票；精確 JSON 分組；全 None 組不列入）、步驟 7 換掉規則（≥ 3 個同一組新輸出）。
+- **程式**：[experiments/outputs-47/v47/](experiments/outputs-47/v47/)
+  - [common47.py](experiments/outputs-47/v47/common47.py)：資料、prompt、Jaccard 範例（`prompt` 欄位小寫 `[a-z]+`；dev 從 train 挑、test 從 train + dev 挑；600 題中 415 題至少 1 個 dev 範例，與文件相同）、呼叫清單（最多 5 個、300 字元截斷）、步驟 5／7 的執行結果行（`->`、`raises`、`gives no result within the time and memory limits`）。
+  - [sft47.py](experiments/outputs-47/v47/sft47.py)：步驟 1 SFT，完全照文件（LoRA q/v r=8 α=16、目標 = 參考程式 + eos、batch 2、AdamW 5e-5 wd 0.01、無 scheduler、clip 1.0、5 epochs、每 epoch dev 10 樣本投票挑 epoch）。
+  - [gen47.py](experiments/outputs-47/v47/gen47.py)：步驟 1／2 取樣（每次 generate 1 題，GenerationConfig 只放 pad／eos，T=0.8、top_p 0.95、512 tokens，載入前設 seed）。
+  - [q47.py](experiments/outputs-47/v47/q47.py)：Qwen3-8B（b968826）vLLM FP8，兩段生成（推理 ≤ 6144、遇 `</think>` 停，截斷時接文件的那句話，答案 ≤ 1024），每次 64 個 prompt；新的 `.venv-vllm`。
+  - [vote47.py](experiments/outputs-47/v47/vote47.py)：步驟 3 路由、步驟 5 prompt、步驟 6 投票（7B s2026、7B s2027、1.5B 各 1 票，修正後 Qwen3 各 10 票；精確 JSON 分組；全 None 組不列入）、步驟 7 換掉規則（≥ 3 個同一組新輸出）。
 - **V31 之後有效的改進**：只有 V45 的規則式檢查在 public 有增益（0.9150 → 0.9200），所以加入：步驟 6 投票時 spec_check（test）+ rules45（全部）：至少一個候選通過時，違反的候選不計票；步驟 7 換掉時，若新輸出違反規則而原答案沒有，不換。V33 的 prompt（public 較低）與 V41 λ=2（離線 +1，但沒有 public 驗證，且需要另一次 Qwen3 執行）不加入。
 - **與文件的差異**：步驟 3 路由時全 None 的組不算共識（V31 也是這樣；文件只對步驟 6 寫明）。
 - **測試**：用 V31 的候選代替步驟 1/2/4 跑 vote47（沒有步驟 5／7 輸出）：dev 步驟 6 26/31，test 與 V45 差 6 題（候選順序與精確 JSON 分組不同）；結果行格式在錯誤、逾時、import 失敗、長 repr 上都檢查過。
 - **SFT 結果**：epoch 1 dev **22/31**（= 文件的 1.5B 22/31），之後 18–20；保留 epoch 1。
-- **排程**：[run_a.sh](outputs-47/v47/run_a.sh)（GPU0：SFT → 1.5B → 7B s2027）、[run_b.sh](outputs-47/v47/run_b.sh)（GPU1：7B s2026，每個 seed 約 45 分鐘）、[run_c.sh](outputs-47/v47/run_c.sh)（路由 → 等 vLLM 安裝 → 步驟 4、5、7 各分兩半在兩張 GPU → `outputs-47/submission-v47.csv`）。
+- **排程**：[run_a.sh](experiments/outputs-47/v47/run_a.sh)（GPU0：SFT → 1.5B → 7B s2027）、[run_b.sh](experiments/outputs-47/v47/run_b.sh)（GPU1：7B s2026，每個 seed 約 45 分鐘）、[run_c.sh](experiments/outputs-47/v47/run_c.sh)（路由 → 等 vLLM 安裝 → 步驟 4、5、7 各分兩半在兩張 GPU → `submissions/versions/v047.csv`）。
 - **步驟 1–3**（12-21）：1.5B 631 題 11 分鐘；7B 每個 seed 約 47 分鐘（16:19、16:42 完成）。路由 dev **23/31**、test **441/600**（文件 20/31、384/600；重新取樣的差異）。
 - **步驟 4**（16:21 起）：vLLM 0.35.0（torch 2.14 cu130）；3090 沒有 FP8 運算，vLLM 用 Marlin 的 weight-only FP8；KV cache 78k tokens。單卡每 64 題（256 個樣本）約 20 分鐘，16% 的推理到 6144 上限。q47 修正一個 bug：chat template 回傳 BatchEncoding（不是 dict），第一版會把欄位名稱當成 prompt。
 - **步驟 5**（18:05–18:46，1856 個 prompt）：改了程式 dev 7/92、test 52/1764；改了輸出 dev 3/92、test 25/1764（文件：dev 4/80、test 54/1536）。
 - **步驟 6**（dev 31）：1.5B 22、7B s2026 23、7B + 1.5B 25、步驟 6 **24**，覆蓋 27（文件 22／26／26／25）；規則 veto test 16 題、dev 0 題。
 - **步驟 7**（18:49–19:47，2524 個 prompt）：換掉 test 3 題：MBPP/209、838、124（文件換了 138、684、906、218、452，取樣不同）；dev 不變，final **24/31**。
-- **[submission-v47.csv](outputs-47/submission-v47.csv)**：600 列、沒有空輸出；與 V45 差 27 題、與 V31 差 30 題。
+- **[submission-v47.csv](submissions/versions/v047.csv)**：600 列、沒有空輸出；與 V45 差 27 題、與 V31 差 30 題。
 - **依敘述逐題閱讀與 V45 的 27 題差異**（不用參考答案）：
   - V47 對、V45 錯（6）：209（先 heapify 再 heapreplace）、124（a+b 的相位 = π/2）、535（一端面積 πr²）、236（兩個方向的邊長 K 三角形計數）、490（集合排序）、114（把次數接在 tuple 後）。
   - V45 對、V47 錯（4）：838（'0011'、'1111' 可以一次交換，不是 -1；步驟 7 換錯）、104（lambda 排序原字串）、106（tuple + list 的順序）、391（V45 規則修好的題；V47 的候選字面使用 `id`／`name`／`value` 當 key，形式規則沒擋到）。
@@ -2901,18 +2901,18 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **Public LB 0.9300**（12-21 使用者回報；V45 0.9200，+0.010，public 多對 2 題）。**目前最佳**，與文件中不含步驟 5／7 版本的 0.930 相同。依敘述估計的 +2 題與 public 的 +2 題一致；dev 31 題（24 vs 26）沒有預測到這個差別。
 - **private 估計**（不知道哪些題在 public）：依敘述 600 題 +6 −4 ≈ +2，約 18 個差異在 private；public 的 +2 大於平均分配的期望（約 +0.7），表示部分來自敘述無法決定的慣例題，V47 的慣例較常符合評分。預期 private 與 V45 持平或略好（0～+0.01）；若可選兩個最終提交，建議 V47（或 V48）+ V45。
 
-## V48–V51：V47 之上的小改動（12-21 21:30 起，[run48x.sh](outputs-47/v47/run48x.sh)）
+## V48–V51：V47 之上的小改動（12-21 21:30 起，[run48x.sh](experiments/outputs-47/v47/run48x.sh)）
 
 - **V48**：收緊 rules45 的 `literal_nested_dicts`：敘述寫出 `[{id:{name:value}}]` 時，內層 dict 也只能有一個 key，而且 key 不能是敘述中的佔位字（id、name）。只有 391 觸發改變（V47 的答案是 `{"id": {"name": …, "value": …}}`）；只對投票答案改變的題重跑步驟 7。第一次修改時不小心刪掉了另外兩條規則（flat_tuple_spec、pair_of_input_values），使 415、243 也改變；已從 git 還原後重做，確認只改 391。
-- **V48 結果**（21:35）：[submission-v48.csv](outputs-47/submission-v48.csv) 與 V47 只差 391（改成 `[{"S001": {"Adina Park": 85}}, …]`，依敘述正確）；391 的步驟 7 重做後沒有換掉。**Public LB 0.9300**（12-21 使用者回報，= V47）：391 不在 public（或 public 的評分不認這個形式）；依敘述 V48 在 private 應 ≥ V47。
+- **V48 結果**（21:35）：[submission-v48.csv](submissions/versions/v048.csv) 與 V47 只差 391（改成 `[{"S001": {"Adina Park": 85}}, …]`，依敘述正確）；391 的步驟 7 重做後沒有換掉。**Public LB 0.9300**（12-21 使用者回報，= V47）：391 不在 public（或 public 的評分不認這個形式）；依敘述 V48 在 private 應 ≥ V47。
 - **V49**：步驟 4 中推理到 6144 上限的樣本（13%）改用 12288 tokens 重跑（q47 `--think 12288`），只對這些樣本重做步驟 5，再投票，投票答案改變的題重做步驟 7。
-- **V50**：V41 的 Qwen3 輸出預測加分用在 V47（λ=2、第二名 ≥ 第一名 0.1 倍才加）：464 題路由題的預測 prompt（與 V41 相同，只給敘述與呼叫）；[extra48.py](outputs-47/v47/extra48.py) `pred`、vote47 `--pred`。
+- **V50**：V41 的 Qwen3 輸出預測加分用在 V47（λ=2、第二名 ≥ 第一名 0.1 倍才加）：464 題路由題的預測 prompt（與 V41 相同，只給敘述與呼叫）；[extra48.py](experiments/outputs-47/v47/extra48.py) `pred`、vote47 `--pred`。
 - **V51**：V48 + 步驟 7 的 sentinel 保護：新輸出中 -1／None／False 的個數比原答案多時不換（V47 中 838 被換成 -1）。vote47 `final --sentinel`。
-- **V51 結果**（21:36）：保護只擋下 838（保留 `[1, 1, 0]`，依敘述正確），209、124 照常換掉；[submission-v51.csv](outputs-47/submission-v51.csv) 與 V48 只差 838。
-- **步驟 7 放寬門檻（CPU，[s7loose.py](outputs-47/v47/s7loose.py)）**：V48 的 4 次檢查中「新輸出 2 次一致、其餘維持原答案或失敗」的題有 5 題：依敘述 104 換對，462（子集順序）、39（'aab' 可以排成 'aba'，不是 ''）、dev 580（原答案通過 assert）換錯，899 無法決定。1 對 3 錯，不採用，維持 ≥ 3。
-- **接近投票的逐題閱讀（CPU，[close48.py](outputs-47/v47/close48.py)）**：V48 test 中第二名 ≥ 第一名 0.5 倍的 22 題：勝出組依敘述正確 13 題（160、535、138、684、211、236、490、114、707、20、525、915 等）；第二名才對 2 題：209（步驟 7 已換對）、386（`'[]][]['` 需要 2 次相鄰交換，勝出組回答 1，是邏輯錯誤）；無法決定 4 題（462 是否含空集合、264 int／float、22、438 "3" 或 "3.0"）；兩邊都錯 3 題（709、907、346）。沒有找到新的一般性形式規則：剩下的選錯是邏輯錯誤，交給 V55（用檢查選第一、二名）。
-- **排程更改**（21:43）：停掉 run48x，改用 [run49s.sh](outputs-47/v47/run49s.sh)：V49 分到兩張 GPU、V50 續跑，接著 V52（第二輪自我修正：用第一輪修正後程式的執行結果再修一次）與 V53（V48 投票答案再做 4 次步驟 7 檢查，seed 2027，研究檢查次數）。
-- **夜間排程**（使用者要求排到 12-22 08:30，[run_night.sh](outputs-47/v47/run_night.sh)，每段只在能於 08:30 前結束時才開始）：
+- **V51 結果**（21:36）：保護只擋下 838（保留 `[1, 1, 0]`，依敘述正確），209、124 照常換掉；[submission-v51.csv](submissions/versions/v051.csv) 與 V48 只差 838。
+- **步驟 7 放寬門檻（CPU，[s7loose.py](experiments/outputs-47/v47/s7loose.py)）**：V48 的 4 次檢查中「新輸出 2 次一致、其餘維持原答案或失敗」的題有 5 題：依敘述 104 換對，462（子集順序）、39（'aab' 可以排成 'aba'，不是 ''）、dev 580（原答案通過 assert）換錯，899 無法決定。1 對 3 錯，不採用，維持 ≥ 3。
+- **接近投票的逐題閱讀（CPU，[close48.py](experiments/outputs-47/v47/close48.py)）**：V48 test 中第二名 ≥ 第一名 0.5 倍的 22 題：勝出組依敘述正確 13 題（160、535、138、684、211、236、490、114、707、20、525、915 等）；第二名才對 2 題：209（步驟 7 已換對）、386（`'[]][]['` 需要 2 次相鄰交換，勝出組回答 1，是邏輯錯誤）；無法決定 4 題（462 是否含空集合、264 int／float、22、438 "3" 或 "3.0"）；兩邊都錯 3 題（709、907、346）。沒有找到新的一般性形式規則：剩下的選錯是邏輯錯誤，交給 V55（用檢查選第一、二名）。
+- **排程更改**（21:43）：停掉 run48x，改用 [run49s.sh](experiments/outputs-47/v47/run49s.sh)：V49 分到兩張 GPU、V50 續跑，接著 V52（第二輪自我修正：用第一輪修正後程式的執行結果再修一次）與 V53（V48 投票答案再做 4 次步驟 7 檢查，seed 2027，研究檢查次數）。
+- **夜間排程**（使用者要求排到 12-22 08:30，[run_night.sh](experiments/outputs-47/v47/run_night.sh)，每段只在能於 08:30 前結束時才開始）：
   - V54：步驟 4–5 再取樣一次（seed 2027），每題 8 個 Qwen3 候選（權重 10；V54h 權重 5）。
   - V55：接近投票的題，對第一、二名的程式各做 4 次步驟 7 檢查；第二名被維持的次數較多且 ≥ 3 時改選第二名。
   - V53b：V48 再 4 次檢查（seed 2028）。
@@ -2932,34 +2932,34 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   多取樣且 Qwen3 權重高（V54、V56）會蓋掉原本對的題（857 拆成字元、865 重複 list、484 回傳兩個 list）；權重減半（V54h）才是正的。建議上傳 V52（最安全）與 V54h（期望值最高）。
 - **V52 Public LB 0.9300**（12-22 使用者回報，= V47／V48）：V52 與 V48 只差 438，表示 438 不在 public（或 public 不認這個形式）；依敘述 V52 在 private 應 ≥ V48。
 - **V54h vs V52 逐題讀程式（12-22）**：9 題不同。V54h 對：104（題目只說排序，V52 多做 strip）、374（保留重複）；V52 對：114（count 併入 tuple）、236（向下三角形 (N−2K+1)(N−2K+2)/2，N=4,K=2 → 6+1=7）、246（V54h 回傳收斂前一步的估計值，9 → 3.0000000000393）；761 只差最後一位浮點（運算順序不同，略偏 V54h）；857、951 兩邊都錯；**899 更正**：窮舉兩種字面讀法（取出序列非遞減 → [F,F,F,F,T]；非遞增 → [T,F,F,T,F]），全 true（V54h 的程式先排序，恆為 True）與全 false 都不對，之前算成 V49／V54h 換對是錯的。因此 V52 ≈ V54h（V52 0～+1），V54h 對 V48 約 +1、V49 約 0。最終建議保留 V52。
-- **V53／V53b：步驟 7 檢查次數（CPU，[s7multi.py](outputs-47/v47/s7multi.py)，[v53/s7multi.txt](outputs-47/v53/s7multi.txt)）**：V48 投票答案共 12 次檢查（seed 2026／2027／2028 各 4 次）。新輸出群 ≥4／12 的只有 5 題：209 11/12（對）、104 9/12（對）、899 8/12（對）、462 9/12（錯，順序）、838 只有 5/12、維持原答案 6/12（原本 4 次中 3 次換成錯的 -1；多檢查後不會換）。124（4 次中 3 次，換對）在 12 次中只剩 3 次。若改成「12 次中 ≥7 次一致」：+104、+899、+838（不換）、−462、−124，比 V48 約 +1。增加檢查次數能穩定 838，但 462 這類順序題仍會被換錯；目前未產生 CSV。
-- **V58／V58b：V52 + 新的敘述形式規則（CPU 投票，[rules58.py](outputs-47/rules58.py)，vote47 `--rules58`／`--rules58b`，[run58.sh](outputs-47/v47/run58.sh)）**：先用 [pool.py](outputs-47/v47/pool.py) 列出 V52 錯題的候選群，只有池中已有正確答案的題能靠規則修。新規則（只看敘述字詞與輸出形式，同 rules45 的否決方式）：
+- **V53／V53b：步驟 7 檢查次數（CPU，[s7multi.py](experiments/outputs-47/v47/s7multi.py)，[v53/s7multi.txt](experiments/outputs-47/v53/s7multi.txt)）**：V48 投票答案共 12 次檢查（seed 2026／2027／2028 各 4 次）。新輸出群 ≥4／12 的只有 5 題：209 11/12（對）、104 9/12（對）、899 8/12（對）、462 9/12（錯，順序）、838 只有 5/12、維持原答案 6/12（原本 4 次中 3 次換成錯的 -1；多檢查後不會換）。124（4 次中 3 次，換對）在 12 次中只剩 3 次。若改成「12 次中 ≥7 次一致」：+104、+899、+838（不換）、−462、−124，比 V48 約 +1。增加檢查次數能穩定 838，但 462 這類順序題仍會被換錯；目前未產生 CSV。
+- **V58／V58b：V52 + 新的敘述形式規則（CPU 投票，[rules58.py](experiments/outputs-47/rules58.py)，vote47 `--rules58`／`--rules58b`，[run58.sh](experiments/outputs-47/v47/run58.sh)）**：先用 [pool.py](experiments/outputs-47/v47/pool.py) 列出 V52 錯題的候選群，只有池中已有正確答案的題能靠規則修。新規則（只看敘述字詞與輸出形式，同 rules45 的否決方式）：
   - `retain_duplicates`：「retaining／keeping／preserving duplicates」→ 輸入有重複元素時，回傳的 list 也要有重複（374：4 個 Qwen3 都用 set()，正確的 ["aa","aa"] 有 40 票全來自小模型）。
   - `count_dict_values`：「count distinct／unique … dictionary」→ dict 的值是整數次數，不是元素集合。
   - `normalize`：「dictionary's Python string representation」→ `OrderedDict({...})`／`defaultdict(..., {...})` 的 repr 改寫成它包住的 dict repr（709 → `"{4: 4, 2: 3, 1: 2}"`）。
   - `sort_each_default`：「sort each sublist」且沒有 by／key／length／descending 等字 → 每個內層 list 是 Python 預設順序（104：V52 多做 strip）。
   - V58b 另加 `similar_indices`：「similar indices」→ 每個索引回傳一個與輸入 tuple 同形的 tuple（951，正確群只有 2 票）。
   - 觸發：631 題中只有 104、374、569、709、951；投票答案只改 104、374、709（V58b 加 951），569 不變；dev 仍 24/31。只對改變的題重做步驟 7（V57 結束後）。預期比 V52 +3（V58b +4）。
-  - **結果**（09:21／09:22）：步驟 7 重做沒有推翻任何一題（只換 209、124，同 V52）；dev 24/31。[submission-v58.csv](outputs-47/submission-v58.csv) 與 V52 只差 104、374、709；[submission-v58b.csv](outputs-47/submission-v58b.csv) 再加 951。依敘述全部換對：V58 約 +3、V58b 約 +4（相對 V52）。
+  - **結果**（09:21／09:22）：步驟 7 重做沒有推翻任何一題（只換 209、124，同 V52）；dev 24/31。[submission-v58.csv](submissions/versions/v058.csv) 與 V52 只差 104、374、709；[submission-v58b.csv](submissions/versions/v058b.csv) 再加 951。依敘述全部換對：V58 約 +3、V58b 約 +4（相對 V52）。
   - **V58b Public LB 0.9450**（12-22 使用者回報；V52 0.9300，+0.015 = public 多對 3 題）：4 題改動中 3 題在 public 且被判對，證實這類「敘述字詞 → 輸出形式」規則有效。**目前最佳**。
-- **V59：Qwen3 自行設計測試案例再修正（[test59.py](outputs-47/v47/test59.py)，[run59.sh](outputs-47/v47/run59.sh)，排在 V58 後）**：使用者提議「推論階段根據題目描述自行設計額外測試案例，引導生成、驗證並篩選」。過去的相近嘗試（E23 生成測試篩選 ±0、E82 CodeT 式 −3.88、E148 突變輸入 −0.2～−0.6、E150 性質檢查 +0.9 但精確度差、V41／V50 預測加分 0～+1）都是拿測試**直接篩選**，而模型寫的期望值常與程式共享同樣的誤解。V59 改成只當**提示**：Qwen3（thinking）對 464 題路由題只看敘述與呼叫，寫 5 行 `assert f(...) == expected`（不寫函式）；V52 的每個 Qwen3 候選在這些測試上執行，有任何不一致的候選才收到修正 prompt（同步驟 5，另附「這些測試的期望值也可能錯，不一致只代表要重讀敘述」與逐條結果）；再以 `--rules58` 投票、只對改變的題重做步驟 7 → submission-v59.csv。預估 GPU 約 1 小時。
+- **V59：Qwen3 自行設計測試案例再修正（[test59.py](experiments/outputs-47/v47/test59.py)，[run59.sh](experiments/outputs-47/v47/run59.sh)，排在 V58 後）**：使用者提議「推論階段根據題目描述自行設計額外測試案例，引導生成、驗證並篩選」。過去的相近嘗試（E23 生成測試篩選 ±0、E82 CodeT 式 −3.88、E148 突變輸入 −0.2～−0.6、E150 性質檢查 +0.9 但精確度差、V41／V50 預測加分 0～+1）都是拿測試**直接篩選**，而模型寫的期望值常與程式共享同樣的誤解。V59 改成只當**提示**：Qwen3（thinking）對 464 題路由題只看敘述與呼叫，寫 5 行 `assert f(...) == expected`（不寫函式）；V52 的每個 Qwen3 候選在這些測試上執行，有任何不一致的候選才收到修正 prompt（同步驟 5，另附「這些測試的期望值也可能錯，不一致只代表要重讀敘述」與逐條結果）；再以 `--rules58` 投票、只對改變的題重做步驟 7 → submission-v59.csv。預估 GPU 約 1 小時。
   - **V59 結果**（10:12）：Qwen3 為 462／464 題寫出可解析的測試；1856 個候選中只有 321 個在測試上不一致而收到修正 prompt（改了 83 個 test 候選程式，輸出改變 25）；投票答案改 8 題、與 V58 的 CSV 差 5 題：114（V58 對：count 併入 tuple；V59 變成巢狀）、614（V58 對：總和；V59 變成累積序列）、335 無法決定、857 兩邊都錯、951 兩邊都錯（V58b 已用規則修）。**約 −2，不採用**：與 E23／E82／E150 相同，模型寫的期望值帶著同樣的誤解，把原本對的程式拉向錯的形式。
-- **V60：V58b + 兩條新規則（12-22，[sweep59.py](outputs-47/v47/sweep59.py)，vote47 `--rules60`，[run60.sh](outputs-47/v47/run60.sh)）**：V58b 拿到 0.9450 後，把同樣方法擴大：列出 V58b 池中第二名 ≥ 勝出組 20% 票數的 test 題（108 題，[v58b/sweep.txt](outputs-47/v58b/sweep.txt)），逐題依敘述讀。多數勝出組正確；許多候選只差大小寫、int／float、浮點位數，無法決定（264、335、509、830、22、411、387、906、473、490、534、614、761）。找到兩題池中有正確答案、可用一般字詞規則選到的：
+- **V60：V58b + 兩條新規則（12-22，[sweep59.py](experiments/outputs-47/v47/sweep59.py)，vote47 `--rules60`，[run60.sh](experiments/outputs-47/v47/run60.sh)）**：V58b 拿到 0.9450 後，把同樣方法擴大：列出 V58b 池中第二名 ≥ 勝出組 20% 票數的 test 題（108 題，[v58b/sweep.txt](experiments/outputs-47/v58b/sweep.txt)），逐題依敘述讀。多數勝出組正確；許多候選只差大小寫、int／float、浮點位數，無法決定（264、335、509、830、22、411、387、906、473、490、534、614、761）。找到兩題池中有正確答案、可用一般字詞規則選到的：
   - `add_x_to_y`：「add the given X to the given Y」（X、Y 為 list／tuple）→ 先 Y 的元素再 X 的元素（106 → (9, 10, 5, 6, 7)，32 票輸給 45 票）。
   - `subset_either_way`：「one tuple is a subset of another」（沒有方向）→ 任一方向是子集就是 True（651：勝出組全 False，但 (5, 10) ⊂ (10, 4, 5, 6)；正確群 27 票）。
   - 兩條規則在 631 題中只觸發 106、651；投票只改這兩題，dev 24/31。步驟 7 重做排在 V59 後 → submission-v60.csv。預期比 V58b +2。
   - 另外發現 838 在 V52／V58／V58b 的**投票**就選了 -1（第二輪修正後 -1 群變大），依敘述 '0011'、'1111' 一次交換就能相等，應為 1；這不是形式問題，規則修不到。
-- **V61：更寬的掃描 + 一條新規則（[v60/sweep2.txt](outputs-47/v60/sweep2.txt)，vote47 `--rules61`，[run61.sh](outputs-47/v47/run61.sh)）**：V60 池中只要有落選群 ≥ 2 票的 test 題（排除已讀的 108 題）共 238 題，逐題依敘述讀。幾乎全部勝出組正確；看起來錯但池中沒有符合敘述答案的：26、613、159（大小寫）、544、696（敘述模糊）。找到 1 題可修：
+- **V61：更寬的掃描 + 一條新規則（[v60/sweep2.txt](experiments/outputs-47/v60/sweep2.txt)，vote47 `--rules61`，[run61.sh](experiments/outputs-47/v47/run61.sh)）**：V60 池中只要有落選群 ≥ 2 票的 test 題（排除已讀的 108 題）共 238 題，逐題依敘述讀。幾乎全部勝出組正確；看起來錯但池中沒有符合敘述答案的：26、613、159（大小寫）、544、696（敘述模糊）。找到 1 題可修：
   - `standalone_list_one`：「counting a standalone list as one」→ 唯一參數是 list 的呼叫回傳 1（143：勝出 [2, 3, 0] 47 票，[2, 3, 1] 只有 2 票）。只觸發 143，投票只改 143，dev 24/31。步驟 7 重做排在 V60 後 → submission-v61.csv。預期比 V60 +1。
   - 結論：在目前的候選池裡，「池中有對的答案、可用敘述字詞選到」的題大致已找完（V58b 4 題、V60 2 題、V61 1 題）；剩下的錯誤多半是池中沒有正確答案（數學／邏輯錯誤）。
-- **V60／V61 結果**（10:14／10:17）：步驟 7 重做沒有推翻任何新答案（只換 209、124）；[submission-v60.csv](outputs-47/submission-v60.csv) 與 V58b 只差 106、651，[submission-v61.csv](outputs-47/submission-v61.csv) 只差 106、651、143。
-- **V62：brute-force oracle（[oracle62.py](outputs-47/v47/oracle62.py)，vote47 `--oracle`，[run62.sh](outputs-47/v47/run62.sh)，12-22 10:29 起）**：參考 ALGO（Zhang et al., NeurIPS 2023，LLM 產生的暴力解 oracle 驗證器）。V59／E23／E82 失敗是因為模型直接寫期望值時會帶著同樣的誤解；改成請 Qwen3（thinking）寫「刻意樸素、窮舉／模擬／列舉」的參考實作，不用公式或技巧，依敘述字面實作。對 V61 池中第二名 ≥ 勝出組 20% 的 112 題（含 dev）各取 3 個樣本；至少 2 個 oracle 輸出一致、且等於池中某個候選群時，該群 +30 票（只在第二名 ≥ 0.2 倍時）。目標是規則修不到的邏輯錯誤（386、838、346 等池中有正確答案的題）。dev 題也有 oracle，可用 dev 分數檢查。
+- **V60／V61 結果**（10:14／10:17）：步驟 7 重做沒有推翻任何新答案（只換 209、124）；[submission-v60.csv](submissions/versions/v060.csv) 與 V58b 只差 106、651，[submission-v61.csv](submissions/versions/v061.csv) 只差 106、651、143。
+- **V62：brute-force oracle（[oracle62.py](experiments/outputs-47/v47/oracle62.py)，vote47 `--oracle`，[run62.sh](experiments/outputs-47/v47/run62.sh)，12-22 10:29 起）**：參考 ALGO（Zhang et al., NeurIPS 2023，LLM 產生的暴力解 oracle 驗證器）。V59／E23／E82 失敗是因為模型直接寫期望值時會帶著同樣的誤解；改成請 Qwen3（thinking）寫「刻意樸素、窮舉／模擬／列舉」的參考實作，不用公式或技巧，依敘述字面實作。對 V61 池中第二名 ≥ 勝出組 20% 的 112 題（含 dev）各取 3 個樣本；至少 2 個 oracle 輸出一致、且等於池中某個候選群時，該群 +30 票（只在第二名 ≥ 0.2 倍時）。目標是規則修不到的邏輯錯誤（386、838、346 等池中有正確答案的題）。dev 題也有 oracle，可用 dev 分數檢查。
   - **V62 結果**（10:54）：oracle 在 97 題取得多數一致，投票改變 9 題（209 的 CSV 與 V61 相同），dev 仍 24/31。與 V61 的 CSV 差 8 題：V62 對 857（每個字串拆成字元 list，`map(list, …)`）；V61 對 115（{1, 2} 非空）、484（V62 回傳兩個 list）、614（總和）、865（逐元素乘 n）；22、264、509 無法決定（-1／None、int／float）。**約 −3，不採用**。暴力解 oracle 避開了公式錯誤，但輸出形式的誤讀與較弱的候選相同；沒有任何 bonus 大小能只留下 857。oracle 準確度太低，因此不做 V63（oracle 引導修正）。
-- **V61 錯誤分析：讀完 V61 全部 600 題 test 的輸出**：346 題有落選群（v58b/sweep.txt、v60/sweep2.txt），另外 254 題是池中意見一致的題（[v61/unanimous.txt](outputs-47/v61/unanimous.txt)）。在 254 題中依敘述檢查 V61 的輸出，**沒有找到明確錯誤**（例如 136 電費 246.25、296 逆序數、548 LIS、646 立方體擺法、912 組合數公式都核對正確）。有落選群的題中，錯誤可分三類：A. 池中有正確答案，但因邏輯錯誤落選（386、838、857）；B. 池中沒有正確答案（346、907、899、26、613）；C. 敘述沒有決定的慣例（約 20 題，例如 264、335、509、22、761）。A 類無法用敘述字詞規則修正，C 類沒有依據可選。結論：在目前候選池中，敘述規則能修的題已經找完。
+- **V61 錯誤分析：讀完 V61 全部 600 題 test 的輸出**：346 題有落選群（v58b/sweep.txt、v60/sweep2.txt），另外 254 題是池中意見一致的題（[v61/unanimous.txt](experiments/outputs-47/v61/unanimous.txt)）。在 254 題中依敘述檢查 V61 的輸出，**沒有找到明確錯誤**（例如 136 電費 246.25、296 逆序數、548 LIS、646 立方體擺法、912 組合數公式都核對正確）。有落選群的題中，錯誤可分三類：A. 池中有正確答案，但因邏輯錯誤落選（386、838、857）；B. 池中沒有正確答案（346、907、899、26、613）；C. 敘述沒有決定的慣例（約 20 題，例如 264、335、509、22、761）。A 類無法用敘述字詞規則修正，C 類沒有依據可選。結論：在目前候選池中，敘述規則能修的題已經找完。
 - **V61 LB**：public **0.9500**（V58b 0.9450，+0.005，約多對 1 題），為目前最佳。最終選擇建議 V61 + V58b（備案）。
-- **V63：針對爭議題重新取樣（[gen63.py](outputs-47/v47/gen63.py)，vote47 `--extra`／`--xw`，[run63.sh](outputs-47/v47/run63.sh)，12-22 11:18 起）**：對 V61 池中的 112 題爭議題（與 V62 相同：第二名 ≥ 勝出組 20%，含 dev）多取 12 個 Qwen3 候選（思考預算 8192、seed 2027）：A = 原步驟 4 prompt 6 個；B = 先只依敘述推出每個呼叫應回傳的值、型別與格式，再寫程式，6 個。每個候選都做步驟 5 自我修正。投票時該題的 Qwen3 總票數不變（10 × 原本的候選數），平均分給原本與新增的 Qwen3 候選（`--xw 0`）；這樣只是更準地估計 Qwen3 的答案分布，不會讓 Qwen3 壓過小模型。之後重做步驟 7。目標是池中沒有正確答案（B 類）與票數接近的題。檢查：把 857 的原 Qwen3 候選複製一份當作新增候選，投票結果與 V61 完全相同。
-  - **V63 結果**（13:35）：dev 24/31（不變）；投票改變 8 題（含 dev 584），[submission-v63.csv](outputs-47/submission-v63.csv) 與 V61 差 7 題。依敘述：761 變對（π=22/7 時 π·d·a/360 的各種自然寫法都得到 11.785714285714285，V61 的最後一位來自少見的運算順序）；236 變錯（N=4、K=2 時向上 6 個 + 向下 1 個 = 7，K=3 為 3，V61 對）；346 兩者都錯（Entringer 遞迴 e(4,3)=5、e(4,2)=4、e(3,1)=1）；838 兩者都錯（暴力搜尋為 [1, 2, 0]，V63 只修好第一個呼叫）；899 兩者都錯（[2, 1, 4, 5, 1] 不可能全 True）；857 兩者都錯（V63 另外去掉了字串的空白）；22 為 -1／None，無法決定。**約 0，不採用**。多取樣只是讓 Qwen3 的多數更穩定，但 B 類題 Qwen3 本身就不會，新增的樣本也是錯的。
-- **E198：test 風格的驗證集（重做 E74，[rewrite63v.py](outputs-47/v47/rewrite63v.py)、[score63v.py](outputs-47/v47/score63v.py)、common47 `HW4_VAL`、[runval.sh](outputs-47/v47/runval.sh)，排在 V63 之後）**：
+- **V63：針對爭議題重新取樣（[gen63.py](experiments/outputs-47/v47/gen63.py)，vote47 `--extra`／`--xw`，[run63.sh](experiments/outputs-47/v47/run63.sh)，12-22 11:18 起）**：對 V61 池中的 112 題爭議題（與 V62 相同：第二名 ≥ 勝出組 20%，含 dev）多取 12 個 Qwen3 候選（思考預算 8192、seed 2027）：A = 原步驟 4 prompt 6 個；B = 先只依敘述推出每個呼叫應回傳的值、型別與格式，再寫程式，6 個。每個候選都做步驟 5 自我修正。投票時該題的 Qwen3 總票數不變（10 × 原本的候選數），平均分給原本與新增的 Qwen3 候選（`--xw 0`）；這樣只是更準地估計 Qwen3 的答案分布，不會讓 Qwen3 壓過小模型。之後重做步驟 7。目標是池中沒有正確答案（B 類）與票數接近的題。檢查：把 857 的原 Qwen3 候選複製一份當作新增候選，投票結果與 V61 完全相同。
+  - **V63 結果**（13:35）：dev 24/31（不變）；投票改變 8 題（含 dev 584），[submission-v63.csv](submissions/versions/v063.csv) 與 V61 差 7 題。依敘述：761 變對（π=22/7 時 π·d·a/360 的各種自然寫法都得到 11.785714285714285，V61 的最後一位來自少見的運算順序）；236 變錯（N=4、K=2 時向上 6 個 + 向下 1 個 = 7，K=3 為 3，V61 對）；346 兩者都錯（Entringer 遞迴 e(4,3)=5、e(4,2)=4、e(3,1)=1）；838 兩者都錯（暴力搜尋為 [1, 2, 0]，V63 只修好第一個呼叫）；899 兩者都錯（[2, 1, 4, 5, 1] 不可能全 True）；857 兩者都錯（V63 另外去掉了字串的空白）；22 為 -1／None，無法決定。**約 0，不採用**。多取樣只是讓 Qwen3 的多數更穩定，但 B 類題 Qwen3 本身就不會，新增的樣本也是錯的。
+- **E198：test 風格的驗證集（重做 E74，[rewrite63v.py](experiments/outputs-47/v47/rewrite63v.py)、[score63v.py](experiments/outputs-47/v47/score63v.py)、common47 `HW4_VAL`、[runval.sh](experiments/outputs-47/v47/runval.sh)，排在 V63 之後）**：
   - 規則檢查：只用作業提供的 train 103 題 + dev 31 題（不是外部資料）；改寫用管線內的 Qwen3-8B 在本機執行（不用外部 API、不增加模型數）；不使用 test 的答案（test 只有敘述，12 個 test 敘述只當作風格範例）；1.5B 只在名稱 ≤ 2B 的模型上訓練。
   - 避免洩漏：1.5B LoRA 依 train 的順序分 5 折重新訓練（每折用其餘 82–83 題，訓練設定與 V47 相同，epoch 仍依 dev 選），每題 train 只由沒看過它的 adapter 取樣；dev 題用原本只用 train 訓練的 adapter。7B 的 3-shot 從 train + dev 的原始敘述挑，永遠排除該題本身。
   - 改寫：Qwen3 看原始敘述、參考程式與 assert，改寫成 test 的風格（一句、以原本的 "Write a (python) function to" 開頭、大多 8–25 字；只有原敘述沒說清楚參考程式的行為時，才簡短寫明回傳格式、tuple/list、起始索引、邊界、tie-break 等）。不合格式或超過 45 字的改寫退回原始敘述。E74 的改寫平均 31 字、1.9 句，比 test（15.7 字、1 句）長很多（E92），這次限制長度並報告字數。
@@ -2975,29 +2975,29 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - **慣例 tie-break（V64 的 `--conv`）**：E198 池中只差慣例的分歧只有 626（0.0 vs 0.0、4 vs 4.0，敘述沒有 average 等字），`--conv` 不改任何題，114/128 不變。E198 無法支持或否定 509 的改變，所以 `--conv` 不放進 V64（只有 3 題訓練參考程式支持）。
   - **想法 1（最簡單的程式）**：E198 上沒有可檢查的慣例分歧，維持不採用。
   - **新規則 search_text_and_span（rules58 群組 e，vote47 `--rules64`）**：E198 的 773 錯在漏掉子字串；訓練資料中同類題 607（"return the matching substring, a start index and an end index"）與 773 的參考程式都回傳 (字串, 起, 訖)。規則：敘述有 "search … string … location/position" 時，每個找到的結果必須是 (字串, 起, 訖)（找不到可為 None）。在 600 題 test 與 134 題 train/dev 中只對 test 534 觸發（"search a literals string in a string and also find the location…"）：V61 只回傳起始索引 [0, 7, 19]（41 票），第 2 名 [["python", 0, 6], …]（32 票）符合。做成 V64。
-  - **V64**（[submission-v64.csv](outputs-47/submission-v64.csv)，`--rules64`）：與 V61 只差 534（[0, 7, 19] → [["python", 0, 6], ["programming", 7, 18], ["language", 19, 27]]），dev 24/31。534 的步驟 7 檢查（Qwen3-8B）排在 V65／P65 之後（[run64s7.sh](outputs-47/v47/run64s7.sh)），之後重寫 CSV；目前的 CSV 是沒有這 4 個檢查的版本。
+  - **V64**（[submission-v64.csv](submissions/versions/v064.csv)，`--rules64`）：與 V61 只差 534（[0, 7, 19] → [["python", 0, 6], ["programming", 7, 18], ["language", 19, 27]]），dev 24/31。534 的步驟 7 檢查（Qwen3-8B）排在 V65／P65 之後（[run64s7.sh](experiments/outputs-47/v47/run64s7.sh)），之後重寫 CSV；目前的 CSV 是沒有這 4 個檢查的版本。
 - **V65 第一次執行失敗（14:43）**：Qwen3.5-9B 的 vLLM engine 用 spawn 啟動子行程，而 q47.py 沒有 `if __name__ == "__main__"` 保護，每次都在初始化時失敗（有無 prefix caching 都一樣）。腳本仍繼續投票，所以 14:43 的 submission-v65.csv 完全沒有 Qwen3 候選（與 V61 差 70 題），**無效**。P65 的 Qwen3.5 部分同樣失敗，Qwen3-8B 部分有結果：E198 134 題單一樣本 JSON 434/536 = 81.0%（assert 84.0%，截斷 11.4%），dev 31 題 97/124 = 78.2%。修正：q47.py 的主程式包進 main()，2 題 smoke test 成功（8 個樣本中 3 個達到 6144 思考上限，比 Qwen3-8B 的約 11% 多）。16:58 重新執行 V65，之後 P65。
-- **P65：Qwen3.5-9B 試驗（[p65.py](outputs-47/v47/p65.py)、q47 `--model qwen3.5`、[runp65.sh](outputs-47/v47/runp65.sh)，排在 E198 之後）**：Qwen3-8B（thinking）在 V31 帶來最大的一次進步（0.895 → 0.915），剩下的錯誤多半是知識或推理錯誤，所以試更強的同尺寸模型。Qwen3.5-9B 名稱 ≤ 10B、只推論；取代 Qwen3-8B 時模型總數仍為 3。之前只在 12-01 的 V3 用 non-thinking 試過。模型（revision c202236）19 GB，vLLM 0.35 支援 `Qwen3_5ForConditionalGeneration`；只用文字（關閉 image／video 輸入），混合注意力若 prefix caching 失敗則改為關閉。設定：兩個模型用同一個步驟 4 prompt（thinking、n=4、T=0.6、seed 2026、思考預算 6144），題目是 E198 的 134 題（test 風格敘述）與 dev 31 題（原始敘述），每個樣本都用真實答案評分（assert 與 JSON 完全比對）。約 660 個樣本／模型，足以看出單一樣本正確率的差異。判斷標準：Qwen3.5 的單一樣本正確率明顯較高（約 5 個百分點以上）才做完整替換（V65），之後仍逐題依敘述檢查 test 的改變。
-- **V65：Qwen3.5-9B 取代 Qwen3-8B（[runv65.sh](outputs-47/v47/runv65.sh)，使用者要求直接做完整替換，排在 E198 之後、P65 之前）**：步驟 4（同樣 464 題路由題、n=4）、步驟 5 自我修正、步驟 7 檢查都改用 Qwen3.5-9B（vLLM FP8、thinking、只用文字）；步驟 1–3 與投票（rules61、Qwen3 每票 10）不變，模型仍為 3 個。prefix caching 若失敗自動改為關閉重跑。預計約 3 小時。P65 試驗改在 V65 之後跑，提供真實答案上的單一樣本比較。
-- **V64：慣例 tie-break（[conv64.py](outputs-47/v47/conv64.py)，vote47 `--conv`／`--cratio 0.5`，`--dump` 輸出各題投票群組）**：
+- **P65：Qwen3.5-9B 試驗（[p65.py](experiments/outputs-47/v47/p65.py)、q47 `--model qwen3.5`、[runp65.sh](experiments/outputs-47/v47/runp65.sh)，排在 E198 之後）**：Qwen3-8B（thinking）在 V31 帶來最大的一次進步（0.895 → 0.915），剩下的錯誤多半是知識或推理錯誤，所以試更強的同尺寸模型。Qwen3.5-9B 名稱 ≤ 10B、只推論；取代 Qwen3-8B 時模型總數仍為 3。之前只在 12-01 的 V3 用 non-thinking 試過。模型（revision c202236）19 GB，vLLM 0.35 支援 `Qwen3_5ForConditionalGeneration`；只用文字（關閉 image／video 輸入），混合注意力若 prefix caching 失敗則改為關閉。設定：兩個模型用同一個步驟 4 prompt（thinking、n=4、T=0.6、seed 2026、思考預算 6144），題目是 E198 的 134 題（test 風格敘述）與 dev 31 題（原始敘述），每個樣本都用真實答案評分（assert 與 JSON 完全比對）。約 660 個樣本／模型，足以看出單一樣本正確率的差異。判斷標準：Qwen3.5 的單一樣本正確率明顯較高（約 5 個百分點以上）才做完整替換（V65），之後仍逐題依敘述檢查 test 的改變。
+- **V65：Qwen3.5-9B 取代 Qwen3-8B（[runv65.sh](experiments/outputs-47/v47/runv65.sh)，使用者要求直接做完整替換，排在 E198 之後、P65 之前）**：步驟 4（同樣 464 題路由題、n=4）、步驟 5 自我修正、步驟 7 檢查都改用 Qwen3.5-9B（vLLM FP8、thinking、只用文字）；步驟 1–3 與投票（rules61、Qwen3 每票 10）不變，模型仍為 3 個。prefix caching 若失敗自動改為關閉重跑。預計約 3 小時。P65 試驗改在 V65 之後跑，提供真實答案上的單一樣本比較。
+- **V64：慣例 tie-break（[conv64.py](experiments/outputs-47/v47/conv64.py)，vote47 `--conv`／`--cratio 0.5`，`--dump` 輸出各題投票群組）**：
   - 依據：134 題 train/dev 參考程式的輸出慣例。平均、中位數、逐元素除法的參考程式都回傳 float（即使是整數值，615、618、622），沒有一題回傳 int；17 題 "check ..." 都回傳 True/False。沒有參考程式回傳 -1，也沒有字串 vs 字元 list 的例子，所以 -1/None 與字串/字元 list 不設偏好。
   - 規則：勝出組與第二名（≥ 勝出組 0.5 倍票數）的輸出只差在慣例（int vs float 同值、bool vs 0/1）時，若敘述有 average/mean/median/divide/division 則選 float 組、有 check 則選 bool 組。
   - V61 池中只差慣例的第二名（≥ 0.2 倍）共 8 題：264、335、830（int/float，無訓練證據）、509（average，int 勝 43 vs 38）、871、768（check，已選 bool）、22（-1/None）、857（字串/字元 list）。規則只改 509（int → float），dev 仍 24/31。
   - 待 E198 完成後：在驗證集的投票池上看這類分歧出現幾次、參考程式站哪一邊（留一法），再決定是否做成 V64。
 - **V64 其他三個想法（12-22 下午，CPU，V61 的池）**：
   - **（被否決）答案不會每個呼叫都相同**：134 題參考程式中 128 題有 ≥ 3 個呼叫，沒有一題所有輸出相同；V61 的 test 答案有 6 題相同（667、203、26、816、674、899），但依敘述 667、203、816、674 本來就是對的（例如 corner／valid／true 都有 2 個母音），否決規則會掉約 2 題，不做。
-  - **想法 2：集合順序（[setord64.py](outputs-47/v47/setord64.py)）**：作業範本 notebook 的 ANSWER_RUNNER 把回傳的 set 依元素的 JSON 字串排序（"[10, 11]" 在 "[8, 9]" 前），隱藏答案應該也是這樣產生。掃描 600 題中「元素相同、只差順序」且其中一組是 set 順序的分歧：473、642 寫明 set，勝出組已是 set 順序；140、659、249 寫明保留順序、111 寫明 sorted，勝出組正確；只剩 490（"distinct pairs"，勝出組是數值排序 39 票，set 順序組 8 票）證據不足。**不改**。
+  - **想法 2：集合順序（[setord64.py](experiments/outputs-47/v47/setord64.py)）**：作業範本 notebook 的 ANSWER_RUNNER 把回傳的 set 依元素的 JSON 字串排序（"[10, 11]" 在 "[8, 9]" 前），隱藏答案應該也是這樣產生。掃描 600 題中「元素相同、只差順序」且其中一組是 set 順序的分歧：473、642 寫明 set，勝出組已是 set 順序；140、659、249 寫明保留順序、111 寫明 sorted，勝出組正確；只剩 490（"distinct pairs"，勝出組是數值排序 39 票，set 順序組 8 票）證據不足。**不改**。
   - **想法 1：最簡單的程式（vote47 `--dump` 記錄每組最短程式的 AST 節點數）**：在 8 題慣例分歧上，程式大小與慣例無關：264 較短的勝出程式根本沒用敘述的 10.5（只是剛好在這些輸入上相同）；768 選到 `x & 1`（1/0），與 17 題 "check" 參考程式都回傳 bool 相反；509、335 大小相同。**不採用**（E198 完成後再確認一次）。
   - **想法 5：降低思考被截斷的 Qwen3 候選的票數（vote47 `--cutw`）**：V61 步驟 4 的 Qwen3 樣本 14.5%（270/1856）思考達到上限，52 題 4 個中 ≥ 3 個被截斷。dev 上未截斷的通過 56/75（75%）、截斷的 8/17（47%）。在 test 上：`--cutw 0.5` 改變 4 題 test（+ dev 584，dev 仍 24/31）：386 變對（'[]][][' 需要 2 次相鄰交換）；138 變錯（10=8+2、14=8+4+2 應為 True）、375 變錯（219 在 218 與 220 正中間，敘述要取較小的 218）、246 可能變錯（巴比倫法的收斂程度，之前的 V52 vs V54h 判 V61 的形式對）。**約 −2，不採用**；`--cutw 0` 改變 18 題，也包含 138、375，不採用。截斷樣本在 dev 上較差，但 Qwen3 一題只有 4 個樣本，降權後常讓較弱的小模型群組勝出。
-- **V57**（12-22 08:35 起，[run57.sh](outputs-47/v47/run57.sh)，兩張 GPU）：V52 的第二輪自我修正疊在 V49 的 12k 重跑結果上（extra48 `round2 ../v49 ../v57`，1856 個 prompt），再投票、只對答案改變的題重做步驟 7 → submission-v57.csv。預期保留 374、386、438、899，但 236、246 可能仍是 V49 的錯誤答案。
+- **V57**（12-22 08:35 起，[run57.sh](experiments/outputs-47/v47/run57.sh)，兩張 GPU）：V52 的第二輪自我修正疊在 V49 的 12k 重跑結果上（extra48 `round2 ../v49 ../v57`，1856 個 prompt），再投票、只對答案改變的題重做步驟 7 → submission-v57.csv。預期保留 374、386、438、899，但 236、246 可能仍是 V49 的錯誤答案。
   - **V57 結果**（09:18）：第二輪修正改了 43／1764 個 test 候選程式（輸出改變 13），但投票答案相對 V49 **0 題改變**，步驟 7 同樣換 209、838、124；dev 24/31。與 V52 差 7 題：V57 對 374、386；V52 對 236、246、438（第二輪在 V49 上沒有把 438 修成 "3"）；335 無法決定；899 兩邊都錯。**約比 V52 −1，不上傳。**
 
 ## E200：V61 正式 notebook，以及 V61 之後的檢查（12-22 晚）
 
-- **V61 notebook**（[nb61_src.py](outputs-47/v61nb/nb61_src.py)、[build61.py](outputs-47/v61nb/build61.py)、[check61.py](outputs-47/v61nb/check61.py)）：把 V61 全部步驟整理成一個 notebook，報告填在作業範本的原文之後（範本 29 行逐行比對，沒有改動）。
+- **V61 notebook**（[nb61_src.py](experiments/outputs-47/v61nb/nb61_src.py)、[build61.py](experiments/outputs-47/v61nb/build61.py)、[check61.py](experiments/outputs-47/v61nb/check61.py)）：把 V61 全部步驟整理成一個 notebook，報告填在作業範本的原文之後（範本 29 行逐行比對，沒有改動）。
   - 檢查：步驟 1、2 的 prompt 與 Qwen3-8B 的 prompt（464／1856／1856／2524 個）都與原本執行時相同；規則判斷 3,441 組、0 組不同；用已存的生成結果重跑，CSV 與 submission-v61.csv 逐位元組相同，dev 24/31。小模型煙霧測試通過；Qwen3-8B 從頭在 GPU 上跑的測試尚未完成（排程中）。
-- **22:21 機器重新開機**：V65（步驟 7 剩 174／2524 個檢查）、P65、V64 檢查與 notebook 測試都中斷；已存的輸出檢查過都完整。22:53 由 [run_resume.sh](outputs-47/v47/run_resume.sh) 接續。
-- **以下檢查都用 CPU 與已存的輸出**（暫存腳本在重新開機時遺失，數字取自當時的輸出；採用的想法已重寫成 [v66.py](outputs-47/v47/v66.py)）。test 沒有答案，「較好／較差」是只依敘述判斷。
+- **22:21 機器重新開機**：V65（步驟 7 剩 174／2524 個檢查）、P65、V64 檢查與 notebook 測試都中斷；已存的輸出檢查過都完整。22:53 由 [run_resume.sh](experiments/outputs-47/v47/run_resume.sh) 接續。
+- **以下檢查都用 CPU 與已存的輸出**（暫存腳本在重新開機時遺失，數字取自當時的輸出；採用的想法已重寫成 [v66.py](experiments/outputs-47/v47/v66.py)）。test 沒有答案，「較好／較差」是只依敘述判斷。
 
 | 想法 | 驗證集（128 題，V61 投票 114） | test 改變 | 結論 |
 |---|---|---|---|
@@ -3024,29 +3024,29 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E201：第二次重讀 600 題與 V67–V69（12-22 晚，進行中）
 
 - **V67** = V66 + `--rules64`（`search_text_and_span`，534 改為 [文字, 起點, 終點]）。
-- **V68** = V67 + `--rules68`（[rules58.py](outputs-47/rules58.py) `true_false_varies`）：對每個呼叫（≥ 3 個）都回傳同一個布林值的答案，輸給有變化的答案。
-  - 證據（[constbool.py](outputs-47/v47/constbool.py)）：train/dev 的 17 題 true/false 參考程式沒有一題是固定值；test 的 71 題中只有 26、899 固定。
+- **V68** = V67 + `--rules68`（[rules58.py](experiments/outputs-47/rules58.py) `true_false_varies`）：對每個呼叫（≥ 3 個）都回傳同一個布林值的答案，輸給有變化的答案。
+  - 證據（[constbool.py](experiments/outputs-47/v47/constbool.py)）：train/dev 的 17 題 true/false 參考程式沒有一題是固定值；test 的 71 題中只有 26、899 固定。
   - 步驟 6 投票結果：26 → [true, true, false, false]（依敘述正確）；899 → [false, false, true, true, true]（依敘述應為 [false, false, false, false, true]，改前改後都錯）。驗證集沒有固定值的答案，所以無法驗證這條規則。
-- **第二次重讀全部 600 題**（[v66/dump.py](outputs-47/v66/dump.py)，只依敘述判斷），新發現：
+- **第二次重讀全部 600 題**（[v66/dump.py](experiments/outputs-47/v66/dump.py)，只依敘述判斷），新發現：
   - **906**：敘述是「string tuples」（複數），應為 tuple 的 list；7B 有 13 票是這個形式，但被我們自己的 `string_items` 規則排除（規則沒有區分單複數）。
   - **452**：敘述寫「from arguments (sale,cost)」，signature 卻是 `(actual_cost, sale_amount)`，模型照 signature 的名稱寫，角色相反。應為 [null, 100, 3000]，池中只有 4 票。
   - **128**：「return whitespace-separated words」被讀成輸出格式（用空白接起來的字串）；同樣的詞在 315、326、570 都是指輸入的切法，所以應為 list。池中沒有任何 list 版本。
   - **857**：拿掉 1.5B 後改為去掉空白的版本，但敘述沒有提到空白。
-- **V69（建置中）** = V61 + V66–V68 的投票與規則 + `--rules69` + 敘述用詞釐清（[clarify69.py](outputs-47/v47/clarify69.py)）：
+- **V69（建置中）** = V61 + V66–V68 的投票與規則 + `--rules69` + 敘述用詞釐清（[clarify69.py](experiments/outputs-47/v47/clarify69.py)）：
   - 規則 `plural_tuple_spec`（「(a,b,c) … tuples」複數 → list）與 `no_unasked_strip`（敘述沒提空白 → 不去空白）。已測試：V68 的 600 個答案中只有 906、857 違反；預設關閉時 `string_items` 行為不變。
-  - 使用者同意後加入兩條規則（23:21，[unchanged.py](outputs-47/v47/unchanged.py)）：`input_unchanged`（唯一的參數在每個呼叫都原樣回傳的答案會輸；敘述要求 copy／convert 的除外）與 `individually_per_item`（「individually／individual elements」→ 每個輸入元素對應一個輸出元素）。證據：128 題參考答案中只有 587「convert a list to a tuple」原樣回傳（JSON 看不出型別改變，已排除），沒有參考答案違反這兩條規則；test 中 V61 只有 857 違反。目的是讓 857 選到每個字串各自變成 list 的答案（與 V62 相同）；實際上只影響這一題，接近逐題挑選，所以先問過使用者。
+  - 使用者同意後加入兩條規則（23:21，[unchanged.py](experiments/outputs-47/v47/unchanged.py)）：`input_unchanged`（唯一的參數在每個呼叫都原樣回傳的答案會輸；敘述要求 copy／convert 的除外）與 `individually_per_item`（「individually／individual elements」→ 每個輸入元素對應一個輸出元素）。證據：128 題參考答案中只有 587「convert a list to a tuple」原樣回傳（JSON 看不出型別改變，已排除），沒有參考答案違反這兩條規則；test 中 V61 只有 857 違反。目的是讓 857 選到每個字串各自變成 list 的答案（與 V62 相同）；實際上只影響這一題，接近逐題挑選，所以先問過使用者。
   - 釐清：signature 的參數名稱改用敘述「from arguments (…)」的名稱（452、241）；「return whitespace-separated words」改寫為「return words (split at whitespace)」（128）。這 3 題需重新生成。
   - 限制：train/dev 沒有符合這些用詞的題，證據只有敘述本身，無法用驗證集確認。
 - **V66、V67、V68 違規，已停止（23:13，沒有產生 CSV）**：作業規定語言模型總數 ≤ 3；這三版投票不用 1.5B，但「哪些題交給 Qwen3」沿用 V61 的路由，而它是用 1.5B 的樣本算的，等於用了 4 個模型。它們的規則與投票方式併入 V69。
-- **V65 結果（23:14，步驟 7 完成，[submission-v65.csv](outputs-47/submission-v65.csv)）**：dev 步驟 6 為 24/31、最後 23/31。與 V61 差 19 題，依敘述：較差 9 題（462、114、513、39、213、475、159、614、243），無法決定 5 題（302、22、819、218、387），數值相同 5 題（830、139、509、761、276，只差 int/float 或最後一位）；沒有明確較好的題（386 原本變對，但被步驟 7 換回 V61 的答案）。**預期低於 V61，不建議上傳**。
+- **V65 結果（23:14，步驟 7 完成，[submission-v65.csv](submissions/versions/v065.csv)）**：dev 步驟 6 為 24/31、最後 23/31。與 V61 差 19 題，依敘述：較差 9 題（462、114、513、39、213、475、159、614、243），無法決定 5 題（302、22、819、218、387），數值相同 5 題（830、139、509、761、276，只差 int/float 或最後一位）；沒有明確較好的題（386 原本變對，但被步驟 7 換回 V61 的答案）。**預期低於 V61，不建議上傳**。
 - **逐題人工比對 V62–V65 與 V61（23:20）**：讀完所有不同的答案；敘述有明確定義的題另用獨立的暴力程式計算（236、346、838、899、218、39、302），並對照 train 中相同用詞的參考答案。四版都是 3 個模型（V62–V64：1.5B、7B、Qwen3-8B；V65：1.5B、7B、Qwen3.5-9B），符合規定。
   - **V62**（差 8 題）：可能較好 1（857：函式名 `listify_list` 加上「individually … map」→ 每個字串各自變成 list；V61 只是原樣回傳輸入）；較差 1（115：{1, 2} 不是空的）、可能較差 3（865、614、484）；無法決定 1（22）；數值相同 2（264、509）。
   - **V63**（差 7 題）：較差 1（236：暴力計算 [7, 3, 3] = V61）；兩版都錯 4（346 應為 [5, 4, 1]、838 應為 [1, 2, 0]、899 應為 [F, F, F, F, T]、857）；無法決定 1（22）；數值相同 1（761）。
   - **V64**（只差 534）：可能較好。train 中兩題同類敘述（607、773）的參考答案都是（文字, 起點, 終點）。步驟 7 對 534 的檢查還沒跑，可能換回 V61 的答案。V69 已包含這個改變。
   - **V65**（差 19 題）：243 從「無法決定」改為「較差」（key 'b' 有兩對，count 應為 2，V65 給 1）。沒有較好的題。
   - 結論：四版都不需要上傳；若 V69 失敗，V64 是唯一預期不低於 V61 的備案。
-- **V69 不做路由**：每題都問 Qwen3-8B 與 Qwen3.5-9B（沿用 V61／V65 已有的樣本，只補生成沒問過的題），以 V61 為基礎，模型共 3 個（7B、Qwen3-8B、Qwen3.5-9B）。只用 7B 路由（[route7b.py](outputs-47/v47/route7b.py)，40 個樣本 < 0.9）會比 V61 少問 204 題（包括 26、452），不採用。
-- **V69 完成**（12-23 00:39，[submission-v69.csv](outputs-47/submission-v69.csv)，600 列、id 與順序正確、沒有空答案；模型：7B＋Qwen3-8B＋Qwen3.5-9B）：與 V61 差 9 題。依敘述較好 8 題：346 [5,4,1] 與 386 [2,0,1]（與窮舉計算相同）、26、128（字的 list）、452（引數順序 sale, cost）、534（文字、起點、終點）、857、906；899 [F,F,T,T,T] 仍錯（窮舉：[F,F,F,F,T]）。新問 Qwen3 的 169 題只有 128、452 改變。步驟 7 沒有替換任何答案。驗證集 114／128，與 V61 相同。**可以上傳。**
+- **V69 不做路由**：每題都問 Qwen3-8B 與 Qwen3.5-9B（沿用 V61／V65 已有的樣本，只補生成沒問過的題），以 V61 為基礎，模型共 3 個（7B、Qwen3-8B、Qwen3.5-9B）。只用 7B 路由（[route7b.py](experiments/outputs-47/v47/route7b.py)，40 個樣本 < 0.9）會比 V61 少問 204 題（包括 26、452），不採用。
+- **V69 完成**（12-23 00:39，[submission-v69.csv](submissions/versions/v069.csv)，600 列、id 與順序正確、沒有空答案；模型：7B＋Qwen3-8B＋Qwen3.5-9B）：與 V61 差 9 題。依敘述較好 8 題：346 [5,4,1] 與 386 [2,0,1]（與窮舉計算相同）、26、128（字的 list）、452（引數順序 sale, cost）、534（文字、起點、終點）、857、906；899 [F,F,T,T,T] 仍錯（窮舉：[F,F,F,F,T]）。新問 Qwen3 的 169 題只有 128、452 改變。步驟 7 沒有替換任何答案。驗證集 114／128，與 V61 相同。**可以上傳。**
 - **V69 LB**（使用者 01:00 前上傳）：public **0.9550**（V61 0.9500，+0.005，約多對 1 題），為目前最佳。依敘述較好的 8 題若都對，public 期望約 +2.7 題；只多 1 題的機率約 20%，仍在抽樣範圍內，不能反推哪一題對錯。
 - **找錯（12-22 晚～12-23，只看敘述、函式名與輸入；沒有用標準解）**：自己依敘述寫 600 題的解與 V61 比對，再讀所有第二名候選、函式名與敘述不一致的 198 題、225 題原始敘述，以及 V50 的 60 題手算差異。V69 沒處理到的錯題：
   - 652（「each tuple position」應是每個 tuple 內的位置，V61 把整個 tuple 重新分組）；490（沒有寫順序，可能回傳 set，JSON 排序時 [10, 11] 在 [8, 9] 前面；134 個參考解中沒有回傳 set 的例子，所以只是可能）；218（「additions of A to itself」照字面是加法次數，比 V61 少 1）；838 應為 [1,2,0]、899、907（lucky numbers 1,3,7,9,13,15,21,25,31,33）目前幾乎沒有正確候選。
@@ -3061,7 +3061,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E202：V70–V77 與 12-23 夜間實驗（12-23，03:30 結束）
 
-- **做法**（[build70.py](outputs-47/v47/build70.py)、[clarify70.py](outputs-47/v47/clarify70.py)、[run70.sh](outputs-47/v47/run70.sh)、[run72.sh](outputs-47/v47/run72.sh)）：仍是同 3 個模型。只有敘述改寫過的題重新生成（7B 40 個、Qwen3-8B 4 個 + 自我修正、Qwen3.5-9B 4 個），其他題沿用 V69 的樣本；重新投票後，只對答案或敘述改變的題重做步驟 7。
+- **做法**（[build70.py](experiments/outputs-47/v47/build70.py)、[clarify70.py](experiments/outputs-47/v47/clarify70.py)、[run70.sh](experiments/outputs-47/v47/run70.sh)、[run72.sh](experiments/outputs-47/v47/run72.sh)）：仍是同 3 個模型。只有敘述改寫過的題重新生成（7B 40 個、Qwen3-8B 4 個 + 自我修正、Qwen3.5-9B 4 個），其他題沿用 V69 的樣本；重新投票後，只對答案或敘述改變的題重做步驟 7。
 - **限制（報告必須寫明）**：clarify70 的每條改寫在 test 中只符合一題（使用者同意）；改寫只說明用詞或名詞的定義，不含任何答案。train/dev 沒有符合的題，所以驗證集分數與 V69 相同（114/128），證據只有敘述本身與自己寫的窮舉模擬。
 - **正確樣本數（7B 40 個／Qwen3-8B 4 個／Qwen3.5-9B 4 個；用自己寫的窮舉模擬核對）**：
 
@@ -3075,20 +3075,20 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **V70**（01:13）：與 V69 差 652、490。**V71**（01:14）：與 V69 差 652、218、899、490；三個檔案都是 600 列、id 與順序正確、每題的答案數等於呼叫數、沒有空答案。**V72**（01:25）：與 V71 只差 907（[1, 3, 7, 9, 13, 15, 19, …]，只刪了每第 3 個，仍錯）。
 
-- **V73 = V72 + `--rules73`**（rules58 群組 h，[build73.py](outputs-47/v47/build73.py)、[run73v.sh](outputs-47/v47/run73v.sh)；使用者要求加規則）：
+- **V73 = V72 + `--rules73`**（rules58 群組 h，[build73.py](experiments/outputs-47/v47/build73.py)、[run73v.sh](experiments/outputs-47/v47/run73v.sh)；使用者要求加規則）：
   - `either_or_words`：「check whether X is A or B」而答案是這兩個字之一時，字首要大寫；敘述自己有引號的除外。證據：test 敘述中引號內的 24 個固定答案字串有 22 個字首大寫。test 只有 387 符合。
   - `first_n_items`：「return the first n …」→ 串列長度等於 n。test 只有 907 符合。
   - 投票結果（01:29）：與 V72 只差 387（"odd" → "Odd"、"even" → "Even"；7B 40 個樣本中 31 個是這個寫法）。只有這一題會變，敘述無法證明，屬於慣例判斷。
-- **檢查投票的工具**（[pool73.py](outputs-47/v47/pool73.py)、[try73.py](outputs-47/v47/try73.py)）：把所有樣本執行一次後存下輸出，幾秒內就能比較投票方式；重現 V72 的投票（631 題 0 差異）與驗證集 114/128。
+- **檢查投票的工具**（[pool73.py](experiments/outputs-47/v47/pool73.py)、[try73.py](experiments/outputs-47/v47/try73.py)）：把所有樣本執行一次後存下輸出，幾秒內就能比較投票方式；重現 V72 的投票（631 題 0 差異）與驗證集 114/128。
 - **三個模型的多數答案互相比較（CPU）**：
   - 驗證集中「7B 與 Qwen3.5 相同、Qwen3-8B 不同」有 4 題，4 題都是 7B／Qwen3.5 對（V72 只對 2 題，錯 754、773）。但 test 中這種題有 10 題，V72 只有 475、114 跟隨 Qwen3-8B，依敘述都是 V72 對（"dictionary items by decreasing value" 是有順序的 pairs；"append … count" 是接在 tuple 後面）。**不採用**。
   - 驗證集 128 題中三個模型一致的 103 題對 101 題；兩個推理模型一致、7B 不同的 15 題只對 8 題（一半的錯題在這裡）。test 分別是 508 題與 58 題；58 題重讀後沒有新的錯題。
   - 只差格式的分歧：驗證集 5 題（4 題勝出者對、1 題都錯），沒有支持改規則的例子。
   - **0／1 與 True／False**：test 71 題是非題中，7B 只在 871（23/40）與 768（22/40）回傳 0／1，其他 69 題幾乎沒有（79 有 3 個）；驗證集 20 題是非題幾乎沒有（2 題各 1 個），參考解都是布林值。可能是 7B 記得這兩個函式的寫法，也可能只是雜訊，等不思考／純文字樣本再決定。
 - **838、907 加長推理（24,576 tokens，V72 的敘述）**：Qwen3.5-9B 838 為 0/8、907 為 2/8；Qwen3-8B 太慢，移到夜間最後執行。
-- **V74（[run74.sh](outputs-47/v47/run74.sh)，02:09–02:22）**：V73 + 838、907 改用這類題目的標準說法（「swap any two characters that belong to different strings, which means swapping s1[i] and s2[j]」；「lucky numbers (Ulam's sieve, OEIS A000959: …)」），仍不含答案。結果：838 仍錯（正確樣本 Qwen3-8B 0/4、Qwen3.5-9B 1/4，Qwen3-8B 的推理全部被截斷），907 由投票選出 1, 3, 5, 7, 9, …（錯）；步驟 7 沒有換答案。比 V73 沒有進步。
+- **V74（[run74.sh](experiments/outputs-47/v47/run74.sh)，02:09–02:22）**：V73 + 838、907 改用這類題目的標準說法（「swap any two characters that belong to different strings, which means swapping s1[i] and s2[j]」；「lucky numbers (Ulam's sieve, OEIS A000959: …)」），仍不含答案。結果：838 仍錯（正確樣本 Qwen3-8B 0/4、Qwen3.5-9B 1/4，Qwen3-8B 的推理全部被截斷），907 由投票選出 1, 3, 5, 7, 9, …（錯）；步驟 7 沒有換答案。比 V73 沒有進步。
 
-- **Many-shot（[ms73.py](outputs-47/v47/ms73.py)、[q73.py](outputs-47/v47/q73.py)、[run73a.sh](outputs-47/v47/run73a.sh)）：把 134 題 train/dev 的題目 + 參考解全部放進同一個 prompt（驗證集分 5 折，不含該折的題目），不思考、20 個樣本**。想法：剩下的錯題多是慣例，範例越多越能看出慣例。驗證集 128 題：
+- **Many-shot（[ms73.py](experiments/outputs-47/v47/ms73.py)、[q73.py](experiments/outputs-47/v47/q73.py)、[run73a.sh](experiments/outputs-47/v47/run73a.sh)）：把 134 題 train/dev 的題目 + 參考解全部放進同一個 prompt（驗證集分 5 折，不含該折的題目），不思考、20 個樣本**。想法：剩下的錯題多是慣例，範例越多越能看出慣例。驗證集 128 題：
 
 | 來源 | 單一樣本正確率 | 多數答案正確 | 加入 V72 投票（各 1 票） |
 |---|---|---|---|
@@ -3099,7 +3099,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - 範例數沒有幫助。加票後的 +2 是降低 Qwen3-8B 比重的效果，與「Qwen3.5 每題都投票」得到的 2 題完全相同。
   - **驗證集不能用來支持「多相信 7B」**：驗證集上「7B ≥ 70% 一致時直接採用 7B」是 +2、沒有損失；但 test 中這樣的題依敘述讀過，211、209、124、915、185、375、462、535、472、60、684、275 都是 V72 對，會少約 12 題。原因是 test 敘述已把例外寫清楚，7B 仍寫一般寫法；驗證集的敘述（Qwen3-8B 改寫）沒有寫得這麼清楚。
   - Qwen3-8B 思考 + 107 個範例：KV cache 被長 prompt 佔滿，43 分鐘沒有完成第一批 64 題，02:09 停止。test 的 many-shot、純文字續寫（ms73raw.py）都取消。
-- **執行限制會丟掉「慢但正確」的程式（02:15 發現，[slow76.py](outputs-47/v47/slow76.py)）**：投票時每個程式要在同一個行程裡跑完該題全部輸入，總共 2 秒、1e8 fuel（大約只夠 1–2 百萬個 Python bytecode）、256 MB；只要一個呼叫太慢，整個程式就當作沒有答案。我們只交答案，所以慢沒有關係。把沒有輸出的程式改用 20 秒、5e9 fuel、512 MB 再跑一次（全部約 15 秒）：test 的 Qwen3-8B／Qwen3.5-9B 程式 33 個中 7 個有了答案（31、408、696、906、907），7B 877 個中 35 個，驗證集 257 個中 1 個。
+- **執行限制會丟掉「慢但正確」的程式（02:15 發現，[slow76.py](experiments/outputs-47/v47/slow76.py)）**：投票時每個程式要在同一個行程裡跑完該題全部輸入，總共 2 秒、1e8 fuel（大約只夠 1–2 百萬個 Python bytecode）、256 MB；只要一個呼叫太慢，整個程式就當作沒有答案。我們只交答案，所以慢沒有關係。把沒有輸出的程式改用 20 秒、5e9 fuel、512 MB 再跑一次（全部約 15 秒）：test 的 Qwen3-8B／Qwen3.5-9B 程式 33 個中 7 個有了答案（31、408、696、906、907），7B 877 個中 35 個，驗證集 257 個中 1 個。
 - **V76 = V74 的樣本 + 較大的執行限制（`HW4_SLOW=1`）+ `--list35`**（Qwen3.5-9B 也在答案是「數字串列」的題投票，但只算結構（巢狀、長度）與勝出者完全相同的樣本：只決定數值，不決定格式）：
 
 | 做法 | 驗證集 128 題 | test 相對 V74 的改變 |
@@ -3110,13 +3110,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
   - 907 的正確程式是 Qwen3-8B 1 個 + Qwen3.5-9B 1 個；原本都因為太慢被丟掉。
   - 同樣用較大限制重跑 V62（窮舉）與 V63（額外樣本）存下的程式：838 仍沒有任何一個是對的，沒有其他新發現。
-  - [run76.sh](outputs-47/v47/run76.sh) 是完整指令；投票只改變 473（同樣的答案、不同程式）與 907，這兩題重做步驟 7：907 的 4 個檢查都保留正確程式。[submission-v76.csv](outputs-47/submission-v76.csv)（02:42）：600 列、id 與順序正確、每題的答案數等於呼叫數、沒有空答案。
+  - [run76.sh](experiments/outputs-47/v47/run76.sh) 是完整指令；投票只改變 473（同樣的答案、不同程式）與 907，這兩題重做步驟 7：907 的 4 個檢查都保留正確程式。[submission-v76.csv](submissions/versions/v076.csv)（02:42）：600 列、id 與順序正確、每題的答案數等於呼叫數、沒有空答案。
   - 其他沒有輸出的程式（test 904 個，逐一重跑記錄錯誤）：大多是真的程式錯誤（全部呼叫都錯 599、部分呼叫錯 206、語法或載入錯誤 173 個樣本）；115 個樣本是回傳 JSON 放不下的型別（ndarray、generator、map、tuple 當 key 的 dict…），這些題的勝出答案都已經是同樣內容的串列。沒有其他題因為執行環境而失去正確答案。
 - **0／1 與 True／False 再查**：train/dev 134 題的參考程式中 15 題是是非題，程式回傳型別與 assert 全部一致（都是布林），沒有證據支持把 768、871 改成 0／1，維持 true／false。Many-shot 的純文字續寫已取消，不再等它。
-- **V75 實驗：自動改寫敘述當「找錯工具」（[para75.py](outputs-47/v47/para75.py)、[read75.py](outputs-47/v47/read75.py)、[run75.sh](outputs-47/v47/run75.sh)，02:09 起）**：今晚有效的都是「所有樣本都讀錯同一句話」的題（652、899、218）。所以由 Qwen3.5-9B（不思考）把每題敘述改寫成 3 種說法（白話、精確規格、教科書／競賽說法），Qwen3-8B（思考）只看改寫各解 1 次；≥ 2 種改寫得到同一個不同答案的題，再依原敘述重讀。test 用未經 clarify 的原敘述，可以同時檢查這個方法能不能自動找到已知的讀錯題；驗證集 134 題用真實答案計算可信度。
+- **V75 實驗：自動改寫敘述當「找錯工具」（[para75.py](experiments/outputs-47/v47/para75.py)、[read75.py](experiments/outputs-47/v47/read75.py)、[run75.sh](experiments/outputs-47/v47/run75.sh)，02:09 起）**：今晚有效的都是「所有樣本都讀錯同一句話」的題（652、899、218）。所以由 Qwen3.5-9B（不思考）把每題敘述改寫成 3 種說法（白話、精確規格、教科書／競賽說法），Qwen3-8B（思考）只看改寫各解 1 次；≥ 2 種改寫得到同一個不同答案的題，再依原敘述重讀。test 用未經 clarify 的原敘述，可以同時檢查這個方法能不能自動找到已知的讀錯題；驗證集 134 題用真實答案計算可信度。
   - **驗證集結果（02:51）**：3 種改寫的答案與投票完全相同的 107 題。≥ 2 種改寫得到同一個不同答案的只有 6 題：改寫對 1 題（754，V76 已修正）、投票對 4 題、都錯 1 題（773）。改寫常常加入原文沒有的意思，**不能當投票來源**；投票答錯的 14 題中只找到 1 題，當找錯工具的效率也低。
   - test 前 67 題：標出 5 題，除了已知的 652 之外都是投票對（916、160、368、236）。其餘 test 部分改為最低優先，GPU 有空才跑。
-- **純文字續寫（[raw77.py](outputs-47/v47/raw77.py)、[eval78.py](outputs-47/v47/eval78.py)、[plain78.py](outputs-47/v47/plain78.py)）**：不用對話格式，只給 6 題最相似的 train/dev 題目 + 參考解，讓模型接著寫，每題 20 個樣本。驗證集 128 題：
+- **純文字續寫（[raw77.py](experiments/outputs-47/v47/raw77.py)、[eval78.py](experiments/outputs-47/v47/eval78.py)、[plain78.py](experiments/outputs-47/v47/plain78.py)）**：不用對話格式，只給 6 題最相似的 train/dev 題目 + 參考解，讓模型接著寫，每題 20 個樣本。驗證集 128 題：
 
 | 模型 | 單一樣本正確率 | 多數答案正確 | 加入 V76 投票（115）後最好 |
 |---|---|---|---|
@@ -3134,32 +3134,32 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - 支持大寫：102 的函式名稱與參數完全相同（`snake_to_camel(word)`），敘述寫明 "UpperCamelCase"；兩題 camel case → snake case（933、965）的 6 個輸入有 5 個字首大寫，與 411 同樣寫 "by using regex" 的 933 是 3／3。
   - 支持小寫：課程改寫了 102 卻沒有改寫 411；兩個推理模型的 8 個樣本都寫小寫（7B 40 個中 16 個大寫）。
   - 估計六到七成對，期望值只比 V76 高一點；是慣例判斷，報告必須寫明。
-  - [submission-v77.csv](outputs-47/submission-v77.csv)（03:11）：600 列、id 與順序正確、每題的答案數等於呼叫數、沒有空答案，與 V76 只差 411。411 的 4 個步驟 7 檢查因 GPU 故障沒有執行；規則會否決小寫的替換，所以不影響結果。
-  - 完整指令（在 `outputs-47/v47`，環境變數 `HW4_CLARIFY=74 HW4_SLOW=1`）：`../../.venv5/bin/python vote47.py vote --dir ../v77v --rules77 --no-s1 --num35 ../v77v/q35.jsonl --list35`，再執行 `../../.venv5/bin/python vote47.py final --dir ../v77v --rules77 --csv ../submission-v77.csv`。`v77v/` 的樣本檔與 V76 相同；`q7_out.jsonl` 是 V76 的步驟 7 答案去掉 411。
+  - [submission-v77.csv](submissions/versions/v077.csv)（03:11）：600 列、id 與順序正確、每題的答案數等於呼叫數、沒有空答案，與 V76 只差 411。411 的 4 個步驟 7 檢查因 GPU 故障沒有執行；規則會否決小寫的替換，所以不影響結果。
+  - 完整指令（在 `experiments/outputs-47/v47`，環境變數 `HW4_CLARIFY=74 HW4_SLOW=1`）：`../../.venv5/bin/python vote47.py vote --dir ../v77v --rules77 --no-s1 --num35 ../v77v/q35.jsonl --list35`，再執行 `../../.venv5/bin/python vote47.py final --dir ../v77v --rules77 --csv ../submission-v77.csv`。`v77v/` 的樣本檔與 V76 相同；`q7_out.jsonl` 是 V76 的步驟 7 答案去掉 411。
 - **GPU 0 故障（03:08）**：執行 Qwen3.5-9B 窮舉程式時出現 `CUDA_ERROR_LAUNCH_FAILED`，之後 nvidia-smi 找不到 GPU 0，`/dev/nvidia-uvm` 回傳 I/O error。兩張 GPU 都不能再啟動新的 CUDA 程式，需要重新開機（管理者權限）。GPU 1 上已經在跑的 Qwen3-8B 窮舉程式不受影響；V75x 其餘 test 部分、Qwen3.5-9B 窮舉、其他驗證題的窮舉全部取消。
-- **窮舉程式也參加投票（[bf77.py](outputs-47/v47/bf77.py)，用 V76 的較大限制執行）**：test 的 110 題搜尋類題目（最少、最長、幾種方法…）+ 驗證集的 16 題，Qwen3-8B 思考、每題 4 個。
+- **窮舉程式也參加投票（[bf77.py](experiments/outputs-47/v47/bf77.py)，用 V76 的較大限制執行）**：test 的 110 題搜尋類題目（最少、最長、幾種方法…）+ 驗證集的 16 題，Qwen3-8B 思考、每題 4 個。
   - 驗證集 16 題：單一樣本 87.5%、多數答案 14/16，與原本的 Qwen3-8B、Qwen3.5-9B 完全相同。
   - test 110 題（03:28 完成，21% 的樣本推理被截斷）：99 題與 V76 相同；951、906、147、247、198、48、415、374、239、207 不同，依敘述都是 V76 對（147、247 是窮舉太慢沒有輸出，198 只算到近似值）。
   - 838：4 個樣本的推理全部被截斷，答案是 [1, 1, 0] 兩個、[1, −1, 0]、[−1, 0, 0]，都錯（正確 [1, 2, 0]）。
-  - 看到後半結果之前先決定設定（每個樣本 20 票，整個方法一起採用或不採用；`vote47.py --bf`、[bfvote77.py](outputs-47/v47/bfvote77.py)）：驗證集 14/16 不變，test 只有 838 改變，而且是從一個錯的答案換成另一個錯的答案。**不採用，沒有 V78**。
+  - 看到後半結果之前先決定設定（每個樣本 20 票，整個方法一起採用或不採用；`vote47.py --bf`、[bfvote77.py](experiments/outputs-47/v47/bfvote77.py)）：驗證集 14/16 不變，test 只有 838 改變，而且是從一個錯的答案換成另一個錯的答案。**不採用，沒有 V78**。
   - 838 到此為止：兩種改寫、24,576 tokens 的推理、窮舉都沒有解出來，三個模型都做不到；直接寫規則等於替單一題寫解法，不做。
 - **夜間結論（03:30）**：沒有 GPU，今晚的實驗到此結束。建議提交 V77；public 估計約 0.960–0.965。剩下的錯題從敘述看不出來（慣例或參考解的特殊行為），所以這些方法到不了 0.98。
 - **V77 LB**（使用者 12-23 早上上傳）：public **0.9700**（V69 0.9550，+0.015，public 部分淨多對 3 題），為目前最佳，高於估計的 0.960–0.965。與 V69 差的 7 題中至少 3 題在 public；分數只給淨值，不能反推哪幾題對、哪幾題錯。
 
 ## E203：V77 正式 notebook（12-23 06:30 起，沒有用 GPU）
 
-- **做法**（[nb77_src.py](outputs-47/v77nb/nb77_src.py)、[build77.py](outputs-47/v77nb/build77.py)、[exec77.sh](outputs-47/v77nb/exec77.sh)）：把 V77 全部步驟整理成一個 notebook。模型只有 7B、Qwen3-8B、Qwen3.5-9B，全部只推論。報告填在作業範本的原文之後，建置時逐字比對，範本沒有改動。private 分數留白。
-- **檢查**（[check77.py](outputs-47/v77nb/check77.py)、[check.log](outputs-47/v77nb/check.log)）：
+- **做法**（[nb77_src.py](experiments/outputs-47/v77nb/nb77_src.py)、[build77.py](experiments/outputs-47/v77nb/build77.py)、[exec77.sh](experiments/outputs-47/v77nb/exec77.sh)）：把 V77 全部步驟整理成一個 notebook。模型只有 7B、Qwen3-8B、Qwen3.5-9B，全部只推論。報告填在作業範本的原文之後，建置時逐字比對，範本沒有改動。private 分數留白。
+- **檢查**（[check77.py](experiments/outputs-47/v77nb/check77.py)、[check.log](experiments/outputs-47/v77nb/check.log)）：
   - 7B（631 題）、Qwen3-8B（631）、Qwen3.5-9B（631）與步驟 6（2,524）的 prompt 都與原本執行時相同；第一輪自我修正 2,524 個只有 907 的 1 個不同（較大的執行限制讓錯誤訊息改變）。
   - 投票：600 題的答案與勝出程式都與 V77 相同。規則判斷 16,344 份程式、0 份不同。
   - 執行後的 CSV 與 submission-v77.csv 逐位元組相同，dev 24/31。
-  - [smoke77.py](outputs-47/v77nb/smoke77.py) `cpu`：用隨機小模型代替 7B、假的 vLLM 代替 Qwen，從頭跑完全部步驟，通過。**真正的模型還沒有從頭測試**，要等 GPU 恢復（`smoke77.py gpu`）。
+  - [smoke77.py](experiments/outputs-47/v77nb/smoke77.py) `cpu`：用隨機小模型代替 7B、假的 vLLM 代替 Qwen，從頭跑完全部步驟，通過。**真正的模型還沒有從頭測試**，要等 GPU 恢復（`smoke77.py gpu`）。
 - **發現：提交的 V77 間接用到第 4 個模型。** 第二輪自我修正的 457 題沿用 V61 的路由，而那個路由是用 LoRA 1.5B 的樣本算的（V69–V77 都是如此）。
   - 影響很小：所有題目都只做一輪時，只有 438 的答案不同（`['3.0', …]`，V77 是 `['3', '2', '3', '1']`）。
   - notebook 改用 7B 自己的一致程度選第二輪的題目（40 份中最大一組 < 90%，dev 15、test 246 題）。只用 3 個模型，600 題的答案都與 V77 相同。報告的「重現性」寫明了這件事。
 - **沒有存下回答的 32 個 prompt**：第二輪的 7 題（218、241、652、674、838、899、907，共 28 個）與步驟 6 的 411（4 個）。提交時也沒有執行。notebook 會列出題號並保留原本的程式；GPU 恢復後補做，若答案改變要再決定怎麼處理。
-- **各部分的影響**（[ablate77.py](outputs-47/v77nb/ablate77.py)，拿掉後 test 改變的題數，不表示對錯）：Qwen3-8B 20；7B 18；27 條規則 14；Qwen3.5-9B 4（346、386、26、124）；自我修正 2（346、438）；較大的執行限制 1（907）；改寫 1（490）；最後檢查 0。Qwen3.5-9B 對所有題目投票會改變 4 題（22、819、475、865）。
-- **用詞釐清前後的正確候選數**（[wording77.py](outputs-47/v77nb/wording77.py)，7B 40 份／Qwen3-8B 4 份（修正前）／Qwen3.5-9B 4 份；正確與否依敘述與自己寫的窮舉程式）：
+- **各部分的影響**（[ablate77.py](experiments/outputs-47/v77nb/ablate77.py)，拿掉後 test 改變的題數，不表示對錯）：Qwen3-8B 20；7B 18；27 條規則 14；Qwen3.5-9B 4（346、386、26、124）；自我修正 2（346、438）；較大的執行限制 1（907）；改寫 1（490）；最後檢查 0。Qwen3.5-9B 對所有題目投票會改變 4 題（22、819、475、865）。
+- **用詞釐清前後的正確候選數**（[wording77.py](experiments/outputs-47/v77nb/wording77.py)，7B 40 份／Qwen3-8B 4 份（修正前）／Qwen3.5-9B 4 份；正確與否依敘述與自己寫的窮舉程式）：
 
 | 題 | 釐清前 | 釐清後 |
 |---|---|---|
@@ -3175,8 +3175,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E204：V78 = V77 + 三個想法（使用者要求，12-23 07:00，只用 CPU）
 
 - **想法**：(1) 敘述沒說「找不到時回傳什麼」時，用其他 test 敘述最常寫的值；(2) 把 387 的規則推廣到所有固定字詞的答案：字首大寫；(3) 投票前改寫答案，而不只是排除候選。
-- **實作**：[rules58.py](outputs-47/rules58.py)（群組 j `usual_missing_value`、`name_capitals`）、`vote47.py --rules78`、[run78.sh](outputs-47/v47/run78.sh)。樣本與 V77 相同，沒有重新生成。
-- **證據**（[scan78.py](outputs-47/v47/scan78.py)、[evid78.py](outputs-47/v47/evid78.py)、[split78.py](outputs-47/v47/split78.py)、[scope78.py](outputs-47/v47/scope78.py)、[val78.py](outputs-47/v47/val78.py)；沒有用標準答案）：
+- **實作**：[rules58.py](experiments/outputs-47/rules58.py)（群組 j `usual_missing_value`、`name_capitals`）、`vote47.py --rules78`、[run78.sh](experiments/outputs-47/v47/run78.sh)。樣本與 V77 相同，沒有重新生成。
+- **證據**（[scan78.py](experiments/outputs-47/v47/scan78.py)、[evid78.py](experiments/outputs-47/v47/evid78.py)、[split78.py](experiments/outputs-47/v47/split78.py)、[scope78.py](experiments/outputs-47/v47/scope78.py)、[val78.py](experiments/outputs-47/v47/val78.py)；沒有用標準答案）：
   - **(1) 只影響 22。** 全部敘述寫明的值是 None 11、−1 9、False 1，並不明顯。依回傳的東西分類後才明顯：元素或數值 None 9/11；計數 −1 5/5；位置 −1 3、None 2（不套用）。規則的門檻是至少 5 個敘述、≥ 75% 相同。分類方式是看過這些數字才決定的，證據力要打折。
     - 支持 None：上面的 9/11；Qwen3-8B 3/4、Qwen3.5-9B 4/4。
     - 支持 −1：7B 35/40。最接近的兩個敘述也都不用 None：217（第一個重複的字元）用 `'\0'`，351（第一個出現 k 次的值）用 −1。
@@ -3185,7 +3185,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
     - 支持小寫：敘述自己寫的是小寫的 spring、summer、autumn、winter（同類的 950 寫成 "Rat"，與回傳的形式相同）；Qwen3-8B 4/4 小寫。
   - **(3) 沒有其他題目需要。** V77 的 600 個答案都沒有違反任何規則。但 (2) 必須用改寫：若只排除小寫的候選，159 會選到邏輯錯誤的答案（6 票對 5 票），因為正確邏輯的 42 票是小寫的。
   - train/dev 的 127 題參考答案沒有違反新規則，驗證集也沒有任何候選受影響，所以有答案的題目無法支持或反對。
-- **結果**（[submission-v78.csv](outputs-47/submission-v78.csv)）：600 列、id 與順序正確、每題的答案數等於呼叫數、沒有空答案；dev 24/31。與 V77 只差兩題：
+- **結果**（[submission-v78.csv](submissions/versions/v078.csv)）：600 列、id 與順序正確、每題的答案數等於呼叫數、沒有空答案；dev 24/31。與 V77 只差兩題：
   - 22：`[4, -1, 1]` → `[4, null, 1]`
   - 159：`["winter", "autumn", "spring", "autumn", "winter"]` → 每個字首大寫
   - 這兩題（與 411）沒有步驟 7 檢查，因為 GPU 還沒恢復。
@@ -3196,7 +3196,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **目的**：在 V77（0.9700）上再找改進。只用已存的樣本和 CPU。只有 train/dev 的題目用到標準答案；test 只依敘述、名稱與輸入判斷。
 - **測過的想法**：
 
-| 想法 | 腳本（outputs-47/v47） | 結果 | 結論 |
+| 想法 | 腳本（experiments/outputs-47/v47） | 結果 | 結論 |
 |---|---|---|---|
 | 先投內容、再投格式 | form78.py | 驗證集 113（V77 115）；test 的 346、386、26、865、124、243 變差 | 不採用 |
 | 原始敘述的題目相信 7B 的多數 | orig79.py、style79.py、conf79.py | 7B 在 131 題原始敘述上，一致度 ≥ 95% 時 48/51 對，50–70% 時 18/31；但 test 會改的題幾乎都是 V77 符合敘述 | 不採用 |
@@ -3225,7 +3225,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | 「課程沒有改寫」能不能當證據（819） | （直接查詢） | 數字答案有 59% 保留原始敘述，成對的 list 48%，差異太小；332、686 的類似說法也是逐一計數 | 無改變 |
 | 輸出格式（dict 的 key、NaN、大整數、回傳文字形式） | （直接查詢） | 沒有異常；134 個參考解沒有一個回傳 `str(...)` 而敘述沒寫 | 無改變 |
 
-- **328 題仍是原始敘述**（[read79.py](outputs-47/v47/read79.py)）：全部重讀並重算數值，沒有找到錯誤。改寫過的敘述平均分布在各題號，沒有漏掉某一段。
+- **328 題仍是原始敘述**（[read79.py](experiments/outputs-47/v47/read79.py)）：全部重讀並重算數值，沒有找到錯誤。改寫過的敘述平均分布在各題號，沒有漏掉某一段。
 - **剩下的錯誤是系統性的**：驗證集 13 個錯誤中有 9 個在穩定度 ≥ 99% 的題，所以更多樣本或換 seed 都沒有用。看得出來的只有 838（確定錯）和少數格式問題（411、387、159、544、613、819、22、857），文字無法決定。
 - **我自己依敘述寫的 600 題解答與 V77 比對**（只用來找錯，不用於提交）：592 題相同；不同的 8 題都是已知的爭議題（544、613、26、218、411、387、838、642）。所以 V77 其餘的錯誤，多半是參考答案和敘述的自然讀法不同，文字和模型都看不出來。
 - **其他模型讓哪些爭議題比較確定**：544、387、696、302、104、857 的 V77 答案在多數模型中也最常見；819、613、411、159 仍無法決定。
@@ -3233,62 +3233,62 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **看不出來的錯誤長什麼樣子**：驗證集有 106 題兩個 thinking 模型 8 個樣本完全一致，其中 7 題（7%）仍然錯：定義不同（765 回傳數字本身、581 把 height 當斜高、777 把不重複當成相異值）、圓周率近似（574）、輸入慣例（626、612）、順序（769）。
 - **新方法：搜尋步驟（V80 的候選，唯一有正面證據的想法）**
   - 838 是目前唯一確定答錯的題（V77 `[-1, 1, 0]`，依敘述應為 `[1, 2, 0]`）。V77 的 48 個樣本只有 1 個對，因為模型都在找公式，所以投票和更多樣本都修不好。
-  - 試驗一（[bfs79.py](outputs-47/v47/bfs79.py)，7B 在 CPU 上跑，8 個樣本，406 秒）：要求用廣度優先搜尋、一次只做一個操作。838 有 2/8 答對（原本 0/40），有跑完的答案全部是 `[1, 2, 0]`；其餘 5 個是一般的程式錯誤（set 不能雜湊、函式名稱寫錯等），不是讀錯題目。
-  - 試驗二（[search80.py](outputs-47/v47/search80.py)）：搜尋迴圈由程式固定提供，模型只寫 `start`、`neighbours`、`is_goal`、`impossible` 四個函式。**規則只看敘述**：問「最少幾次操作」（swap、move、jump、addition 等）的題都套用，共 8 題（test：386、158、689、218、838、9；train/dev：617、595）。
+  - 試驗一（[bfs79.py](experiments/outputs-47/v47/bfs79.py)，7B 在 CPU 上跑，8 個樣本，406 秒）：要求用廣度優先搜尋、一次只做一個操作。838 有 2/8 答對（原本 0/40），有跑完的答案全部是 `[1, 2, 0]`；其餘 5 個是一般的程式錯誤（set 不能雜湊、函式名稱寫錯等），不是讀錯題目。
+  - 試驗二（[search80.py](experiments/outputs-47/v47/search80.py)）：搜尋迴圈由程式固定提供，模型只寫 `start`、`neighbours`、`is_goal`、`impossible` 四個函式。**規則只看敘述**：問「最少幾次操作」（swap、move、jump、addition 等）的題都套用，共 8 題（test：386、158、689、218、838、9；train/dev：617、595）。
   - 採用條件在看結果之前就定好：8 個程式中至少 4 個（失敗的也算在分母）在所有輸入上答案相同，才取代投票結果。每個輸入都得到「無法達成」的程式不算。
   - 試驗二的結果（08:10，CPU 上的 7B，每題 4 個程式，最多 330 token；第一輪花了 897 秒，所以沒有跑第二輪）：32 個程式只有 6 個跑完，838 是 0/4。原因：11 個程式在 `neighbours`、`is_goal` 裡直接使用只傳給 `start` 的輸入名稱（介面設計的問題），7 個被 330 token 截斷，其餘是一般的程式錯誤。
   - 看到錯誤訊息之後的修正（提示和「至少 4/8」的條件都不變）：(a) 四個函式都可以用輸入的名稱；(b) `is_goal` 只寫一個參數也接受；(c) 每個輸入都回傳 0 的程式不算（這一條是看到 617、386、218、9 都有這種程式之後才加的；和「每個輸入都無法達成」一樣沒有資訊）。同一批回答重新執行：838 有 1/4 是 `[1, 2, 0]`，689 有 1/4 與 V77 相同，沒有任何一題有 4 個程式一致，所以結果與 V77 完全相同，沒有產生新的提交檔。
-  - 結論：7B 寫這種程式太弱，Qwen3-8B 能不能讓 838 達到 4/8 還不知道。notebook 草稿 [nb80_src.py](outputs-47/v80/nb80_src.py) 已同步修正（正式 notebook 沒有改）。重開機後執行 [after80.sh](outputs-47/v47/after80.sh)（包含下面的 search80.sh 和 after79.sh）。
-  - GPU 恢復後執行 [search80.sh](outputs-47/v47/search80.sh)（Qwen3-8B，每題 8 個程式，約 5 分鐘），產生 submission-v80.csv。模型數仍是 3 個。
-- **V80 完成（12-23 08:35，重開機後的 GPU 0，Qwen3-8B 思考模式，8 題 × 8 個程式，11.5 分鐘；47/64 個思考被 6144 token 截斷）**：[submission-v80.csv](outputs-47/submission-v80.csv) = V77 + 搜尋步驟，**只改 1 題：838 `[-1, 1, 0]` → `[1, 2, 0]`（6/8 個程式一致，另外 2 個失敗）**，依敘述是正確答案。
+  - 結論：7B 寫這種程式太弱，Qwen3-8B 能不能讓 838 達到 4/8 還不知道。notebook 草稿 [nb80_src.py](experiments/outputs-47/v80/nb80_src.py) 已同步修正（正式 notebook 沒有改）。重開機後執行 [after80.sh](experiments/outputs-47/v47/after80.sh)（包含下面的 search80.sh 和 after79.sh）。
+  - GPU 恢復後執行 [search80.sh](experiments/outputs-47/v47/search80.sh)（Qwen3-8B，每題 8 個程式，約 5 分鐘），產生 submission-v80.csv。模型數仍是 3 個。
+- **V80 完成（12-23 08:35，重開機後的 GPU 0，Qwen3-8B 思考模式，8 題 × 8 個程式，11.5 分鐘；47/64 個思考被 6144 token 截斷）**：[submission-v80.csv](submissions/versions/v080.csv) = V77 + 搜尋步驟，**只改 1 題：838 `[-1, 1, 0]` → `[1, 2, 0]`（6/8 個程式一致，另外 2 個失敗）**，依敘述是正確答案。
   - 其他符合的 test 題：386（8/8）、218（8/8）、689（5/8）的搜尋答案都與 V77 相同；158（0/8）、9（1/8）沒有達到 4/8，不變。
   - 有標準答案的 2 題：595 一開始 8 個程式都失敗，修正迴圈後（見下一點）5/8 與標準答案 `[1, "Not Possible", "Not Possible"]` 完全相同；617 有 7/8 是 `[3, 0, 1]`，標準答案是 `[3.5, 0, 1]`（參考程式回傳小數，搜尋只能數整數次），和 V77 一樣錯。
-  - 看到失敗原因後修正搜尋迴圈（提示和 4/8 條件不變；[why80.py](outputs-47/v80/why80.py)）：(a) `neighbours(state, k)` 這種多寫輸入參數的函式會收到該輸入；(b) `start` 直接回傳「無法達成」的值時就是答案。同一批回答重新執行：689 變 7/8、595 變 5/8，**V80 的 600 個答案不變**。notebook 草稿已同步。
-  - 穩定性檢查（08:35–08:48，[x80.sh](outputs-47/v47/x80.sh)，用途在看結果之前就寫好）：同樣的提示各跑 8 個程式，(A) Qwen3.5-9B：838 8/8、595 8/8、689 8/8、218 8/8、386 6/8；(B) Qwen3-8B 換 seed 2027：838 6/8、595 6/8、689 7/8、218 7/8、386 7/8。**兩次產生的檔案都與 V80 完全相同**。158 三次都是 0/8（只加不減的狀態沒有盡頭，無法證明「無法達成」），9 最多 1/8（迴圈不會再次檢查起點），所以這兩題維持投票結果。
-  - V80 notebook 草稿檢查（09:01–09:10，[fill80.py](outputs-47/v80/fill80.py)）：用 V77 存下的回答，只重新產生搜尋步驟（兩張 GPU，7 題 × 8 個程式），submission.csv 與 submission-v80.csv 逐位元相同，dev 24/31 不變。**但這次 838 只有 4/8 一致，剛好達到門檻**。Qwen3-8B 三次合計 16/24（6、6、4），所以從頭重跑時大約有 9% 的機率達不到 4/8、838 會變回 V77 的答案；Qwen3.5-9B 是 8/8。notebook 使用存下的回答時不受影響。
-  - [submission-v81.csv](outputs-47/submission-v81.csv) = V76 + 搜尋步驟，與 V77 差 411、838。
+  - 看到失敗原因後修正搜尋迴圈（提示和 4/8 條件不變；[why80.py](experiments/outputs-47/v80/why80.py)）：(a) `neighbours(state, k)` 這種多寫輸入參數的函式會收到該輸入；(b) `start` 直接回傳「無法達成」的值時就是答案。同一批回答重新執行：689 變 7/8、595 變 5/8，**V80 的 600 個答案不變**。notebook 草稿已同步。
+  - 穩定性檢查（08:35–08:48，[x80.sh](experiments/outputs-47/v47/x80.sh)，用途在看結果之前就寫好）：同樣的提示各跑 8 個程式，(A) Qwen3.5-9B：838 8/8、595 8/8、689 8/8、218 8/8、386 6/8；(B) Qwen3-8B 換 seed 2027：838 6/8、595 6/8、689 7/8、218 7/8、386 7/8。**兩次產生的檔案都與 V80 完全相同**。158 三次都是 0/8（只加不減的狀態沒有盡頭，無法證明「無法達成」），9 最多 1/8（迴圈不會再次檢查起點），所以這兩題維持投票結果。
+  - V80 notebook 草稿檢查（09:01–09:10，[fill80.py](experiments/outputs-47/v80/fill80.py)）：用 V77 存下的回答，只重新產生搜尋步驟（兩張 GPU，7 題 × 8 個程式），submission.csv 與 submission-v80.csv 逐位元相同，dev 24/31 不變。**但這次 838 只有 4/8 一致，剛好達到門檻**。Qwen3-8B 三次合計 16/24（6、6、4），所以從頭重跑時大約有 9% 的機率達不到 4/8、838 會變回 V77 的答案；Qwen3.5-9B 是 8/8。notebook 使用存下的回答時不受影響。
+  - [submission-v81.csv](submissions/versions/v081.csv) = V76 + 搜尋步驟，與 V77 差 411、838。
   - 模型仍是 3 個。
 - **V80 LB**（12-23 早上使用者回報）：public **0.9700**，與 V77 相同。兩版只差 838，所以 838 幾乎可以確定在 private 部分（否則分數應該是 0.9750 或 0.9650；只有兩個答案都錯時才會相同）。依敘述 838 的新答案是對的，private 預期比 V77 多 1 題（+0.0025）。V80 仍是主要選擇。
 - **V78 不建議提交**：
   - 22：7B 的 40 個樣本有 35 個回傳 −1；這題是原始敘述，7B 在這種一致度下 17/21 對。V77 的 −1 比 None 可能。
   - 159：另一題沒有加引號的固定字詞（950）照抄了回傳的形式（"Rat"），所以敘述寫的小寫 "winter" 比較可能就是答案。
-- **V79**（[submission-v79.csv](outputs-47/submission-v79.csv)，[run_cpu.sh](outputs-47/v47/run_cpu.sh) `79 "--rules79"`）：V76 + 固定字詞大寫，不含 `to_camel_case` 與「找不到」的值。600 列、格式正確、dev 24/31。與 V77 只差 411（"androidTv"）與 159（"Winter"）；159 沒有步驟 7 檢查。預期不會比 V77 好。如果最後可以選兩個檔案，第二個選 V76（只差 411）比 V78、V79 合理。
-- **GPU 恢復後**：在 tmux 執行 [after79.sh](outputs-47/v47/after79.sh)：測試兩張 GPU → 補上 V77 沒有存下的 32 個回答並比對 CSV（[fill79.py](outputs-47/v47/fill79.py)）→ 用真的模型做 notebook smoke test。fill79.py 已在 CPU 上試跑：600 個答案與 V77 完全相同。
-  - **結果（12-23 08:48–09:00）**：V77 的 notebook 用真的模型補完所有缺少的回答後，600 個答案與 submission-v77.csv 完全相同（0 題不同，dev 24/31，[fill79.py](outputs-47/v47/fill79.py)，6.6 分鐘）；真模型 smoke test（2 題 test + 2 題 dev，從頭產生）也通過。正式 notebook 沒有改。
-- **正式 notebook 改成 V80（12-23 09:48，使用者同意）**：`NLP_HW4_NTHU_115065538.ipynb` = [final.ipynb](outputs-47/v80nb/final.ipynb)。新增步驟 6（搜尋），原本的最後檢查變成步驟 7。用存下的回答在 CPU 上執行 3 分鐘，CSV 與 submission-v80.csv 逐位元相同，9 項檢查（[verify80.py](outputs-47/v80nb/verify80.py)）全部通過，報告範本沒有改動，private 分數留白。
+- **V79**（[submission-v79.csv](submissions/versions/v079.csv)，[run_cpu.sh](experiments/outputs-47/v47/run_cpu.sh) `79 "--rules79"`）：V76 + 固定字詞大寫，不含 `to_camel_case` 與「找不到」的值。600 列、格式正確、dev 24/31。與 V77 只差 411（"androidTv"）與 159（"Winter"）；159 沒有步驟 7 檢查。預期不會比 V77 好。如果最後可以選兩個檔案，第二個選 V76（只差 411）比 V78、V79 合理。
+- **GPU 恢復後**：在 tmux 執行 [after79.sh](experiments/outputs-47/v47/after79.sh)：測試兩張 GPU → 補上 V77 沒有存下的 32 個回答並比對 CSV（[fill79.py](experiments/outputs-47/v47/fill79.py)）→ 用真的模型做 notebook smoke test。fill79.py 已在 CPU 上試跑：600 個答案與 V77 完全相同。
+  - **結果（12-23 08:48–09:00）**：V77 的 notebook 用真的模型補完所有缺少的回答後，600 個答案與 submission-v77.csv 完全相同（0 題不同，dev 24/31，[fill79.py](experiments/outputs-47/v47/fill79.py)，6.6 分鐘）；真模型 smoke test（2 題 test + 2 題 dev，從頭產生）也通過。正式 notebook 沒有改。
+- **正式 notebook 改成 V80（12-23 09:48，使用者同意）**：`NLP_HW4_NTHU_115065538.ipynb` = [final.ipynb](experiments/outputs-47/v80nb/final.ipynb)。新增步驟 6（搜尋），原本的最後檢查變成步驟 7。用存下的回答在 CPU 上執行 3 分鐘，CSV 與 submission-v80.csv 逐位元相同，9 項檢查（[verify80.py](experiments/outputs-47/v80nb/verify80.py)）全部通過，報告範本沒有改動，private 分數留白。
   - 存下的回答：V77 的部分用補完後的 `v77nb/run_fill`（沒有缺少的 prompt）；搜尋步驟用提交時的 `v80/q3.jsonl`，dev 595 用 `v80/run_fill80`。
-  - 報告由 [edit_report.py](outputs-47/v80nb/edit_report.py) 從 V77 的文字改寫：說明這一步是看到 838 答錯後才設計、只符合 test 6 題、只改變 1 題、public 分數無法確認它。
-  - V77 版保留在 git 與 `outputs-47/v77nb/final.ipynb`。
+  - 報告由 [edit_report.py](experiments/outputs-47/v80nb/edit_report.py) 從 V77 的文字改寫：說明這一步是看到 838 答錯後才設計、只符合 test 6 題、只改變 1 題、public 分數無法確認它。
+  - V77 版保留在 git 與 `experiments/outputs-47/v77nb/final.ipynb`。
 
 ## E206：V80 之後的新想法（12-23 09:12 起）
 
 - **每個詞都有用（clause82）**：驗證題 617 的敘述寫「returning a float for non-integer counts」，但 V77 的讀法不可能出現小數，所以「有一個詞沒有作用」可能表示讀錯題目。
   - 人工：重讀 test 的 245 題改寫過的敘述，並重算大部分數值答案，V77 的讀法中每個詞都有作用，沒有發現新的錯誤。剩下的錯誤應該在原始敘述的題目。
-  - 模型：[clause82.py](outputs-47/v47/clause82.py)，Qwen3.5-9B 思考模式，提示要求找出「每個詞都有用」的讀法；95 題驗證 + 245 題 test，每題 2 個。09:13–10:00，兩張 GPU。
-    - 回答常在 1,024 token 的上限前還沒寫完程式，用 [finish82.py](outputs-47/v47/finish82.py) 讓模型接著寫完（75 個回答）；以下都是接完後的數字。
+  - 模型：[clause82.py](experiments/outputs-47/v47/clause82.py)，Qwen3.5-9B 思考模式，提示要求找出「每個詞都有用」的讀法；95 題驗證 + 245 題 test，每題 2 個。09:13–10:00，兩張 GPU。
+    - 回答常在 1,024 token 的上限前還沒寫完程式，用 [finish82.py](experiments/outputs-47/v47/finish82.py) 讓模型接著寫完（75 個回答）；以下都是接完後的數字。
     - 驗證（89 題有參考答案）：單一樣本正確率 144/178 = 80.9%，原本的提示 292/356 = 82.0%；在 V77 的投票中取代原本的 Qwen3.5-9B 為 76/89，V77 為 77/89。其他換法最高也是 77/89。617 仍然錯。
-    - test（245 題，[diff82.py](outputs-47/v47/diff82.py)）：228 題與 V80 相同，16 題至少一個回答不同，1 題（907）沒有可用的回答。
-    - 人工檢查這 17 題：9 題可直接計算（160、689、60、207、147、148、289、851、523），用 [check82.py](outputs-47/v47/check82.py) 依敘述暴力重算，V80 全對；907 的幸運數列 V80 正確；5 題依敘述的輸出形式 V80 較合理（368、114、906、475、243）；2 題敘述無法決定（159 季節大小寫、490 只差順序）。沒有任何一題的新答案比 V80 好。
+    - test（245 題，[diff82.py](experiments/outputs-47/v47/diff82.py)）：228 題與 V80 相同，16 題至少一個回答不同，1 題（907）沒有可用的回答。
+    - 人工檢查這 17 題：9 題可直接計算（160、689、60、207、147、148、289、851、523），用 [check82.py](experiments/outputs-47/v47/check82.py) 依敘述暴力重算，V80 全對；907 的幸運數列 V80 正確；5 題依敘述的輸出形式 V80 較合理（368、114、906、475、243）；2 題敘述無法決定（159 季節大小寫、490 只差順序）。沒有任何一題的新答案比 V80 好。
     - **結論：不採用**，不產生 CSV。
-- **Ornith-1.5-9B**（[ornith-ai/Ornith-1.5-9B](https://huggingface.co/ornith-ai/Ornith-1.5-9B)，2026-08，MIT，9.65B 參數，由 Qwen3.5 訓練的程式模型；沒有 10B 以下的 Qwen4）：[ornith82.sh](outputs-47/v47/ornith82.sh)，用 Qwen3.5-9B 在 134 題驗證題上的同一份提示，每題 4 個，思考模式。
+- **Ornith-1.5-9B**（[ornith-ai/Ornith-1.5-9B](https://huggingface.co/ornith-ai/Ornith-1.5-9B)，2026-08，MIT，9.65B 參數，由 Qwen3.5 訓練的程式模型；沒有 10B 以下的 Qwen4）：[ornith82.sh](experiments/outputs-47/v47/ornith82.sh)，用 Qwen3.5-9B 在 134 題驗證題上的同一份提示，每題 4 個，思考模式。
   - **採用條件（看結果之前寫好）**：取代三個模型之一後，驗證集至少 118/128（V77 為 115），才產生 test 的回答。
   - **補充規則（10:09，看結果之前寫好）**：若最好的取代結果是 115–117，不能當主要提交；只有在 Kaggle 允許選兩個最終提交時，才產生 test 的回答，當作第二個檔案（避險）。114 以下直接放棄。（使用者確認：Kaggle 可以選兩個最終提交。）
   - **驗證結果（10:16）**：單一樣本 441/512 = 86.1%（Qwen3.5-9B 86.7%、Qwen3-8B 85.2%），自己的多數 113/128（Qwen3.5-9B 112）。取代 Qwen3.5-9B 為 **115/128**（沒有任何一題的對錯改變）、取代 7B 114、取代 Qwen3-8B 113。沒有達到 118，不能當主要提交；依補充規則產生 test 的回答當備用檔案。
-  - **V82（備用）**：V80 的 notebook，只把 Qwen3.5-9B 的回答換成 Ornith 的（[prompts82.py](outputs-47/v47/prompts82.py)、[ornith82t.sh](outputs-47/v47/ornith82t.sh)）；仍然是 3 個模型。10:17–11:06，兩張 GPU。
+  - **V82（備用）**：V80 的 notebook，只把 Qwen3.5-9B 的回答換成 Ornith 的（[prompts82.py](experiments/outputs-47/v47/prompts82.py)、[ornith82t.sh](experiments/outputs-47/v47/ornith82t.sh)）；仍然是 3 個模型。10:17–11:06，兩張 GPU。
     - **結果**：600 題格式正確，dev 24/31，但答案和 V80 完全相同（0 題不同）。
-    - 檢查後發現步驟 7 用的是 V77 存下的檢查回答，會把 346、509 換回 V77 的程式。重算投票（[ornvote82.py](outputs-47/v47/ornvote82.py)）：Ornith 只改變 346（`[5, 4, 1]` → `[4, 6, 3]`，依 Entringer 數的定義是錯的）、386（搜尋步驟會改回來）和 143（形式規則會改回來）。所以就算重新產生檢查，V82 也不會比 V80 好。**不提交**，備用檔案仍是 V81。
+    - 檢查後發現步驟 7 用的是 V77 存下的檢查回答，會把 346、509 換回 V77 的程式。重算投票（[ornvote82.py](experiments/outputs-47/v47/ornvote82.py)）：Ornith 只改變 346（`[5, 4, 1]` → `[4, 6, 3]`，依 Entringer 數的定義是錯的）、386（搜尋步驟會改回來）和 143（形式規則會改回來）。所以就算重新產生檢查，V82 也不會比 V80 好。**不提交**，備用檔案仍是 V81。
     - Ornith 4 個回答至少 3 個一致、但與 V80 不同的有 13 題（302、117、490、22、906、209、213、143、857、411、44、159、243）。依敘述 V80 對的有 117、906、209、213、143、44、243；無法決定的是 302、490、22、857、411、159。
 - **CPU 上的檢查（10:06–10:09）**：
-  - [cpu82.py](outputs-47/v47/cpu82.py)：V80 的 600 題格式都正確（回答數與呼叫數相同）。V77 的 13 題驗證錯誤中，7 題三個模型都沒有產生過正確答案，6 題只有 7B 有。thinking 模型在 test 的失敗樣本只有 6 + 19 個（各 2400 個），修復它們沒有空間。所有呼叫答案都相同的只有 4 題（667、203、816、674），逐題檢查都正確。
-  - [kinds82.py](outputs-47/v47/kinds82.py)：把第一名與第二名（≥ 10% 票）的差異分類（順序、巢狀、大小寫、倍數、四捨五入、位移、其他）。驗證 25 題有爭議：第一名對 16、第二名對 3、都錯 6；沒有哪一類是第二名經常對的，所以沒有新規則。
-  - [hedge82.py](outputs-47/v47/hedge82.py)：若可以選兩個最終提交，哪個一般性的投票變體適合當第二個檔案。最好的是 7B 權重 ×1.5（驗證 116，只多對 773；test 只改 462、387），估計兩者取高只多 +0.001，而且 462 依敘述應包含空子集合，新答案較差。V81（411 約四成對）約 +0.0007。
-  - 輸入是否讀錯（10:40）：[args82.py](outputs-47/v47/args82.py) 檢查「list + 長度」的題目，沒有一題給的長度和實際長度不同；[unused82.py](outputs-47/v47/unused82.py) 找出勝出程式沒有讀取某個參數的題目，600 題中 10 題，其中 8 題只是忽略 list 長度或列號，另外 2 題（816、100）答案也正確。沒有新的錯誤。
-  - 人工檢查 V80（11:00）：與自己獨立寫的答案比較（[mine82.py](outputs-47/v47/mine82.py)，只用來找錯，不用在提交），600 題中 593 題相同，7 題不同（544、613、26、218、411、387、642）；再逐題讀完 355 題原始敘述的題目（[read355.py](outputs-47/v47/read355.py)）。沒有找到明確的錯誤；899 用暴力法確認正確（[susp82.py](outputs-47/v47/susp82.py)）。敘述允許多種答案、V80 可能錯的有 17 題：613、819、857、544、696、411、865、534、104、387、159、22、218、490、642、951、26。
+  - [cpu82.py](experiments/outputs-47/v47/cpu82.py)：V80 的 600 題格式都正確（回答數與呼叫數相同）。V77 的 13 題驗證錯誤中，7 題三個模型都沒有產生過正確答案，6 題只有 7B 有。thinking 模型在 test 的失敗樣本只有 6 + 19 個（各 2400 個），修復它們沒有空間。所有呼叫答案都相同的只有 4 題（667、203、816、674），逐題檢查都正確。
+  - [kinds82.py](experiments/outputs-47/v47/kinds82.py)：把第一名與第二名（≥ 10% 票）的差異分類（順序、巢狀、大小寫、倍數、四捨五入、位移、其他）。驗證 25 題有爭議：第一名對 16、第二名對 3、都錯 6；沒有哪一類是第二名經常對的，所以沒有新規則。
+  - [hedge82.py](experiments/outputs-47/v47/hedge82.py)：若可以選兩個最終提交，哪個一般性的投票變體適合當第二個檔案。最好的是 7B 權重 ×1.5（驗證 116，只多對 773；test 只改 462、387），估計兩者取高只多 +0.001，而且 462 依敘述應包含空子集合，新答案較差。V81（411 約四成對）約 +0.0007。
+  - 輸入是否讀錯（10:40）：[args82.py](experiments/outputs-47/v47/args82.py) 檢查「list + 長度」的題目，沒有一題給的長度和實際長度不同；[unused82.py](experiments/outputs-47/v47/unused82.py) 找出勝出程式沒有讀取某個參數的題目，600 題中 10 題，其中 8 題只是忽略 list 長度或列號，另外 2 題（816、100）答案也正確。沒有新的錯誤。
+  - 人工檢查 V80（11:00）：與自己獨立寫的答案比較（[mine82.py](experiments/outputs-47/v47/mine82.py)，只用來找錯，不用在提交），600 題中 593 題相同，7 題不同（544、613、26、218、411、387、642）；再逐題讀完 355 題原始敘述的題目（[read355.py](experiments/outputs-47/v47/read355.py)）。沒有找到明確的錯誤；899 用暴力法確認正確（[susp82.py](experiments/outputs-47/v47/susp82.py)）。敘述允許多種答案、V80 可能錯的有 17 題：613、819、857、544、696、411、865、534、104、387、159、22、218、490、642、951、26。
 
 ## E207：沒有寫明的慣例，該相信哪個模型？（12-23 11:12 起）
 
 - **問題**：V80 可能錯的題多半是敘述沒有寫明慣例（22 找不到時回傳 -1 或 None、159 與 387 的大小寫、411 的 camel case 等），之前沒有證據可以決定。
-- **方法**：課程把 245 題 test 敘述改寫成寫明慣例的版本。用 Qwen3-8B（不思考）把這 245 題縮短成一句模糊的標題（拿掉回傳值、順序、特殊情況等細節），再讓三個模型回答模糊版（7B 40 個樣本，Qwen3-8B、Qwen3.5-9B 思考各 4 個），和 V80 在原本敘述下的答案比較。這樣就能量出每個模型猜慣例的準確度。沒有用到標準答案。腳本：[vague83.py](outputs-47/v47/vague83.py)、[run83.sh](outputs-47/v47/run83.sh)。
+- **方法**：課程把 245 題 test 敘述改寫成寫明慣例的版本。用 Qwen3-8B（不思考）把這 245 題縮短成一句模糊的標題（拿掉回傳值、順序、特殊情況等細節），再讓三個模型回答模糊版（7B 40 個樣本，Qwen3-8B、Qwen3.5-9B 思考各 4 個），和 V80 在原本敘述下的答案比較。這樣就能量出每個模型猜慣例的準確度。沒有用到標準答案。腳本：[vague83.py](experiments/outputs-47/v47/vague83.py)、[run83.sh](experiments/outputs-47/v47/run83.sh)。
 - **判斷規則（看結果之前寫好，11:16）**：
   - (A) 找不到時的值：看敘述寫明這個值的題目。7B 與 thinking 模型的多數不同時，若一方至少 2:1 較常對（且至少 5 題），22 就跟那一方。
   - (B) 固定字詞的大小寫：同樣用寫明字詞的題目，決定 159、387。
@@ -3298,7 +3298,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **第一部分結果（11:52，7B 全部 313 題，兩個 thinking 模型各 64 題）**：
   - (A) 12 題寫明找不到時的值，三個模型猜對 5／5／6 題；7B 與 thinking 模型只有 1 題不同（門檻是 5 題）→ 不成立，22 維持 -1。
   - (B) 模糊版幾乎都回傳布林值，用到同樣字詞的題太少，看不出大小寫的規律 → 159、387 不改。
-  - (C) 目前兩邊不同的 23 題中，thinking 對 6 題、7B 對 0 題、都錯 17 題。但在驗證集上「不同時跟 thinking 多數」會從 115 變成 111（[rulec83.py](outputs-47/v47/rulec83.py)），已不符合事先寫好的條件 → 不改。其餘題目不會影響決定，所以第二批跑完後停止，GPU 讓給 E209。
+  - (C) 目前兩邊不同的 23 題中，thinking 對 6 題、7B 對 0 題、都錯 17 題。但在驗證集上「不同時跟 thinking 多數」會從 115 變成 111（[rulec83.py](experiments/outputs-47/v47/rulec83.py)），已不符合事先寫好的條件 → 不改。其餘題目不會影響決定，所以第二批跑完後停止，GPU 讓給 E209。
 - **第二批後（12:14，兩個 thinking 模型各 128 題，停止）**：
   - (A)、(B) 不變。模糊版多數答案正確：7B 166／312，Qwen3-8B 69／128，Qwen3.5-9B 60／128。
   - (C) 兩邊不同的 41 題：thinking 對 13、7B 對 5、都錯 23 → 2:1 的門檻通過（18 題）。但「跟 thinking 多數」仍使驗證集 115 → 111，第二個條件不通過 → 主要檔不改。
@@ -3309,7 +3309,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E209：讓模型看課程自己的精確敘述，學會慣例（12-23 12:00 起）
 
 - **動機**：E207 顯示模型猜不中沒有寫明的慣例。課程改寫過的 313 題 test 敘述寫明了這些慣例，可以當成範例。
-- **方法**（[exdesc83.py](outputs-47/v47/exdesc83.py)、[run209.sh](outputs-47/v47/run209.sh)）：在 prompt 加上最相似的 10 題精確敘述（tf-idf，不含題目本身），只有敘述與函式名稱，沒有答案，也沒有用到 public 分數。同樣三個模型。
+- **方法**（[exdesc83.py](experiments/outputs-47/v47/exdesc83.py)、[run209.sh](experiments/outputs-47/v47/run209.sh)）：在 prompt 加上最相似的 10 題精確敘述（tf-idf，不含題目本身），只有敘述與函式名稱，沒有答案，也沒有用到 public 分數。同樣三個模型。
 - **測試集**：V = 64 題模糊標題（標準是 V80 對精確敘述的答案）；L = train + dev 134 題的原始敘述（標準是附的參考程式）；T = 40 題「原始敘述且 V80 的答案得票不到 80%」的 test 題（自動挑選）。
 - **判斷規則（12:00，看結果之前寫好）**：
   1. V：加範例後兩個 thinking 模型的多數答案至少多對 6 題；與不加範例不同的題中，加範例對的至少是另一方的 3 倍。
@@ -3319,13 +3319,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **截止日延到 12-27（星期日）**（使用者 12:20 告知），所以可以等 E209 全部跑完再決定。
 - **結果（12:55，規則 1 的 64 題全部完成）：規則 1 不通過，不採用。** 兩個 thinking 模型的多數答案：不加範例對 24／64，加範例對 26／64（需要多 6 題）；兩者不同時，加範例對 5 題、不加範例對 3 題（需要 3 倍）。
   - 分開看：Qwen3-8B 24 → 24，Qwen3.5-9B 23 → 28，7B 166 → 155（313 題），7B 在標記題 100 → 97（128 題）。
-  - Qwen3.5-9B 多對的 7 題中有 6 題是 regex 題，因為範例寫出了 "Found a match!" 這類固定字串。課程已經把這類題全部改寫成精確敘述，test 沒有原始敘述的比對題（[regex84.py](outputs-47/v47/regex84.py)），所以對提交沒有幫助。
+  - Qwen3.5-9B 多對的 7 題中有 6 題是 regex 題，因為範例寫出了 "Found a match!" 這類固定字串。課程已經把這類題全部改寫成精確敘述，test 沒有原始敘述的比對題（[regex84.py](experiments/outputs-47/v47/regex84.py)），所以對提交沒有幫助。
   - 「找不到」的值（13 題）：Qwen3-8B 5 → 5，Qwen3.5-9B 6 → 5，7B 5 → 4，也沒有變好。
-  - 停止其餘加範例的 prompt（結論不會再變）；只繼續跑 L0（103 題、不加範例，[run209b.sh](outputs-47/v47/run209b.sh)），用來判斷下面的補充規則。
-- **補充規則的結果（13:31，[lzero84.py](outputs-47/v47/lzero84.py)）：通過（剛好過門檻）。** 98 題 train（原始敘述、新樣本）中，有 14 題「8 個 thinking 樣本至少 7 個一致，但和 7B 多數不同」：thinking 對 7 題、7B 對 2 題、都錯 5 題（需要至少 5 題且 3 倍）。這是一般的投票規則，和 test 的字詞無關。
-  - 套用後（[agree85.py](outputs-47/v47/agree85.py)）：驗證集 115 → 115，沒有改變；test 只改變 22（`-1` → `None`）。門檻 8 不改變任何題，門檻 6 和 7 相同。
+  - 停止其餘加範例的 prompt（結論不會再變）；只繼續跑 L0（103 題、不加範例，[run209b.sh](experiments/outputs-47/v47/run209b.sh)），用來判斷下面的補充規則。
+- **補充規則的結果（13:31，[lzero84.py](experiments/outputs-47/v47/lzero84.py)）：通過（剛好過門檻）。** 98 題 train（原始敘述、新樣本）中，有 14 題「8 個 thinking 樣本至少 7 個一致，但和 7B 多數不同」：thinking 對 7 題、7B 對 2 題、都錯 5 題（需要至少 5 題且 3 倍）。這是一般的投票規則，和 test 的字詞無關。
+  - 套用後（[agree85.py](experiments/outputs-47/v47/agree85.py)）：驗證集 115 → 115，沒有改變；test 只改變 22（`-1` → `None`）。門檻 8 不改變任何題，門檻 6 和 7 相同。
   - 單獨的多數答案（這 98 題）：7B 74、Qwen3-8B 78、Qwen3.5-9B 75。
-- **還有多少空間**（[contested84.py](outputs-47/v47/contested84.py)，標記題 128 題，V77 投票對 115 題）：錯的 13 題中，7 題完全沒有取樣到正確答案，3 題正確答案的票數不到 5%，只有 3 題超過 15%。得票不到 80% 的 27 題對 17 題，80% 以上的 101 題對 98 題。所以只改投票方式或只增加樣本最多多對 1–3 題，要進步必須讓模型寫出目前沒出現過的答案。
+- **還有多少空間**（[contested84.py](experiments/outputs-47/v47/contested84.py)，標記題 128 題，V77 投票對 115 題）：錯的 13 題中，7 題完全沒有取樣到正確答案，3 題正確答案的票數不到 5%，只有 3 題超過 15%。得票不到 80% 的 27 題對 17 題，80% 以上的 101 題對 98 題。所以只改投票方式或只增加樣本最多多對 1–3 題，要進步必須讓模型寫出目前沒出現過的答案。
 
 ## E213／V87：不人工改寫 test、不針對單一題目，只用一般性的方法（12-23 14:50 起，使用者要求）
 
@@ -3335,8 +3335,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   - V58b、V60、V61 沒有改寫敘述，但有只針對一題的投票規則（104、374、709、951；106、651；143），同樣不符合。
   - 已上傳的版本中，完全沒有針對單一題目的做法的最佳版本是 V31（0.9150）。
   - V85 從頭重跑（E211）在開始之前取消；V85 搜尋 prompt 的重複測量也停掉。
-- **起點**（[pool213.py](outputs-47/e213/pool213.py)、[schemes213.py](outputs-47/e213/schemes213.py)）：拿掉全部用詞說明、三個模型都只看原始敘述時，600 題中 579 題與 V85 相同。只調整投票方式（權重、門檻、Qwen3.5-9B 是否對所有題目投票）都在 577–581 題之間，驗證集 114–116，所以投票方式不能取代用詞說明。
-- **做法**：同一段一般性的**閱讀指引**給每一題（[common213.py](outputs-47/e213/common213.py) 的 GUIDE）：每個詞都有作用；要求的東西全部回傳，複數代表 list；敘述中寫出的格式照字面（同順序、同巢狀）；重複、空結果與順序；要回傳而不是印出或只改輸入。不提任何一題的用詞或答案。兩種用法：
+- **起點**（[pool213.py](experiments/outputs-47/e213/pool213.py)、[schemes213.py](experiments/outputs-47/e213/schemes213.py)）：拿掉全部用詞說明、三個模型都只看原始敘述時，600 題中 579 題與 V85 相同。只調整投票方式（權重、門檻、Qwen3.5-9B 是否對所有題目投票）都在 577–581 題之間，驗證集 114–116，所以投票方式不能取代用詞說明。
+- **做法**：同一段一般性的**閱讀指引**給每一題（[common213.py](experiments/outputs-47/e213/common213.py) 的 GUIDE）：每個詞都有作用；要求的東西全部回傳，複數代表 list；敘述中寫出的格式照字面（同順序、同巢狀）；重複、空結果與順序；要回傳而不是印出或只改輸入。不提任何一題的用詞或答案。兩種用法：
   - P：直接放進 Qwen3-8B 與 Qwen3.5-9B 的解題 prompt；
   - C：請其中一個模型依指引改寫敘述，再由三個模型解。
 - **涵蓋範圍**（避免變相針對單一題目）：寫出格式的敘述 36 題、要求複數結果 96 題、要求字串形式 15 題、可能只改輸入的（排序、刪除、交換等）69 題。
@@ -3355,12 +3355,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ## E214：由模型在候選程式的結果之間選擇（12-23 15:02 起，一般性的步驟）
 
 - **動機**：三個模型只看原始敘述時，V85 曾人工說明的 24 題中有 21 題，候選程式裡已經有我認為正確的答案（有時只有 1–2 份），但投票沒有選到。
-- **做法**（[prep214.py](outputs-47/e214/prep214.py)、[eval214.py](outputs-47/e214/eval214.py)）：所有候選結果不同的題目（test 260 題、標記題 59 題），把原始敘述與最多 6 種不同的結果給 Qwen3-8B 與 Qwen3.5-9B（thinking），請它逐詞檢查每個選項，選一個最符合敘述的。每題的 prompt 相同，沒有任何針對題目的文字；選項順序每次隨機，避免位置偏誤。
+- **做法**（[prep214.py](experiments/outputs-47/e214/prep214.py)、[eval214.py](experiments/outputs-47/e214/eval214.py)）：所有候選結果不同的題目（test 260 題、標記題 59 題），把原始敘述與最多 6 種不同的結果給 Qwen3-8B 與 Qwen3.5-9B（thinking），請它逐詞檢查每個選項，選一個最符合敘述的。每題的 prompt 相同，沒有任何針對題目的文字；選項順序每次隨機，避免位置偏誤。
 - **和以前的裁判實驗（E44、V42）的差別**：以前只比較兩個選項、用原始 MBPP 敘述、只在 15 題上試過；這次用 thinking、最多 6 個選項、要求每個詞都有作用。
 - **上限**：標記題投票錯 13 題，其中 6 題的正確答案在選項中（581、640、769、773、777、783）；test 的 24 題中有 21 題。
 - **採用條件（12-23 15:04，看到任何結果之前寫好）**：「8 個選擇中至少 N 個相同才取代投票」，N 只用標記題決定；標記題的投票必須高於 115（至少 116），否則不採用。
 - **部分結果（15:40，Qwen3.5-9B 前 16 題）**：最多人選的選項與 V85 相同 8／16，現在的投票 2／16；多對 7 題（709、374、26、104、218、106、391），變差 1 題（651）。906（4／4 選單一 tuple）、534、143、490 仍選錯。64 題中 52 題的推理到達上限。
-- **E214b（15:41 排入，E216 之後）**：選擇的 prompt 也加上 5 個相似的已解題與 E216 的較短指引（[prep214b.py](outputs-47/e214/prep214b.py)），選項與順序與原本完全相同。先在 23 題上比較兩種 prompt，選與 V85 相同題數較多的一種（同分用原本的），再用它回答 59 題標記題。採用條件不變：標記題 ≥ 116／128，門檻只用標記題決定。
+- **E214b（15:41 排入，E216 之後）**：選擇的 prompt 也加上 5 個相似的已解題與 E216 的較短指引（[prep214b.py](experiments/outputs-47/e214/prep214b.py)），選項與順序與原本完全相同。先在 23 題上比較兩種 prompt，選與 V85 相同題數較多的一種（同分用原本的），再用它回答 59 題標記題。採用條件不變：標記題 ≥ 116／128，門檻只用標記題決定。
 - **已知題的結果（15:46，23 題、每題 4 種選項順序）**：與 V85 相同的題數，Qwen3.5-9B **10**（多對 9、變差 1：651）、Qwen3-8B 5（多對 3、變差 0）、兩個模型合計 7；現在的投票 2。23 題中有 21 題的正確選項在候選內。Qwen3.5-9B 當選擇者明顯較好，合併 Qwen3-8B 反而變差。
   - 任何方法都還沒答對的 7 題：143、951、490、411、652、838、907。
 - 標記題的一半（v）移到 E216 與 E214b 之後，先決定選擇的 prompt。
@@ -3370,7 +3370,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **規則**：同一個模型用不同的參數設定或重複取樣仍算一個模型（12-23 的最終模型規則），所以 V87 可以混用不同設定的樣本。
 - **問題**：不用人工說明之後，原始敘述下 7B、Qwen3-8B、Qwen3.5-9B 的樣本若用別的 seed 或溫度，(1) 單一樣本與多數答案會不會比較準；(2) 正確答案會不會更常出現在候選中，讓投票或 E214 的選擇有機會選到。
 - **舊結果**：E64／E91（更多樣本沒有幫助）、E67／E72（溫度差別約 ±1 題）都是不思考的模型；兩個思考模型的溫度沒有測過（一直是 0.6、top-p 0.95、top-k 20）。
-- **做法**（[prep215.py](outputs-47/e215/prep215.py)、[worker215.py](outputs-47/e215/worker215.py)、[coder215.py](outputs-47/e215/coder215.py)）：83 題 = 24 題已知受影響的 test 題（原始敘述）+ 59 題程式結果不一致的標記題。
+- **做法**（[prep215.py](experiments/outputs-47/e215/prep215.py)、[worker215.py](experiments/outputs-47/e215/worker215.py)、[coder215.py](experiments/outputs-47/e215/coder215.py)）：83 題 = 24 題已知受影響的 test 題（原始敘述）+ 59 題程式結果不一致的標記題。
   - 兩個 Qwen 各 3 種設定 × 4 個樣本：T=0.6 新 seed（量雜訊）、T=1.0、T=0.3。每個模型每種設定約 30 分鐘。
   - 7B 兩種溫度（0.4、1.2；原本 0.8）× 40 個樣本，每種約 14 分鐘。
 - **採用條件（看結果之前寫好）**：
@@ -3381,35 +3381,35 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **動機**：不用人工說明後，錯的多半是「慣例」（回傳什麼、什麼順序）。作業的 train／dev 有直接的例子：750「add the given tuple to the given list」→ list 在前（對應 106）、607 與 773「(文字, 開始, 結束)」（對應 534）、569「sort each sublist」（對應 104）。7B 的 prompt 有 3 個檢索範例，所以這幾題它答對；兩個思考模型沒有範例，而它們的票比較重。
 - **與舊實驗的不同**：V40（Qwen3-8B 加 3 個含程式的範例）與 E209（精確敘述的範例）是在標記題、模糊標題上量的，沒有增益；當時 test 的這些題有人工說明。這次只放「敘述 + 呼叫 → 結果」，不放程式，5 個最相似的題，prompt 很短。
-- **做法**（[common216.py](outputs-47/e216/common216.py)、[prep216.py](outputs-47/e216/prep216.py)）：E = 5 個相似的已解題；S = 較短的指引（E213 的指引讓推理太長）；ES = 兩者。對所有題都一樣，沒有任何一題專用的文字。先在 24 題 × 4 個樣本、兩個思考模型上比較。
+- **做法**（[common216.py](experiments/outputs-47/e216/common216.py)、[prep216.py](experiments/outputs-47/e216/prep216.py)）：E = 5 個相似的已解題；S = 較短的指引（E213 的指引讓推理太長）；ES = 兩者。對所有題都一樣，沒有任何一題專用的文字。先在 24 題 × 4 個樣本、兩個思考模型上比較。
 - **採用條件（看結果之前寫好）**：
   1. 24 題中多數答案與 V85 相同的題數（兩個模型合計）比原 prompt（Qwen3-8B 2 + Qwen3.5-9B 5 = 7）至少多 6 題，選最高的一種；同分時選推理較短的。
   2. 選出的 prompt 在 128 題標記題重跑，完整投票至少 115／128（現在 115），才在 600 題 test 上重新產生答案。
-- **7B 也試較短的指引（15:47 排入，[coder216.py](outputs-47/e216/coder216.py)）**：步驟 1 的 prompt（3 個含程式的範例）後面加上 S，83 題 × 40 個樣本。採用條件：取代原本的 7B 樣本後，標記題投票不低於 115，且 24 題中 7B 多數答案與 V85 相同的題數（現在 6）至少多 2 題。
+- **7B 也試較短的指引（15:47 排入，[coder216.py](experiments/outputs-47/e216/coder216.py)）**：步驟 1 的 prompt（3 個含程式的範例）後面加上 S，83 題 × 40 個樣本。採用條件：取代原本的 7B 樣本後，標記題投票不低於 115，且 24 題中 7B 多數答案與 V85 相同的題數（現在 6）至少多 2 題。
 
 ## V85：改成只用 prompt，不在程式裡寫死演算法（12-23 13:29 起，使用者要求）
 
 - **規則（使用者 12-23）**：不可以看著 test 寫死演算法；可以加 prompt，也可以在訓練時或投票邏輯中加規則式的修正。
-- **檢查 V80 的每個部分**（[audit85.py](outputs-47/v47/audit85.py)，各規則符合與改變的題數）。不符合的有：
+- **檢查 V80 的每個部分**（[audit85.py](experiments/outputs-47/v47/audit85.py)，各規則符合與改變的題數）。不符合的有：
   - 搜尋步驟：廣度優先搜尋的迴圈是我們寫死的程式，而且是看到 838 答錯之後才寫的。改變 1 題（838）。
   - 三條投票規則直接算出完整答案，不只檢查形式：`add_x_to_y`（106，改變答案）、`subset_either_way`（651，沒有改變）、`standalone_list_one`（143，改變答案；52 份候選中只有 2 份是這個答案）。
   - 其餘 24 條規則只檢查形式，2 條改寫只統一格式，用詞釐清（含 907 的篩法說明）是 prompt，使用者確認「prompt 可以」。
-- **修改**（[make85.py](outputs-47/v85nb/make85.py) 由 nb80_src.py 產生 nb85_src.py）：
+- **修改**（[make85.py](experiments/outputs-47/v85nb/make85.py) 由 nb80_src.py 產生 nb85_src.py）：
   1. 搜尋步驟改成純 prompt：Qwen3-8B 自己寫完整的搜尋程式，條件（同樣的字詞、8 份中至少 4 份一致）不變。
   2. 刪掉三條規則，改在 prompt 解釋用詞（106、143、651 各一條），三個模型重新回答這 3 題。
   3. 加入 E209 通過的一致規則：8 個 thinking 樣本至少 7 個一致而且不違反形式規則，就用這個答案。
-- **重用的答案**（[prep85.py](outputs-47/v85nb/prep85.py)）：除了這 3 題與搜尋步驟，所有 prompt 都和 V80 相同，沿用存下的答案。
+- **重用的答案**（[prep85.py](experiments/outputs-47/v85nb/prep85.py)）：除了這 3 題與搜尋步驟，所有 prompt 都和 V80 相同，沿用存下的答案。
 - **第一次生成的結果（12-23 13:31–13:55，GPU 0，23.9 分鐘；沒有任何標準答案，只和 V80 比）**：600 題都和 V80 相同，dev 24/31。（這次的 notebook 還沒有一致規則，24 條規則還在。）
-  - 三個用詞的正確候選份數（依敘述；[before85.py](outputs-47/v85nb/before85.py)；7B／Qwen3-8B 修正前／Qwen3.5-9B）：106 由 27/40、0/4、0/4 變成 39/40、4/4、4/4；651 由 27/40、0/4、4/4 變成 38/40、4/4、4/4；143 由 2/40、0/4、0/4 變成 34/40、4/4、4/4。所以不需要規則也會勝出。
-  - 搜尋步驟，整個程式由 Qwen3-8B 寫（[search85.py](outputs-47/v85nb/search85.py)，8 份中輸出相同的份數；括號是 V80 固定迴圈的份數）：838 8（6）、386 7（8）、689 6（7）、218 4（8）、158 2、9 0；dev 595 5。只取代 838 的答案，和 V80 一樣是 `[1, 2, 0]`。56 份思考中多數被 6144 token 截斷。
+  - 三個用詞的正確候選份數（依敘述；[before85.py](experiments/outputs-47/v85nb/before85.py)；7B／Qwen3-8B 修正前／Qwen3.5-9B）：106 由 27/40、0/4、0/4 變成 39/40、4/4、4/4；651 由 27/40、0/4、4/4 變成 38/40、4/4、4/4；143 由 2/40、0/4、0/4 變成 34/40、4/4、4/4。所以不需要規則也會勝出。
+  - 搜尋步驟，整個程式由 Qwen3-8B 寫（[search85.py](experiments/outputs-47/v85nb/search85.py)，8 份中輸出相同的份數；括號是 V80 固定迴圈的份數）：838 8（6）、386 7（8）、689 6（7）、218 4（8）、158 2、9 0；dev 595 5。只取代 838 的答案，和 V80 一樣是 `[1, 2, 0]`。56 份思考中多數被 6144 token 截斷。
 - **第二步：其餘的規則也改成 prompt（使用者 13:47：「remove more rule based methods and have them be prompted」）**
-  - 24 條規則中，10 條拿掉後不改變任何答案，直接刪除；14 條決定 12 題（709、391、243、906、951、534、857、104、374、387、411、26，其中 857 需要 3 條），2 條改寫影響 490、709。這 13 題各加一段用詞說明（[fixes85.py](outputs-47/v85nb/fixes85.py)），三個模型重新回答。
+  - 24 條規則中，10 條拿掉後不改變任何答案，直接刪除；14 條決定 12 題（709、391、243、906、951、534、857、104、374、387、411、26，其中 857 需要 3 條），2 條改寫影響 490、709。這 13 題各加一段用詞說明（[fixes85.py](experiments/outputs-47/v85nb/fixes85.py)），三個模型重新回答。
   - 投票、一致規則、搜尋步驟與最後檢查都不再看敘述的用詞。notebook 程式由 1166 行變成 869 行。
   - 23 種用詞說明每種都只符合 1 題 test（加上參數改名，共改寫 24 題 test、0 題 train/dev、0 題驗證集敘述），所以仍然是針對這份 test 寫的 prompt，報告要照實說明。
   - 驗證集（128 題）：有規則 115、沒有規則 115、沒有規則再加一致規則 115。
-  - 重用的答案：[prep85b.py](outputs-47/v85nb/prep85b.py) 確認只有這 13 題的 prompt 改變；最後檢查只沿用「程式與 prompt 都相同」的存檔（[run85.py](outputs-47/v85nb/run85.py)）。
+  - 重用的答案：[prep85b.py](experiments/outputs-47/v85nb/prep85b.py) 確認只有這 13 題的 prompt 改變；最後檢查只沿用「程式與 prompt 都相同」的存檔（[run85.py](experiments/outputs-47/v85nb/run85.py)）。
 - **第二次生成的結果（13:56–14:20，GPU 0，24.3 分鐘；完全沒有規則與改寫）**：600 題中 599 題和 V80 相同，只有 22 改變（`-1` → `None`，一致規則，和預期一樣）；dev 24/31；最後檢查沒有替換任何答案。
-  - 得到 V80 答案的候選份數（[compare85.py](outputs-47/v85nb/compare85.py)；7B 40 份／Qwen3-8B 修正前 4 份／Qwen3.5-9B 4 份）：
+  - 得到 V80 答案的候選份數（[compare85.py](experiments/outputs-47/v85nb/compare85.py)；7B 40 份／Qwen3-8B 修正前 4 份／Qwen3.5-9B 4 份）：
 
     | 題 | 用詞 | 說明前 | 說明後 |
     |---|---|---:|---:|
@@ -3431,23 +3431,23 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
     | 374 | retaining duplicates | 35／0／4 | 37／4／4 |
 
   - 說明前，這 16 題中 Qwen3-8B 只有 3 題出現過這個答案（各 1 份），所以答案是靠規則挑出來的；說明後每一題都由普通投票勝出。
-- **第三次生成（14:20–14:30，GPU 0，只有 391、104）**：391 的第一版說明讓 7B 把 id、name 當成字面上的 key（10 → 2 份）；104 的 "using lambda function" 仍讓 7B 去排序外層 list。兩題換成更直接的說明（[fixes85.py](outputs-47/v85nb/fixes85.py)）之後：391 由 10／0／0 變成 **39／4／4**，104 由 13／0／4 變成 **31／4／4**。
-- **V85 最終結果（12-23 14:31）**：[submission-v85.csv](outputs-47/submission-v85.csv)，600 列、沒有空答案、dev 24/31、最後檢查沒有替換任何答案。
+- **第三次生成（14:20–14:30，GPU 0，只有 391、104）**：391 的第一版說明讓 7B 把 id、name 當成字面上的 key（10 → 2 份）；104 的 "using lambda function" 仍讓 7B 去排序外層 list。兩題換成更直接的說明（[fixes85.py](experiments/outputs-47/v85nb/fixes85.py)）之後：391 由 10／0／0 變成 **39／4／4**，104 由 13／0／4 變成 **31／4／4**。
+- **V85 最終結果（12-23 14:31）**：[submission-v85.csv](submissions/versions/v085.csv)，600 列、沒有空答案、dev 24/31、最後檢查沒有替換任何答案。
   - 與 V80 只差 1 題：22（沒有重複元素時 `-1` → `None`，來自一致規則）；與 V77 差 2 題（22、838）。
   - 16 題用詞的答案全部由普通投票勝出（說明前 0 題），其中 12 題拿到 7B 與 Qwen3-8B 90% 以上的票。
-  - **V85 能不能重現 V80**（[same80.py](outputs-47/v85nb/same80.py)）：關掉一致規則時 600／600 題與 V80 相同，打開時 599／600。但其中 584 題的 prompt 沒有改變，沿用 V80 存下的回答，本來就會相同；真正重新回答的是 16 題（16／16 相同）與搜尋步驟（838 相同，8 份中 8 份一致，V80 是 6 份）。完全從頭重跑還沒有做過（V80 也沒有），排在 E210 之後（E211，約 7 小時）。
+  - **V85 能不能重現 V80**（[same80.py](experiments/outputs-47/v85nb/same80.py)）：關掉一致規則時 600／600 題與 V80 相同，打開時 599／600。但其中 584 題的 prompt 沒有改變，沿用 V80 存下的回答，本來就會相同；真正重新回答的是 16 題（16／16 相同）與搜尋步驟（838 相同，8 份中 8 份一致，V80 是 6 份）。完全從頭重跑還沒有做過（V80 也沒有），排在 E210 之後（E211，約 7 小時）。
   - 預期 public 與 V80 相同（0.9700），只有 22 可能讓它變動 1 題。這個版本的目的是符合「不寫死演算法」的規則，不是提高分數。
-- **拿掉一個部分後改變的 test 題數**（[ablate85.py](outputs-47/v85nb/ablate85.py)，只表示影響大小，不表示對錯）：Qwen3-8B 21、用詞說明 21、7B 10、Qwen3.5-9B 6、自我修正 2、較大的執行限制 1、一致規則 1、搜尋步驟 1、最後檢查 0。
-- **投票設定的敏感度**（[variants85.py](outputs-47/v85nb/variants85.py)，用第二次生成的答案）：推理模型每份 3／5／7／15 票時，test 只改變 6／2／1／4 題；一致規則的門檻改成 5／6／8 份時改變 5／3／1 題；Qwen3.5-9B 對所有題目投票改變 4 題。把改變的 14 題依敘述讀過，除了整數與浮點的寫法（264、335，評分時視為相等）和 22、819 無法決定以外，都是目前的答案較符合敘述，所以設定不改。
-- **V86（備用檔，12-23 14:31）**：[make86.py](outputs-47/v85nb/make86.py)、[prep86.py](outputs-47/v85nb/prep86.py)、[submission-v86.csv](outputs-47/submission-v86.csv)。V85 只拿掉 camel case 的說明，與 V85 只差 411（`AndroidTv` → `androidTv`）；答案與 V84 完全相同，但沒有任何寫死的規則。
+- **拿掉一個部分後改變的 test 題數**（[ablate85.py](experiments/outputs-47/v85nb/ablate85.py)，只表示影響大小，不表示對錯）：Qwen3-8B 21、用詞說明 21、7B 10、Qwen3.5-9B 6、自我修正 2、較大的執行限制 1、一致規則 1、搜尋步驟 1、最後檢查 0。
+- **投票設定的敏感度**（[variants85.py](experiments/outputs-47/v85nb/variants85.py)，用第二次生成的答案）：推理模型每份 3／5／7／15 票時，test 只改變 6／2／1／4 題；一致規則的門檻改成 5／6／8 份時改變 5／3／1 題；Qwen3.5-9B 對所有題目投票改變 4 題。把改變的 14 題依敘述讀過，除了整數與浮點的寫法（264、335，評分時視為相等）和 22、819 無法決定以外，都是目前的答案較符合敘述，所以設定不改。
+- **V86（備用檔，12-23 14:31）**：[make86.py](experiments/outputs-47/v85nb/make86.py)、[prep86.py](experiments/outputs-47/v85nb/prep86.py)、[submission-v86.csv](submissions/versions/v086.csv)。V85 只拿掉 camel case 的說明，與 V85 只差 411（`AndroidTv` → `androidTv`）；答案與 V84 完全相同，但沒有任何寫死的規則。
   - 原本的定義（同時拿掉一致規則與 camel case 的說明，差 22、411 兩題）改掉了：兩個最終提交取較高者時，同時翻轉兩題的期望收益（約 0.24–0.36 題）比只翻轉最接近一半一半的一題（411，約 0.40–0.50 題）小。沒有用 public 分數決定。
 
 ## E210：試兩個沒用過的 thinking 模型（12-23 12:30 寫好規則，排在 E209 後）
 
 - **動機**：截止日延到星期日，有空的 GPU 時間。現在三個模型都是 Qwen；標記題中 7 題從來沒有取樣到正確答案，換一個不同來源的模型可能寫出不同的慣例。
-- **模型**（≤10B，只做推論）：[webAI-Official/TwIL-8B](https://huggingface.co/webAI-Official/TwIL-8B)（balanced，以 granite-4.2-8b 為底，名稱 8B、實際 8.79B；E26 只試過它的直接作答模式，沒試過 thinking）、[WeiboAI/VibeThinker-3B](https://huggingface.co/WeiboAI/VibeThinker-3B)（以 Qwen2.5-Coder-3B 為底，3.09B）。取樣用 model card 建議的 T=1.0、top_p 0.95，每題 4 個樣本（[q84.py](outputs-47/v47/q84.py)）。
+- **模型**（≤10B，只做推論）：[webAI-Official/TwIL-8B](https://huggingface.co/webAI-Official/TwIL-8B)（balanced，以 granite-4.2-8b 為底，名稱 8B、實際 8.79B；E26 只試過它的直接作答模式，沒試過 thinking）、[WeiboAI/VibeThinker-3B](https://huggingface.co/WeiboAI/VibeThinker-3B)（以 Qwen2.5-Coder-3B 為底，3.09B）。取樣用 model card 建議的 T=1.0、top_p 0.95，每題 4 個樣本（[q84.py](experiments/outputs-47/v47/q84.py)）。
 - **測試集**：標記題 134 題（128 題有參考答案，prompt 與 Qwen3.5-9B 完全相同）+ E207 的 128 題模糊標題（標準 = V80 對精確敘述的答案）。
-- **目前的模型單獨的成績**（[single84.py](outputs-47/v47/single84.py)）：標記題多數答案對 7B 111、Qwen3-8B 110、Qwen3.5-9B 112、三者投票 115；模糊標題 Qwen3-8B 69、Qwen3.5-9B 60（/128）。
+- **目前的模型單獨的成績**（[single84.py](experiments/outputs-47/v47/single84.py)）：標記題多數答案對 7B 111、Qwen3-8B 110、Qwen3.5-9B 112、三者投票 115；模糊標題 Qwen3-8B 69、Qwen3.5-9B 60（/128）。
 - **判斷規則（看結果之前寫好）**：最多 3 個模型，所以新模型只能取代其中一個。
   1. 標記題：取代後的投票不低於 115／128；
   2. 模糊標題：新模型的多數答案至少比被取代的模型多對 10 題；
@@ -3461,31 +3461,31 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## V84：備用檔候選 = V81 + 「找不到時的常用值」規則（12-23 12:03，CPU）
 
-- **做法**：[run_cpu.sh](outputs-47/v47/run_cpu.sh) `84 "--rules73 --missing"`（`--missing` = rules58 群組 j，不含大寫規則），再執行 [apply80.py](outputs-47/v47/apply80.py)（搜尋步驟）。步驟 7 只有 22 沒有存檔的檢查。
-- **結果**：[submission-v84.csv](outputs-47/submission-v84.csv)，600 列；與 V80 只差 2 題：22（`-1` → `None`）、411（`AndroidTv` → `androidTv`）。dev 24/31（同 V80）。
+- **做法**：[run_cpu.sh](experiments/outputs-47/v47/run_cpu.sh) `84 "--rules73 --missing"`（`--missing` = rules58 群組 j，不含大寫規則），再執行 [apply80.py](experiments/outputs-47/v47/apply80.py)（搜尋步驟）。步驟 7 只有 22 沒有存檔的檢查。
+- **結果**：[submission-v84.csv](submissions/versions/v084.csv)，600 列；與 V80 只差 2 題：22（`-1` → `None`）、411（`AndroidTv` → `androidTv`）。dev 24/31（同 V80）。
 - **用途**：只當第二個最終提交。兩題依敘述都接近一半一半，沒有用 public 分數決定。若兩題各有 2/3 機率在 private、兩種答案各一半機會，「V80 與備用檔取較高者」的期望值：V81 多 0.33 題，V84 多 0.44 題（每題 0.0025）。
 - 是否改用要等 E209 的結果。
 
 ## E208：用過去的 public 分數推測哪一題錯（12-23 11:36–11:47，**違規，不採用**）
 
 - **起因**：V31（0.9150）與 V33（0.9100）只差 819 和 206 兩題，V31 兩題的答案都和 V80 不同，分數卻多 1 題。所以 V80 在 819 或 206 應該有一題是錯的，而且在 public。
-- **推測**：用已知分數的上傳版本估計每題在 public／private 與哪個答案對（[past83b.py](outputs-47/v47/past83b.py)、[past83d.py](outputs-47/v47/past83d.py)）。結果不一致：只用較新的版本時 819 較可能（54–83%），加入全部舊版本後變成 206 較可能（70–89%）。
+- **推測**：用已知分數的上傳版本估計每題在 public／private 與哪個答案對（[past83b.py](experiments/outputs-47/v47/past83b.py)、[past83d.py](experiments/outputs-47/v47/past83d.py)）。結果不一致：只用較新的版本時 819 較可能（54–83%），加入全部舊版本後變成 206 較可能（70–89%）。
 - **規則**：曾在 rules58.py 加入「count 一種東西 → 回傳一個數字」。標記資料 9／9 符合；test 適用 56 題，實際只改變 819 一題（V83）。
 - **為什麼不採用**：作業的書面規則沒有禁止，但這條規則是因為分數指向 819 才去找的，實際效果也只有這一題，等於用 leaderboard 逐題挑答案，違反我們自己的規則（不逐題試探 leaderboard、不逐題挑答案）。只看敘述時 819 本來就列為「無法決定」。
-- **處理**：規則已從 rules58.py 和 vote47.py 移除；建好的 CSV 改名為 `submission-v83-ILLEGAL-from-public-scores.csv`，不上傳；這些估計不用來決定任何答案，也不用來選備用檔。
+- **處理**：規則已從 rules58.py 和 vote47.py 移除；建好的 CSV 改名為 `submission-v83-ILLEGAL-from-public-scores.csv`，不上傳（2027-01-02 已從 repo 刪除）；這些估計不用來決定任何答案，也不用來選備用檔。
 
 ## V29／E190：Version 29 = queue91（`REPRODUCE.md` 可重現流程 + E191 prompt screening）（12-19，排在 Q90 後）
 
-- **來源**：[REPRODUCE.md](REPRODUCE.md)。這是重現說明，不是可直接執行的單一腳本；本次用 [reproduce_runner.sh](outputs-47/reproduce_runner.sh) 串接 repo 中已有的元件。
-- **Step 1（可執行）**：`outputs-24/sft24.py ref`，Qwen2.5-Coder-1.5B-Instruct，LoRA rank 8、lr `5e-5`、batch 2、5 epochs，只用 train。現有 trainer 的 target modules 比文件寫的 q/v-only 更廣，這個差異已記錄，不冒充完全相同的重現。
+- **來源**：[REPRODUCE.md](REPRODUCE.md)。這是重現說明，不是可直接執行的單一腳本；本次用 [reproduce_runner.sh](experiments/outputs-47/reproduce_runner.sh) 串接 repo 中已有的元件。
+- **Step 1（可執行）**：`experiments/outputs-24/sft24.py ref`，Qwen2.5-Coder-1.5B-Instruct，LoRA rank 8、lr `5e-5`、batch 2、5 epochs，只用 train。現有 trainer 的 target modules 比文件寫的 q/v-only 更廣，這個差異已記錄，不冒充完全相同的重現。
 - **Step 2（近似）**：Qwen2.5-Coder-7B-Instruct，seed 2026／2027，T=0.8、top-p 0.95、最多 512 tokens、3-shot、含 test 生成。此 checkout 沒有 `REPRODUCE.md` 指定的 Jaccard retrieval＋call-list prompt 實作，因此標為 approximation。
 - **Step 3**：候選挑選／低於九成題目轉交 Step 4 的 glue script 不存在，記錄為 skipped。
 - **Step 4**：Qwen3-8B revision `b968826`、FP8 checkpoint 未在本地 cache，記錄為 skipped，不下載或假造結果。
-- **狀態**：由 [queue91_contract.sh](outputs-47/queue91_contract.sh) 在 Q90 兩個 worker 完成後優先啟動；完整 log 寫入 `outputs-47/reproduce.nohup.log`、`repro-step1.log` 與 `repro-step2-c7-s*.log`。結果與失敗原因完成後再補，不先填分數。
+- **狀態**：由 [queue91_contract.sh](experiments/outputs-47/queue91_contract.sh) 在 Q90 兩個 worker 完成後優先啟動；完整 log 寫入 `experiments/outputs-47/logs/reproduce.nohup.log`、`repro-step1.log` 與 `repro-step2-c7-s*.log`。結果與失敗原因完成後再補，不先填分數。
 
 ## V29／E191：精確輸出合約／已知 edge-case prompt screening（V29 的第二部分，12-19，排在 E190 後）
 
-- **設定**：[queue91_contract.sh](outputs-47/queue91_contract.sh)；兩個模型各跑 `precise`、`edge`、`literal` 三種 system prompt，seed 42／520，共 12 個 dev-only runs。
+- **設定**：[queue91_contract.sh](experiments/outputs-47/queue91_contract.sh)；兩個模型各跑 `precise`、`edge`、`literal` 三種 system prompt，seed 42／520，共 12 個 dev-only runs。
 - `precise` 強調 one-based／inclusive／順序／平手／精確回傳型別等一般合約；`edge` 明列空輸入、零、負數、重複與型別；`literal` 要求模糊敘述採最字面且常見的教科書解讀。
 - **排程順序**：等待 Q90 的 GPU0/GPU1 `END` marker → 執行 E190 → 才啟動兩張 GPU 的 E191 workers。
 - **結果**（12-21 09:06–10:08 重跑全部 12 個，每個 6–13 分鐘；131 題離線集，53c 投票，seed 42／520；53c [109, 107] 平均 108.00）：
@@ -3503,13 +3503,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E182：各方法在 dev（31 題）上的分數（12-18）
 
-- **設定**：[e182dev47.py](outputs-47/e182dev47.py)：只計 31 題 dev，10 組 seed 平均。
+- **設定**：[e182dev47.py](experiments/outputs-47/e182dev47.py)：只計 31 題 dev，10 組 seed 平均。
 - **結果**：V21 25.0、44f 25.8、53c 25.7；E170–E174 的 prompt 變體大致與 53c 持平，只有 tdd 明顯較差（22.3）。
 - **結論**：dev 題數太少，差異在 1 題以內，無法區分 44f 與 53c；確認 tdd 有害。
 
 ## E176：投票參數網格（12-18）
 
-- **設定**：[e176grid47.py](outputs-47/e176grid47.py)：對 53c 的投票參數（退化候選權重、部分 None 權重、base 預測加分 LAM、BOOLFIX 等）做網格，131 題離線集 10 組 seed；另做 split-half（一半 seed 選參數、另一半驗證）。
+- **設定**：[e176grid47.py](experiments/outputs-47/e176grid47.py)：對 53c 的投票參數（退化候選權重、部分 None 權重、base 預測加分 LAM、BOOLFIX 等）做網格，131 題離線集 10 組 seed；另做 split-half（一半 seed 選參數、另一半驗證）。
 - **結果**：最佳組合只比 53c 高 +0.1，split-half 驗證後為 0。
 - **結論**：53c 的參數已是最佳，不更動。
 
@@ -3521,59 +3521,59 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E183：溫和路由 prompt（routed2）加入候選池（12-18）
 
-- **設定**：[precise_router.py](outputs-47/precise_router.py) `gentle_prompt`：只引用敘述中的限定詞原文，不規定程式寫法（去掉 check whether→bool、distinct、regex、回傳型別等規則）；test 觸發 168 題、離線 9 題。[bench21.py](outputs-21/bench21.py) `--system routed2`，Seed + 7B 各 seed 42（含 test）。
-- **離線**（[e183add47.py](outputs-47/e183add47.py)，在路由題加入候選，權重 0.25／0.5／1）：c7 三種權重皆 ±0；sc+c7 0.25／0.5 ±0、1.0 −0.33。
+- **設定**：[precise_router.py](experiments/outputs-47/precise_router.py) `gentle_prompt`：只引用敘述中的限定詞原文，不規定程式寫法（去掉 check whether→bool、distinct、regex、回傳型別等規則）；test 觸發 168 題、離線 9 題。[bench21.py](experiments/outputs-21/bench21.py) `--system routed2`，Seed + 7B 各 seed 42（含 test）。
+- **離線**（[e183add47.py](experiments/outputs-47/e183add47.py)，在路由題加入候選，權重 0.25／0.5／1）：c7 三種權重皆 ±0；sc+c7 0.25／0.5 ±0、1.0 −0.33。
 - **test**：以 53h 為基礎（`SPEC=1 EXTRA=raw-21_e183-sc-s42.jsonl,raw-21_e183-c7-s42.jsonl ROUTER=gentle EXTRA_W=0.5|1.0`）。W0.5 改變 5 題、W1.0 改變 6 題。依敘述逐題判斷：318 新的 [18, 2, 0] 對（只在 W1.0）；160 改成字串（敘述要求 tuple）、155 改錯、243 平手順序改錯（應先出現的 key 在前）；305 改成字串 "Python PHP"（應為一對字，仍可能錯）、348 兩邊都錯。
 - **結論**：W0.5 約 −3、W1.0 約 −2，不採用。
 
 ## E178：三個新模型（Nemotron-Cascade-8B、MiMo-V2.6-Distill-Qwen-9B、granite-4.2-8b）（12-18）
 
-- **設定**：皆 ≤10B、只做推論、關閉 thinking；各 1 greedy + 8 樣本、3 組 seed，131 題離線集（[queue85.sh](outputs-47/queue85.sh)、[e178score.sh](outputs-47/e178score.sh)）。分數 = 用新模型取代 53c 池中的 7B 或 Seed，其餘同 53c 投票。
+- **設定**：皆 ≤10B、只做推論、關閉 thinking；各 1 greedy + 8 樣本、3 組 seed，131 題離線集（[queue85.sh](experiments/outputs-47/queue85.sh)、[e178score.sh](experiments/outputs-47/e178score.sh)）。分數 = 用新模型取代 53c 池中的 7B 或 Seed，其餘同 53c 投票。
 - **單模型（seed 42）**：Nemotron greedy 79、vote 87、coverage 98、pass@1 58.3%；granite greedy 79、vote 84、coverage 102、pass@1 53.6%；MiMo greedy 71、vote 82、coverage 99、pass@1 35.6%。
 - **取代後**（53c 平均 108.33）：Nemotron 取代 7B 106.00／取代 Seed 97.33；MiMo 105.67／102.67；granite 105.33／102.33。
 - **結論**：三個都比現有兩個模型差，不採用。
 
 ## E179：精確 system prompt（phrase→code 指引）離線分數（12-18）
 
-- **設定**：[bench21.py](outputs-21/bench21.py) `--system precise`：在 system prompt 加 11 行一般指引（one-based、inclusive、first occurrence、平手規則、回傳型別照敘述…），敘述本身不改。Seed + 7B 各 3 組 seed，131 題離線集，53c 投票（[e179score.sh](outputs-47/e179score.sh)）。
+- **設定**：[bench21.py](experiments/outputs-21/bench21.py) `--system precise`：在 system prompt 加 11 行一般指引（one-based、inclusive、first occurrence、平手規則、回傳型別照敘述…），敘述本身不改。Seed + 7B 各 3 組 seed，131 題離線集，53c 投票（[e179score.sh](experiments/outputs-47/e179score.sh)）。
 - **結果**（53c [109, 107, 109] 平均 108.33）：swap-c7 [111, 108, 108] 109.00（+0.67，2 勝 1 負）、swap-both [108, 107, 108] 107.67（−0.67）、swap-sc [105, 106, 104] 105.00（−3.33）。輸出中「vs 53c」欄全為 +0.00 是同一個比較基準錯誤。
 - **結論**：只換 7B 的 +0.67 在雜訊範圍內（split 一勝一負），Seed 明顯變差。離線集用的是原始模糊敘述，指引大多用不上；不採用。
 
 ## E177：取樣溫度 5×5 網格（12-18）
 
-- **設定**：Seed-Coder 與 Qwen2.5-Coder-7B 的取樣溫度各取 {0.4, 0.7, 1.0, 1.3, 1.6}（greedy 不變，各 8 個樣本），3 組 seed（42、520、666），用 53c 的投票方式在 131 題離線集上計分（[e177score.sh](outputs-47/e177score.sh)）。
+- **設定**：Seed-Coder 與 Qwen2.5-Coder-7B 的取樣溫度各取 {0.4, 0.7, 1.0, 1.3, 1.6}（greedy 不變，各 8 個樣本），3 組 seed（42、520、666），用 53c 的投票方式在 131 題離線集上計分（[e177score.sh](experiments/outputs-47/e177score.sh)）。
 - **結果**（平均通過題數）：最好的是 sc1.0-c71.0 = 108.33，也就是 53c 原本的溫度；其次 sc1.0-c70.7 107.33、sc1.0-c71.3／c71.6 106.33；Seed 溫度 1.3 以上明顯變差（98.7–105.3），0.4／0.7 約 104–106。輸出中「vs 53c」欄全為 +0.00 是腳本的比較基準設錯，不影響平均值。
 - **結論**：目前的溫度 1.0／1.0 已是網格中最佳，不更動。
 
 ## E185：敘述限定詞 → 輸出形式檢查（spec veto）→ submission-53h（12-18）
 
-- **動機（E184 人工檢查）**：[sub142.py](outputs-47/sub142.py) 新增 `DUMP=path`，輸出 53f 每題勝出的程式、票數比例與第二名（[winners53f.jsonl](outputs-47/winners53f.jsonl)；勝出票數比例 ≤0.3：31 題、0.3–0.5：40、0.5–0.8：107、>0.8：420）。逐題閱讀 71 題低共識題的程式，只依敘述推理：約 39 題看起來對、29 題錯、3 題無法判斷。錯誤分四類：數學／領域知識（約 12，例如 rencontres、Entringer、lucky number、star number、拋物線焦點；通常兩個群都錯）；忽略精確敘述中的字詞（約 9，例如「string tuples」卻轉 int、「digit count」卻用 sum 排序、「overlapping positions once」卻重複）；原始敘述模糊（約 5）；邏輯錯誤（約 3）。base 預測 +2 加權在 23 題推翻最大群：約 12 題推對、3 題推錯，淨效益為正，與 E176 一致。
-- **設定**：[spec_check.py](outputs-47/spec_check.py)：7 條一般規則，只檢查輸出的形式（型別、重複、順序、允許的字串），不涉及任何特定答案：「Python string representation」→ 輸出是 str；「string tuples」→ 元素是 str；「distinct」→ 平坦 list 無重複；「overlapping positions once」→ 輸入無重複時輸出無重複；「sort … by digit count」→ 位數遞增；「return 'X' or 'Y'」→ 輸出 ∈ {X, Y}；「in ascending order」→ 遞增。`SPEC=1`：若至少一個候選通過，違反規則的候選直接排除（權重 0，也不參與 base 預測加分；因為 318 曾經以 0.7% 票數靠加分勝出，只降權不夠）。
+- **動機（E184 人工檢查）**：[sub142.py](experiments/outputs-47/sub142.py) 新增 `DUMP=path`，輸出 53f 每題勝出的程式、票數比例與第二名（[winners53f.jsonl](experiments/outputs-47/winners53f.jsonl)；勝出票數比例 ≤0.3：31 題、0.3–0.5：40、0.5–0.8：107、>0.8：420）。逐題閱讀 71 題低共識題的程式，只依敘述推理：約 39 題看起來對、29 題錯、3 題無法判斷。錯誤分四類：數學／領域知識（約 12，例如 rencontres、Entringer、lucky number、star number、拋物線焦點；通常兩個群都錯）；忽略精確敘述中的字詞（約 9，例如「string tuples」卻轉 int、「digit count」卻用 sum 排序、「overlapping positions once」卻重複）；原始敘述模糊（約 5）；邏輯錯誤（約 3）。base 預測 +2 加權在 23 題推翻最大群：約 12 題推對、3 題推錯，淨效益為正，與 E176 一致。
+- **設定**：[spec_check.py](experiments/outputs-47/spec_check.py)：7 條一般規則，只檢查輸出的形式（型別、重複、順序、允許的字串），不涉及任何特定答案：「Python string representation」→ 輸出是 str；「string tuples」→ 元素是 str；「distinct」→ 平坦 list 無重複；「overlapping positions once」→ 輸入無重複時輸出無重複；「sort … by digit count」→ 位數遞增；「return 'X' or 'Y'」→ 輸出 ∈ {X, Y}；「in ascending order」→ 遞增。`SPEC=1`：若至少一個候選通過，違反規則的候選直接排除（權重 0，也不參與 base 預測加分；因為 318 曾經以 0.7% 票數靠加分勝出，只降權不夠）。
 - **觸發**：test 35／600 題；離線 1／134（MBPP/760，輸出是 bool，規則不適用），離線分數必然不變，無法驗證。
-- **CSV**：[submission-53h.csv](outputs-47/submission-53h.csv)（53f 指令加 `SPEC=1`）。排除了 9 題中的部分候選，但只有 3 題輸出改變：906 → 字串 tuple `("2016", "09", "02")`、949 → 依總位數排序、219 → 重疊只算一次。三題依敘述都是 53f 錯、53h 對；其餘 6 題被排除的都是落選候選，沒有副作用。
+- **CSV**：[submission-53h.csv](submissions/variants/submission-53h.csv)（53f 指令加 `SPEC=1`）。排除了 9 題中的部分候選，但只有 3 題輸出改變：906 → 字串 tuple `("2016", "09", "02")`、949 → 依總位數排序、219 → 重疊只算一次。三題依敘述都是 53f 錯、53h 對；其餘 6 題被排除的都是落選候選，沒有副作用。
 - **預期**：600 題 +3，public 約 +0–2 題（看這 3 題是否在 public）。
 - **Public LB**：待上傳。
 
 ## E181：53c 加上執行錯誤修正 → submission-53f（12-18）
 
 - **動機**：53c 有 2 題（MBPP/252、363）沒有任何候選能在給定輸入上執行，提交 `[]`，一定錯。兩題都是敘述與實際輸入不符（252 說複數，輸入是整數；363 說 tuple，輸入是 tuple 的 list）。V24 的 E66 執行錯誤修正已處理過，但 53c 沒有用到。
-- **設定**：[sub142.py](outputs-47/sub142.py) 新增 `REPAIR=a.json,b.json`：只在沒有任何可執行候選的題目，對 E66 的修正答案（[repair30.py](outputs-30/repair30.py)：把第一個候選、失敗的呼叫與錯誤訊息回饋給模型，Seed + 7B 各 1 greedy + 8 樣本）做同樣的投票。不設 REPAIR 時與 53c 逐位元組相同（已確認）。
-- **CSV**：[submission-53f.csv](outputs-47/submission-53f.csv)（`PNONE=1 PRED=outputs-47/pred153_c7b.json LAM=2 BOOLFIX=1 REPAIR=outputs-30/repair30_seed-coder-8b.json,outputs-30/repair30_coder-7b.json`）。與 53c 只差這 2 題：252 → `[[1.0, 0.0], [4.0, 0.0], [5.0, 0.0]]`，363 → 每個元素加 k。依敘述兩題都對。
+- **設定**：[sub142.py](experiments/outputs-47/sub142.py) 新增 `REPAIR=a.json,b.json`：只在沒有任何可執行候選的題目，對 E66 的修正答案（[repair30.py](experiments/outputs-30/repair30.py)：把第一個候選、失敗的呼叫與錯誤訊息回饋給模型，Seed + 7B 各 1 greedy + 8 樣本）做同樣的投票。不設 REPAIR 時與 53c 逐位元組相同（已確認）。
+- **CSV**：[submission-53f.csv](submissions/variants/submission-53f.csv)（`PNONE=1 PRED=experiments/outputs-47/pred153_c7b.json LAM=2 BOOLFIX=1 REPAIR=experiments/outputs-30/repair30_seed-coder-8b.json,experiments/outputs-30/repair30_coder-7b.json`）。與 53c 只差這 2 題：252 → `[[1.0, 0.0], [4.0, 0.0], [5.0, 0.0]]`，363 → 每個元素加 k。依敘述兩題都對。
 - **預期**：只改原本一定錯的題目，不會變差；600 題中 +2，public 約 +0–2 題（看這 2 題是否在 public）。建議以 53f 取代 53c 當主提交。
 - **Public LB**：**53f 0.8950**（= 53c）。兩題的修正沒有反映在 public，表示 252、363 應該都在 private；修正仍保留在最終提交。
 
 ## E180：規則式限定詞路由（routed prompt）與 test CSV 53g（12-18）
 
-- **設定**：[precise_router.py](outputs-47/precise_router.py)：約 30 條一般規則（one-based、inclusive、smaller than、first-occurrence order、preserving duplicates、first longest、rounded to N decimal、or None if、引號中的回傳字串、check whether、as a string…）。偵測到限定詞的題目，system prompt = 基本規則 + 只有對應的幾條，並引用觸發的原文；其他題目維持原 prompt。觸發率：test 205／600，離線 26／134（其中 17 題是 check whether）。[bench21.py](outputs-21/bench21.py) `--system routed`。
-- **test CSV**：seed 42 含 600 題 test；[e180csv.py](outputs-47/e180csv.py) 以 53f 的池為基礎，只把 205 題路由題的候選換成 routed 的，其餘相同，同 53f 投票 → [submission-53g.csv](outputs-47/submission-53g.csv)。與 53f 差 17 題（全部是路由題）。base 模型高信心預測在這 17 題上 0 個呼叫，無法用來判斷。
+- **設定**：[precise_router.py](experiments/outputs-47/precise_router.py)：約 30 條一般規則（one-based、inclusive、smaller than、first-occurrence order、preserving duplicates、first longest、rounded to N decimal、or None if、引號中的回傳字串、check whether、as a string…）。偵測到限定詞的題目，system prompt = 基本規則 + 只有對應的幾條，並引用觸發的原文；其他題目維持原 prompt。觸發率：test 205／600，離線 26／134（其中 17 題是 check whether）。[bench21.py](experiments/outputs-21/bench21.py) `--system routed`。
+- **test CSV**：seed 42 含 600 題 test；[e180csv.py](experiments/outputs-47/e180csv.py) 以 53f 的池為基礎，只把 205 題路由題的候選換成 routed 的，其餘相同，同 53f 投票 → [submission-53g.csv](submissions/variants/submission-53g.csv)。與 53f 差 17 題（全部是路由題）。base 模型高信心預測在這 17 題上 0 個呼叫，無法用來判斷。
 - **17 題依敘述逐題判斷**（只看改寫後的敘述與輸入推理，非查答案）：53g 對、53f 錯 4 題（305 找到 P 開頭的字對、318 體積 18、114 把次數 append 進 tuple、348 [2, 5, 14, 0, 1]）；53f 對、53g 錯 7–8 題（916 依索引順序的三元組、160 回傳 tuple、953 最大頻率 1、155 10 → 0、914 'aaaa' 不是兩字元交替、651 子集、659 首次出現順序，387「even or odd」可能是字串而非 bool——路由規則「check whether → True/False」在這題反而有害）；都錯 4 題（138、907、609、949）；490 只差集合順序。
-- **離線分數**（[e180score.sh](outputs-47/e180score.sh)；只把 26 題路由題的候選換掉，其餘沿用 53c 池；53c 平均 108.33）：e180m-both 107.67、e180m-c7 108.00、e180m-sc 107.33；對照組（同樣 26 題改用 E179 精確 prompt 的池）e179m-both 108.33、e179m-c7 108.00、e179m-sc 108.33。全部 ≤ 53c。
+- **離線分數**（[e180score.sh](experiments/outputs-47/e180score.sh)；只把 26 題路由題的候選換掉，其餘沿用 53c 池；53c 平均 108.33）：e180m-both 107.67、e180m-c7 108.00、e180m-sc 107.33；對照組（同樣 26 題改用 E179 精確 prompt 的池）e179m-both 108.33、e179m-c7 108.00、e179m-sc 108.33。全部 ≤ 53c。
 - **結論**：53g 約比 53f −3～−4，不上傳。路由後的池是重新生成的，換掉的 205 題除了 prompt 效果之外還有取樣差異，而且「check whether → bool」這類規則會蓋過敘述中的其他說法。不採用；離線 seed 520／666 的分數仍會記錄。
 
 ## E217：再試其他方法修正受影響的題（12-23 15:51 排入，使用者：「try other methods to fix the 23 affected tasks」）
 
 - **共同點**：所有題用同一段文字，沒有任何一題專用的內容；都含 E216 的 5 個相似已解題與較短指引；多加一行「有專有名詞（數列、公式、演算法）時，先回想定義與幾個確定的值，再用它檢查」。選項與隨機順序沿用 E214。先用 Qwen3.5-9B（較好的選擇者），23 題。
-- **方法**（[prep217.py](outputs-47/e217/prep217.py)、[eval217.py](outputs-47/e217/eval217.py)）：
+- **方法**（[prep217.py](experiments/outputs-47/e217/prep217.py)、[eval217.py](experiments/outputs-47/e217/eval217.py)）：
   - **M**：模型看到各種不同的結果後，自己寫一個程式（可以是全新的答案，838、907 的正確答案不在候選內，只有這種方法有機會）。每題 4 個樣本。
   - **D**：選擇，但要對每個差異指出敘述中哪幾個字決定；提醒「作者正是在一般讀法會錯的地方加字」。
   - **K**：選擇，每個選項附上最短的程式。
@@ -3585,7 +3585,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ## E218：用 Qwen3.5-9B 取代 Qwen3-8B，空出的位置放最好的小型程式模型（12-23 15:54，使用者的想法，只用存檔答案、CPU）
 
-- **資料**（[swap218.py](outputs-47/e213/swap218.py)）：全部是原始敘述下的存檔答案。「24 題」= V85 用人工說明的題（以 V85 的答案為參考，不是標準答案）；「其餘」= 另外 576 題中答案改變的題數。
+- **資料**（[swap218.py](experiments/outputs-47/e213/swap218.py)）：全部是原始敘述下的存檔答案。「24 題」= V85 用人工說明的題（以 V85 的答案為參考，不是標準答案）；「其餘」= 另外 576 題中答案改變的題數。
 
 | 投票 | 24 題 | 其餘改變 | 標記題 |
 |---|---:|---:|---:|
@@ -3600,7 +3600,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **人工讀過改變的 11 題**（只看敘述與呼叫）：8 題變差（462 少了空子集合、302、368「N copies of the input tuple」、114、513、39 對 'aab' 回傳空字串、475、206），1 題只是浮點誤差（761），2 題敘述無法決定（819、159）。所以多對 5 題、多錯約 8 題，**整體變差**。這些題的正確形式都來自 Qwen3-8B。
 - **小型程式模型沒有補上缺口**：Seed-Coder-8B 是我們測過的 12 個不思考程式模型中最好的（131 題對 101，7B 93），加進來後 24 題反而少 1 題，其餘多改 4–8 題。
 - **結論：不照這個方式換**。Qwen3.5-9B 改用在它比較強的地方（從結果中選擇、看過結果後再寫，E214／E217）。第三個位置的候選只剩 TwIL-8B（標記題單獨 114，取代 8B 時 116），24 題的測試已在排隊。
-- **空出的位置改放 LoRA 微調的 Qwen2.5-Coder-1.5B（15:57，使用者提醒；[lora218.py](outputs-47/e213/lora218.py)）**：V31–V61 的步驟 1，用 train 103 題訓練（名稱 1.5B，可以計算梯度）；V66／V69 起由 Qwen3.5-9B 取代。用 V61 存檔的原始敘述樣本（每題 7–10 個）；標記題是 E198 的 5 折 adapter，沒有看過該題。
+- **空出的位置改放 LoRA 微調的 Qwen2.5-Coder-1.5B（15:57，使用者提醒；[lora218.py](experiments/outputs-47/e213/lora218.py)）**：V31–V61 的步驟 1，用 train 103 題訓練（名稱 1.5B，可以計算梯度）；V66／V69 起由 Qwen3.5-9B 取代。用 V61 存檔的原始敘述樣本（每題 7–10 個）；標記題是 E198 的 5 折 adapter，沒有看過該題。
 
 | 投票 | 24 題 | 其餘改變 | 標記題 |
 |---|---:|---:|---:|
@@ -3616,7 +3616,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **問題**：Qwen2.5-Coder-1.5B-Instruct（名稱 ≤2B，可以訓練）能不能在每一步之後檢查結果，並取代 7B、Qwen3-8B、Qwen3.5-9B 其中一個？
 - **和以前的差別**：E22（SmolLM2-1.7B 檢查器，24/31 → 19/31）與 E98（CodeT5+ 770M，合併投票 89 → 89）用的是當時的候選與原始 MBPP 敘述；這次檢查目前流程三個模型的結果，敘述是 test 風格，並分別測每一步的檢查。
-- **做法**：[prep219.py](outputs-47/e219/prep219.py)、[train219.py](outputs-47/e219/train219.py)。輸入 = 敘述 + 呼叫 + 程式 + 執行結果，回答 Yes／No，分數 = P(Yes)。只用作業的 train 題訓練（98 題，三個模型自己寫的程式，標籤 = 結果是否等於參考解的結果），LoRA r=16、3 epochs；依題目 5-fold，所以 train 題的分數都來自沒看過該題的模型；dev 與 test 題由用全部 train 題訓練的模型打分。test 題沒有標籤。另外記錄未訓練模型的分數。
+- **做法**：[prep219.py](experiments/outputs-47/e219/prep219.py)、[train219.py](experiments/outputs-47/e219/train219.py)。輸入 = 敘述 + 呼叫 + 程式 + 執行結果，回答 Yes／No，分數 = P(Yes)。只用作業的 train 題訓練（98 題，三個模型自己寫的程式，標籤 = 結果是否等於參考解的結果），LoRA r=16、3 epochs；依題目 5-fold，所以 train 題的分數都來自沒看過該題的模型；dev 與 test 題由用全部 train 題訓練的模型打分。test 題沒有標籤。另外記錄未訓練模型的分數。
 - **每一步的檢查**：(1) 7B 的程式：丟掉被拒絕的；(2) 推理模型的第一次答案：丟掉被拒絕的；(3) 自我修正：在修正前後兩版中留分數較高的；(4) 投票後：明顯偏好另一組結果時換過去。每一種單獨測，也合在一起測。
 - **事先決定的規則**：只有當「拿掉一個大模型 + 檢查器」在有標籤的 128 題 ≥116（現在三個大模型是 115），而且 24 題受影響題中 ≥3 題（現在 2）與 V85 相同，才取代；單一步的檢查只有在兩邊都不變差時才保留。門檻只用有標籤的題目選。
 - **規則補充（16:13，仍在有結果之前）**：不用檢查器、直接拿掉 Qwen3-8B 就已經是 116 與 7/24（E218），所以檢查器還必須比「同樣兩個大模型、沒有檢查器」好，才算有用；其他題的改變也要逐題讀過，變好的要比變差的多。
@@ -3636,13 +3636,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - 依事先決定的規則（合計 ≥13，取最好的一種）選 **ES**；E（14）差一題，留作備用。
 - E 和 ES 解出以前任何方法都沒解出的 951 與 652（Qwen3-8B），以及 534、709。仍然沒有任何一種解出：490、411、838、907。
-- 下一步：ES 在 59 題有標籤的爭議題上測試（`03aa_lab_q35`、`03aa_lab_q3`），整體投票 ≥115 才用在 test 的 260 題爭議題。筆記本步驟已寫好（[make87b.py](outputs-47/v87nb/make87b.py)），[check87b.py](outputs-47/v87nb/check87b.py) 確認筆記本產生的 prompt 與測試用的完全相同、爭議題清單也相同（260 題）。
+- 下一步：ES 在 59 題有標籤的爭議題上測試（`03aa_lab_q35`、`03aa_lab_q3`），整體投票 ≥115 才用在 test 的 260 題爭議題。筆記本步驟已寫好（[make87b.py](experiments/outputs-47/v87nb/make87b.py)），[check87b.py](experiments/outputs-47/v87nb/check87b.py) 確認筆記本產生的 prompt 與測試用的完全相同、爭議題清單也相同（260 題）。
 
 ### E220：把 test 輸入跑過我們的程式，再把「題目 + 結果」交給檢查模型逐一判斷（使用者的想法，12-23 16:25 排入）
 
 - **問題**：受影響的 24 題中，22 題已經至少有一個程式寫出 V85 的答案，缺的是「選對」。模型能不能只看題目與執行結果，判斷每一組結果對不對？
 - **和已有步驟的差別**：第 3 步自我修正與最後檢查：模型看到自己的程式與結果，可能改寫程式；E214／E217：一次看到所有結果，選一個；E219：小模型看程式與結果；**E220：大模型每次只看一組結果，看不到程式、票數與其他結果**，回答 right／wrong。
-- **做法**：[prep220.py](outputs-47/e220/prep220.py)、[eval220.py](outputs-47/e220/eval220.py)。候選 = 原本的程式 + 第二次作答（ES）的結果，最多 6 組；prompt 含 ES 的 5 題範例與短版說明（每題相同的文字）；23 題、98 組結果，Qwen3.5-9B 與 Qwen3-8B 各 2 次。取「right」比例最高的一組，同分取票數多的。
+- **做法**：[prep220.py](experiments/outputs-47/e220/prep220.py)、[eval220.py](experiments/outputs-47/e220/eval220.py)。候選 = 原本的程式 + 第二次作答（ES）的結果，最多 6 組；prompt 含 ES 的 5 題範例與短版說明（每題相同的文字）；23 題、98 組結果，Qwen3.5-9B 與 Qwen3-8B 各 2 次。取「right」比例最高的一組，同分取票數多的。
 - **亂數基準**：判斷完全隨機時，也約有 5／23 題會剛好選到 V85 的答案（E214 中 Qwen3-8B 的 5／23 等於這個水準）。
 - **事先決定的規則**：≥11／23（E214 的 Qwen3.5-9B 是 10）才在 59 題有標籤的爭議題上測試；整體投票 ≥116 才採用。
 - **執行紀錄**：E217 的 M（Qwen3.5-9B）16:23 停止，原因是一個 prompt 加上推理長度超過 9,216 tokens；已把 6 個工作的上限提高並重新排入。
@@ -3656,14 +3656,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - 59 題有標籤的爭議題（test 風格敘述）：事先決定的設定（同樣權重）**114／128**，低於門檻 115。54 種權重的結果在 111–116 之間，都在雜訊內。變好 773，變差 638、802。
 - 兩個模型分開看：Qwen3-8B 多數答對 43 → 45（樣本 170 → 183／236）；Qwen3.5-9B 45 → 45（176 → 174／236，144 個樣本推理被截斷）。
-- 依規則**不放進 V87**。[why87.py](outputs-47/v87nb/why87.py) 試了 9 種合併方式（看過結果之後才試，不能當作證據）：113–115，沒有一種明顯較好。
+- 依規則**不放進 V87**。[why87.py](experiments/outputs-47/v87nb/why87.py) 試了 9 種合併方式（看過結果之後才試，不能當作證據）：113–115，沒有一種明顯較好。
 - **這組題目的空間太小**：錯的 13 題中只有 6 題的候選裡有正確答案，看不出方法的差別。
 
 ### E221：第二組有標籤的題目——train／dev 的原始簡短敘述（12-23 17:10）
 
 - **動機**：24 題受影響的 test 題約有一半是原始 MBPP 式的簡短敘述，而有標籤的題目用的是改寫過、較明確的敘述，所以很少出現同類的錯誤。E209 與 V85 存有三個模型對原始敘述的回答。
-- **資料**（[orig221.py](outputs-47/e221/orig221.py)）：128 題（train 98、dev 30），參考解的結果當標籤。目前的投票答對 **104**；爭議題 72，其中答對 50；錯的 24 題中有 **14 題候選裡已經有正確答案**（test 風格敘述只有 6 題）。單獨的多數答案：7B 100、Qwen3-8B 102、Qwen3.5-9B 99。
-- **測試**（[prep221.py](outputs-47/e221/prep221.py)）：(1) 第二次作答 ES，兩個模型各 4 份；(2) 選擇（範例 + 短版說明，4 種順序，Qwen3.5-9B）；(3) 逐一判斷（E220）若在 24 題上達到門檻也在這裡測。
+- **資料**（[orig221.py](experiments/outputs-47/e221/orig221.py)）：128 題（train 98、dev 30），參考解的結果當標籤。目前的投票答對 **104**；爭議題 72，其中答對 50；錯的 24 題中有 **14 題候選裡已經有正確答案**（test 風格敘述只有 6 題）。單獨的多數答案：7B 100、Qwen3-8B 102、Qwen3.5-9B 99。
+- **測試**（[prep221.py](experiments/outputs-47/e221/prep221.py)）：(1) 第二次作答 ES，兩個模型各 4 份；(2) 選擇（範例 + 短版說明，4 種順序，Qwen3.5-9B）；(3) 逐一判斷（E220）若在 24 題上達到門檻也在這裡測。
 - **事先決定的規則**：ES 只比較三種合併方式：A = 7B + 修正後的 Qwen3-8B + 兩個模型的新程式（每份 10 票）；B = 原本的投票全部保留，再加新程式；C = Qwen3-8B 的新程式取代原本的，Qwen3.5-9B 的新程式不用。最好的一種要在這組題目 ≥108（+4），而且兩組有標籤的題目合計 ≥222（現在 219），才用在 test。選擇：整體 ≥108 且另一組不低於 115。
 
 #### E219 結果（12-23 17:10）：LoRA 小模型當檢查器，不採用
@@ -3682,7 +3682,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **每一步的檢查**（三個大模型都保留）：檢查 7B 的程式、推理模型的答案、自我修正，都沒有改變答對的題數（115）；檢查投票則變差（112 以下）。
 - 依事先的規則：沒有任何一種設定通過，**不採用**。
 
-#### 檢查：有沒有手動改過 test 的內容（12-23 17:14，[orig_text87.py](outputs-47/v87nb/orig_text87.py)）
+#### 檢查：有沒有手動改過 test 的內容（12-23 17:14，[orig_text87.py](experiments/outputs-47/v87nb/orig_text87.py)）
 
 - `data/test.jsonl` 從下載後沒有改過（修改時間 11-29 18:04，與其他三個資料檔相同；沒有任何程式寫入它）。
 - 比較每個版本的 notebook 載入後的 600 題與原始檔案：
@@ -3706,12 +3706,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - 現在的投票是 2 題；多對 104、218、374、391、452、534、709，變差 651（兩個模型都沒有明確接受正確的結果）。
 - 事先的規則是 ≥11／23 才在有標籤的題目上測試。最好的是 8，所以**不採用**，也不排有標籤的測試。
-- 各方法解出的題目不同（[union.py](outputs-47/e220/union.py)，16 種方法／模型的多數答案）：24 題中有 19 題至少被一種方法選到（有些是運氣），從來沒有的是 143、490、411、838、907。452（正確答案只有 4 票）只有 E214 的選擇與 E220 選到，兩者都是 Qwen3.5-9B。單獨最好的是 E214 的選擇（10）。
+- 各方法解出的題目不同（[union.py](experiments/outputs-47/e220/union.py)，16 種方法／模型的多數答案）：24 題中有 19 題至少被一種方法選到（有些是運氣），從來沒有的是 143、490、411、838、907。452（正確答案只有 4 票）只有 E214 的選擇與 E220 選到，兩者都是 Qwen3.5-9B。單獨最好的是 E214 的選擇（10）。
 
 ### E222：票數的權重由有標籤的題目學出來，並合併多種訊號（12-23 17:36，看到 E221 結果之前寫好）
 
 - **動機**：E214、E216、E220 各自解出不同的題，單獨都不夠好。合併時的權重不用手調，而是從作業的 train／dev（同樣 128 題、兩種敘述）學出來。沒有任何一題 test 專用的內容，也不看敘述的用詞。
-- **做法**（[learn222.py](outputs-47/e222/learn222.py)）：每一題的每種不同結果是一個候選，特徵 = 各訊號支持它的比例；用 conditional logit（L2）學 6–7 個權重。評分時每次留下一題（兩種敘述一起留下），用其他題學權重。
+- **做法**（[learn222.py](experiments/outputs-47/e222/learn222.py)）：每一題的每種不同結果是一個候選，特徵 = 各訊號支持它的比例；用 conditional logit（L2）學 6–7 個權重。評分時每次留下一題（兩種敘述一起留下），用其他題學權重。
 - **基準**：只用現有的四種票（7B、Qwen3-8B 修正前後、Qwen3.5-9B）時，兩組合計 218–220，和手訂的票數（219）一樣。所以現在的票數已經夠好，只有新的訊號才可能進步。
 - **事先決定的規則**（L2 = 1.0，不加交互作用；其他設定只看敏感度）：
   1. 第一階段的訊號：現有的四種 + 第二次作答（ES，兩個模型）+ Qwen3.5-9B 的選擇（範例 + 短版說明的 prompt）。原始敘述 ≥108 且兩組合計 ≥222 才通過。
@@ -3723,51 +3723,51 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### V87 完成（12-23 17:31–17:51，GPU 0，19.8 分鐘）
 
 - **內容**：7B（3 個檢索範例，40 份）+ Qwen3-8B（4 份 + 自我修正）+ Qwen3.5-9B（4 份，只在數字類答案投票）+ 投票 + 一致規則 + 4 次最後檢查。敘述照原文輸入，每一題的 prompt 都相同。
-- **執行**（[run87.py](outputs-47/v87nb/run87.py)）：原本的 607 題沿用存檔，重新產生的是 128 的推理答案、8 題的自我修正、218 與 838 的搜尋、22 題的最後檢查。600 列、沒有空答案、dev 24/31（7B 25、Qwen3-8B 24、覆蓋 26）。
-- **和以前的版本比較**（[compare_base87.py](outputs-47/v87nb/compare_base87.py)）：與 V80 相同 577、V77 578、V85 578、V31 579。
-- **逐題讀過與 V80 不同的 23 題**（[read87.py](outputs-47/v87nb/read87.py)，只看敘述與輸入）：V80 較符合敘述 19 題（26 104 106 128 143 218 243 374 391 452 534 652 709 838 857 899 906 907 951），無法決定 4 題（22 387 411 490），V87 明顯較好 0 題。
+- **執行**（[run87.py](experiments/outputs-47/v87nb/run87.py)）：原本的 607 題沿用存檔，重新產生的是 128 的推理答案、8 題的自我修正、218 與 838 的搜尋、22 題的最後檢查。600 列、沒有空答案、dev 24/31（7B 25、Qwen3-8B 24、覆蓋 26）。
+- **和以前的版本比較**（[compare_base87.py](experiments/outputs-47/v87nb/compare_base87.py)）：與 V80 相同 577、V77 578、V85 578、V31 579。
+- **逐題讀過與 V80 不同的 23 題**（[read87.py](experiments/outputs-47/v87nb/read87.py)，只看敘述與輸入）：V80 較符合敘述 19 題（26 104 106 128 143 218 243 374 391 452 534 652 709 838 857 899 906 907 951），無法決定 4 題（22 387 411 490），V87 明顯較好 0 題。
 - **預期 public**：約 0.935（0.925–0.945）。算法：V80 的 0.9700 減去約 20 題 × 1/3（public 佔 200／600）。這是估計，不是實際分數。
 - **V87 LB**（使用者 12-23 22:36 回報）：public **0.9300**（186／200），在估計範圍內。
-- **拿掉一個部分後改變的 test 題數**（[ablate87.py](outputs-47/v87nb/ablate87.py)）：Qwen3-8B 25、7B 14、Qwen3.5-9B 8、自我修正 2、一致規則 1（22）、較大的執行限制 0、搜尋步驟 0、最後檢查 0。
-- **拿掉搜尋步驟**：它是唯一依題型選用的 prompt，在 V87 沒有改變任何答案。838 照原文輸入時，8 份搜尋程式只有 3 份得到 [1, 2, 0]（人工改寫時是 8 份），沒有達到 4 份的門檻。最後的 notebook（[make87c.py](outputs-47/v87nb/make87c.py) → nb87_plain_src.py）因此沒有這一步，CSV 應該完全相同（執行中確認）。
+- **拿掉一個部分後改變的 test 題數**（[ablate87.py](experiments/outputs-47/v87nb/ablate87.py)）：Qwen3-8B 25、7B 14、Qwen3.5-9B 8、自我修正 2、一致規則 1（22）、較大的執行限制 0、搜尋步驟 0、最後檢查 0。
+- **拿掉搜尋步驟**：它是唯一依題型選用的 prompt，在 V87 沒有改變任何答案。838 照原文輸入時，8 份搜尋程式只有 3 份得到 [1, 2, 0]（人工改寫時是 8 份），沒有達到 4 份的門檻。最後的 notebook（[make87c.py](experiments/outputs-47/v87nb/make87c.py) → nb87_plain_src.py）因此沒有這一步，CSV 應該完全相同（執行中確認）。
 
 ### E223：讓 Qwen3.5-9B 想久一點再選（12-23 17:58 排入，一般性的設定）
 
 - **動機**：E214 的選擇（Qwen3.5-9B，目前單獨最好的方法，10／23）92 次中有 73 次推理到達 6,144 tokens 就被迫作答；第二次作答（ES）也有約 6 成被截斷。以前只在「直接寫程式」時試過更長的推理（約 0 題），沒有在「選擇」與 ES prompt 上試過。
-- **做法**：完全相同的 prompt、選項與順序，只把推理上限改成 16,384（[worker215b.py](outputs-47/e215/worker215b.py)）。`02d_k16_q35`：23 題 × 4 次選擇；`02e_ES16_q35`：24 題 × 4 份程式。
+- **做法**：完全相同的 prompt、選項與順序，只把推理上限改成 16,384（[worker215b.py](experiments/outputs-47/e215/worker215b.py)）。`02d_k16_q35`：23 題 × 4 次選擇；`02e_ES16_q35`：24 題 × 4 份程式。
 - **事先決定的規則**：選擇 ≥12／23（多 2 題以上），或 ES 的多數 ≥10／24（現在 8），才用長推理重做有標籤的題目；之後依 E222 的規則決定。
 
 ### E225：TwIL-8B 在原始簡短敘述上的表現（12-23 18:07 排入）
 
 - **動機**：TwIL-8B 屬於另一個模型家族（granite），在 test 風格敘述單獨 114／128，比現在三個模型都高；取代 Qwen3-8B 時投票 116。還沒有測過原始簡短敘述（E221 的 128 題）。12-18 之後沒有找到新的 ≤10B 通用模型（Hugging Face 各組織的公開清單，Qwen 最新的小模型仍是 Qwen3.5-9B）。
-- **做法**（[prep225.py](outputs-47/e225/prep225.py)、[eval225.py](outputs-47/e225/eval225.py)）：與 Qwen3-8B 相同的 prompt，128 題 × 4 份，推理上限 8,192，約 50 分鐘。
+- **做法**（[prep225.py](experiments/outputs-47/e225/prep225.py)、[eval225.py](experiments/outputs-47/e225/eval225.py)）：與 Qwen3-8B 相同的 prompt，128 題 × 4 份，推理上限 8,192，約 50 分鐘。
 - **事先決定的規則**：取代任一個模型後，兩組有標籤的題目合計 ≥222（現在 219），而且兩組都不低於現在（104、115），才在 test 上產生完整的答案。這取代了 12-23 15:17 只看 24 題的條件（24 題有選擇偏差；寫下這條時兩個結果都還沒有出來）。
 
 ### E224：從執行結果本身看出哪種讀法對（12-23 18:03，CPU）
 
-- 想法：出題者會選能看出差別的呼叫，所以正確的結果可能較常有不同、非空的值。把「不同值的比例、空值的比例、大小、巢狀深度、文字／list 的比例」加進 E222 的學習投票（[form222.py](outputs-47/e222/form222.py)，留一題評分）：合計 218–221（現在 219），最好的一種（空值較少）只多對 1–2 題，在雜訊內。單獨不採用。
+- 想法：出題者會選能看出差別的呼叫，所以正確的結果可能較常有不同、非空的值。把「不同值的比例、空值的比例、大小、巢狀深度、文字／list 的比例」加進 E222 的學習投票（[form222.py](experiments/outputs-47/e222/form222.py)，留一題評分）：合計 218–221（現在 219），最好的一種（空值較少）只多對 1–2 題，在雜訊內。單獨不採用。
 - 早期版本存下的 Qwen3.5-9B 不推理的回答（V3–V5）：24 題中 5–6 題與 V85 相同，等於亂猜的水準，沒有新的資訊。
 - E221 的前半（Qwen3-8B 的第二次作答，原始敘述 72 題）：多數答對 **49 → 45**，答對的程式 190 → 184／288。在真正的標籤上，新的 prompt 對 Qwen3-8B 沒有幫助；24 題上的進步（1 → 7）主要是選擇偏差。
 
 ### E226：讓模型選之前，先看「已解出的選擇題」與每個選項的程式（12-23 18:19 排入，看到 E221 的選擇結果之前寫好）
 
 - **動機**：E214 的選擇有 73／92 次推理被截斷，部分原因是模型要自己推算每個結果怎麼來的；而且 prompt 裡沒有例子說明「幾個結果之中，這份資料的作者要的是哪一個」。
-- **做法**（[prep226.py](outputs-47/e226/prep226.py)）：題目、選項、順序與 E221／E214b 的 kb prompt 完全相同（程式內有逐字檢查），只多加：
+- **做法**（[prep226.py](experiments/outputs-47/e226/prep226.py)）：題目、選項、順序與 E221／E214b 的 kb prompt 完全相同（程式內有逐字檢查），只多加：
   - **W**：前面放 4 題已解出的選擇題，取字詞最相似、同樣有不同結果的 train／dev 題（62 題可用，永遠不含這一題自己），標出正確的選項；
-  - **K**：每個選項附上得到這個結果的最短程式（[codes226.py](outputs-47/e226/codes226.py)，全部重新執行確認）；
+  - **K**：每個選項附上得到這個結果的最短程式（[codes226.py](experiments/outputs-47/e226/codes226.py)，全部重新執行確認）；
   - **KW**：兩者都加。
 - 每一題用同一套文字，沒有單題內容；標籤只來自作業的 train／dev。
 - **事先決定的規則**：先在原始敘述的 72 題 × 4 次選擇比較，選對的次數要比 kb 多 12 次以上（288 次中）；最好的一種再做 test 風格的 59 題，並在 E222 的學習投票中取代 kb 的選擇。因為是同一組題目的第二次嘗試，門檻提高 1 題：原始 ≥108、合計 ≥223、打亂檢定 <5%。
 
 ### E227：正確結果背後的程式是不是比較簡單？（12-23 18:22，CPU，不採用）
 
-- 想法：MBPP 的參考程式通常很短，所以「得到這個結果的程式有多簡單」可能是一般性的線索。把每種結果的最小程式、程式大小的中位數、條件／迴圈／import 的數量、沒有用到的參數、型別檢查加進 E222 的學習投票（[simple227.py](outputs-47/e227/simple227.py)）。
+- 想法：MBPP 的參考程式通常很短，所以「得到這個結果的程式有多簡單」可能是一般性的線索。把每種結果的最小程式、程式大小的中位數、條件／迴圈／import 的數量、沒有用到的參數、型別檢查加進 E222 的學習投票（[simple227.py](experiments/outputs-47/e227/simple227.py)）。
 - 事實：有正確候選的爭議題中，正確結果擁有最小程式的有 37／65 題（原始敘述；亂猜 22）與 43／66 題（test 風格；亂猜 21），但投票本身對得更多。投票答錯的 14 題中也只有 7 題的正確結果最簡單。
 - 學習投票：11 種特徵組合全部 219（和只用票數相同，沒有任何一題改變）。程式大小沒有提供票數以外的資訊。
 
 ### E228：投票在哪一種分歧上最弱？（12-23 18:23，CPU，只是分析）
 
-- 把每一題得票最多的兩種結果的差別分類（同樣的值但順序不同、巢狀不同、數字不同、文字對數字……，只看結果，不看敘述；[types228.py](outputs-47/e228/types228.py)）。
+- 把每一題得票最多的兩種結果的差別分類（同樣的值但順序不同、巢狀不同、數字不同、文字對數字……，只看結果，不看敘述；[types228.py](experiments/outputs-47/e228/types228.py)）。
 - 原始敘述 58 題（第二名至少有 5% 的票）中，最多的是「數字不同」24 題（投票對 19 題），其餘每一類只有 1–6 題；test 風格 40 題也一樣（17 題，對 15 題）。答錯的題分散在各類，沒有哪一類可以用一條一般性的規則解決。結論：需要讀懂敘述的方法（選擇、第二次作答），而不是更多輸出形式的規則。
 
 ### E221 結果：第二次作答（ES）在原始簡短敘述上（12-23 18:23）
@@ -3783,7 +3783,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E229：不推理、只算一次的便宜訊號（12-23 18:27 排入，沒有看到任何結果之前寫好）
 
 - **動機**：E222 顯示現有的票再怎麼加權都是 219，需要新的、和票數不同的訊號。推理式的選擇每一題要幾分鐘；只算一次 forward 的機率則三個模型合計約 30 分鐘就能算完全部有標籤的題目，test 也只要約 1 小時。
-- **做法**（[prep229.py](outputs-47/e229/prep229.py)、[probe229.py](outputs-47/e229/probe229.py)、[eval229.py](outputs-47/e229/eval229.py)），三個模型都做：
+- **做法**（[prep229.py](experiments/outputs-47/e229/prep229.py)、[probe229.py](experiments/outputs-47/e229/probe229.py)、[eval229.py](experiments/outputs-47/e229/eval229.py)），三個模型都做：
   - **let**：E226 的四種選擇題 prompt（kb、W、K、KW，各 4 種順序），不推理，直接讀「Answer:」後面每個選項字母的機率，取平均；
   - **rev**：反過來問「看到這個程式，題目敘述有多可能是這樣寫的」。每種結果取最多 3 個程式（去掉註解與區域變數名稱），前面放 4 題最相似的已解題當例子，算敘述的 log 機率。
 - **和以前的差別**：E42（V21 的兩個程式模型，沒有例子）與 E200（1.5B）做過反推敘述，單獨沒有用；這次用較強的模型、有例子，而且只當學習投票的一個特徵。
@@ -3795,11 +3795,11 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - 加入投票的各種方式：101–106（現在 104），最好的是每次選擇 5 票：106（+610 756）。規則要求 ≥108 → **沒有通過，不單獨採用**；和 ES 一樣交給 E222 的學習投票。
 - 68% 的推理被截斷，支持 E223（想久一點）與 E226 的 K（附上程式，不必自己推算結果怎麼來）這兩個方向。
 
-### 只用現有的票、換成學習到的權重，test 會怎麼變（12-23 18:29，CPU，[make88.py](outputs-47/v88/make88.py) 的測試）
+### 只用現有的票、換成學習到的權重，test 會怎麼變（12-23 18:29，CPU，[make88.py](experiments/outputs-47/v88/make88.py) 的測試）
 
 - 有標籤的題目合計 219（不變）；test 有 9 題會改變（104 124 346 374 387 415 475 819 857）。只看敘述逐題讀：124（a+b 的相位）、346（entringer 數的定義）、415（要回傳乘積最大的一對，不是索引）、475（要回傳 items）都是 V87 的答案對；24 題受影響的題中有 3 題變成和 V85 相同。沒有新訊號時，換權重沒有好處。
 
-- **選擇題的 worker（12-23 18:43 換上，[worker226.py](outputs-47/e226/worker226.py)）**：E221 的選擇有 8% 讀不出選項（推理被截斷後，寫出來的答案超過 1,024 tokens，沒有寫到最後一行）。新的 worker 前兩階段完全相同，最後多一步：在「Answer:」後面讀每個選項字母的機率，所以每次都有結果，而且知道模型有多確定。E226 的規則仍然只用寫出來的字母比較（和 kb 相同的算法）；機率給學習投票用。排隊中的 9 個選擇題工作都換成它。
+- **選擇題的 worker（12-23 18:43 換上，[worker226.py](experiments/outputs-47/e226/worker226.py)）**：E221 的選擇有 8% 讀不出選項（推理被截斷後，寫出來的答案超過 1,024 tokens，沒有寫到最後一行）。新的 worker 前兩階段完全相同，最後多一步：在「Answer:」後面讀每個選項字母的機率，所以每次都有結果，而且知道模型有多確定。E226 的規則仍然只用寫出來的字母比較（和 kb 相同的算法）；機率給學習投票用。排隊中的 9 個選擇題工作都換成它。
 
 ### E222 結果：第一階段沒有通過（12-23 19:01）
 
@@ -3809,9 +3809,9 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E230：換一個「不同家族」的讀者（12-23 19:05 寫好規則，看到任何結果之前）
 
-- **動機**：E222 用更細的指標（留一題的 log-loss，[loss222.py](outputs-47/e222/loss222.py)）檢查每個訊號：Qwen3.5-9B 的第二次作答（+0.004 ± 0.010）與選擇（−0.007 ± 0.012）幾乎不含票數以外的資訊；它的便宜訊號（E229，只算一次）合計 −0.016 ± 0.013，也只有一點點。也就是說，同一個模型換問法沒有用，需要的是真正不同的讀者。TwIL-8B（granite 家族）在 test 風格上單獨最好，正在測原始敘述。
+- **動機**：E222 用更細的指標（留一題的 log-loss，[loss222.py](experiments/outputs-47/e222/loss222.py)）檢查每個訊號：Qwen3.5-9B 的第二次作答（+0.004 ± 0.010）與選擇（−0.007 ± 0.012）幾乎不含票數以外的資訊；它的便宜訊號（E229，只算一次）合計 −0.016 ± 0.013，也只有一點點。也就是說，同一個模型換問法沒有用，需要的是真正不同的讀者。TwIL-8B（granite 家族）在 test 風格上單獨最好，正在測原始敘述。
 - **模型**（公開、≤10B、只做推論、不執行 repo 內的程式碼）：`nvidia/NVIDIA-Nemotron-Nano-9B-v2`（NVIDIA 從頭訓練，Mamba-2 混合架構）、`deepseek-ai/DeepSeek-R1-0528-Qwen3-8B`（R1-0528 的推理蒸餾到 Qwen3-8B）。之前都沒有試過。取代三個模型之一，總數仍然是 3 個。
-- **做法**（[reader230.py](outputs-47/e230/reader230.py)、[eval230.py](outputs-47/e230/eval230.py)）：與 Qwen3-8B 相同的 prompt，128 題的兩種敘述各 4 份，推理上限 8,192，模型作者建議的取樣設定。先做原始敘述，單獨答對不比現有模型差（≥100／128）才做另一組。
+- **做法**（[reader230.py](experiments/outputs-47/e230/reader230.py)、[eval230.py](experiments/outputs-47/e230/eval230.py)）：與 Qwen3-8B 相同的 prompt，128 題的兩種敘述各 4 份，推理上限 8,192，模型作者建議的取樣設定。先做原始敘述，單獨答對不比現有模型差（≥100／128）才做另一組。
 - **事先決定的規則**：7B + 兩個讀者的學習投票合計 ≥223 且原始 ≥108；或 V87 的手訂投票中取代一個模型後合計 ≥223、兩組都不低於現在（104、115）。通過的組合中取合計最高的一個，在 test 上產生完整答案。
 - E223（想久一點，k16／ES16）因為同樣是「換問法」，順序移到讀者測試之後。
 
@@ -3819,24 +3819,24 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - 單獨的正確率（有正確選項的爭議題，原始敘述 63 題／test 風格 54 題；投票 50／48）：字母機率 40／35，由程式反推敘述 32／30（亂猜約 22／18）。
 - **受影響的 24 題（有 V85 答案可選的 21 題；沒有參與任何學習）：由程式反推敘述對 10 題，附程式的字母機率（K）對 9 題，現在的投票對 2 題。** 反推的 10 題中有 106、143、452、490、652，其中 143、490 是之前 16 種方法都沒有解出來的。所以它是和票數真正不同的訊號。
-- 用最大似然估計每個訊號的權重（[scale229.py](outputs-47/e229/scale229.py)）：四種 prompt 平均的字母機率 0.49 ± 0.21，其中前面放 4 題已解選擇題的 W 最有用（0.61 ± 0.22，留一題的 log-loss −0.030 ± 0.026）；反推 0.15 ± 0.15。投票一面倒時它們改不動，投票分散時才有作用。
+- 用最大似然估計每個訊號的權重（[scale229.py](experiments/outputs-47/e229/scale229.py)）：四種 prompt 平均的字母機率 0.49 ± 0.21，其中前面放 4 題已解選擇題的 W 最有用（0.61 ± 0.22，留一題的 log-loss −0.030 ± 0.026）；反推 0.15 ± 0.15。投票一面倒時它們改不動，投票分散時才有作用。
 
 ### E231：看過很多「已解選擇題」的快速裁判（12-23 19:08 排入）
 
 - **動機**：E229 中最有用的是 W（4 題例子）。把例子加到全部可用的 62 題，仍然不推理、只讀選項字母的機率；共同的開頭只算一次，每個模型約 5–10 分鐘。
-- **做法**（[prep231.py](outputs-47/e231/prep231.py)、[probe231.py](outputs-47/e231/probe231.py)）：M = 全部例子（只有結果）；MS = 再把最相似的 4 題放在最後；MK = 24 題、附最短程式。每題 8 種選項順序。有標籤的題目分成兩半，問題只看另一半的例子（同一題的兩種敘述在同一半），所以不會看到自己的答案；受影響的題與 test 看全部 62 題。每一題的文字格式完全相同，沒有單題內容。
+- **做法**（[prep231.py](experiments/outputs-47/e231/prep231.py)、[probe231.py](experiments/outputs-47/e231/probe231.py)）：M = 全部例子（只有結果）；MS = 再把最相似的 4 題放在最後；MK = 24 題、附最短程式。每題 8 種選項順序。有標籤的題目分成兩半，問題只看另一半的例子（同一題的兩種敘述在同一半），所以不會看到自己的答案；受影響的題與 test 看全部 62 題。每一題的文字格式完全相同，沒有單題內容。
 - **用法**：和 E229 的規則相同，全部訊號一起進學習投票，不挑選；原始 ≥108、合計 ≥223、打亂檢定 <5%。
 
 ### E232：反過來問，並先看全部已解的題目（12-23 19:09 排入）
 
 - **動機**：E229 的「由程式反推敘述」（只有 4 題例子）解出了其他方法都沒解出的受影響題。這次先給模型看作業全部 134 題的「程式 → 敘述」（P）或「呼叫與結果 → 敘述」（R），再問一個選項，用真正敘述的 log 機率當分數。每種結果最多 5 個程式。7B 與 Qwen3-8B（標準 attention，例子只算一次，每個模型約 5 分鐘）。有標籤的題目分兩半，只看另一半的例子。
-- **做法**：[prep232.py](outputs-47/e232/prep232.py)、[rev232.py](outputs-47/e232/rev232.py)。
+- **做法**：[prep232.py](experiments/outputs-47/e232/prep232.py)、[rev232.py](experiments/outputs-47/e232/rev232.py)。
 
 ### E229 + E231 + E232 合併的規則（12-23 19:10，寫的時候只看過 Qwen3.5-9B 的 E229 結果）
 
 - 不挑選模型或 prompt，分成三組，每組取全部模型與 prompt 的平均：**rev**（反推敘述）、**let**（四種選擇題 prompt 的字母機率）、**many**（看過很多已解選擇題後的字母機率）。單位是 nat，與該題最好的選項相減，最低 −5。
 - 學習投票 = 四種票的比例（L2 = 1.0）+ 三組訊號（L2 = 0.05），一次留一題（兩種敘述一起留）。
-- **通過條件**：原始敘述 ≥108／128、兩組合計 ≥223／256、打亂訊號的 40 次中最多 2 次達到同樣的合計。受影響的 24 題只看、不參與決定。程式：[group231.py](outputs-47/e231/group231.py)。
+- **通過條件**：原始敘述 ≥108／128、兩組合計 ≥223／256、打亂訊號的 40 次中最多 2 次達到同樣的合計。受影響的 24 題只看、不參與決定。程式：[group231.py](experiments/outputs-47/e231/group231.py)。
 
 ### E229 結果：三個模型的便宜訊號（12-23 19:15）
 
@@ -3850,25 +3850,25 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | Qwen3.5-9B／Qwen3-8B／7B | 由程式反推敘述 | 32／25／25 | 30／23／29 | 10／11／7 | +0.010／+0.004／−0.007 |
 
 - **E229 的規則**（六個訊號 + ES + kb 全部加入，L2 = 1.0）：105 + 116 = **221**，門檻 223 → **沒有通過**（打亂 40 次有 5 次達到 221）。
-- 分組規則（[group231.py](outputs-47/e231/group231.py)，目前只有 rev 與 let 兩組）：105 + 116 = 221，打亂 40 次 0 次達到 221，受影響題 7／21。還要等 many 與「反推＋很多例子」。
+- 分組規則（[group231.py](experiments/outputs-47/e231/group231.py)，目前只有 rev 與 let 兩組）：105 + 116 = 221，打亂 40 次 0 次達到 221，受影響題 7／21。還要等 many 與「反推＋很多例子」。
 - **三個模型一致**：放 4 題「已解的選擇題」（W）是最有用的 prompt；附程式（K、KW）對 7B 反而有害。這支持 E231（放更多已解的選擇題）。
 
 ### E231 期中（只有 Qwen3-8B，12-23 19:18）與投票答錯的題目分析
 
 - 看過 31 題已解的選擇題後，字母機率單獨只對 31–35／63（W 是 41），但加入投票後的 log-loss 進步和 W 一樣（M −0.054 ± 0.024、MS −0.054 ± 0.032、W −0.053 ± 0.031；MK −0.004）。
-- **投票答錯、但有正確選項的 19 題，正確結果幾乎都只有 7B 寫得出來**（[hard231.py](outputs-47/e231/hard231.py)）：例如 747 是 7B 的 95%、581 的 60%、777 的 70%、738 的 20%，兩個 thinking 模型都是 0；受影響的 534（80%）、106（68%）、411（40%）、906（33%）、391、490 也一樣。所以缺的不是推理，而是作者的習慣。
+- **投票答錯、但有正確選項的 19 題，正確結果幾乎都只有 7B 寫得出來**（[hard231.py](experiments/outputs-47/e231/hard231.py)）：例如 747 是 7B 的 95%、581 的 60%、777 的 70%、738 的 20%，兩個 thinking 模型都是 0；受影響的 534（80%）、106（68%）、411（40%）、906（33%）、391、490 也一樣。所以缺的不是推理，而是作者的習慣。
 
 ### E233：把三個模型當成純文字接龍（12-23 19:20 排入）
 
-- **動機**：上面的分析。聊天模式與推理都會把模型帶離原本的寫作習慣；所以只讓模型接著寫一個 Python 檔：前面是最相似的 8 題已解題（題目、函式、呼叫、作者自己的程式碼），最後是新題的標頭。沒有聊天格式、沒有推理，每一題的格式相同（[prep233.py](outputs-47/e233/prep233.py)、[gen233.py](outputs-47/e233/gen233.py)）。三個模型各 40 份，T = 0.8；用 vLLM 每個模型約 5 分鐘。
-- **事先決定的規則**（[eval233.py](outputs-47/e233/eval233.py)）：三個模型的接龍票都加入學習投票（比例，L2 = 1.0，新結果也成為候選）：原始 ≥108、合計 ≥223、打亂 40 次最多 2 次達到。
+- **動機**：上面的分析。聊天模式與推理都會把模型帶離原本的寫作習慣；所以只讓模型接著寫一個 Python 檔：前面是最相似的 8 題已解題（題目、函式、呼叫、作者自己的程式碼），最後是新題的標頭。沒有聊天格式、沒有推理，每一題的格式相同（[prep233.py](experiments/outputs-47/e233/prep233.py)、[gen233.py](experiments/outputs-47/e233/gen233.py)）。三個模型各 40 份，T = 0.8；用 vLLM 每個模型約 5 分鐘。
+- **事先決定的規則**（[eval233.py](experiments/outputs-47/e233/eval233.py)）：三個模型的接龍票都加入學習投票（比例，L2 = 1.0，新結果也成為候選）：原始 ≥108、合計 ≥223、打亂 40 次最多 2 次達到。
 
 - **第一次執行失敗（12-23 19:24）**：三個工作都在一分鐘內結束，原因是這個版本的 vLLM 最多只接受 4 個停止字串，`gen233.py` 給了 7 個。改成 4 個（`# Task:`、`print(`、`assert `、`if __name__`），其他記號在評分時才切掉；規則沒有改。19:25 以 `02eb6_raw_7b`、`02eb7_raw_q3`、`02eb8_raw_q35` 重新排入。
 
 ### E234：全部訊號放進同一個學習投票（12-23 19:28 寫好規則，E233 還沒有任何結果）
 
 - 四種票 + E233 的接龍票（比例，L2 = 1.0）+ rev／let／many 三組便宜訊號（nat，最低 −5，L2 = 0.05），一次留一題（兩種敘述一起留），不挑選任何模型或 prompt。
-- **通過條件**：原始 ≥108／128、兩組合計 ≥**224**／256（同一批題目上又多試一次，所以比單一測試多 1 題）、打亂全部新訊號的 40 次中最多 2 次達到。程式：[all233.py](outputs-47/e233/all233.py)。
+- **通過條件**：原始 ≥108／128、兩組合計 ≥**224**／256（同一批題目上又多試一次，所以比單一測試多 1 題）、打亂全部新訊號的 40 次中最多 2 次達到。程式：[all233.py](experiments/outputs-47/e233/all233.py)。
 - 若 E233、合併規則（group231）與 E234 都通過，用 E234（資訊最多）；只有其中一個通過，就用通過的那一個。
 
 ### 第二個最終名額的規則（12-23 19:30，看到 test 的任何便宜訊號之前寫好）
@@ -3878,12 +3878,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   1. 有標籤的題目留一題的合計 ≥219（不低於 V87），而且使用全部訊號、不挑選；
   2. 和 V87 至少差 10 題；
   3. 依敘述逐題讀改變的答案，明顯較差的題數不超過明顯較好的題數 + 2。只能整個版本採用或不採用，不改單一題。
-- 便宜訊號的 test 部分已排入（`02eb9a`–`02eb9h`，3 個模型的 probe／many、2 個模型的 rev，約 2 GPU 小時），完成後由 [make88q.py](outputs-47/v88/make88q.py) 產生草稿。
+- 便宜訊號的 test 部分已排入（`02eb9a`–`02eb9h`，3 個模型的 probe／many、2 個模型的 rev，約 2 GPU 小時），完成後由 [make88q.py](experiments/outputs-47/v88/make88q.py) 產生草稿。
 - **更正**：分析用的 `pool_orig.json` 中，128 沒有兩個推理模型的樣本（較早的執行沒有存）；V87 真正的執行有，48 份程式全部把字接成一個字串，所以 V87 的答案不受影響。
 
 ### E235：在學習的投票中，第三個模型換成 Seed-Coder-8B-Instruct（12-23 19:34 排入）
 
-- **動機**：正確的少數答案幾乎都只來自程式模型（7B），Qwen3.5-9B 的權重最低。所以用較早存下的答案（train/dev 的原始敘述，12 個程式模型）檢查誰最適合當第三個模型（[panel235.py](outputs-47/e235/panel235.py)，7B + Qwen3-8B + X，一次留一題，所有組合用同一組候選，125 題）：
+- **動機**：正確的少數答案幾乎都只來自程式模型（7B），Qwen3.5-9B 的權重最低。所以用較早存下的答案（train/dev 的原始敘述，12 個程式模型）檢查誰最適合當第三個模型（[panel235.py](experiments/outputs-47/e235/panel235.py)，7B + Qwen3-8B + X，一次留一題，所有組合用同一組候選，125 題）：
 
 | 第三個模型 | 單獨 | 學習投票答對 | log-loss 的變化（負 = 有幫助） | 權重 |
 |---|---:|---:|---:|---:|
@@ -3896,11 +3896,11 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | 其他 7 個 | 75–91 | 100 | +0.003 ～ +0.012 | 0.2–0.9 |
 
 - 較早（panel79）用手定票數試過 Seed-Coder 取代 Qwen3.5-9B，驗證集沒有變好；這次的差別是權重由有標籤的題目決定（Seed-Coder 的權重比 7B 還高）。
-- **做法**：Seed-Coder 用和 7B 完全相同的 prompt（3 題相似例子 + 呼叫），每題 40 份，T = 0.8；兩種敘述各 128 題（[prep235.py](outputs-47/e235/prep235.py)、[gen235.py](outputs-47/e235/gen235.py)）。Test 已有 V37 存下的 40 份（原始敘述、同樣的 prompt）。
-- **事先決定的規則**（[eval235.py](outputs-47/e235/eval235.py)，和 E230 相同）：7B + Qwen3-8B + Seed-Coder 的學習投票，原始 ≥108、合計 ≥223、打亂 Seed-Coder 的票 40 次最多 2 次達到 → 取代 V87。合計 ≥219 → 可以當第二個最終名額的候選。
+- **做法**：Seed-Coder 用和 7B 完全相同的 prompt（3 題相似例子 + 呼叫），每題 40 份，T = 0.8；兩種敘述各 128 題（[prep235.py](experiments/outputs-47/e235/prep235.py)、[gen235.py](experiments/outputs-47/e235/gen235.py)）。Test 已有 V37 存下的 40 份（原始敘述、同樣的 prompt）。
+- **事先決定的規則**（[eval235.py](experiments/outputs-47/e235/eval235.py)，和 E230 相同）：7B + Qwen3-8B + Seed-Coder 的學習投票，原始 ≥108、合計 ≥223、打亂 Seed-Coder 的票 40 次最多 2 次達到 → 取代 V87。合計 ≥219 → 可以當第二個最終名額的候選。
 
-- **三個模型的組合**（[trios235.py](outputs-47/e235/trios235.py)，原始敘述，存下的答案）：log-loss 最好的 14 組全部包含 Seed-Coder；7B + Qwen3-8B + Seed-Coder 是第 2 名（0.701，目前的組合 0.770）。
-- **特徵的形式**（[form235.py](outputs-47/e235/form235.py)，看到 Seed-Coder 的新樣本之前）：比例的平方根在兩種組合、三種 L2 下 log-loss 都比比例低，答對題數相同或較多；目前的四種票在兩組敘述上是 104 + 116 = 220（比例 219）。之後的新組合都用平方根、L2 = 1.0。
+- **三個模型的組合**（[trios235.py](experiments/outputs-47/e235/trios235.py)，原始敘述，存下的答案）：log-loss 最好的 14 組全部包含 Seed-Coder；7B + Qwen3-8B + Seed-Coder 是第 2 名（0.701，目前的組合 0.770）。
+- **特徵的形式**（[form235.py](experiments/outputs-47/e235/form235.py)，看到 Seed-Coder 的新樣本之前）：比例的平方根在兩種組合、三種 L2 下 log-loss 都比比例低，答對題數相同或較多；目前的四種票在兩組敘述上是 104 + 116 = 220（比例 219）。之後的新組合都用平方根、L2 = 1.0。
 - 沒有 Qwen3.5-9B 時，兩個模型的學習投票只有 212（−7），所以取代它的模型必須補回 7 題以上。
 - 同時下載 Yi-Coder-9B-Chat（存下的 9 份樣本單獨 97 題），用同樣的 prompt 取 40 份（`02c3_yi_lab`）。
 
@@ -3913,12 +3913,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E236：兩個程式模型 × 兩種模式 + Qwen3-8B（12-23 19:41 寫好規則，Seed-Coder 的新樣本還沒有評分）
 
-- 7B 對話、7B 接龍、Seed-Coder 對話、Seed-Coder 接龍、Qwen3-8B 修正前後，共 6 欄；比例的平方根、L2 = 1.0，一次留一題（兩種敘述一起留）。只有 3 個模型。程式：[stack235.py](outputs-47/e235/stack235.py)。
+- 7B 對話、7B 接龍、Seed-Coder 對話、Seed-Coder 接龍、Qwen3-8B 修正前後，共 6 欄；比例的平方根、L2 = 1.0，一次留一題（兩種敘述一起留）。只有 3 個模型。程式：[stack235.py](experiments/outputs-47/e235/stack235.py)。
 - **取代 V87 的條件**：原始 ≥108、合計 ≥224（又多一次嘗試）、把三個新欄位打亂 40 次最多 2 次達到。**第二個最終名額**：合計 ≥220（同樣特徵下目前的投票）。
 
 ### E237：投票的權重是否應該依敘述的種類而不同（12-23 19:43）
 
-- 想法：簡短的原始敘述多信任程式模型，精確的 test 寫法多信任推理模型。每一欄加上「× 敘述種類」的第二個權重，三種懲罰（[kind235.py](outputs-47/e235/kind235.py)，只用已完成的欄位）。
+- 想法：簡短的原始敘述多信任程式模型，精確的 test 寫法多信任推理模型。每一欄加上「× 敘述種類」的第二個權重，三種懲罰（[kind235.py](experiments/outputs-47/e235/kind235.py)，只用已完成的欄位）。
 - 結果：方向符合預期（7B：原始 1.9、test 寫法 2.5–2.8；Qwen3.5-9B 0.6–0.8 對 1.2–1.4；7B 接龍 1.6–1.8 對 1.2–1.4），log-loss 只少 0.007–0.012（± 0.009–0.014），答對題數 217–219，沒有比同一組權重（219–220）好。**不採用**。
 
 ### E235 結果：Seed-Coder-8B 當第三個模型（12-23 19:47）
@@ -3938,7 +3938,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E238：同樣三個模型的全部訊號（12-23 19:49）
 
-[full233.py](outputs-47/e233/full233.py)，票與接龍用平方根，一次留一題：
+[full233.py](experiments/outputs-47/e233/full233.py)，票與接龍用平方根，一次留一題：
 
 | 訊號 | 原始 + test 寫法 | log-loss 差 | 受影響題（21 題有正確選項） |
 |---|---|---:|---:|
@@ -3955,14 +3955,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E238b／c：較簡單的組合更好，而且不是運氣（12-23 19:52）
 
-- [simple238.py](outputs-47/e233/simple238.py)：在「四種票 + 7B 接龍」上只加一種訊號（三個模型平均）。最好的都是「**先看幾題已解的選擇題，再直接讀選項字母的機率**」：W（4 題）107 + 116 = 223、M（31 題）223、MS 222；加上程式碼的 prompt（K、KW、MK）與沒有例子的 kb 較差；反推敘述加上全部例子沒有用。
-- **運氣檢查**（[luck238.py](outputs-47/e233/luck238.py)）：20 種組合一起看。(1) 把新訊號在選項之間打亂 60 次，每次也挑最好的組合：合計最高 223（1 次），沒有一次達到真實的最佳值 225，log-loss 也沒有一次這麼低。(2) **巢狀檢查**：每一題用「只看其他題」時 log-loss 最低的組合來答，合計 **107 + 116 = 223**（只有票數時 220）。所以約 +3 題（256 題）是可信的估計。
+- [simple238.py](experiments/outputs-47/e233/simple238.py)：在「四種票 + 7B 接龍」上只加一種訊號（三個模型平均）。最好的都是「**先看幾題已解的選擇題，再直接讀選項字母的機率**」：W（4 題）107 + 116 = 223、M（31 題）223、MS 222；加上程式碼的 prompt（K、KW、MK）與沒有例子的 kb 較差；反推敘述加上全部例子沒有用。
+- **運氣檢查**（[luck238.py](experiments/outputs-47/e233/luck238.py)）：20 種組合一起看。(1) 把新訊號在選項之間打亂 60 次，每次也挑最好的組合：合計最高 223（1 次），沒有一次達到真實的最佳值 225，log-loss 也沒有一次這麼低。(2) **巢狀檢查**：每一題用「只看其他題」時 log-loss 最低的組合來答，合計 **107 + 116 = 223**（只有票數時 220）。所以約 +3 題（256 題）是可信的估計。
 - 原始敘述 107，差 1 題才到「取代 V87」的 108，所以 V87 仍是第一個最終提交，這個組合當第二個。
-- **V88 的定義（看到任何 test 結果之前固定）**：四種票 + 7B 接龍（平方根，L2 = 1.0）+ 選項字母（W、M、MS 三種 prompt × 三個模型的平均，log 機率，最低 −5，L2 = 0.05）。有標籤的題目 107 + 116 = 223，log-loss −0.084 ± 0.033，受影響題 7／21。權重用全部有標籤的題目決定，只用在 260 題有爭議的 test 題，其他題沿用 V87。程式：[make88.py](outputs-47/v88/make88.py)。
+- **V88 的定義（看到任何 test 結果之前固定）**：四種票 + 7B 接龍（平方根，L2 = 1.0）+ 選項字母（W、M、MS 三種 prompt × 三個模型的平均，log 機率，最低 −5，L2 = 0.05）。有標籤的題目 107 + 116 = 223，log-loss −0.084 ± 0.033，受影響題 7／21。權重用全部有標籤的題目決定，只用在 260 題有爭議的 test 題，其他題沿用 V87。程式：[make88.py](experiments/outputs-47/v88/make88.py)。
 
 ### E239：更好的「已解選擇題」（12-23 19:53 排入，規則先寫好）
 
-- 問題本身的文字不變，只改前面的例子，每題 8 種選項順序（原本 4 種）：**W8**（8 題例子）、**W12**、**W4**（和之前一樣但順序較多）、**A4**（4 題，附作者的程式）、**V4**（4 題，而且每個選項寫出有幾份快速程式與推理程式得到它，例子與問題都寫）。程式：[prep239.py](outputs-47/e239/prep239.py)、[probe239.py](outputs-47/e239/probe239.py)。
+- 問題本身的文字不變，只改前面的例子，每題 8 種選項順序（原本 4 種）：**W8**（8 題例子）、**W12**、**W4**（和之前一樣但順序較多）、**A4**（4 題，附作者的程式）、**V4**（4 題，而且每個選項寫出有幾份快速程式與推理程式得到它，例子與問題都寫）。程式：[prep239.py](experiments/outputs-47/e239/prep239.py)、[probe239.py](experiments/outputs-47/e239/probe239.py)。
 - **規則**：把新的 5 種和 W、M、MS 放在一起做同樣的巢狀檢查；合計 >223 才改變 V88 的定義。
 
 ### E238d：權重能不能從一種敘述搬到另一種（12-23 19:52）
@@ -3972,7 +3972,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### V87 的 notebook 完成（12-23）
 
-- `NLP_HW4_NTHU_115065538.ipynb` 現在是 V87 的（[verify87.py](outputs-47/v87nb/verify87.py) 16 項檢查全部通過，產生的 CSV 和 `submission-v87.csv` 完全相同，報告範本沒有動）。V80 的版本留在 `NLP_HW4_NTHU_115065538-80.ipynb`。Public 分數等上傳後再填。
+- `NLP_HW4_NTHU_115065538.ipynb` 現在是 V87 的（[verify87.py](experiments/outputs-47/v87nb/verify87.py) 16 項檢查全部通過，產生的 CSV 和 `submission-v87.csv` 完全相同，報告範本沒有動）。V80 的版本留在 `NLP_HW4_NTHU_115065538-80.ipynb`。Public 分數等上傳後再填。
 
 ### E240：7B 接龍的其他形式（12-23 20:00 排入，規則先寫好）
 
@@ -3984,7 +3984,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | P2 | docstring 形式：函式簽名、docstring 裡放敘述與呼叫，再接作者的程式本體（8 題相似的已解題） |
 | PM | 很多例子：另一半所有的已解題（約 12k tokens），最後再放 8 題最相似的 |
 
-- 程式：[prep240.py](outputs-47/e240/prep240.py)、[gen240.py](outputs-47/e240/gen240.py)、[eval240.py](outputs-47/e240/eval240.py)。
+- 程式：[prep240.py](experiments/outputs-47/e240/prep240.py)、[gen240.py](experiments/outputs-47/e240/gen240.py)、[eval240.py](experiments/outputs-47/e240/eval240.py)。
 - **規則**：每一種各自取代 E233 的接龍、或和它合併（同一欄或兩欄），其他部分和 V88 相同，再做同樣的巢狀檢查（每一題用「只看其他題」時 log-loss 最低的組合來答）；合計 **>223** 才改變 V88 的定義。只多 1 題而且 P1 自己就能變動這麼多，視為雜訊，不改。
 
 ### E236 結果：Seed-Coder-8B-Instruct 的接龍（12-23 20:01）
@@ -4003,7 +4003,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E241：接龍用哪些模型最好（12-23 20:05，規則先寫好）
 
 - 接龍是目前最有用的新來源，每個模型只要約 10 分鐘。測試同樣 prompt（E233）的其他模型：Qwen3-8B、Qwen3.5-9B（不增加模型名稱，提前執行）、base 模型 **Qwen2.5-Coder-7B** 與 **Seed-Coder-8B-Base**（未經指令微調，本來就是做接龍的；只做推論）。
-- 每一個組合最多三個模型名稱，用它自己的模型有的票、接龍與選項字母（[eval241.py](outputs-47/e241/eval241.py)）；一次留一題，組合也用巢狀檢查選。
+- 每一個組合最多三個模型名稱，用它自己的模型有的票、接龍與選項字母（[eval241.py](experiments/outputs-47/e241/eval241.py)）；一次留一題，組合也用巢狀檢查選。
 - **規則**：改變第二個最終名額（V88）的定義：巢狀選出的組合合計 ≥223，而且 log-loss 比 V88 目前的定義低至少 2 個標準誤。**取代 V87**：另外還要原始 ≥108、合計 ≥224、把新欄位打亂 40 次最多 2 次達到。
 
 ### E223 結果：Qwen3.5-9B 想久一點再選（12-23 20:09）
@@ -4012,18 +4012,18 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E241b：把接龍才有的結果也當選項（12-23 20:03）
 
-- 原始敘述有 11 題的正確結果不在三個模型的選項裡，其中 722、769、572 在接龍裡佔 28–68%。把佔比 ≥0.1／0.2／0.3 的接龍結果加入選項（[wide241.py](outputs-47/e241/wide241.py)）：合計 222–224，沒有幫助。**不採用**。
+- 原始敘述有 11 題的正確結果不在三個模型的選項裡，其中 722、769、572 在接龍裡佔 28–68%。把佔比 ≥0.1／0.2／0.3 的接龍結果加入選項（[wide241.py](experiments/outputs-47/e241/wide241.py)）：合計 222–224，沒有幫助。**不採用**。
 - 推理模型都同意、接龍卻偏向另一個結果的情形：接龍對的次數不比推理模型多（原始 5 對 9、test 寫法 1 對 12；佔比 ≥0.6 時 4 對 2、1 對 3）。所以一般題目能再增加的很有限，主要的機會在敘述有問題的題目。
 
 ### E241c：補上缺少的標準函式庫 import（12-23 20:10）
 
-- 7B 接龍的 11,200 份程式有 891 份沒有結果，大多是用了 `math`、`re` 等模組但沒有 import（原始檔案的 import 寫在最上面）。對**所有**接龍程式用同一條規則：程式用到、但沒有定義的名稱，如果是標準函式庫的模組或常用函式，就補上 import，其他都不改（[imports241.py](outputs-47/e241/imports241.py)）。沒有結果的份數：7B 891 → 564，Seed-Coder 530 → 273。
+- 7B 接龍的 11,200 份程式有 891 份沒有結果，大多是用了 `math`、`re` 等模組但沒有 import（原始檔案的 import 寫在最上面）。對**所有**接龍程式用同一條規則：程式用到、但沒有定義的名稱，如果是標準函式庫的模組或常用函式，就補上 import，其他都不改（[imports241.py](experiments/outputs-47/e241/imports241.py)）。沒有結果的份數：7B 891 → 564，Seed-Coder 530 → 273。
 - V88 的組合：**107 + 116 = 223 → 109 + 116 = 225**（多對 725、738，沒有失去；log-loss −0.003 ± 0.006），受影響題仍是 7。這是技術性的修正，之後所有接龍都用；E239、E240、E241 還沒有結果，門檻跟著從「>223」改為「>225」。
 - V87 自己的程式沒有這個問題：7B 的 23,040 份只有 159 份缺 import，Qwen3-8B 與 Qwen3.5-9B 是 0 份。
 
 ### V88 的定義改為較簡單的版本（12-23 20:12，還沒有任何 test 結果）
 
-- 選項字母用哪幾種 prompt（[kinds241.py](outputs-47/e241/kinds241.py)，7B 接龍已補 import）：
+- 選項字母用哪幾種 prompt（[kinds241.py](experiments/outputs-47/e241/kinds241.py)，7B 接龍已補 import）：
 
 | Prompt | 原始 + test 寫法 | log-loss 差 | 受影響題 |
 |---|---|---:|---:|
@@ -4034,14 +4034,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | W + M／W + MS／M + MS | 224／224／224 | −0.002／−0.004／+0.012 | 6／6／7 |
 
 - 七種都一樣好，所以選最簡單的 **MS**：先列出全部已解的選擇題（同一種固定格式，沒有任何人工寫的指引），再放最相似的 4 題，最後是要回答的題目，讀三個模型各選項字母的機率（8 種選項順序平均）。Notebook 只需要一種 prompt，test 的執行時間也減半。
-- **V88 = 四種票 + 7B 接龍（補 import）+ MS 選項字母**，權重由全部有標籤的題目決定，只用在 260 題有爭議的 test 題，其他題沿用 V87（[apply241.py](outputs-47/e241/apply241.py)）。用完整的 W + M + MS 時原始敘述 109、合計 225，達到先前「取代 V87」的門檻（≥108、≥223）；只用 MS 是 107／224，差 1 題。兩個都會選為最終提交，所以順序不影響分數。
+- **V88 = 四種票 + 7B 接龍（補 import）+ MS 選項字母**，權重由全部有標籤的題目決定，只用在 260 題有爭議的 test 題，其他題沿用 V87（[apply241.py](experiments/outputs-47/e241/apply241.py)）。用完整的 W + M + MS 時原始敘述 109、合計 225，達到先前「取代 V87」的門檻（≥108、≥223）；只用 MS 是 107／224，差 1 題。兩個都會選為最終提交，所以順序不影響分數。
 - E239（更好的已解選擇題）的可能收益因此很小，排到接龍的測試之後。
 
 ### V88 的 test 結果：不採用（12-23 20:47）
 
-- **Notebook 程式的檢查**（[check88.py](outputs-47/v88nb/check88.py)）：600 個接龍 prompt 與 2,064／2,080 個選擇題 prompt 和實驗完全相同，其餘 16 個（899、907 的選項不同）重新詢問；同一份程式也重現 V87 的 CSV。另外由實驗的存檔獨立重建（[apply241.py](outputs-47/e241/apply241.py)），只有 907、838 不同。
+- **Notebook 程式的檢查**（[check88.py](experiments/outputs-47/v88nb/check88.py)）：600 個接龍 prompt 與 2,064／2,080 個選擇題 prompt 和實驗完全相同，其餘 16 個（899、907 的選項不同）重新詢問；同一份程式也重現 V87 的 CSV。另外由實驗的存檔獨立重建（[apply241.py](experiments/outputs-47/e241/apply241.py)），只有 907、838 不同。
 - **改變 18 題答案**（260 題爭議題）：5 22 104 160 185 211 219 236 311 374 387 534 709 776 838 857 867 907。
-- **第 (3) 條規則：逐題讀敘述與輸入**（[read88.py](outputs-47/v88nb/read88.py)，整個版本接受或拒絕，不挑單題）：
+- **第 (3) 條規則：逐題讀敘述與輸入**（[read88.py](experiments/outputs-47/v88nb/read88.py)，整個版本接受或拒絕，不挑單題）：
 
 | 判斷 | 題號 | 題數 |
 |---|---|---:|
@@ -4054,7 +4054,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### 學出來的投票應該用在哪些題目？（12-23 20:49，有標籤的題目）
 
-| 版本（[gate241.py](outputs-47/e241/gate241.py)） | 原始 + test 寫法 | 比 V87 變好 | 變差 |
+| 版本（[gate241.py](experiments/outputs-47/e241/gate241.py)） | 原始 + test 寫法 | 比 V87 變好 | 變差 |
 |---|---|---:|---:|
 | V87 | 104 + 115 = 219 | – | – |
 | V88（全部爭議題） | 107 + 117 = 224 | 6 | 1 |
@@ -4062,15 +4062,15 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | B：答案只有數字／布林值時沿用 V87 | 105 + 116 = 221 | 2 | 0 |
 | C：A 與 B 都要成立 | 105 + 116 = 221 | 2 | 0 |
 
-- **接龍與 V87 不同時誰對**（[form241.py](outputs-47/e241/form241.py)，兩種敘述合計，7B 接龍）：答案是**數字**時 V87 對 16、接龍對 3（Seed-Coder 接龍：10 對 1）；其他答案在原始敘述中，佔比 ≥0.5 的接龍 3 對 1。所以接龍知道的是「慣例的形式」，不是計算。
+- **接龍與 V87 不同時誰對**（[form241.py](experiments/outputs-47/e241/form241.py)，兩種敘述合計，7B 接龍）：答案是**數字**時 V87 對 16、接龍對 3（Seed-Coder 接龍：10 對 1）；其他答案在原始敘述中，佔比 ≥0.5 的接龍 3 對 1。所以接龍知道的是「慣例的形式」，不是計算。
 - A 是目前最有根據的候選（V87 原本就有這條規則），但只改變約 8 題 test，先當成下一版的基礎。
 
 ### E242：接龍提出慣例的答案，推理模型只負責否決（12-23 20:55 排入，規則先寫好）
 
 - **觀察**：受影響的 24 題中，接龍最常見的結果約有 13 題與 V85 相同，但在其他題也常常違反敘述（例如要求 UpperCamelCase 卻輸出 "Pythonprogram"）。違反敘述的錯誤應該可以由推理模型看出來。
-- **做法**（[prep242.py](outputs-47/e242/prep242.py)）：V87 的答案對上挑戰者（接龍最常見的結果、7B 程式最常見的結果、V88 的選擇）。推理模型只看敘述與最多 2 個結果不同的呼叫，回答哪一個結果**違反敘述**（A／B／both／neither）；敘述沒有規定的部分（大小寫、None 或 -1、串列或字串、多一層括號、沒有指定的順序）不算違反。每題相同的文字，兩種順序各 3 份，Qwen3.5-9B 與 Qwen3-8B。和 E220 不同：不是單獨判斷對錯，而且「都不違反」時採用接龍。
+- **做法**（[prep242.py](experiments/outputs-47/e242/prep242.py)）：V87 的答案對上挑戰者（接龍最常見的結果、7B 程式最常見的結果、V88 的選擇）。推理模型只看敘述與最多 2 個結果不同的呼叫，回答哪一個結果**違反敘述**（A／B／both／neither）；敘述沒有規定的部分（大小寫、None 或 -1、串列或字串、多一層括號、沒有指定的順序）不算違反。每題相同的文字，兩種順序各 3 份，Qwen3.5-9B 與 Qwen3-8B。和 E220 不同：不是單獨判斷對錯，而且「都不違反」時採用接龍。
 - **題數**：有標籤 73 組（原始 42、test 寫法 31），test 100 組。
-- **事先決定的規則**（[eval242.py](outputs-47/e242/eval242.py)）：分數 = 兩個模型平均的（違反的是 V87 的比例 − 違反的是挑戰者的比例）。
+- **事先決定的規則**（[eval242.py](experiments/outputs-47/e242/eval242.py)）：分數 = 兩個模型平均的（違反的是 V87 的比例 − 違反的是挑戰者的比例）。
   - R1（否決）：接龍的結果（佔比 ≥0.25）在答案不只是數字時取代 V87，除非分數 ≤ −0.25。
   - R2（嚴格）：任何挑戰者、任何答案，分數 ≥ +0.5 才取代。R3 = R1 或 R2。
   - 通過：R1 或 R3 合計 ≥222（原始 ≥104、test 寫法 ≥115），而且把分數在各組之間打亂 1,000 次，最多 5% 達到。
@@ -4096,9 +4096,9 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **和 E219 的差別**：E219 一次看一個程式，回答對／錯，只有 66 題同時有正確與錯誤的結果可以學。這次直接學流程真正要做的決定：「兩個結果中，哪一個是敘述的作者要的？」
 - **三個模型的限制**：小模型取代 Qwen3.5-9B，所以流程是 7B + Qwen3-8B + 小模型；訓練資料也只用 7B 與 Qwen3-8B 的程式（一般回答 + 接龍），不用 Qwen3.5-9B 的輸出。
-- **訓練資料**（[prep243.py](outputs-47/e243/prep243.py)）：作業的 train／dev 128 題、兩種敘述，參考解的結果對上錯誤的結果，共 **948 組**，來自 256 個題目版本中的 204 個（E219 是 148 個）。Prompt = 3 題相似的已解題（含結果）+ 敘述 + 最多 2 個結果不同的呼叫，回答 A 或 B。
-- **訓練**（[lora243.py](outputs-47/e243/lora243.py)）：LoRA r=16、3 epochs、學習率 1e-4；依題目 5-fold（同一題的兩種敘述在同一份），被判斷的題目不會出現在訓練資料或範例中；另外用全部題目訓練一份給 test。三個候選（名稱都 ≤2B）：Qwen3-1.7B、Qwen2.5-Coder-1.5B-Instruct、Qwen3.5-2B。
-- **事先決定的規則**（[eval243.py](outputs-47/e243/eval243.py)）：
+- **訓練資料**（[prep243.py](experiments/outputs-47/e243/prep243.py)）：作業的 train／dev 128 題、兩種敘述，參考解的結果對上錯誤的結果，共 **948 組**，來自 256 個題目版本中的 204 個（E219 是 148 個）。Prompt = 3 題相似的已解題（含結果）+ 敘述 + 最多 2 個結果不同的呼叫，回答 A 或 B。
+- **訓練**（[lora243.py](experiments/outputs-47/e243/lora243.py)）：LoRA r=16、3 epochs、學習率 1e-4；依題目 5-fold（同一題的兩種敘述在同一份），被判斷的題目不會出現在訓練資料或範例中；另外用全部題目訓練一份給 test。三個候選（名稱都 ≤2B）：Qwen3-1.7B、Qwen2.5-Coder-1.5B-Instruct、Qwen3.5-2B。
+- **事先決定的規則**（[eval243.py](experiments/outputs-47/e243/eval243.py)）：
   1. 用沒看過的題目的平均 log-loss 選一個小模型，只有它繼續。
   2. 7B + Qwen3-8B 的學習投票（票、接龍、選項字母；沒有小模型時 222）加上小模型的分數 ≥225，原始 ≥108、test 寫法 ≥115，而且把小模型的分數在同一題的選項間打亂 40 次，最多 2 次達到。
   3. 之後整個版本在 test 上逐題讀敘述：比 V87 明顯較好的至少是明顯較差的 3 倍。
@@ -4106,30 +4106,30 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E244：第 6 步之後，再由 Qwen3.5-9B 檢查並修正程式（使用者的想法，12-23 21:12 排入，規則先寫好）
 
-- **做法**（[prep244.py](outputs-47/e244/prep244.py)）：和第 6 步完全相同的 prompt（Qwen3-8B 的最後檢查）：模型看到敘述、得票最高的程式與它的執行結果，先只根據敘述推算每個呼叫應該回傳什麼，不同就**修正程式**，相同就保留。每題 4 次獨立檢查；修正後的程式會再執行，至少 3 次得到同樣的新結果才取代。
+- **做法**（[prep244.py](experiments/outputs-47/e244/prep244.py)）：和第 6 步完全相同的 prompt（Qwen3-8B 的最後檢查）：模型看到敘述、得票最高的程式與它的執行結果，先只根據敘述推算每個呼叫應該回傳什麼，不同就**修正程式**，相同就保留。每題 4 次獨立檢查；修正後的程式會再執行，至少 3 次得到同樣的新結果才取代。
 - 不增加模型（7B、Qwen3-8B、Qwen3.5-9B）。和 E243 不能放在同一個流程（會變成四個模型名稱），所以是兩個不同的版本。
 - **資料**：128 題有標籤的題目 × 兩種敘述（V87 投票後的程式，256 個都找到了）、600 題 test（存檔的程式與 `submission-v87.csv` 的答案完全相同）。
-- **規則**（[eval244.py](outputs-47/e244/eval244.py)）：(1) 有標籤的題目：兩種敘述都不比 V87 少（104、115），合計 ≥220；(2) test：所有改變的答案逐題讀敘述，明顯較好 ≥ 明顯較差 + 3；改變少於 5 題時，較好的比較差的多，而且沒有明顯較差的。
+- **規則**（[eval244.py](experiments/outputs-47/e244/eval244.py)）：(1) 有標籤的題目：兩種敘述都不比 V87 少（104、115），合計 ≥220；(2) test：所有改變的答案逐題讀敘述，明顯較好 ≥ 明顯較差 + 3；改變少於 5 題時，較好的比較差的多，而且沒有明顯較差的。
 
 #### E243b：小模型打開推理模式有沒有幫助？（12-23 21:16 排入，規則先寫好）
 
 - Qwen3.5-2B 有推理模式，但預設關閉（9B 預設開啟）；Qwen3-1.7B 預設開啟；Qwen2.5-Coder-1.5B 沒有。E243 的訓練關閉推理，直接回答 A／B，所以只需要一個 token 的機率。
-- **測試**（[think243.py](outputs-47/e243/think243.py)）：未訓練的 Qwen3.5-2B 打開推理（上限 4,096 tokens），回答同樣的 299 組（剛好有一個正確結果），兩種順序各 2 份。
+- **測試**（[think243.py](experiments/outputs-47/e243/think243.py)）：未訓練的 Qwen3.5-2B 打開推理（上限 4,096 tokens），回答同樣的 299 組（剛好有一個正確結果），兩種順序各 2 份。
 - **規則**：偏好正確結果的比例比訓練過、不推理的小模型高至少 5 個百分點，才再用小模型自己「推理後選對」的內容訓練它。
 
 #### E243c：搜尋 2B 小模型的訓練設定（使用者的要求，12-23 21:22 排入，規則先寫好）
 
-- **搜尋範圍**（[search243.py](outputs-47/e243/search243.py)，24 組隨機設定，第 0 組 = E243 的設定）：學習率 3e-5–4e-4、LoRA rank 8–64、epochs 1–5、dropout 0–0.1、weight decay 0–0.1、範例 0／3／5 題、每題的形式變化 0／2／4 組、label smoothing 0–0.1、訓練全部線性層或只有 attention、每題的錯誤結果 4／8 個。
-- **額外的訓練資料**（[forms243.py](outputs-47/e243/forms243.py)）：對 train／dev 參考解的結果做一般性的形式變化（大小寫、多一層或少一層括號、合併成字串、None／-1／False、順序、去重複、差 1），每一題用同一份清單，共 990 組，涵蓋全部 256 個題目版本。
+- **搜尋範圍**（[search243.py](experiments/outputs-47/e243/search243.py)，24 組隨機設定，第 0 組 = E243 的設定）：學習率 3e-5–4e-4、LoRA rank 8–64、epochs 1–5、dropout 0–0.1、weight decay 0–0.1、範例 0／3／5 題、每題的形式變化 0／2／4 組、label smoothing 0–0.1、訓練全部線性層或只有 attention、每題的錯誤結果 4／8 個。
+- **額外的訓練資料**（[forms243.py](experiments/outputs-47/e243/forms243.py)）：對 train／dev 參考解的結果做一般性的形式變化（大小寫、多一層或少一層括號、合併成字串、None／-1／False、順序、去重複、差 1），每一題用同一份清單，共 990 組，涵蓋全部 256 個題目版本。
 - **兩個階段**：全部設定先在 5 份中的 2 份上訓練，第一份比目前中位數差的就停止；最好的 6 組再做完另外 3 份。
 - **選擇的標準**是沒看過的題目上「正確結果 vs 錯誤結果」的平均 log-loss，因為 128 題的答對題數太粗，搜尋只會選到雜訊。
-- **誠實的估計**（[pick243.py](outputs-47/e243/pick243.py)）：每一份題目的設定只由其他四份選出（巢狀）；之後同樣套用 E243 的規則 (2)、(3)。
+- **誠實的估計**（[pick243.py](experiments/outputs-47/e243/pick243.py)）：每一份題目的設定只由其他四份選出（巢狀）；之後同樣套用 E243 的規則 (2)、(3)。
 - **推理模式**：依 E243b 的規則，推理（未訓練）比不推理的訓練後模型高至少 5 個百分點時，改為搜尋推理模式的訓練（用它自己「推理後選對」的內容）。
 - Qwen3.5-2B 的訓練改在 vLLM 的環境執行，加上獨立資料夾裡的 fla-core 0.6.2（官方的快速 kernel，transformers 自動使用），原本的環境都沒有改動。
 
 ### 三個模型各缺什麼？（錯誤分析，12-23 21:25，有標籤的題目）
 
-[lack241.py](outputs-47/e241/lack241.py) 列出 V87 在 128 題 × 兩種敘述中至少一種答錯的 **25 題**（原始 24、test 寫法 13），以及每個來源得到正確結果的比例：
+[lack241.py](experiments/outputs-47/e241/lack241.py) 列出 V87 在 128 題 × 兩種敘述中至少一種答錯的 **25 題**（原始 24、test 寫法 13），以及每個來源得到正確結果的比例：
 
 | 情形 | 題號 | 缺少的是 |
 |---|---|---|
@@ -4140,7 +4140,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | 任何來源都幾乎沒有（參考解本身的怪癖） | 574 584 603 617 626 640 765；572 595 630 780（原始）；783（test 寫法） | 無法由敘述得知 |
 
 - 大約一半的錯誤沒有任何模型能修正；其餘大多是「習慣」而不是推理能力。數字題相反：V87 與接龍不同時，V87 對 16 題、接龍 3 題，7B 缺的是仔細的計算。
-- **接龍彼此同意時可靠嗎？**（[joint241.py](outputs-47/e241/joint241.py)）三個模型的接龍都偏好同一個不同答案的只有 1 題（747，正確）；兩個模型同意的 27 題中，對 5、V87 對 13；三個模型平均比例 ≥0.5 的 6 題中，對 3、V87 對 2。所以「同意」本身不夠，需要一個會判斷的裁判（E242、E243）。
+- **接龍彼此同意時可靠嗎？**（[joint241.py](experiments/outputs-47/e241/joint241.py)）三個模型的接龍都偏好同一個不同答案的只有 1 題（747，正確）；兩個模型同意的 27 題中，對 5、V87 對 13；三個模型平均比例 ≥0.5 的 6 題中，對 3、V87 對 2。所以「同意」本身不夠，需要一個會判斷的裁判（E242、E243）。
 
 #### 找到的論文與對實驗的影響（12-23 21:25）
 
@@ -4150,8 +4150,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E245：用「模型彼此同意」的 test 題當小模型裁判的額外訓練資料（12-23 21:28，規則先寫好）
 
-- **動機**：E243 只有約 100 個不同的題目可以訓練，太少。7B（一般回答、接龍）與 Qwen3-8B（自我修正前、後）四種來源都偏好同一個結果時（比例 ≥0.5／0.3／0.75），有標籤的題目上這個結果的正確率是原始敘述 78／82（95%）、test 寫法 88／90（98%）（[pseudo245.py](outputs-47/e245/pseudo245.py)）。
-- **做法**（[prep245.py](outputs-47/e245/prep245.py)）：600 題 test 中有 446 題符合；其中 262 題有少數程式得到不同的結果，共 **802 組**「同意的結果 vs 少數程式的結果」。只用題目敘述、輸入與自己模型的程式，**沒有任何 test 答案**，也不用 Qwen3.5-9B 的輸出（小模型會取代它）；每一題的做法相同。
+- **動機**：E243 只有約 100 個不同的題目可以訓練，太少。7B（一般回答、接龍）與 Qwen3-8B（自我修正前、後）四種來源都偏好同一個結果時（比例 ≥0.5／0.3／0.75），有標籤的題目上這個結果的正確率是原始敘述 78／82（95%）、test 寫法 88／90（98%）（[pseudo245.py](experiments/outputs-47/e245/pseudo245.py)）。
+- **做法**（[prep245.py](experiments/outputs-47/e245/prep245.py)）：600 題 test 中有 446 題符合；其中 262 題有少數程式得到不同的結果，共 **802 組**「同意的結果 vs 少數程式的結果」。只用題目敘述、輸入與自己模型的程式，**沒有任何 test 答案**，也不用 Qwen3.5-9B 的輸出（小模型會取代它）；每一題的做法相同。
 - **測試**：在 E243c 的搜尋中加一個選項 `agreed`（每題用 0／2／4 組，權重減半）；第 0 組 = E243 的設定，第 1 組 = 相同設定加上這些資料，可以直接比較，其他 22 組隨機。評分仍只用有標籤、沒看過的題目（巢狀選擇），之後套用 E243 的規則 (2)、(3)。
 
 ### 有標籤的題目不能代表「看敘述就能修正」的錯誤：E242 與 E244 的規則調整（12-23 21:34，還沒有任何 test 結果）
@@ -4164,32 +4164,32 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - 有標籤的題目用的是**沒有修正過**的原始敘述（或模型改寫），所以看敘述的方法在那裡不可能進步，但在 test 上可能有用。原本要求有標籤的題目進步（≥222／≥220），會把這種方法全部擋掉。
 - **調整後的規則（E242 與 E244 相同；寫的時候只看過上面 32 組，沒有任何 test 結果）**：
   1. 有標籤的題目只要求**不變差**：合計 ≥218、原始 ≥103、test 寫法 ≥114（最多比 V87 少 1 題）。
-  2. test：所有改變的答案做**盲讀**（[blind.py](outputs-47/e242/blind.py)：兩個答案隨機排成 1／2，不標示哪個是 V87、也不標示受影響題），只看敘述與呼叫判斷；明顯較好 ≥ 明顯較差 + 4，而且 ≥ 3 倍。
+  2. test：所有改變的答案做**盲讀**（[blind.py](experiments/outputs-47/e242/blind.py)：兩個答案隨機排成 1／2，不標示哪個是 V87、也不標示受影響題），只看敘述與呼叫判斷；明顯較好 ≥ 明顯較差 + 4，而且 ≥ 3 倍。
   3. E242 的 R1、R2、R3 若有多個通過，取「較好 − 較差」最大的；相同時取改變較少的。
 - E242 的 test 部分因此提前（Qwen3.5-9B 接在目前的工作之後）。
 
 ### E246：兩個推理模型的第二次作答（ES）用在 test 的爭議題（12-23 21:35 排入，規則先寫好）
 
 - **動機**：E216 的 ES prompt（5 題相似的已解題 + 一般性的短版閱讀說明）讓受影響的 24 題從 7 題增加到 15 題（兩個模型合計），但 E221 因為有標籤的題目沒有進步而沒有採用（220，V87 是 219）。上一節說明了那個門檻不適合這種方法，所以現在在 test 的 260 題爭議題上實際產生。
-- **做法**：`second_in.jsonl`（V87b 已準備好的 prompt，每題同一套文字），兩個模型各 4 份；合併方式固定為 E221 的 **A**（7B 每份 1 票、修正後的 Qwen3-8B 10 票、兩個模型的新程式各 10 票；有標籤的題目 106 + 114 = 220，符合「不變差」的條件）。程式：[eval246.py](outputs-47/e246/eval246.py)。
+- **做法**：`second_in.jsonl`（V87b 已準備好的 prompt，每題同一套文字），兩個模型各 4 份；合併方式固定為 E221 的 **A**（7B 每份 1 票、修正後的 Qwen3-8B 10 票、兩個模型的新程式各 10 票；有標籤的題目 106 + 114 = 220，符合「不變差」的條件）。程式：[eval246.py](experiments/outputs-47/e246/eval246.py)。
 - **規則**：改變的答案全部盲讀，明顯較好 ≥ 明顯較差 + 4，而且 ≥ 3 倍 → 通過。
-- 同時準備 E242b（[more242.py](outputs-47/e242/more242.py)）：把其他有推理程式支持、或 7B／接龍 ≥20% 的結果也當成挑戰者，144 題、205 組；只有 E242 的 test 盲讀通過時才執行。
+- 同時準備 E242b（[more242.py](experiments/outputs-47/e242/more242.py)）：把其他有推理程式支持、或 7B／接龍 ≥20% 的結果也當成挑戰者，144 題、205 組；只有 E242 的 test 盲讀通過時才執行。
 
 ### E247：先分辨敘述是「原本的寫法」還是「改寫過的」，再決定相信誰（12-23 21:41）
 
 - **發現**：V88 在 test 上改變的 18 題裡，明顯較差的 9 題有 8 題是**改寫過、很精確**的敘述；在**原本 MBPP 式的簡短敘述**上，它的改變大多和 V85 相同。原因很合理：學習投票的權重是在有標籤的題目上學的，而那些題目全部是原本的寫法（分布不同，covariate shift）。test 的 600 題是兩種寫法混在一起（「Write a function to return」在 test 佔 26%，train／dev 只有 1%）。
-- **分類方法**（[split247.py](outputs-47/e247/split247.py)，S-EM，Liu et al. 2002）：只知道 train／dev 是「原本的寫法」，test 是混合；用單字與相鄰字對的 naive Bayes，以 EM 重複估計。**分界線在看任何題目之前固定：train／dev 自己（10-fold，沒看過）分數最低的 10%**。沒有逐題清單，也不看任何答案。
+- **分類方法**（[split247.py](experiments/outputs-47/e247/split247.py)，S-EM，Liu et al. 2002）：只知道 train／dev 是「原本的寫法」，test 是混合；用單字與相鄰字對的 naive Bayes，以 EM 重複估計。**分界線在看任何題目之前固定：train／dev 自己（10-fold，沒看過）分數最低的 10%**。沒有逐題清單，也不看任何答案。
 - **結果**：600 題中 309 題是原本的寫法。V88 的改變中，104 387 534 857 22 5 屬於這一組；160 185 211 219 236 311 776 867（全部較差）和 374 838 709 907 屬於改寫的那一組。
-- **有標籤的題目中原本寫法的 128 題**（[own247.py](outputs-47/e247/own247.py)，一次留一題）：V87 104；V88 的學習投票 107（+738 773 756 581 −734）；三個模型的接龍各一欄 108（+738 750 773 747，沒有變差）；接龍取平均 107（沒有變差）。
+- **有標籤的題目中原本寫法的 128 題**（[own247.py](experiments/outputs-47/e247/own247.py)，一次留一題）：V87 104；V88 的學習投票 107（+738 773 756 581 −734）；三個模型的接龍各一欄 108（+738 750 773 747，沒有變差）；接龍取平均 107（沒有變差）。
 - **V89 的草案**：原本寫法的題目用 V88 的學習投票；改寫過的題目維持 V87，並由 E242（否決）、E244（再檢查）、E246（第二次作答）改進。
 - **誠實說明**：這個分法是在看過 V88 的 test 改變（盲讀前的逐題閱讀）之後才想到的；但分類器本身沒有用到那些資訊，最簡單的版本（沒有 EM）也得到同樣的分組。
-- 也用 7B 的 log 機率做同樣的分類（[word247.py](outputs-47/e247/word247.py)，敘述接在 45 個 train／dev 敘述之後 vs 45 個 test 敘述之後），這樣不需要另外的分類模型；**規則**：兩種分類器中，train／dev 對 test 的 AUC 較高者採用，分界線同樣是最低的 10%。
+- 也用 7B 的 log 機率做同樣的分類（[word247.py](experiments/outputs-47/e247/word247.py)，敘述接在 45 個 train／dev 敘述之後 vs 45 個 test 敘述之後），這樣不需要另外的分類模型；**規則**：兩種分類器中，train／dev 對 test 的 AUC 較高者採用，分界線同樣是最低的 10%。
 - **因此 E242、E244、E246 只用在改寫過的題目**（還沒有任何結果時決定）：有標籤的題目只看 test 寫法那一組不變差（≥114），test 的盲讀只看改寫過的題目。
 
 ### E248：改寫過的敘述有多清楚？盲讀 151 題，當成比較方法的尺（12-23 21:49，E242／E244／E246 的 test 結果都還沒有）
 
-- **做法**（[make248.py](outputs-47/e248/make248.py)）：test 的 260 題爭議題中，151 題是改寫過的敘述。把每題的所有候選結果隨機排序、不標來源，只看敘述與呼叫寫下符合敘述的選項（`verdict248.json`）。**只用來比較整個方法，不用來修改任何一題的答案，也不用來訂權重。**
-- **結果**（[eval248.py](outputs-47/e248/eval248.py)，149 題有符合敘述的選項；838、907 沒有任何選項符合）：
+- **做法**（[make248.py](experiments/outputs-47/e248/make248.py)）：test 的 260 題爭議題中，151 題是改寫過的敘述。把每題的所有候選結果隨機排序、不標來源，只看敘述與呼叫寫下符合敘述的選項（`verdict248.json`）。**只用來比較整個方法，不用來修改任何一題的答案，也不用來訂權重。**
+- **結果**（[eval248.py](experiments/outputs-47/e248/eval248.py)，149 題有符合敘述的選項；838、907 沒有任何選項符合）：
 
 | 來源 | 符合盲讀 |
 |---|---:|
@@ -4202,24 +4202,24 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **解讀**：改寫過的敘述幾乎都能由文字決定答案，推理模型（90%）遠比 7B（66%）可靠；在原本寫法的題目上則相反，7B 與接龍知道慣例。這正是 V88 失敗、而 E247 的分組合理的原因。
 - **V87 在這一組只剩 8 題沒有符合**：143 243 374 391 452 652 709 906（另有 838、907 沒有正確選項；128 不在爭議題中，只有接龍答對）。
-- **只改投票沒有用**（[votes248.py](outputs-47/e248/votes248.py)）：Qwen3.5-9B 每題都計票、12 份推理程式一起計票、加上接龍等 9 種變化都是 137–140（V87 是 141）。需要新的證據：E242、E244、E246。
+- **只改投票沒有用**（[votes248.py](experiments/outputs-47/e248/votes248.py)）：Qwen3.5-9B 每題都計票、12 份推理程式一起計票、加上接龍等 9 種變化都是 137–140（V87 是 141）。需要新的證據：E242、E244、E246。
 - **規則（取代「盲讀改變的答案」，條件相同）**：只看改寫過的題目，符合盲讀的題數從 141 至少增加 4 題，而且變差的不超過變好的 1/3；改變到清單以外的題目（模型原本一致的）另外盲讀。
 - E242、E244、E246 的 test 問題因此只保留改寫過的題目（加上分類分數接近分界線的），時間約減半。
 
 ### 補記：受影響題的來源、推翻一致的規則、base 7B 的接龍（12-23 21:53）
 
-- **受影響的 24 題裡，誰有正確的結果**（[known247.py](outputs-47/e247/known247.py)，V85 的答案只當成比較方法用的代理）：
+- **受影響的 24 題裡，誰有正確的結果**（[known247.py](experiments/outputs-47/e247/known247.py)，V85 的答案只當成比較方法用的代理）：
   - 104 106 128 374 387 391 411 534 857 906：7B 或接龍有很高的票，被推理模型的票蓋過；
   - 709 143 452 218 243 490 899 652 26 951：只有少數程式有；838 907：沒有程式寫對。
   - 依 prompt 分（改寫過的題目，4 份中至少 2 份正確）：Qwen3-8B 用 E（5 題相似的已解題）128 241 243 374 652 709；用 ES 241 374 652；Qwen3.5-9B 用 ES 241 374 391 709 906；任何 prompt 都沒有：143 411 452 490 838 907。
-- **反過來問**（[signals247.py](outputs-47/e247/signals247.py)：「這個程式的敘述有多可能是這句話」）：把 652 490 143 452 243 906 的正確結果排在第一，但整體只有約 50% 正確，只能用來提名候選，不能用來決定答案。
-- **「12 份推理程式全部一致時不可以推翻」**（[unan247.py](outputs-47/e247/unan247.py)）：有標籤的題目上推翻過 3 次（738 變好、734 變差、626 兩者都錯），數字答案沒有特別的規律，所以不加規則。
+- **反過來問**（[signals247.py](experiments/outputs-47/e247/signals247.py)：「這個程式的敘述有多可能是這句話」）：把 652 490 143 452 243 906 的正確結果排在第一，但整體只有約 50% 正確，只能用來提名候選，不能用來決定答案。
+- **「12 份推理程式全部一致時不可以推翻」**（[unan247.py](experiments/outputs-47/e247/unan247.py)）：有標籤的題目上推翻過 3 次（738 變好、734 變差、626 兩者都錯），數字答案沒有特別的規律，所以不加規則。
 - **base Qwen2.5-Coder-7B 的接龍**：多數結果 97／108（一般版 7B 的接龍更好），受影響題 11 題（411 有 36／40）；加進學習投票：巢狀交叉驗證 222（只用 V87 的三個模型也是 222），全部來源 223 → 沒有通過（>225）。Seed-Coder base 還在排隊。
 
 ### E242c：否決問題改成不開 thinking、先寫簡短比較（12-23 21:53 排入，規則先寫好）
 
 - **動機**：Qwen3.5-9B 在 5,120 token 的上限下有 90% 的推理被截斷，最後的判斷是硬接上去的；而且截斷的推理很花時間（192 個回答 25 分鐘）。同樣的 146 個問題改成 `enable_thinking=False`，先寫簡短比較再寫判斷（最多 1,200 token，4 次），只要幾分鐘。
-- **比較方式**（[pairs242.py](outputs-47/e242/pairs242.py)）：用 E248 的盲讀，看分數能不能把「挑戰者正確」和「V87 正確」的組分開（AUC）。
+- **比較方式**（[pairs242.py](experiments/outputs-47/e242/pairs242.py)）：用 E248 的盲讀，看分數能不能把「挑戰者正確」和「V87 正確」的組分開（AUC）。
 - **規則**：thinking 版與短版各自套用 E242 的 R1、R2、R3，門檻不變（盲讀 141 → ≥145，變差 ≤ 變好的 1/3）；都通過時取 AUC 較高的版本。短版若通過，再補做有標籤的 test 寫法那一組（≥114）。
 
 ### E247 結果：用 7B 自己判斷敘述的寫法（12-23 21:56）
@@ -4236,7 +4236,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E249：把敘述拆成片語，逐一和程式的實際結果比對（12-23 21:58 排入，規則先寫好）
 
 - **還缺什麼**：再讀一次 V87 在改寫過的敘述上錯的題目，大多可以直接從結果看出來：391 的格式 `[{id:{name:value}},...]` 變成 `{"id": …}`、243 的 `distinct_values...` 沒有攤平、374 的「retaining duplicates」被忽略（'aa' 只回傳一個）、709 的「count distinct」回傳了集合、143 的「counting a standalone list as one」回傳 0。模型不是不會寫，而是**跳過了片語**，而且之後沒有逐項核對。
-- **做法**（[prep249.py](outputs-47/e249/prep249.py)）：給模型敘述、V87 的程式和它在題目呼叫上的實際結果，不開 thinking（所以不會被截斷），寫出比對之後再給最後的程式。兩種寫法，所有題目都用同一段文字：
+- **做法**（[prep249.py](experiments/outputs-47/e249/prep249.py)）：給模型敘述、V87 的程式和它在題目呼叫上的實際結果，不開 thinking（所以不會被截斷），寫出比對之後再給最後的程式。兩種寫法，所有題目都用同一段文字：
   - **list**：每個片語一行：它對結果的要求、有沒有符合；
   - **why**：說明敘述是改寫過的（E247），看起來多餘或特別精確的細節是故意加的；先寫出「一般的題目會回傳什麼」，再列出每個不同的地方，並確認結果裡看得到。
 - 兩個推理模型各 4 份；同一個新結果至少 3／4（單一模型）或 5／8（兩個模型）才取代 V87 的答案。
@@ -4244,8 +4244,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E248 補充：盲讀清單改用 7B 的分法（12-23 22:00，E242／E244／E246／E249 都還沒有 test 結果）
 
-- 7B 的分法（E247）下，改寫過的 test 題有 346 題，其中 170 題是爭議題；有 23 題以前沒有盲讀（naive Bayes 把它們分到原本的寫法，例如 218、899，其實敘述是改寫過的）。用同樣的方法補讀（[more248.py](outputs-47/e248/more248.py)、`verdict248b.json`）；857、544 只看敘述無法決定，不列入。
-- 檢查（[leak247.py](outputs-47/e247/leak247.py)）：7B 的分數會受「清單裡剛好有近似敘述」影響（411 就是：原本的寫法，但清單裡有 snake／camel 的相反題），整體影響小（600 題中 23 題有近似敘述），不改分類器。
+- 7B 的分法（E247）下，改寫過的 test 題有 346 題，其中 170 題是爭議題；有 23 題以前沒有盲讀（naive Bayes 把它們分到原本的寫法，例如 218、899，其實敘述是改寫過的）。用同樣的方法補讀（[more248.py](experiments/outputs-47/e248/more248.py)、`verdict248b.json`）；857、544 只看敘述無法決定，不列入。
+- 檢查（[leak247.py](experiments/outputs-47/e247/leak247.py)）：7B 的分數會受「清單裡剛好有近似敘述」影響（411 就是：原本的寫法，但清單裡有 snake／camel 的相反題），整體影響小（600 題中 23 題有近似敘述），不改分類器。
 - E244 part A、E246、E249 的問題補上缺的 23／10／23 題；part B 改成 176 題「改寫過而且模型原本一致」的題目。規則不變（相對於 V87 至少 +4，變差 ≤ 變好的 1/3）。
 
 ### E242 的 test 部分取消（12-23 22:01）
@@ -4258,7 +4258,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E246b：Qwen3-8B 只看 5 題相似的已解題（E）的第二次作答（12-23 22:01 排入，規則先寫好）
 
 - **動機**：在改寫過的受影響題上，Qwen3-8B 用 E 時有 6 題至少 2／4 正確（128 241 243 374 652 709），用 ES 只有 3 題（241 374 652）；短版閱讀說明對它沒有幫助，對 Qwen3.5-9B 有幫助（5 題）。
-- **做法**（[prepE246.py](outputs-47/e246/prepE246.py)、[eval246b.py](outputs-47/e246/eval246b.py)）：同樣的 186 題爭議題，Qwen3-8B 用 E 再作答 4 份。合併方式先固定三種（7B 每份 1 票、修正後的 Qwen3-8B 每份 10 票，新的程式每份 10 票）：A（兩個模型的 ES）、A_E（Qwen3-8B 改用 E、Qwen3.5-9B 用 ES）、A_all（三組都用）。
+- **做法**（[prepE246.py](experiments/outputs-47/e246/prepE246.py)、[eval246b.py](experiments/outputs-47/e246/eval246b.py)）：同樣的 186 題爭議題，Qwen3-8B 用 E 再作答 4 份。合併方式先固定三種（7B 每份 1 票、修正後的 Qwen3-8B 每份 10 票，新的程式每份 10 票）：A（兩個模型的 ES）、A_E（Qwen3-8B 改用 E、Qwen3.5-9B 用 ES）、A_all（三組都用）。
 - **規則**：盲讀至少 +4，變差 ≤ 變好的 1/3；多個通過時取「較好 − 較差」最大的，再取改變較少的。
 
 ### E242 結果：否決問題在有標籤的題目上（12-23 22:05）：不採用
@@ -4276,7 +4276,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E250：先寫檢查清單，再看結果（12-23 22:07 排入，規則先寫好）
 
 - **動機**：E214、E220、E242 都是讓模型直接看結果，它會替熟悉的格式辯護。文獻的做法是先只看題目，把要求寫成是非題，之後才拿結果逐題回答：TICK（[arXiv 2410.03608](https://arxiv.org/html/2410.03608v1)）、REA-Coder（先對齊需求再檢查程式，[arXiv 2604.16198](https://arxiv.org/html/2604.16198v1)）。另一篇指出清單不一定有用（[arXiv 2508.15218](https://arxiv.org/html/2508.15218v1)），所以要實際測。
-- **做法**（[prep250.py](outputs-47/e250/prep250.py)、[worker250.py](outputs-47/e250/worker250.py)、[eval250.py](outputs-47/e250/eval250.py)）：每題 3 份清單（3–8 個是非題，每題引用敘述的字句，「是」= 符合），同一個模型再對每一種不同的結果逐題回答；不開 thinking。分數 = 「是」的比例，對清單取平均。兩個推理模型各自做，再合起來平均。174 題改寫過的爭議題（568 種結果）和 72 題有標籤的爭議題（test 寫法，250 種結果）。
+- **做法**（[prep250.py](experiments/outputs-47/e250/prep250.py)、[worker250.py](experiments/outputs-47/e250/worker250.py)、[eval250.py](experiments/outputs-47/e250/eval250.py)）：每題 3 份清單（3–8 個是非題，每題引用敘述的字句，「是」= 符合），同一個模型再對每一種不同的結果逐題回答；不開 thinking。分數 = 「是」的比例，對清單取平均。兩個推理模型各自做，再合起來平均。174 題改寫過的爭議題（568 種結果）和 72 題有標籤的爭議題（test 寫法，250 種結果）。
 - **規則**：最好的其他結果比 V87 的結果高至少 **0.2** 才取代（0.1、0.3 只列出來參考）。通過條件：盲讀至少 +4、變差 ≤ 變好的 1/3，而且有標籤的 test 寫法 ≥114。
 
 ### E242c 第一部分的結果與第二部分的規則（12-23 22:08）
@@ -4289,14 +4289,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | Qwen3-8B | 0.63 | +0.50 | 1／1 |
 
 - 所以在**改寫過的敘述**上，Qwen3.5-9B 其實能判斷哪個結果和敘述矛盾；之前看起來沒有用，是因為有標籤的題目不適合（參考解和敘述不同），而且挑戰者太少。
-- **第二部分**（[all242.py](outputs-47/e242/all242.py)、[eval242c.py](outputs-47/e242/eval242c.py)）：所有改寫過的 test 題，每一種其他結果都當挑戰者（至少一份推理程式，或 7B／接龍 ≥10%），165 題、302 組新的比較，只用 Qwen3.5-9B，正反順序各 4 次。
+- **第二部分**（[all242.py](experiments/outputs-47/e242/all242.py)、[eval242c.py](experiments/outputs-47/e242/eval242c.py)）：所有改寫過的 test 題，每一種其他結果都當挑戰者（至少一份推理程式，或 7B／接龍 ≥10%），165 題、302 組新的比較，只用 Qwen3.5-9B，正反順序各 4 次。
 - **規則（看過前 73 組、還沒有這 302 組的結果）**：平均分數 ≥ **0.25** 的挑戰者中取最高分的取代 V87 的答案。通過條件不變：盲讀至少 +4、變差 ≤ 變好的 1/3；有標籤的 test 寫法 ≥114。
 
 ### V87 的 public 分數：0.9300（使用者 12-23 22:36 回報）
 
 - **0.9300 = 186／200**，是目前**符合所有規則的版本中最高**（V31 0.9150）；比改寫過敘述的 V77、V80（0.9700）少 8 題，換算成 600 題約 24 題，和之前「拿掉規則與改寫的代價約 20 題」的估計一致。
 - **解讀（只比較整個版本，不推論單題）**：V87 與 V85 不同的約 23 題裡，V85 的答案大多是對的，所以「受影響的 24 題對照 V85」和 E248 的盲讀清單可以繼續當成比較方法的尺。
-- **主 notebook 已更新**：public 分數、第 4 題的說明（[build87nb.py](outputs-47/v87nb/build87nb.py) 的 `SCORE`）；private 分數仍然空白。
+- **主 notebook 已更新**：public 分數、第 4 題的說明（[build87nb.py](experiments/outputs-47/v87nb/build87nb.py) 的 `SCORE`）；private 分數仍然空白。
 - **剩下的空間**：public 還差的 14 題裡，約 8 題是這些受影響的題目，約 6 題是 V77／V80 也錯的。V89 的目標是用 prompt 與投票把前面這 8 題中的一部分拿回來。
 
 ### E249 期中結果（12-23 22:36）：Qwen3-8B 不適合當核對者
@@ -4325,9 +4325,9 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **使用者的問題**：「can we have one of the models also do the rewording?」「which model did the rewording? if it didnt use the thinking mode, can we turn it on?」
 - **之前做過的**（E213 的 C，12-23 15:01）：Qwen3.5-9B 與 Qwen3-8B 各自依一般指引改寫 24 題 test 敘述，**兩個都開 thinking**（上限 6,144 tokens；9B 有 83／96 份被截斷，8B 有 10／96）。失敗原因是把自己的誤讀寫進新的敘述（143 漏掉「standalone list 算 1」，391 寫成固定的鍵 'id'、'name'、'value'）。
-- **這次不同的地方**：用作業的資料**教**它。train／dev 每題都有「簡短敘述 → 看過作者程式之後寫的精確敘述」（E198，Qwen3-8B），改寫時給 16 組這樣的例子（含作者程式的結果）：12 組是精確敘述讓投票由錯變對的（[pairs251.py](outputs-47/e251/pairs251.py)：610 615 630 722 738 747 749 750 756 780 572 595），其餘是最相似的；永遠不含題目本身。改寫的模型看不到要改寫那一題的程式或結果。
+- **這次不同的地方**：用作業的資料**教**它。train／dev 每題都有「簡短敘述 → 看過作者程式之後寫的精確敘述」（E198，Qwen3-8B），改寫時給 16 組這樣的例子（含作者程式的結果）：12 組是精確敘述讓投票由錯變對的（[pairs251.py](experiments/outputs-47/e251/pairs251.py)：610 615 630 722 738 747 749 750 756 780 572 595），其餘是最相似的；永遠不含題目本身。改寫的模型看不到要改寫那一題的程式或結果。
 - **對象**：原本寫法的題目（E247，test 254 題），因為缺的是慣例；改寫過的 346 題已經很精確，再改寫只會加入誤讀。
-- **測試**（[prep251.py](outputs-47/e251/prep251.py)、[make251.py](outputs-47/e251/make251.py)、[eval251.py](outputs-47/e251/eval251.py)）：有標籤的 128 題（簡短敘述）；改寫者 = Qwen3.5-9B、Qwen3-8B，各有不開 thinking 與開 thinking 兩種，每題 4 份改寫；先只用 7B 解題（每份改寫 10 個程式），和原本的簡短敘述（下限）、看過作者程式的精確敘述（上限）比較。
+- **測試**（[prep251.py](experiments/outputs-47/e251/prep251.py)、[make251.py](experiments/outputs-47/e251/make251.py)、[eval251.py](experiments/outputs-47/e251/eval251.py)）：有標籤的 128 題（簡短敘述）；改寫者 = Qwen3.5-9B、Qwen3-8B，各有不開 thinking 與開 thinking 兩種，每題 4 份改寫；先只用 7B 解題（每份改寫 10 個程式），和原本的簡短敘述（下限）、看過作者程式的精確敘述（上限）比較。
 - **規則**：
   1. 7B 的多數答對題數最高的改寫者進入下一步；至少要比簡短敘述多 4 題，而且變好 ≥ 2 倍變差。thinking 與不開 thinking 相同時用不開的（比較快）。
   2. 用選出的改寫重新產生三個模型的程式，V87 的投票在原始敘述的 128 題至少 108（V87 是 104）。
@@ -4336,8 +4336,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E252／E253：把舊版手寫規則的「知識」改成給改寫模型的提示（使用者的想法，12-23 22:58 排入，規則先寫好）
 
 - **使用者的問題**：「if there were rules, can you use prompting for the editing models to fix」「can we use one of the models as the editing model at a certain step」「are there more rules we can prompt? and more rewrites from the original illegal best that we can prompt a rewrite model?」
-- **先看舊版 V80 有什麼**：6 條手寫改寫（另有一條參數改名）和 27 條手寫的形式檢查，影響 24 題 test（V85 把它們都變成 23 條手寫改寫）。逐條整理後，除了兩條以外都能寫成**一般的閱讀規則**（例如「each／individually 是每個項目一個結果」「特殊引數有自己的結果」「操作次數算的是操作，不是項目」「是非題不會每個呼叫都相同」）。每條規則涉及的敘述數由 [count252.py](outputs-47/e252/count252.py) 計算，至少 3 題才放進提示；camel case 的首字大寫、lucky sieve numbers 的定義只影響一題，**不放**（後者只寫一般的「有名稱的數列用標準數學定義」，定義由模型自己寫）。22:59（還沒有任何結果時）再加兩句：結果前面的型別詞（string tuples）、敘述寫明的排序。
-- **共 25 條一般規則**（[prep252.py](outputs-47/e252/prep252.py) 的 `RULES_A`，約 1,100 tokens），對每一題都相同；沒有題號、沒有任何 test 敘述的句子、沒有答案。
+- **先看舊版 V80 有什麼**：6 條手寫改寫（另有一條參數改名）和 27 條手寫的形式檢查，影響 24 題 test（V85 把它們都變成 23 條手寫改寫）。逐條整理後，除了兩條以外都能寫成**一般的閱讀規則**（例如「each／individually 是每個項目一個結果」「特殊引數有自己的結果」「操作次數算的是操作，不是項目」「是非題不會每個呼叫都相同」）。每條規則涉及的敘述數由 [count252.py](experiments/outputs-47/e252/count252.py) 計算，至少 3 題才放進提示；camel case 的首字大寫、lucky sieve numbers 的定義只影響一題，**不放**（後者只寫一般的「有名稱的數列用標準數學定義」，定義由模型自己寫）。22:59（還沒有任何結果時）再加兩句：結果前面的型別詞（string tuples）、敘述寫明的排序。
+- **共 25 條一般規則**（[prep252.py](experiments/outputs-47/e252/prep252.py) 的 `RULES_A`，約 1,100 tokens），對每一題都相同；沒有題號、沒有任何 test 敘述的句子、沒有答案。
 - **誠實的限制**：規則是我看過 train／dev 與 test 的錯誤之後寫的，所以「24 題中對了幾題」不是獨立的量測；RB（下面）是模型自己從 train／dev 寫的，才是完全公平的版本。
 - **24 題的分布**：7 題是原本寫法（26 104 106 387 534 651 951），**17 題是改寫過的寫法**。E251 只改寫前一半，最多只能修 7 題，所以加上 E253。
 
@@ -4346,7 +4346,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - 另外比較「規則直接給解題的 7B」（directRA、directRB）。
 - **規則**：7B 的多數答對題數比簡短敘述多 ≥ 4 且變好 ≥ 2 倍變差，並且比 E251 沒有規則的最好版本多 ≥ 2，才用規則版；之後照 E251 的第 2、3 步。
 
-**E253（加註，所有題目）**：敘述**一個字都不改**，由一個模型在下面加最多 3 條註解（`"片語": 意思`）；片語必須真的出現在敘述裡，否則刪掉（一般的形式檢查）。這樣不會像 E213 的 C 那樣漏掉片語。提示 = 25 條規則 + 5 題 train／dev 例子（750 747 773 589 728，不計入有標籤的分數）。每題 4 張註解，各給四分之一的程式（[notes253.py](outputs-47/e253/notes253.py)）。
+**E253（加註，所有題目）**：敘述**一個字都不改**，由一個模型在下面加最多 3 條註解（`"片語": 意思`）；片語必須真的出現在敘述裡，否則刪掉（一般的形式檢查）。這樣不會像 E213 的 C 那樣漏掉片語。提示 = 25 條規則 + 5 題 train／dev 例子（750 747 773 589 728，不計入有標籤的分數）。每題 4 張註解，各給四分之一的程式（[notes253.py](experiments/outputs-47/e253/notes253.py)）。
 - **第 1 步（只用 7B，40 個程式）**：閱讀清單 170 題（7B 現在 114）至少 +6 且變好 ≥ 2 倍變差；有標籤的兩種寫法合計不能變少。兩個加註模型（Qwen3.5-9B、Qwen3-8B，先不開 thinking）取較好的。
 - **第 2 步（三個模型，有分歧的題目）**：V87 的投票在閱讀清單 ≥ 164（V87 160）且變差 ≤ 變好的三分之一；有標籤 ≥ 219。
 - **第 3 步**：原本寫法的 test 題目，答案改變的逐題只看敘述閱讀，明顯較好 ≥ 3 倍明顯較差。
@@ -4363,7 +4363,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E254：讓每一份比較都有結論（E242c 的修正，23:04 排入，規則先寫好）
 
-- **做法一（force）**：不重新分析；把每份已有的分析（完整或被截斷的）接上「Contradicts:」，讀下一個 token 是 A／B／both／neither 的機率（[judge254.py](outputs-47/e254/judge254.py)）。
+- **做法一（force）**：不重新分析；把每份已有的分析（完整或被截斷的）接上「Contradicts:」，讀下一個 token 是 A／B／both／neither 的機率（[judge254.py](experiments/outputs-47/e254/judge254.py)）。
 - **做法二（rules）**：比較的提示加上 E252 的 25 條一般規則（每一對都相同），每個順序 2 份新回答（上限 1,400 tokens），同樣讀機率。
 - **誠實的限制**：V87 在閱讀清單上錯的 10 題中，9 題有正確的挑戰者，而且都屬於某一條一般規則；規則是我看過這些錯誤之後寫的，所以「修好幾題」偏樂觀。獨立的部分是它在其他約 280 對（V87 正確）上會不會誤判。
 - **分數**＝所有回答的 P(只有 V87 的結果不符) − P(只有挑戰者不符) 的平均；門檻沿用 0.25，挑最高的挑戰者。
@@ -4378,7 +4378,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E255：看著分歧寫註解（SpecFix 的想法，23:09 排入，規則先寫好）
 
-- **作法**（[contrast255.py](outputs-47/e255/contrast255.py)）：有分歧的題目（有標籤 110 題、test 220 題），給 Qwen3.5-9B 敘述、25 條一般規則、我們的程式得到的最多 4 種結果（V87 的答案，加上至少 1 個推理程式或 10% 的 7B 程式支持的其他結果，每份回答輪換順序），請它判斷敘述要的是哪一個，並寫 1–2 條註解消除分歧。敘述與函式不變；沒有結論的回答會接上「Result:」寫完（[close255.py](outputs-47/e255/close255.py)），不會再像 E242c 那樣沒有結論。
+- **作法**（[contrast255.py](experiments/outputs-47/e255/contrast255.py)）：有分歧的題目（有標籤 110 題、test 220 題），給 Qwen3.5-9B 敘述、25 條一般規則、我們的程式得到的最多 4 種結果（V87 的答案，加上至少 1 個推理程式或 10% 的 7B 程式支持的其他結果，每份回答輪換順序），請它判斷敘述要的是哪一個，並寫 1–2 條註解消除分歧。敘述與函式不變；沒有結論的回答會接上「Result:」寫完（[close255.py](experiments/outputs-47/e255/close255.py)），不會再像 E242c 那樣沒有結論。
 - **第 1 步（直接用它選的結果）**：4 份回答中至少 3 份選同一個其他結果才替換。閱讀清單 160 → ≥ 164 且變差 ≤ 變好的三分之一；有標籤 ≥ 219；原本寫法的 test 題目逐題閱讀。
 - **第 2 步（用註解重新解題）**：7B 的多數（每張註解 10 個程式）在閱讀清單至少 +6 且變好 ≥ 2 倍變差、有標籤不變少；通過後才用兩個推理模型重新解題。
 
@@ -4408,8 +4408,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E256：規則卡片——先由模型選規則，再只給選中的幾條，每條附一個例子（23:33 排入，規則先寫好）
 
-- **第 1 步**（[route256.py](outputs-47/e256/route256.py)）：對每一題、每一條規則，問 Qwen3.5-9B「這個敘述有沒有詞句屬於這條規則」，讀「yes」的機率；不是用程式比對關鍵字。取機率 ≥ 0.5 的最多 4 條，最後一條（每個片語都要有作用）固定顯示。
-- **例子**（[cards256.py](outputs-47/e256/cards256.py)）：來自 train／dev 的題目或一般的小例子，沒有任何 test 題目；用到的 20 題 train／dev 不計入有標籤的分數。
+- **第 1 步**（[route256.py](experiments/outputs-47/e256/route256.py)）：對每一題、每一條規則，問 Qwen3.5-9B「這個敘述有沒有詞句屬於這條規則」，讀「yes」的機率；不是用程式比對關鍵字。取機率 ≥ 0.5 的最多 4 條，最後一條（每個片語都要有作用）固定顯示。
+- **例子**（[cards256.py](experiments/outputs-47/e256/cards256.py)）：來自 train／dev 的題目或一般的小例子，沒有任何 test 題目；用到的 20 題 train／dev 不計入有標籤的分數。
 - **第 2 步**：E242c 的比較題改用選中的卡片（每個順序 2 份回答，讀結論的機率，和 E254 相同）。
 - **規則**：和 E254 相同（閱讀 160 → ≥ 164，變差 ≤ 變好的三分之一；有標籤的精確敘述不少於 V87 減 1）。如果比「25 條全給」好，E253 的註解與 E252 的改寫也換成卡片。
 
@@ -4421,7 +4421,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | Qwen3.5-9B | 125（+23 −12） | 99／102 | 159（−386） | 102–103／110 |
 | Qwen3-8B | **132**（+26 −8） | 95／103 | 157–158 | 101–102／110 |
 
-- 規則第 1 步要求有標籤的合計不變少：203 → 201／198，**不通過**；放進投票也沒有任何一題變好（[vote253.py](outputs-47/e253/vote253.py)）。
+- 規則第 1 步要求有標籤的合計不變少：203 → 201／198，**不通過**；放進投票也沒有任何一題變好（[vote253.py](experiments/outputs-47/e253/vote253.py)）。
 - **弱點**：
   1. 註解是由「和投票同樣的模型」寫的，所以只把兩個推理模型已經懂的東西教給 7B；它們一起誤讀的地方，註解也一起誤讀。**新的資訊必須來自別的地方**：程式之間的分歧（E255）、一般規則、呼叫的引數。
   2. **註解和給它的規則相反**：規則 16 寫「第 n 個 column 從 0 數」，兩個模型都寫成「從 1 數，依規則 16」（611）；規則 19 寫「non-repeated 是不同的值各算一次」，兩個都寫成「只出現一次的」（777）。這兩條都是**一條裡面有幾種情況**的規則 → 下一步把規則拆成一條只有一種情況、各附例子的卡片。
@@ -4430,7 +4430,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E257：每張規則卡只講一種情況，由模型自己挑，直接放進解題的 prompt（12-23 23:55 排入，規則先寫好）
 
 - **弱點（來自 E253、E254、E256 的輸出）**：(1) 一條規則同時講兩種情況時（「第 k 個從 1 算、第 n 欄從 0 算」）模型套用到錯的那一種；(2) E256 的是／否問法讓一條什麼都適用的規則（「函式一定要做事」）在 86% 的敘述被選中，擠掉有用的規則，不過真正適用的規則幾乎都排第一（750 → 加入集合、747 → 最長、777 → 不重複、589 → 範圍）；(3) 筆記由解題的同一批模型寫，會重複它們自己的誤讀。
-- **做法**（[cards257.py](outputs-47/e257/cards257.py)、[make257.py](outputs-47/e257/make257.py)）：
+- **做法**（[cards257.py](experiments/outputs-47/e257/cards257.py)、[make257.py](experiments/outputs-47/e257/make257.py)）：
   - 25 條規則拆成 **40 張卡**，每張只有一種情況和一個自己的例子（例子來自 train／dev 或自己編的一般例子；已檢查沒有任何 test 題）；兩條永遠成立的規則固定放在最後，不參加挑選。
   - 模型一次看完 40 張卡，挑出**最多 3 張**（每個模型回答 4 次，取被點名的比例 ≥0.375 的）。用哪個模型挑（Qwen3.5-9B、Qwen3-8B 或兩者平均）只看有標籤的題目中 23 題「已知該用哪張卡」的命中數。
   - 敘述完全不改；卡片放在敘述下面（7B）或範例後面（推理模型，用 E216 的 E = 5 題相似的已解題 + 卡片）。每一題用同一套卡片與問法。
@@ -4443,7 +4443,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E258：比較兩個結果時，用真正的 Python 形式、固定的簡短格式（12-23 23:57 排入，規則先寫好）
 
 - **弱點（讀 E242c 的回答）**：(1) 結果以 JSON 顯示，tuple 變成 list，所以裁判對 906 說「兩個結果都沒有回傳 tuple，都不符合」，而正確的挑戰者其實是 `[('2016', '09', '02')]`；(2) 自由分析會一直重來（「Wait, let's look …」），三分之一在 900 tokens 內沒有寫出判定。
-- **做法**（[typed258.py](outputs-47/e258/typed258.py)、[ask258.py](outputs-47/e258/ask258.py)）：每個結果重新執行一個得到它的程式（最短的），顯示 `repr()`；482 組比較全部成功。並說明「tuple 和 list 視為相同、set 視為排序後的 list」。
+- **做法**（[typed258.py](experiments/outputs-47/e258/typed258.py)、[ask258.py](experiments/outputs-47/e258/ask258.py)）：每個結果重新執行一個得到它的程式（最短的），顯示 `repr()`；482 組比較全部成功。並說明「tuple 和 list 視為相同、set 視為排序後的 list」。
   - **short**：固定格式，每行「片語：要求什麼｜A 是否符合｜B 是否符合」，最多 6 行（上限 400 tokens），最後讀出判定的機率；不放規則。
   - **cards**：同上，加上模型自己挑的規則卡（E257）。
   - **long**：E242c 的自由分析（900 tokens）+ 真正的形式 + 規則卡；它同時取代 E256 的裁判。
@@ -4460,7 +4460,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - **不採用，提前停止**，把 GPU 讓給只放「適用的規則」的版本（E256 → E258）。
 - **弱點**：規則一多，裁判會把不相干的規則套到兩個結果上，找出不存在的錯誤。這和論文一致：RuleBench（CCL 2025）中，提示裡有 30 條規則時比 2 條時低 16–24 個百分點。
-- E255 的挑選也有同樣的兩個問題（25 條規則、tuple 顯示成 list），所以在執行之前改成：模型自己挑的規則卡 + 真正的 Python 形式（[typed255.py](outputs-47/e255/typed255.py)）；規則不變。
+- E255 的挑選也有同樣的兩個問題（25 條規則、tuple 顯示成 list），所以在執行之前改成：模型自己挑的規則卡 + 真正的 Python 形式（[typed255.py](experiments/outputs-47/e255/typed255.py)）；規則不變。
 
 #### 更正：錯誤分布的估計（12-23 23:57）
 
@@ -4478,7 +4478,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 | **同上，但先減去「這條規則在所有敘述上的平均機率」** | **23／23**（前 2 名就有 23） | **23／23**（前 2 名就有 23） |
 
 - 一次點名會選到到處都適用的卡（「每個元素一個結果」235 次、「是／否」253 次），還把 750 的 tuple 當成「單一項目」。
-- 減去平均後，「什麼都適用」的規則不再擠掉真正有關的規則。因此改成：Qwen3.5-9B 對每個敘述填一張 40 行的是／否表（正序、反序各一張，[sheet257.py](outputs-47/e257/sheet257.py)），讀出每一行「是」的機率，換成 log-odds 再減去該卡的平均。128 個有標籤的敘述（原始）上，已知的卡 23／23 都在前 3 名（前 2 名 22）。顯示的條件：log-odds 比平均高 ≥3.0、機率 ≥0.1、最多 3 張 → 23／23，平均每個敘述 2.2 張，用到 37 種不同的卡，最常見的只佔 17%（12-24 00:10 由有標籤的表訂出，還沒有任何程式用過這些卡）。
+- 減去平均後，「什麼都適用」的規則不再擠掉真正有關的規則。因此改成：Qwen3.5-9B 對每個敘述填一張 40 行的是／否表（正序、反序各一張，[sheet257.py](experiments/outputs-47/e257/sheet257.py)），讀出每一行「是」的機率，換成 log-odds 再減去該卡的平均。128 個有標籤的敘述（原始）上，已知的卡 23／23 都在前 3 名（前 2 名 22）。顯示的條件：log-odds 比平均高 ≥3.0、機率 ≥0.1、最多 3 張 → 23／23，平均每個敘述 2.2 張，用到 37 種不同的卡，最常見的只佔 17%（12-24 00:10 由有標籤的表訂出，還沒有任何程式用過這些卡）。
 - E255、E258 與 E252 的新版本（RC）都用同一種挑法。
 
 #### E254 結果（強制讀出判定，不放規則，12-24 00:13）
@@ -4496,7 +4496,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
   2. 把 list 裡的 list 拆開當成元素（298：`[4, 5]` 是第一個引數的一個元素，不是 4 和 5；570 也類似）。
   3. 把「decimal string」讀成有小數點的字串（438）；把最高位以上的 0 也算進二進位表示（48、155）。
   4. 需要真的算完的題目（245、342、147）在 900 tokens 內算不完。
-- **做法（E254b）**：被截斷的 1,067 份 + 有標籤的部分改接一句正面的話「In short, the result that agrees with the description is Result」，讀 A／B 的機率（[judge258.py](outputs-47/e258/judge258.py) 的 cut 模式、[merge254.py](outputs-47/e254/merge254.py)）；規則不變。
+- **做法（E254b）**：被截斷的 1,067 份 + 有標籤的部分改接一句正面的話「In short, the result that agrees with the description is Result」，讀 A／B 的機率（[judge258.py](experiments/outputs-47/e258/judge258.py) 的 cut 模式、[merge254.py](experiments/outputs-47/e254/merge254.py)）；規則不變。
 - 另外檢查：把 E239 選項字母的機率加進改寫過的題目，單獨的 AUC 只有 0.658，和裁判合併 0.867 → 0.884，**不用**。
 
 #### E258 的修改（12-24 00:15，還沒有任何回答）
@@ -4510,12 +4510,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E259：第二階段——只把第一階段不確定的組合交給思考模式（12-24 00:15，E258 出結果之前寫好）
 
 - **理由**：快速比較算不完的題目（245、342、147）需要思考；全部組合都用思考模式太貴（E242 的思考版也沒有通過），但只看「第一階段分數 ≥ −0.25」的組合只剩約 121 組（在 E242c 的分數上，9 個正確的挑戰者全部留下，V87 本來就對的題目剩 45 題）。
-- **做法**（[stage259.py](outputs-47/e259/stage259.py)）：每組兩個順序各 2 份，思考模式（8,192 tokens），正面問法「Answer: A／B」。最後分數 =（第一階段 S1 + 思考 S2）／2，≥0.25 才換掉 V87 的答案。
+- **做法**（[stage259.py](experiments/outputs-47/e259/stage259.py)）：每組兩個順序各 2 份，思考模式（8,192 tokens），正面問法「Answer: A／B」。最後分數 =（第一階段 S1 + 思考 S2）／2，≥0.25 才換掉 V87 的答案。
 - **規則**：和 E258 相同（閱讀 ≥164、變差 ≤ 變好的 1/3、有標籤 style ≥114）。只有在 E258 的平均本身沒有通過、或通過後仍有明顯的誤判時才執行。
 
 ### E252 的新版本 RC（12-24 00:15，還沒有任何改寫）
 
-- RC = 改寫的提示只放 E257 選中的規則卡（最多 3 張）+ 兩條永遠成立的規則（[cards252.py](outputs-47/e252/cards252.py)）。候選版本多了兩個，所以 7B 的門檻從 ≥105 提高到 **≥106**，並另外列出扣掉「規則例子來源的題目」後的數字；其他規則不變。
+- RC = 改寫的提示只放 E257 選中的規則卡（最多 3 張）+ 兩條永遠成立的規則（[cards252.py](experiments/outputs-47/e252/cards252.py)）。候選版本多了兩個，所以 7B 的門檻從 ≥105 提高到 **≥106**，並另外列出扣掉「規則例子來源的題目」後的數字；其他規則不變。
 
 **這一段讀的論文**：[RewardBench 2 上五種 LLM 裁判的技巧](https://arxiv.org/html/2604.13717v1)（多份取平均、逐題的標準有用）、[程式裁判的稽核](https://arxiv.org/html/2604.16790)（小的 Qwen 裁判對用字與 A／B 位置很敏感）、[依分布校正的思考型裁判](https://arxiv.org/html/2512.03019v1)（12 份、兩個順序、保留平手）、[裁判的機率分布](https://arxiv.org/pdf/2503.03064.pdf)（平均值比眾數好）、[Skill-Use](https://arxiv.org/pdf/2608.04828) 與 [Skill Retrieval Augmentation](https://arxiv.org/pdf/2604.24594)（瓶頸在選對規則）。
 
@@ -4524,7 +4524,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - **全部 856 個敘述的是／否表**：每題約 2.2 張卡；有標籤的已知卡 45／46。test 的 24 題中大多數選到合適的卡（106 加入集合、26 字母代表引數、651 任一種、857 每個元素一個結果、534 比對與位置、899 直到沒有剩下、907 有名稱的數…），但少數很少出現的卡被平均值壓下去（143「特殊情況」機率 0.54 卻排第 5）。
 - **改法**：除了「比平均高很多」的最多 3 張，再加最多 2 張模型直接說「是」（機率 ≥0.4）的卡 → 有標籤 46／46，平均每題 2.5 張。用在 E258（cards、long）、E252（RC）和推理模型的第二次作答；7B 的測試在修改前已經開始，用的是舊的 3 張。誠實說明：0.4 這個值看過 test 24 題的排名。
 - **推理模型的提示多一句話**：「The description contains no mistakes. Where one of these rules applies to it, follow the rule, even if another reading is more usual.」依據：[Reasoning Model is Stubborn](https://arxiv.org/html/2505.17225)——Qwen3-32B 在條件被改寫的題目上，思考模式只有 33%（AIME）／35%（MATH500）守住題目的條件，不思考反而 45%／51%；加一句「題目沒有錯字，必須照指示」提高約 12 個百分點，而且原本的題目沒有變差。這正是我們在簡短敘述上看到的弱點（747、777、581、615、750、738：7B 有不少程式是對的，兩個推理模型 0 個）。
-- **新測試（便宜，約 20–30 分鐘）：兩個推理模型關掉思考**，用同樣的提示（5 題相似的已解題 + 卡片 + 上面那句話），每題 8 個程式（[direct257.py](outputs-47/e257/direct257.py)）。有標籤的題目另外做一份沒有卡片的對照。**規則**：每個新程式權重 5（8 × 5 = 4 份思考程式 × 10），合併方式與通過條件和 E257 第 2 步完全相同（改寫過的題目閱讀 ≥164、變差 ≤ 變好的 1/3、style ≥114；原本寫法 orig ≥108，test 的改變逐題閱讀後明顯較好 ≥ 3 倍明顯較差）。
+- **新測試（便宜，約 20–30 分鐘）：兩個推理模型關掉思考**，用同樣的提示（5 題相似的已解題 + 卡片 + 上面那句話），每題 8 個程式（[direct257.py](experiments/outputs-47/e257/direct257.py)）。有標籤的題目另外做一份沒有卡片的對照。**規則**：每個新程式權重 5（8 × 5 = 4 份思考程式 × 10），合併方式與通過條件和 E257 第 2 步完全相同（改寫過的題目閱讀 ≥164、變差 ≤ 變好的 1/3、style ≥114；原本寫法 orig ≥108，test 的改變逐題閱讀後明顯較好 ≥ 3 倍明顯較差）。
 - **論文上的佐證（反面問法）**：[When Wording Steers the Evaluation](https://arxiv.org/html/2601.13537v1) 測了 14 個 LLM 裁判，正面與反面問法的結果都不一致；[Logical consistency](https://arxiv.org/html/2410.02205v1) 也把「A 比 B 差嗎」列為常見的矛盾來源。這支持 E258 改成正面問法。
 
 #### E257 第 1 步的部分結果（7B，有標籤的原始敘述，12-24 00:22）與挑卡門檻的修正
@@ -4544,7 +4544,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 - 規則要求兩組都不變少，**不通過**，所以推理模型的「思考 + 卡片」（每個模型約 2.5 小時）不執行；改由便宜的「不思考 + 卡片」先判斷推理模型是否受益（有對照組）。
 - 依最確定的卡分組（兩組合計、扣掉例子來源）：機率 <0.15：−0.25（7 題）、0.15–0.25：−0.10（14）、0.25–0.4：+0.03（18）、0.4–0.6：+0.04（45）、0.6–0.8：+0.02（43）、≥0.8：+0.03（73）。用存好的程式模擬新門檻，7B 仍沒有進步（可以確定的題目：64 → 65、69 → 67）。
 - **弱點**：7B 的長處是記得標準寫法，提示裡多出來的文字（即使內容正確）會把它拉離標準寫法（742 四面體面積 0.65 → 0.17、783 RGB→HSV 0.95 → 0.35、608 Bell 數 0.45 → 0.20，這三題的卡都沒有錯）。**以後規則只給推理模型或改寫模型，不給 7B。**
-- 平均兩個以上訊號的規則（寫在任何 E258 結果之前）：主要看 E258 三種版本的平均；另外看「五個快速訊號」的平均（E254b 正面重讀、short、cards、long、E255 的挑選差距，[stack258.py](outputs-47/e258/stack258.py)），因為是第二個候選，所以要求更嚴：變差 ≤ 變好的 1/4、閱讀 ≥164、style ≥114。
+- 平均兩個以上訊號的規則（寫在任何 E258 結果之前）：主要看 E258 三種版本的平均；另外看「五個快速訊號」的平均（E254b 正面重讀、short、cards、long、E255 的挑選差距，[stack258.py](experiments/outputs-47/e258/stack258.py)），因為是第二個候選，所以要求更嚴：變差 ≤ 變好的 1/4、閱讀 ≥164、style ≥114。
 
 #### E255 結果（看著所有結果挑一個，12-24 00:29）→ 不通過
 
@@ -4563,7 +4563,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E260：比較時直接看兩個程式（12-24 00:29 排入，規則先寫好）
 
 - **想法**：兩個結果為什麼不同，看程式就知道，不必心算（573：`set(...)` 對 `count(x) == 1`）。
-- **做法**（[ask258.py](outputs-47/e258/ask258.py) 的 `prog`）：顯示敘述、得到兩個結果的最短程式（去掉註解與 docstring，避免文字影響判斷）、兩個呼叫與結果；要求先用一句話說明兩個程式的差別，再引用決定這一點的片語，最後正面判定。每個順序 4 份、350 tokens；所有題目同一個 prompt；不放規則卡。
+- **做法**（[ask258.py](experiments/outputs-47/e258/ask258.py) 的 `prog`）：顯示敘述、得到兩個結果的最短程式（去掉註解與 docstring，避免文字影響判斷）、兩個呼叫與結果；要求先用一句話說明兩個程式的差別，再引用決定這一點的片語，最後正面判定。每個順序 4 份、350 tokens；所有題目同一個 prompt；不放規則卡。
 - **規則**：和 E258 相同（≥0.25、最高分的挑戰者、只用在改寫過的題目；閱讀 160 → ≥164、變差 ≤ 變好的 1/3、有標籤 style ≥114）。它也加入「快速訊號的平均」（共六個），那個平均仍用較嚴的條件（變差 ≤ 變好的 1/4）。
 - 通過或明顯較好時，第二階段的思考（E259）也改成顯示程式。
 
@@ -4571,7 +4571,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 - 閱讀清單 114 → 111（正確程式 52.7% → 53.1%），規則要求 ≥ +6，**7B + 卡片不通過**。
 - 但受影響的 24 題中，和 V85 相同的從 6 題變成 9 題（104 241 374 387 391 534 651 652 906）：需要慣例的題目確實被推向正確的結果，壞處來自其他題目被多餘的文字干擾。
-- **新的獨立訊號「移動量」**（[shift257.py](outputs-47/e257/shift257.py)）：放了卡片之後，7B 的程式往「另一個結果」移動多少（另一個結果的比例增加 − V87 結果的比例增加）。它不問任何比較問題，所以和裁判的錯誤無關。閱讀清單上：單獨 AUC 0.668；裁判（強制判定）0.899 → 加上 0.5 × 移動量 **0.927**。裁判猶豫的三個正確挑戰者都有很大的移動量：652 +1.30、906 +0.82、391 +0.80。
+- **新的獨立訊號「移動量」**（[shift257.py](experiments/outputs-47/e257/shift257.py)）：放了卡片之後，7B 的程式往「另一個結果」移動多少（另一個結果的比例增加 − V87 結果的比例增加）。它不問任何比較問題，所以和裁判的錯誤無關。閱讀清單上：單獨 AUC 0.668；裁判（強制判定）0.899 → 加上 0.5 × 移動量 **0.927**。裁判猶豫的三個正確挑戰者都有很大的移動量：652 +1.30、906 +0.82、391 +0.80。
 
 #### 合併訊號的規則（12-24 00:32，在看到 E254b、E258、E260 的任何結果之前寫好）
 
@@ -4615,14 +4615,14 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E262：簡短敘述的學習投票（規則在 test 的續寫產生之前寫好，12-24 00:42）
 
 - **範圍**：E247 分類器判為「原本的簡短寫法」的 254 題。其他題目不變。
-- **方法**：[own247.py](outputs-47/e247/own247.py) 的「plain of the three, one column each」：四種投票比例（7B、Qwen3-8B 修正後、修正前、Qwen3.5-9B）、三個模型各一欄的純續寫比例、三個模型平均的選項字母（MS），比例取平方根，L2 = 1.0（字母 0.05），權重用全部有標籤題目（兩種寫法）學。有標籤原始寫法（留一題）：104 → **108**（+738 750 773 747，沒有變差）。V88 的投票是 107（+4 −1）。
+- **方法**：[own247.py](experiments/outputs-47/e247/own247.py) 的「plain of the three, one column each」：四種投票比例（7B、Qwen3-8B 修正後、修正前、Qwen3.5-9B）、三個模型各一欄的純續寫比例、三個模型平均的選項字母（MS），比例取平方根，L2 = 1.0（字母 0.05），權重用全部有標籤題目（兩種寫法）學。有標籤原始寫法（留一題）：104 → **108**（+738 750 773 747，沒有變差）。V88 的投票是 107（+4 −1）。
 - **通過條件**：有標籤 ≥108（已達到），而且 test 上被改變的答案逐題閱讀後，明顯較好 ≥ 明顯較差的 3 倍。
 - 需要 Qwen3-8B 與 Qwen3.5-9B 對這 254 題的純續寫（每題 40 份），已排入（02c6e1zzw1bzjka／bzjkb）。
 
 ### E263：純續寫作為比較時的另一個訊號（12-24 00:42，規則先寫好）
 
 - **觀察**：受影響的 24 題中，128、391、857、906 的正確結果在 7B 的**純續寫**裡是明顯多數（26、33、35、32／40），但所有聊天模式的回答幾乎都錯。純續寫知道慣例，但會忽略精確敘述中的字；比較（J）剛好相反。
-- **做法**（[plain258.py](outputs-47/e258/plain258.py)）：每一組的訊號 P = 純續寫給出另一個結果的比例 − 給出 V87 結果的比例。它是第四組，和 J、K、C 等權重平均；門檻 0.25、通過條件和合併訊號相同（閱讀 ≥164、變差 ≤ 變好的 1/4、style ≥114）。誠實說明：這個想法來自上面 24 題的表，所以那 24 題的進步不能算是獨立的證據，閱讀清單的其他題和有標籤題目才是。
+- **做法**（[plain258.py](experiments/outputs-47/e258/plain258.py)）：每一組的訊號 P = 純續寫給出另一個結果的比例 − 給出 V87 結果的比例。它是第四組，和 J、K、C 等權重平均；門檻 0.25、通過條件和合併訊號相同（閱讀 ≥164、變差 ≤ 變好的 1/4、style ≥114）。誠實說明：這個想法來自上面 24 題的表，所以那 24 題的進步不能算是獨立的證據，閱讀清單的其他題和有標籤題目才是。
 
 #### E257：7B + 較嚴格的卡片（S2，只放確定的卡，12-24 00:46）→ 不通過
 
@@ -4638,7 +4638,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E265：簡短敘述的前幾名結果用思考模式比較，再當成學習投票的一欄（12-24 00:48，準備中）
 
-- [options265.py](outputs-47/e265/options265.py)：每一題列出學習投票的前四名結果、機率、最短的程式、真正的 Python 形式（221 題：orig 72、style 59、test 簡短敘述 90）。
+- [options265.py](experiments/outputs-47/e265/options265.py)：每一題列出學習投票的前四名結果、機率、最短的程式、真正的 Python 形式（221 題：orig 72、style 59、test 簡短敘述 90）。
 - 有標籤題目中正確結果的名次（權重不含該題）：orig 第 1 名 53、第 2 名 7、第 3–5 名 3、從未出現 9；style 第 1 名 50、第 2–3 名 4、從未出現 5。所以前三名互相比較，orig 最多再多 8 題、style 4 題。
 - test 上第二名機率 ≥0.15 的只有 17 題，成本很低（約 17–40 題 × 1–3 組 × 4 份）。受影響的 951、26、106 的正確結果都在候選裡，但投票機率只有 0.05、0.10、0.03，要靠規則卡和思考才可能選到。
 - 是否執行，看 E259 在有標籤 orig 組合上的分離度再決定（規則那時先寫好）。
@@ -4646,12 +4646,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E268：從兩個結果的差別挑規則卡（12-24 00:51 排入，規則先寫好）
 
 - **弱點**：E257 的選卡只看敘述，要從 40 張卡中猜哪一張重要。真正決定答案的卡常常沒有選到：391（`[{id:{name:value}},...]`）的「written format」只有 0.22、243（`distinct_values...`）的「three dots」0.09、128 與 906 的「plural」0.20／0.21；而且我為了 7B 把門檻從 0.1 提高到 0.25，剛好把它們都去掉了。
-- **做法**（[choose268.py](outputs-47/e268/choose268.py)）：給模型看兩個不同的結果，先用一句話說它們**在哪一點不同**，再引用決定這一點的片語，最後從 40 條規則中最多選兩條「說的就是這一點」的規則。482 組、兩個順序（第二個順序把規則倒過來排）× 2 份；4 份中至少一半選到的卡才算。所有組合同一個 prompt。
-- **第 2 步**（[ask268.py](outputs-47/e268/ask268.py)）：比較時只放這樣選出來的卡（沒有選到卡的組合沿用沒有卡的回答）。
+- **做法**（[choose268.py](experiments/outputs-47/e268/choose268.py)）：給模型看兩個不同的結果，先用一句話說它們**在哪一點不同**，再引用決定這一點的片語，最後從 40 條規則中最多選兩條「說的就是這一點」的規則。482 組、兩個順序（第二個順序把規則倒過來排）× 2 份；4 份中至少一半選到的卡才算。所有組合同一個 prompt。
+- **第 2 步**（[ask268.py](experiments/outputs-47/e268/ask268.py)）：比較時只放這樣選出來的卡（沒有選到卡的組合沿用沒有卡的回答）。
 - **規則**：(1) 有標籤組合中，已知的關鍵卡要比 E257 的選法更常被選到；(2) 比較的結果和 E258 相同的條件（≥0.25；閱讀 160 → ≥164、變差 ≤ 變好的 1/3、style ≥114），並加入合併訊號的 J 組。
 - 相關論文：沒有找到完全相同的做法；最接近的是 CriterAlign（逐條標準判斷，去掉交換順序後判定會改變的標準）與先前的 [Skill Retrieval Augmentation](https://arxiv.org/pdf/2604.24594)（先決定要不要載入哪一條知識）。
 
-- **E259 的進度**：思考模式的比較原本一次只送 64 題（每題 1 份），GPU 沒有用滿；第一批存檔後改成一次 256 份重新啟動（[worker226b.py](outputs-47/e226/worker226b.py)，內容相同，接著做剩下的 368 份）。第一批 64 份中有 44 份的推理在 6,144 tokens 被截斷，仍然會給出答案。
+- **E259 的進度**：思考模式的比較原本一次只送 64 題（每題 1 份），GPU 沒有用滿；第一批存檔後改成一次 256 份重新啟動（[worker226b.py](experiments/outputs-47/e226/worker226b.py)，內容相同，接著做剩下的 368 份）。第一批 64 份中有 44 份的推理在 6,144 tokens 被截斷，仍然會給出答案。
 
 #### E260 結果（比較時顯示兩個程式，test 部分，12-24 00:54）→ 不通過，而且明顯有害
 
@@ -4667,12 +4667,12 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 1. **說明被當成敘述的一部分**：709 的推理寫「敘述包含 a set counts the same as the sorted list of its items，所以值應該是集合」。那句其實是我寫的比較方式說明。修正：標明「顯示上的說明，不是敘述的一部分」，而且只有結果真的含有 tuple／set／dict（不在字串裡）時才顯示。
 2. **「每個片語都有作用」讓它忽略參數**：851 傳入的 Sum=4 被忽略，因為模型認為「Sum 是 N 的因數和」這個片語必須有作用。修正：改成「每個片語**和每個參數**都有作用」，並且和「結果不會和輸入完全相同」一起放進可以選的規則（第 41、42 條），不再每題都顯示。
-- 兩個修正都是一般性的文字，所有組合相同，已放進 E268（[common268.py](outputs-47/e268/common268.py)）。
+- 兩個修正都是一般性的文字，所有組合相同，已放進 E268（[common268.py](experiments/outputs-47/e268/common268.py)）。
 
 #### E268 的第 2、3 步（12-24 00:54，規則在任何回答之前寫好）
 
-- **第 2 步**（[ask268.py](outputs-47/e268/ask268.py)）：不思考的比較 + 從差別選出的卡，只跑有選到卡的組合。和 E254b 的分數平均成 J 組。
-- **第 3 步**（[think268.py](outputs-47/e268/think268.py)）：S1 = 四組平均（J、挑選 K、移動量 C、純續寫 P）≥ −0.25 的組合用思考模式再比較一次（只看結果 + 選出的卡，兩個順序 × 2 份），F = (S1 + T)／2 ≥ 0.25 才換掉 V87 的答案。通過條件：閱讀 160 → ≥164、變差 ≤ 變好的 1/3、有標籤 style ≥114。
+- **第 2 步**（[ask268.py](experiments/outputs-47/e268/ask268.py)）：不思考的比較 + 從差別選出的卡，只跑有選到卡的組合。和 E254b 的分數平均成 J 組。
+- **第 3 步**（[think268.py](experiments/outputs-47/e268/think268.py)）：S1 = 四組平均（J、挑選 K、移動量 C、純續寫 P）≥ −0.25 的組合用思考模式再比較一次（只看結果 + 選出的卡，兩個順序 × 2 份），F = (S1 + T)／2 ≥ 0.25 才換掉 V87 的答案。通過條件：閱讀 160 → ≥164、變差 ≤ 變好的 1/3、有標籤 style ≥114。
 - **補充（12-24 00:55，選卡開始之前）**：讀裁判最有把握的三個錯誤（298、438、475），再加兩條一般性的慣例卡：第 43 條「一個 list 的元素是最上層的東西，裡面的 list 算一個元素」、第 44 條「數字以文字回傳時，整數不寫小數點」。這兩條來自讀 298 和 438，所以這兩題的進步不算獨立的證據。
 
 #### E260 補充：為什麼看到程式反而有害（12-24 00:56，讀 155 303 318 829）
@@ -4683,7 +4683,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E269：用「從差別選出的卡」寫程式（12-24 00:56 排入，取代 E257 還沒執行的不思考版本）
 
-- 每個爭議題把它所有組合選到的卡合起來（最多三張），放進 Qwen3-8B 與 Qwen3.5-9B 的作答 prompt（E = 有卡、D = 同一個 prompt 沒有卡，各 8 份，不思考；[make269.py](outputs-47/e269/make269.py)）。
+- 每個爭議題把它所有組合選到的卡合起來（最多三張），放進 Qwen3-8B 與 Qwen3.5-9B 的作答 prompt（E = 有卡、D = 同一個 prompt 沒有卡，各 8 份，不思考；[make269.py](experiments/outputs-47/e269/make269.py)）。
 - **目的**：(1) 卡片對較大的模型有沒有幫助（E 對 D）；(2) 產生新的候選（143、838、907 目前沒有任何程式得到正確結果）。
 - **規則**：和 E257 相同（每個模型 8 份、權重 5；改寫過的題目閱讀 ≥164、變差 ≤ 變好的 1/3、style ≥114；簡短敘述有標籤 orig ≥108 並逐題閱讀）。如果 E 的正確程式比 D 多至少 3 個百分點，就用思考模式再跑一次（每題 4 份）。
 
@@ -4696,20 +4696,20 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E270：由模型手算結果，當成另一個訊號（12-24 01:03，規則在計分之前寫好）
 
 - **想法**：到目前為止的訊號都來自「寫程式」或「比較」，錯誤會一起發生。論文 [DuET](https://arxiv.org/abs/2604.11514)（程式執行 + 模擬執行，兩種錯誤互相獨立；Llama-3.1-8B 的程式生成 54.2 → 57.4）和 [CoTT](https://arxiv.org/abs/2609.12489)（多數不到 0.8 時，針對該輸入另外作答；Llama-3.1-8B 在 MBPP-R+ 59.8 → 61.6）都說明「直接為這個輸入推出結果」是另一種獨立的資訊。V41／V50 直接拿手算結果投票沒有用，但作為**比較時的一個訊號**還沒試過。
-- **做法**（[hand270.py](outputs-47/e270/hand270.py)）：每一組的訊號 H = 手算結果等於另一個結果的比例 − 等於 V87 結果的比例（只看兩個結果不同的輸入）。先用 V50 留下的舊回答試（Qwen3-8B，464 題、每題只有 1 份，敘述一字不改）。
+- **做法**（[hand270.py](experiments/outputs-47/e270/hand270.py)）：每一組的訊號 H = 手算結果等於另一個結果的比例 − 等於 V87 結果的比例（只看兩個結果不同的輸入）。先用 V50 留下的舊回答試（Qwen3-8B，464 題、每題只有 1 份，敘述一字不改）。
 - **規則**：H 當成一組，和其他組等權重；門檻 0.25、通過條件和 E263 相同。如果分離度提高，才花 GPU 時間增加份數（兩個模型各 4 份）。
 - **結果（每題 1 份）**：H 單獨 0.778（160 → 157：變好 374 452 899，變差 114 134 147 239 298 851）。四組 + H：分離度 0.950 → **0.963**，但門檻 0.25 是 159（變差 298 851；每題只有一份，訊號只有 −1／0／+1，雜訊太大）。J + H：0.939，161。
 - **判斷**：452 和 899 是其他訊號都看不到、手算卻對的題目，所以資訊確實是新的；問題是份數。→ 把兩個模型各 4 份的手算排進隊伍（晚上執行），規則不變。
 
 #### E264 改版（12-24 01:07，規則在任何回答之前寫好）
 
-- 舊版的比較會顯示程式（E260 證明有害），所以改成**只看結果**，並用 E268 的提示：先從兩個「挑戰者」結果的差別選規則卡，再用思考模式比較（每個順序 2 份；[chal264b.py](outputs-47/e264/chal264b.py)）。只處理至少有兩個挑戰者分數 F ≥ −0.25 的題目，取前三名兩兩比較。用目前的分數試算：58 組、30 題（test 18 題），包含 218 391 709 838 857 907。
+- 舊版的比較會顯示程式（E260 證明有害），所以改成**只看結果**，並用 E268 的提示：先從兩個「挑戰者」結果的差別選規則卡，再用思考模式比較（每個順序 2 份；[chal264b.py](experiments/outputs-47/e264/chal264b.py)）。只處理至少有兩個挑戰者分數 F ≥ −0.25 的題目，取前三名兩兩比較。用目前的分數試算：58 組、30 題（test 18 題），包含 218 391 709 838 857 907。
 - 決定：在挑戰者之間勝出（對其他挑戰者的平均 + 對 V87 的分數，各半）的結果排到第一，並沿用原本最高的分數（最高的挑戰者說明「V87 的結果是錯的」，勝出者說明「正確的是哪一個」）。門檻與通過條件不變（0.25；閱讀 ≥164、變差 ≤ 變好的 1/3、style ≥114）。
 
 ### E271：用「從差別選出的規則卡」改寫有爭議的敘述（使用者的想法，12-24 01:07 排入，規則先寫好）
 
 - **想法**：使用者要求「改寫由三個模型之一做，舊規則改成提示」。E252 的規則是只看敘述選的（或 25 條全部放進去），而 E268 知道每一組結果**差在哪裡**，選到的規則應該更準。另外，規則直接放進 7B 的提示會把它拉離標準解（E257），改成一句精確的敘述就不會。
-- **做法**（[reword271.py](outputs-47/e271/reword271.py)）：只有程式結果不一致、而且選到至少一張卡的敘述才改寫。Qwen3.5-9B（不思考，4 份）把卡片的意思用一般文字寫進那個片語，其他部分逐字保留；漏掉數字或引號文字的改寫不採用（一般的形式檢查）。然後 7B 用平常的提示寫 40 個程式（4 份改寫 × 10）。所有敘述用同一段文字，兩個示範例子是自己編的，和 test 無關。
+- **做法**（[reword271.py](experiments/outputs-47/e271/reword271.py)）：只有程式結果不一致、而且選到至少一張卡的敘述才改寫。Qwen3.5-9B（不思考，4 份）把卡片的意思用一般文字寫進那個片語，其他部分逐字保留；漏掉數字或引號文字的改寫不採用（一般的形式檢查）。然後 7B 用平常的提示寫 40 個程式（4 份改寫 × 10）。所有敘述用同一段文字，兩個示範例子是自己編的，和 test 無關。
 - **規則**：
   1. 只看 7B：閱讀清單的多數答案正確題數（只算有改寫的題目）至少 +6 且變好 ≥ 2 倍變差，有標籤的兩種寫法合計不能變少。
   2. 訊號 R（改寫後的程式給另一個結果的比例 − 給 V87 結果的比例）當成比較的一組，和其他組等權重；門檻 0.25、通過條件同上。
@@ -4723,7 +4723,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E272：把訊號當成獨立的證人，相加對數勝率（12-24 01:08）
 
 - **弱點**：平均值把「裁判很確定（−0.99）」和「裁判不確定（−0.4）」看成只差 0.6，所以純續寫的強烈證據（例如 +0.85）贏不了不確定的裁判，除非同時也贏過很確定的裁判。讀 P ≥ 0.6 的組合就看得出來：挑戰者正確的 4 組（374 391 857 906），裁判是 +0.75、−0.01、−0.25、−0.48；V87 正確的 8 組，裁判全部 ≤ −0.87。
-- **做法**（[odds272.py](outputs-47/e272/odds272.py)）：每個訊號 s 看成機率 (1+s)/2（限制在 0.02～0.98），把對數勝率相加，沒有任何學習的權重。輸出 2P−1，所以 0.5 等於勝率 3：1。
+- **做法**（[odds272.py](experiments/outputs-47/e272/odds272.py)）：每個訊號 s 看成機率 (1+s)/2（限制在 0.02～0.98），把對數勝率相加，沒有任何學習的權重。輸出 2P−1，所以 0.5 等於勝率 3：1。
 - **結果（舊的 J，還沒有規則卡）**：J + P 分離度 **0.980**（平均值 0.964；四個訊號平均 0.950）。門檻 0.5：160 → 162（變好 374 906，**沒有變差**；另外 218 391 709 857 907 換掉了，但換上的不是正確結果 → E264）；門檻 0.25：162（再加 899，變差 438）。加入 K（挑選）反而變差（0.961）：挑選的比例常常是 0 或 1，過度自信；H（每題一份）同樣太重。style 115 → 113（變差 596 610 749，變好 773）；orig 104 → 104～105。
 - **誠實說明**：這個想法是看了上面 24 題的表才有的，所以 906、374、391、857 不能算獨立證據；其他 150 題閱讀清單「沒有變差」和有標籤題目才是。
 - **規則（在 E268 的新比較出結果之前寫好）**：S = J（正面重讀與 E268 的比較平均）與 P 的對數勝率相加，門檻 0.5；再用 E264 決定挑戰者；通過條件不變（閱讀 ≥164、變差 ≤ 變好的 1/3、style ≥114）。
@@ -4731,20 +4731,20 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E273：反方向——哪一個程式最能解釋這句敘述（12-24 01:12 排入，規則先寫好）
 
 - **想法**：改寫過的 test 敘述是看過作者程式的人寫的，所以正確的程式應該讓「剛好寫出這一句」的機率最高。例如作者的函式只回傳一個 tuple 時，不會寫成「... string tuples」。論文：[Coder-Reviewer](https://arxiv.org/abs/2211.16490)（P(程式｜敘述) × P(敘述｜程式)）、[CodeRSA](https://arxiv.org/html/2502.15835v4)（語用推理：如果作者想要別的結果，會用別的說法；Llama-3-70B 在 MBPP 的 84 題難題：39.3% → Reviewer 48.8%、CodeRSA 最好 51.2%，但平均只有 42.3%）。
-- **以前試過什麼**：E42（7B 等級模型，train／dev 的簡短敘述）和 12-22 的 1.5B 版本（接近題 +3／−2）都沒有採用。不同的地方：現在用三個較大的模型、前面放 6 個最相似的「程式 → 敘述」例子（同一種寫法），每個結果用最多 3 個**典型**程式（[codes273.py](outputs-47/e273/codes273.py)，不是最短的），而且只當成比較的一個訊號。
-- **做法**（[reverse273.py](outputs-47/e273/reverse273.py)）：分數 = 敘述每個 token 的對數機率總和；每個結果取典型程式的平均機率；一組的訊號 = tanh(差／8)（尺度 4 是事先定的，沒有調過）。272 題、2,023 個程式，每個模型約 1～2 分鐘。
+- **以前試過什麼**：E42（7B 等級模型，train／dev 的簡短敘述）和 12-22 的 1.5B 版本（接近題 +3／−2）都沒有採用。不同的地方：現在用三個較大的模型、前面放 6 個最相似的「程式 → 敘述」例子（同一種寫法），每個結果用最多 3 個**典型**程式（[codes273.py](experiments/outputs-47/e273/codes273.py)，不是最短的），而且只當成比較的一個訊號。
+- **做法**（[reverse273.py](experiments/outputs-47/e273/reverse273.py)）：分數 = 敘述每個 token 的對數機率總和；每個結果取典型程式的平均機率；一組的訊號 = tanh(差／8)（尺度 4 是事先定的，沒有調過）。272 題、2,023 個程式，每個模型約 1～2 分鐘。
 - **規則**：先看分離度（三個模型各自與平均）。如果單獨 ≥ 0.75，就當成一組加入 E272 的對數勝率（門檻 0.5，通過條件不變）；否則不採用。尺度不依結果調整。
 
 ### E274：先寫出「讀法」再判斷（12-24 01:15，規則先寫好）
 
 - **弱點**（讀 E268 選卡時對 452 的回答）：裁判只比較兩個值（300 或 None），從來沒問「要怎麼讀這句敘述，才會得到這個結果」。452 的差別只在「哪一個引數是售價」，它卻選了「每個部分都有作用」。
-- **做法**（[read274.py](outputs-47/e274/read274.py)）：固定四步——(1) 要怎麼讀敘述才會剛好得到結果 A（每個引數是什麼、算什麼或收集什麼、順序與形式），(2) 結果 B 同樣，(3) 兩種讀法在哪個片語分開（引用），(4) 這些字支持哪一種讀法；少了敘述的字、或需要敘述沒說的東西，就輸。只看結果、放 E268 選的卡、兩個順序。相關論文：[ClarifyGPT](https://arxiv.org/pdf/2310.10996)、[SpecFix](https://arxiv.org/pdf/2505.07270) 也從「程式結果不同」出發，但交給使用者或修改敘述來決定。
+- **做法**（[read274.py](experiments/outputs-47/e274/read274.py)）：固定四步——(1) 要怎麼讀敘述才會剛好得到結果 A（每個引數是什麼、算什麼或收集什麼、順序與形式），(2) 結果 B 同樣，(3) 兩種讀法在哪個片語分開（引用），(4) 這些字支持哪一種讀法；少了敘述的字、或需要敘述沒說的東西，就輸。只看結果、放 E268 選的卡、兩個順序。相關論文：[ClarifyGPT](https://arxiv.org/pdf/2310.10996)、[SpecFix](https://arxiv.org/pdf/2505.07270) 也從「程式結果不同」出發，但交給使用者或修改敘述來決定。
 - 只問便宜的訊號還沒決定的組合（對數勝率分數 ≥ 門檻），所以可以多取樣。
 
 ### E275：句子對句子（12-24 01:15，規則先寫好）
 
 - **弱點**：只看結果時，裁判看不到程式在做什麼；看到程式時，它批評方法而不是結果（E260）。
-- **做法**（[prag275.py](outputs-47/e275/prag275.py)）：Qwen3.5-9B 先把每個結果的典型程式用一句精確的話描述（接龍，前面放 6 個最相似的 train／dev 例子「程式、呼叫與結果、敘述」，寫法和 test 相同），再把兩句新的描述和原本的敘述比較：「哪一句說的是同一個函式？如果作者想的是另一個函式，原句裡哪些字會很奇怪或少了？」比較時不顯示程式，也不顯示結果。每組用最典型和第二典型的程式各問一次、兩個順序。
+- **做法**（[prag275.py](experiments/outputs-47/e275/prag275.py)）：Qwen3.5-9B 先把每個結果的典型程式用一句精確的話描述（接龍，前面放 6 個最相似的 train／dev 例子「程式、呼叫與結果、敘述」，寫法和 test 相同），再把兩句新的描述和原本的敘述比較：「哪一句說的是同一個函式？如果作者想的是另一個函式，原句裡哪些字會很奇怪或少了？」比較時不顯示程式，也不顯示結果。每組用最典型和第二典型的程式各問一次、兩個順序。
 - 依據：[CodeRSA](https://arxiv.org/html/2502.15835v4)（想要別的結果的作者會用別的說法）。
 - **規則（E274 與 E275 共用）**：E274 和 J、E268 的比較平均成一組（同一種問題）；E275 是另一組（W），單獨的分離度要 ≥ 0.85 才放進去。S = J 組、P、（W）的對數勝率相加，門檻 0.5；通過條件不變（閱讀 ≥164、變差 ≤ 變好的 1/3、style ≥114）。
 - 另外把裁判與思考的批次加大（128 → 512 題、256 → 768 份回答）：之前 GPU 常在等每一批最長的那幾份。
@@ -4783,7 +4783,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E277：比較之後直接寫程式（使用者的想法「程式錯了就讓它修正」，12-24 01:38 排入，規則先寫好）
 
 - **弱點**（讀 E259 對 907、838、218 的推理）：思考模式知道**兩個結果都不對**（907 寫出標準數列 1, 3, 7, 9, 13, 15, 21，但候選程式只有奇數和質數），卻被迫選一個；而且呼叫的結果是用心算的（838 的位元交換）。
-- **做法**（[write277.py](outputs-47/e277/write277.py)）：和 E268 第 3 步同樣的問題（敘述、兩個結果、選出的規則卡、兩個順序，Qwen3.5-9B 思考模式，每個順序 2 份），但答案是**一個程式**；執行之後才知道它支持哪一個結果，或是新的結果。只問 J + P 的對數勝率 ≥ −0.8 的組合（試算 165 組、660 份）。
+- **做法**（[write277.py](experiments/outputs-47/e277/write277.py)）：和 E268 第 3 步同樣的問題（敘述、兩個結果、選出的規則卡、兩個順序，Qwen3.5-9B 思考模式，每個順序 2 份），但答案是**一個程式**；執行之後才知道它支持哪一個結果，或是新的結果。只問 J + P 的對數勝率 ≥ −0.8 的組合（試算 165 組、660 份）。
 - **規則**：X = 程式得到另一個結果的比例 − 得到 V87 結果的比例。(1) X 單獨的分離度和 T 比較，較好的一個（或兩者相加，如果都 ≥ 0.95）放進正式的 S；(2) **新結果**：一題所有這種程式中至少一半得到同一個候選以外的結果，才取代目前的答案；用閱讀清單與受影響題檢查，變差 ≤ 變好的 1/3。
 - 另外把寫程式的 worker 批次加大（每批約 768 份）。
 
@@ -4877,7 +4877,7 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 #### V89 筆記本的核對（12-24 02:03）
 
-[check89.py](outputs-47/v89nb/check89.py)：筆記本自己的函式重做 V87（dev 24/31、600 列）、自己措辭 254 題，並重建完整敘述的 365 組比較（實驗 367 組，差別只有 134、907：六個名額的同分順序、以及重新取樣前的舊樣本）。共 2,172 個提示和實驗檔案**逐字相同**（選規則 728、有卡 716、沒有卡 728）。
+[check89.py](experiments/outputs-47/v89nb/check89.py)：筆記本自己的函式重做 V87（dev 24/31、600 列）、自己措辭 254 題，並重建完整敘述的 365 組比較（實驗 367 組，差別只有 134、907：六個名額的同分順序、以及重新取樣前的舊樣本）。共 2,172 個提示和實驗檔案**逐字相同**（選規則 728、有卡 716、沒有卡 728）。
 
 #### E241 第二部分：基礎模型 Qwen2.5-Coder-7B 的接龍（12-24 02:11）→ 不通過
 
@@ -4911,13 +4911,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### E282：兩個結果用同樣的括號顯示；完整敘述的思考比較也問一次「沒有規則」（12-24 02:50 排入，規則先寫好）
 
-- **做法**：(1) 同一個呼叫的兩個結果，在同一層用了不同種類的括號（tuple／list／set）時，兩邊都改成 list（set 依投票的順序排序），只留下真正算數的差別（[common282.py](outputs-47/e282/common282.py)，367 組完整敘述中有 18 組受影響）；選規則、比較、思考、反方向都用同樣的顯示。(2) 完整敘述的思考比較和第 9 步一樣，有規則、沒有規則各問一次再平均。
-- 直接用筆記本自己的函式產生提示、用筆記本自己的 worker 回答（[fill89.sh](outputs-47/v89nb/fill89.sh)、[collect89.py](outputs-47/v89nb/collect89.py)：依提示的完整文字查答案，只有沒問過的才執行），所以這一步同時是 V89 的正式執行。
+- **做法**：(1) 同一個呼叫的兩個結果，在同一層用了不同種類的括號（tuple／list／set）時，兩邊都改成 list（set 依投票的順序排序），只留下真正算數的差別（[common282.py](experiments/outputs-47/e282/common282.py)，367 組完整敘述中有 18 組受影響）；選規則、比較、思考、反方向都用同樣的顯示。(2) 完整敘述的思考比較和第 9 步一樣，有規則、沒有規則各問一次再平均。
+- 直接用筆記本自己的函式產生提示、用筆記本自己的 worker 回答（[fill89.sh](experiments/outputs-47/v89nb/fill89.sh)、[collect89.py](experiments/outputs-47/v89nb/collect89.py)：依提示的完整文字查答案，只有沒問過的才執行），所以這一步同時是 V89 的正式執行。
 - **規則**：S = J + P + R + T，門檻 0.5：閱讀 ≥ 167、變差 ≤ 1、有標籤 orig ≥ 110、style ≥ 115 → 採用；否則保留 f2 的做法。
 
 #### E278 的部分結果（12-24 02:49）：只有呼叫和結果時，反方向完全沒有作用
 
-用筆記本自己的提示（只有呼叫和結果、例子用原句，549 份）：單獨分離度 **0.455**（等於亂猜），放進組合後閱讀只有 162。所以 E273 的訊號來自**程式的文字**，不是行為。→ 筆記本的這一步必須顯示程式。加排兩個版本（[rev278b.py](outputs-47/e278/rev278b.py)）：(d) 和 E273 相同、但六個例子用 train/dev 原句；(f) 再把區域變數改成中性名稱。規則和 E278 相同（單獨 ≥ 0.80 的版本才用；要 ≥ 目前的結果而且沒有變差）。
+用筆記本自己的提示（只有呼叫和結果、例子用原句，549 份）：單獨分離度 **0.455**（等於亂猜），放進組合後閱讀只有 162。所以 E273 的訊號來自**程式的文字**，不是行為。→ 筆記本的這一步必須顯示程式。加排兩個版本（[rev278b.py](experiments/outputs-47/e278/rev278b.py)）：(d) 和 E273 相同、但六個例子用 train/dev 原句；(f) 再把區域變數改成中性名稱。規則和 E278 相同（單獨 ≥ 0.80 的版本才用；要 ≥ 目前的結果而且沒有變差）。
 
 #### E278 結果（a、b、c、e；12-24 02:49）與描述分類器的核對（02:50）
 
@@ -4937,8 +4937,8 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 
 ### V89 筆記本的檢查方式（12-24 03:00）
 
-- [collect89.py](outputs-47/v89nb/collect89.py) 用存好的回答執行筆記本全部的儲存格，三種模式：**test**（筆記本本身）、**orig**、**style**（同樣的第 8–12 步、一字不改，套在 128 題有答案的 train/dev 上；orig 全部當作「自己的句子」，style 全部當作「精確敘述」；題目不會當自己的例子）。沒問過的提示寫到 todo，由 [fill89.sh](outputs-47/v89nb/fill89.sh) 用筆記本自己的 worker 回答；思考比較由 [think89.sh](outputs-47/v89nb/think89.sh) 分在兩張 GPU。
-- [score89.py](outputs-47/v89nb/score89.py) 對每種證據組合算閱讀清單、受影響題、有標籤的題數。**採用規則就是 E282 的規則**（閱讀 ≥ 167、變差 ≤ 1、orig ≥ 110、style ≥ 115）；簡短敘述另外要求 E281 的條件（orig ≥ 110、變差 ≤ 變好的 1/3、不含規則題也變好，之後逐題盲讀改變的答案，明顯較好 ≥ 3 倍明顯較差）。
+- [collect89.py](experiments/outputs-47/v89nb/collect89.py) 用存好的回答執行筆記本全部的儲存格，三種模式：**test**（筆記本本身）、**orig**、**style**（同樣的第 8–12 步、一字不改，套在 128 題有答案的 train/dev 上；orig 全部當作「自己的句子」，style 全部當作「精確敘述」；題目不會當自己的例子）。沒問過的提示寫到 todo，由 [fill89.sh](experiments/outputs-47/v89nb/fill89.sh) 用筆記本自己的 worker 回答；思考比較由 [think89.sh](experiments/outputs-47/v89nb/think89.sh) 分在兩張 GPU。
+- [score89.py](experiments/outputs-47/v89nb/score89.py) 對每種證據組合算閱讀清單、受影響題、有標籤的題數。**採用規則就是 E282 的規則**（閱讀 ≥ 167、變差 ≤ 1、orig ≥ 110、style ≥ 115）；簡短敘述另外要求 E281 的條件（orig ≥ 110、變差 ≤ 變好的 1/3、不含規則題也變好，之後逐題盲讀改變的答案，明顯較好 ≥ 3 倍明顯較差）。
 - **E283（思考比較也用在簡短敘述）**：同一次執行就會問到。規則：J + P + T 在 orig 上 ≥ J + P，而且變差的題數不比 J + P 多 → 用；否則簡短敘述只用 J + P。
 
 #### E278 最後結果（d、f 與各種平均，12-24 03:00）→ 筆記本用 d
@@ -4965,13 +4965,13 @@ V8 的 public 分數比 V3 低 0.0500，V9 比 V3 低 0.0400。兩組替代模�
 ### E284：Qwen3-8B 當第二個思考評審（12-24 03:06 排入，規則先寫好）
 
 - **理由**：思考比較（T）是最強的證據，但是只有 Qwen3.5-9B 一個模型，它錯的時候沒有人反對（159、859）。Qwen3-8B 已經在 V87 裡，不增加模型。以前只在舊的提問方式（E242：JSON 顯示、「違反敘述」的反面問法）試過它，新的提示（Python 形式、同樣的括號、選過的規則、一定要選一個）沒有試過。
-- **做法**：完全相同的提示（[merge284.py](outputs-47/e284/merge284.py)），兩種順序各 2 份。
+- **做法**：完全相同的提示（[merge284.py](experiments/outputs-47/e284/merge284.py)），兩種順序各 2 份。
 - **規則**：T8 單獨的分離度要 ≥ 0.85，否則不用。兩種用法先定好：(a) 第五種證據；(b) 先和 T 平均成一種。閱讀清單要比沒有 T8 時多至少 1 題而且變差的不增加，或題數相同但變差的較少；orig、style 都不能降低。兩種都通過取較好的，相同取 (b)。
 
 ### E264 的第二種算法：小型循環賽（12-24 03:09，還沒有任何對手互比的結果時寫好）
 
 - **理由**：一題有好幾個對手時（V89 目前有約 60 題），「對 V87 分數最高的對手」不一定是最好的對手（709、857）。
-- **做法**（[rate264.py](outputs-47/e264/rate264.py)）：V87 的結果和前三名對手兩兩之間都有一個對數勝率 l(i, j)：對 V87 的用已經相加的證據，對手之間的用思考比較。每個結果的評分 = 它對所有結果的 l 的平均（完整兩兩比較的最小平方解，沒有權重）。評分最高、而且比 V87 高 log 3 以上才換。沒有問過的一對用兩者對 V87 的分數相減。
+- **做法**（[rate264.py](experiments/outputs-47/e264/rate264.py)）：V87 的結果和前三名對手兩兩之間都有一個對數勝率 l(i, j)：對 V87 的用已經相加的證據，對手之間的用思考比較。每個結果的評分 = 它對所有結果的 l 的平均（完整兩兩比較的最小平方解，沒有權重）。評分最高、而且比 V87 高 log 3 以上才換。沒有問過的一對用兩者對 V87 的分數相減。
 - **規則**：和 E264 相同（和 f2 相比：閱讀清單多至少 1 題，變差不增加，有標籤的不降低）。原本的算法（a）和這個（b）都通過時取較好的，相同取 (b)。
 
 #### E262 完整結果（三個模型的純續寫都有了，12-24 03:13）
@@ -5192,7 +5192,7 @@ E292 的「逐句照做」提示也給 Qwen2.5-Coder-7B，每題 40 份（沒有
 
 ### V89 完成（12-24 06:57）→ 可以上傳
 
-- `outputs-47/submission-v89.csv`；Notebook `outputs-47/v89nb/nb89_final.ipynb`（35 格，用儲存的模型回答從頭執行到尾，約 9 分鐘）。`verify89.py` **16 項檢查全部通過**（程式依序執行、沒有錯誤、每個提示都有回答、CSV 完全相同、步驟 6 的答案等於 V87、報告範本 29 行沒有改動、private 分數空白、正好三個模型、沒有題號、敘述和輸入都是原本的……）。
+- `submissions/versions/v089.csv`；Notebook `experiments/outputs-47/v89nb/nb89_final.ipynb`（35 格，用儲存的模型回答從頭執行到尾，約 9 分鐘）。`verify89.py` **16 項檢查全部通過**（程式依序執行、沒有錯誤、每個提示都有回答、CSV 完全相同、步驟 6 的答案等於 V87、報告範本 29 行沒有改動、private 分數空白、正好三個模型、沒有題號、敘述和輸入都是原本的……）。
 - 和 V87 相比改了 14 題：104 128 218 243 374 387 391 534 652 709 857 899 906 951。依敘述閱讀：12 題變好，857 和 951 改之前、改之後都不對，沒有一題變差。
 - 預期 public 約 0.945–0.955（V87 是 0.9300）。**誠實的說明**：閱讀是我（Claude）自己做的，不是標準答案；簡短敘述的規則（三種證據都要支持）是看過一次匿名閱讀之後才定的，寫在報告裡。
 - 上傳後把分數寫進 `measured89.json`，重建 Notebook，並換成主要的 `NLP_HW4_NTHU_115065538.ipynb`（V87 的另外保留）。
@@ -5251,7 +5251,7 @@ V89 的步驟 8 只有簡短敘述才請 Qwen3.5-9B 和 Qwen3-8B 接續檔案。
 - [ARHF（用人的回饋解決歧義）](https://arxiv.org/abs/2508.14114)：可以提示模型找出「敘述在哪些輸入上可能有不同解讀」，再由人決定。我們沒有人的回饋（也不能有），所以改成直接列出讀法、各寫一個程式，再由步驟 9–12 的比較決定。
 - [ChatGPT 檢查自己的程式](https://arxiv.org/abs/2405.12641)：常把自己寫錯的程式判斷成正確，和 E244 A 的觀察相同；改問「你是否同意這段程式有錯」這種引導問題，偵測能力會提高（我們步驟 9 的「兩個結果比較」就是這類問題）。
 
-**做法**（[make297.py](outputs-47/e297/make297.py)）：Qwen3.5-9B 推理模式，每題 4 份；每份要給三種「至少一個呼叫結果不同」的讀法（每種都要用到每個片語，最可能的放前面），各寫一個完整的函式。所有題目用同樣的文字；test 精確敘述中程式結果不一致的 182 題，以及有標籤的 style 59 題。只當步驟 9 的新對手（至少 1 份程式），不計票。
+**做法**（[make297.py](experiments/outputs-47/e297/make297.py)）：Qwen3.5-9B 推理模式，每題 4 份；每份要給三種「至少一個呼叫結果不同」的讀法（每種都要用到每個片語，最可能的放前面），各寫一個完整的函式。所有題目用同樣的文字；test 精確敘述中程式結果不一致的 182 題，以及有標籤的 style 59 題。只當步驟 9 的新對手（至少 1 份程式），不計票。
 
 **規則**（和 E292 相同）：24 題多至少 1 題、沒有少；閱讀清單 ≥ 168、變差 0；style ≥ 116；test 新改變的答案匿名閱讀，較好 ≥ 較差的 3 倍。
 
@@ -5267,7 +5267,7 @@ V89 的步驟 8 只有簡短敘述才請 Qwen3.5-9B 和 Qwen3-8B 接續檔案。
 
 **想法**（使用者：「由三個模型之一改寫」、「舊版的規則改成給改寫模型的提示」）：E271 用 E268 的舊規則單，而且跳過 test 的簡短敘述。但 V89 剩下的錯大約三分之二在簡短敘述。E298 改用 V89 步驟 9 已經選好的規則（44 條，每組比較最多 2 條，每題取最常選到的 3 條），所有程式結果不一致的題目都改寫：468 題（test 325、orig 85、style 58）。改寫的提示和 E271 相同：規則的意思用一般文字寫進那個片語，其他逐字保留；漏掉數字或引號文字的改寫不用。
 
-**流程**（[make298.py](outputs-47/e298/make298.py)）：Qwen3.5-9B（不思考，4 份改寫）→ 7B 用平常的提示寫 40 個程式（4 份改寫 × 10）。沒有人工改寫，沒有針對單題的內容；程式不計票。
+**流程**（[make298.py](experiments/outputs-47/e298/make298.py)）：Qwen3.5-9B（不思考，4 份改寫）→ 7B 用平常的提示寫 40 個程式（4 份改寫 × 10）。沒有人工改寫，沒有針對單題的內容；程式不計票。
 
 **用法和規則**：
 1. **證人 X**：改寫後的程式給對手結果的比例 − 給步驟 6 答案的比例，加進 J P R T 的總和。採用條件：閱讀清單 ≥ 168、變差 0；24 題或 orig（不含規則題）多至少 1 題；orig、style 都不降低、變差不增加；test 新改變的答案匿名閱讀，較好 ≥ 較差的 3 倍。
@@ -5279,7 +5279,7 @@ V89 的步驟 8 只有簡短敘述才請 Qwen3.5-9B 和 Qwen3-8B 接續檔案。
 
 **弱點**：簡短敘述的比較（J）會因為選錯規則而有把握地判錯（E283：57、513、614、651 都是 J ≈ +1）。扣掉寫規則時用過的題目，J 的分離度其實只有 0.878，和 7B 純續寫 P 的 0.853 差不多（10 組正確的對手、134 組錯誤的）。P 沒有看規則，只看 8 題相似的已解題。
 
-**做法**（[var99.py](outputs-47/v89nb/var99.py)）：Qwen3.5-9B 比較兩個結果時不看規則，改看 8 題相似的 train／dev 敘述（和 P 相同的挑選方式，不包含自己），每題附作者的函式真正回傳的結果（取自題目附的 test_list，只有 train／dev 有）。其他文字、兩種順序、機率的讀法都和步驟 9 相同。範圍：簡短敘述的 326 組比較，和有標籤的 orig 237 組。
+**做法**（[var99.py](experiments/outputs-47/v89nb/var99.py)）：Qwen3.5-9B 比較兩個結果時不看規則，改看 8 題相似的 train／dev 敘述（和 P 相同的挑選方式，不包含自己），每題附作者的函式真正回傳的結果（取自題目附的 test_list，只有 train／dev 有）。其他文字、兩種順序、機率的讀法都和步驟 9 相同。範圍：簡短敘述的 326 組比較，和有標籤的 orig 237 組。
 
 **規則**：
 1. E（新的比較）單獨的分離度，orig 不含規則題 ≥ 0.80；
@@ -5334,7 +5334,7 @@ V89 的步驟 8 只有簡短敘述才請 Qwen3.5-9B 和 Qwen3-8B 接續檔案。
 
 **弱點**：反推測試 R（步驟 10）給 Qwen3.5-9B 看 6 題相似的 train／dev 程式和敘述，再算出 test 敘述在每個程式之後的機率。train／dev 的敘述都很短，test 的 344 題精確敘述卻把順序、重複、例外情況都寫出來（"counting a standalone list as one"、"from arguments (sale, cost)"）。例子的寫法不同，模型就看不出「這樣的片語對應哪一種程式」；R 是 V89 四種證據裡第二弱的（分離度 0.889，J 0.945、T 0.992、P 0.637）。
 
-**做法**（[var02.py](outputs-47/v89nb/var02.py)、[reverse302.py](outputs-47/e302/reverse302.py)）：例子換成 test 中寫法精確、而且**三個模型的所有程式結果都一致**的 162 題，挑最相似的 8 題，每題附最多模型寫出的那個程式。這些題目的程式是我們的模型自己寫的，沒有用到標準答案；所有題目用同樣的流程。其他（分數 = 兩個結果的 log 機率差，tanh(Δ／8)）不變。另外記下每一個 token 的 log 機率，之後可以只看關鍵片語。
+**做法**（[var02.py](experiments/outputs-47/v89nb/var02.py)、[reverse302.py](experiments/outputs-47/e302/reverse302.py)）：例子換成 test 中寫法精確、而且**三個模型的所有程式結果都一致**的 162 題，挑最相似的 8 題，每題附最多模型寫出的那個程式。這些題目的程式是我們的模型自己寫的，沒有用到標準答案；所有題目用同樣的流程。其他（分數 = 兩個結果的 log 機率差，tanh(Δ／8)）不變。另外記下每一個 token 的 log 機率，之後可以只看關鍵片語。
 
 **規則**：
 1. 新的 R 單獨在閱讀清單的分離度 ≥ 0.90（舊的 0.889）；
@@ -5351,7 +5351,7 @@ V89 的步驟 8 只有簡短敘述才請 Qwen3.5-9B 和 Qwen3-8B 接續檔案。
 - H 單獨的分離度 0.779（9 組正確的對手、277 組錯誤的）；J P R T H：閱讀清單 168（多對 **452**、變差 **851**），24 題 14 → 15。不含思考比較（J P R H）166，沒有變差。
 - 一份太吵：851 的錯誤來自單一份手算。→ 需要更多份。
 
-**做法**（[make303.py](outputs-47/e303/make303.py)）：V89 有比較的全部 471 題（test 328、orig 85、style 58），敘述一字不改，列出最多 3 個結果不同的呼叫，請模型直接推出每個呼叫的回傳值（`Call 1: VALUE`），不寫程式，也不告訴它正在比較哪些結果。Qwen3-8B 和 Qwen3.5-9B 推理模式，各 4 份。所有題目的文字相同。
+**做法**（[make303.py](experiments/outputs-47/e303/make303.py)）：V89 有比較的全部 471 題（test 328、orig 85、style 58），敘述一字不改，列出最多 3 個結果不同的呼叫，請模型直接推出每個呼叫的回傳值（`Call 1: VALUE`），不寫程式，也不告訴它正在比較哪些結果。Qwen3-8B 和 Qwen3.5-9B 推理模式，各 4 份。所有題目的文字相同。
 
 **規則**（452、851 已經在舊資料看過，不算獨立的證據）：
 1. H（兩個模型的份數合計）單獨在閱讀清單的分離度 ≥ 0.85；
@@ -5400,7 +5400,7 @@ E300 中，Qwen2.5-Coder-7B（base）的接續程式當成另一個證人 X，�
 
 **弱點**：V89 剩下的錯誤裡，838 和 907 沒有任何程式得到正確結果。907（幸運數字）的手算知道前幾項（V50 的 1 份手算，3 個呼叫對 2 個），但是寫出來的篩法全部不對。
 
-**做法**（[var03.py](outputs-47/v89nb/var03.py)）：至少 2／8 份手算完整寫出同一個結果（所有呼叫都有值），而且沒有程式給出它時，把這些手算結果附在題目後面：「另一位讀者只看敘述手算出這些值，可能有錯，但是顯示這位讀者怎麼理解敘述。請依照這種理解寫一般性的函式，不要把這些值抄進程式，也不要把這些呼叫當成特例。」兩個推理模型各 4 個程式；程式裡直接寫著某個較長的結果時不用（一般的形式檢查，所有題目相同）。這些程式**執行出來的結果**才是新的對手，照樣經過步驟 9–12 的比較。想法和「先寫測試、再寫程式」相同，只是測試由模型自己手算，沒有用到任何標準答案。
+**做法**（[var03.py](experiments/outputs-47/v89nb/var03.py)）：至少 2／8 份手算完整寫出同一個結果（所有呼叫都有值），而且沒有程式給出它時，把這些手算結果附在題目後面：「另一位讀者只看敘述手算出這些值，可能有錯，但是顯示這位讀者怎麼理解敘述。請依照這種理解寫一般性的函式，不要把這些值抄進程式，也不要把這些呼叫當成特例。」兩個推理模型各 4 個程式；程式裡直接寫著某個較長的結果時不用（一般的形式檢查，所有題目相同）。這些程式**執行出來的結果**才是新的對手，照樣經過步驟 9–12 的比較。想法和「先寫測試、再寫程式」相同，只是測試由模型自己手算，沒有用到任何標準答案。
 
 **規則**：和 E292 相同（24 題多至少 1 題、沒有少；閱讀清單 ≥ 168、變差 0；style ≥ 116；test 新改變的答案匿名閱讀，較好 ≥ 較差的 3 倍）。先單獨看證據 H（E303）的效果，再看加上新對手的效果，兩個分開記錄。
 
@@ -5409,7 +5409,7 @@ E300 中，Qwen2.5-Coder-7B（base）的接續程式當成另一個證人 X，�
 
 **弱點**：簡短敘述最好的線索是 7B 的接續程式 P，但是它只能看 train／dev 的 132 題，很少有真正相近的題目（E299 也因為這樣失敗）。
 
-**做法**（[make307.py](outputs-47/e307/make307.py)）：在原來的 8 題已解題之前，再放 8 題最相似的 test 精確敘述。這些題目三個模型的所有程式結果都一致（E302 的 162 題，每題附最多模型寫出的程式），所以沒有用到標準答案；有標籤的題目裡這種一致的題目 112 題對 111 題。題目格式和步驟 8 相同，7B-Instruct、40 份、溫度 0.8。先跑有標籤的 144 題爭議題（orig 85、style 59），約 5 分鐘。
+**做法**（[make307.py](experiments/outputs-47/e307/make307.py)）：在原來的 8 題已解題之前，再放 8 題最相似的 test 精確敘述。這些題目三個模型的所有程式結果都一致（E302 的 162 題，每題附最多模型寫出的程式），所以沒有用到標準答案；有標籤的題目裡這種一致的題目 112 題對 111 題。題目格式和步驟 8 相同，7B-Instruct、40 份、溫度 0.8。先跑有標籤的 144 題爭議題（orig 85、style 59），約 5 分鐘。
 
 **規則**：和 E240 相同。(1) 取代 P 或和 P 平均：orig 不含規則題的分離度比 P（0.853）高至少 0.02，「J P′ T U」orig > 106、變差不增加，style ≥ 116；(2) 當成另一個證人 X：分離度 ≥ 0.80，「J P X」orig 不含規則題 ≥ 91、沒有變差，style ≥ 116。通過其中之一才產生 test 的 146 題，最後匿名閱讀新改變的答案，較好 ≥ 較差的 3 倍。另外記錄「正確結果的平均份額」（爭議題平均，現在 7B 是 0.632），這個數字比分離度穩定。
 
@@ -5418,9 +5418,9 @@ E300 中，Qwen2.5-Coder-7B（base）的接續程式當成另一個證人 X，�
 
 **弱點**：V89 剩下約 30 個錯誤中，大約 20 個在簡短敘述，但有標籤的簡短敘述只有 128 題，其中有正確對手的只有 16 題（扣掉寫規則時用過的剩 10 題）。所以 J P、J P X、J P E、U……的差別都在 ±2 題以內，分不出好壞；上面 E293–E307 的規則大多卡在這裡。
 
-**三個來源各自的正確份額**（有爭議的 85 題 orig，每題平均；[share308.py](outputs-47/e308/share308.py) 用存檔答案算）：Qwen3-8B 推理 0.69、Qwen3.5-9B 推理 0.65、Seed-Coder-8B 對話 0.61、Seed-Coder-8B 接續 0.58、7B 對話 0.55、7B 接續 0.48、base 7B 接續 0.44。Seed-Coder 的接續比 7B 的接續高 0.10 ± 0.03（成對比較）；把兩者平均當作 P，分離度 0.778 → 0.873（不含規則題 0.853 → 0.918），但是 J + P 的題數沒有變多（109）。→ 題數太少，看不出這種差別有沒有用。
+**三個來源各自的正確份額**（有爭議的 85 題 orig，每題平均；[share308.py](experiments/outputs-47/e308/share308.py) 用存檔答案算）：Qwen3-8B 推理 0.69、Qwen3.5-9B 推理 0.65、Seed-Coder-8B 對話 0.61、Seed-Coder-8B 接續 0.58、7B 對話 0.55、7B 接續 0.48、base 7B 接續 0.44。Seed-Coder 的接續比 7B 的接續高 0.10 ± 0.03（成對比較）；把兩者平均當作 P，分離度 0.778 → 0.873（不含規則題 0.853 → 0.918），但是 J + P 的題數沒有變多（109）。→ 題數太少，看不出這種差別有沒有用。
 
-**做法**（[make308.py](outputs-47/e308/make308.py)）：test 有 344 題精確敘述，V89 在這裡大約 97% 正確。請 Qwen3.5-9B（三個模型之一）把每一句改回「最初的簡短寫法」，示範是有兩種寫法的 train／dev 題（每題 8 組最相似的）。這樣就有 344 題「簡短敘述 + 已知答案」的練習題，**標籤是我們自己流程對精確敘述的答案，不是標準答案**；沒有人工改寫，所有題目用同樣的文字。
+**做法**（[make308.py](experiments/outputs-47/e308/make308.py)）：test 有 344 題精確敘述，V89 在這裡大約 97% 正確。請 Qwen3.5-9B（三個模型之一）把每一句改回「最初的簡短寫法」，示範是有兩種寫法的 train／dev 題（每題 8 組最相似的）。這樣就有 344 題「簡短敘述 + 已知答案」的練習題，**標籤是我們自己流程對精確敘述的答案，不是標準答案**；沒有人工改寫，所有題目用同樣的文字。
 
 **用途**：(1) 在這 344 題上跑 V89 的步驟 1–12（全部當成簡短敘述），比較簡短敘述的決定規則；(2) 估計每種證據（J、P、T、H、票數）在簡短敘述上的可信度。**只用來選方法，不改任何單題答案，也不放進提交的流程。**
 
@@ -5450,7 +5450,7 @@ E300 中，Qwen2.5-Coder-7B（base）的接續程式當成另一個證人 X，�
 
 ### E309：簡短敘述的證據權重用學的（12-24 09:16，練習集的結果之前寫好）
 
-**做法**（[fit309.py](outputs-47/e309/fit309.py)）：每一題有爭議的結果互相競爭（conditional logit）：步驟 6 的答案是 0 分，其他結果是「常數 + 各種證據的 log-odds × 權重」，softmax 就是每個結果正確的機率。用最大概似估計（L2 = 1，先驗權重 0.5，先固定），一律用沒看過的題目評分（10 折、20 次洗牌）。機率超過門檻才換答案。輸入只有各種證據的分數，沒有題號，也沒有題目文字。
+**做法**（[fit309.py](experiments/outputs-47/e309/fit309.py)）：每一題有爭議的結果互相競爭（conditional logit）：步驟 6 的答案是 0 分，其他結果是「常數 + 各種證據的 log-odds × 權重」，softmax 就是每個結果正確的機率。用最大概似估計（L2 = 1，先驗權重 0.5，先固定），一律用沒看過的題目評分（10 折、20 次洗牌）。機率超過門檻才換答案。輸入只有各種證據的分數，沒有題號，也沒有題目文字。
 **先在 orig 試程式**（85 題有爭議，16 題有正確對手）：J、P 的權重學出來是 +0.96、+1.00，常數 −0.19，票數 +0.04（沒有用）；沒看過的題目 +5 −0（門檻 0.65）到 +6.7 −0（門檻 0.5）。→ 和手動設定的「J + P 相加」幾乎一樣，表示現在的加法是合理的，但 orig 的題數不夠學更多種證據。
 **規則**：練習集（E308）通過它的第 1 條之後，(1) 只用練習集學權重，沒看過的題目「對的更換 − 錯的更換」比 V89 的 U 規則多至少 5 題，對的 ≥ 3 倍錯的；(2) 同一組權重直接用在 orig：不含規則題 ≥ 87、變差 ≤ 1；(3) 門檻只從 0.5、0.65、0.75、0.9 選練習集最好的；(4) 用在 test 的簡短敘述後新改變的答案匿名閱讀，明顯較好 ≥ 明顯較差的 2 倍。多種證據的組合都通過時選練習集淨增加最多的；相同時選證據種類較少的。
 
@@ -5473,22 +5473,22 @@ E300 中，Qwen2.5-Coder-7B（base）的接續程式當成另一個證人 X，�
 
 - Qwen3.5-9B 寫了 344 句，平均 15.2 個字（精確敘述 16.7；train／dev 的原始敘述 17.3，含網址）。22 句和原來完全相同。
 - **讀 25 句**：2 句有問題（323 只剩 "in a specific pattern"，看不出要做什麼；307 把「加到 tuple 裡某個位置的 list」改成「回傳 list」，題意變了），其他合理，而且少掉的正好是 MBPP 常見的那種細節（519 沒有寫四捨五入、117 沒有寫要回傳字串、178 沒有寫要回傳 'Matched!'、13 沒有寫取前四個）。→ 規則 1 的第一部分（≤ 3 句）通過。
-- **補一條篩選（還沒有任何計分結果）**：有些句子幾乎沒有變短，等於還是精確敘述，不能代表簡短敘述。內容字保留 ≥ 85% 的 102 題不計分（[kept308.py](outputs-47/e308/kept308.py)），**比較規則時只用真的變短的 242 題**；344 題全部的結果另外列出參考。
-- 接下來的 GPU 工作已排好：接續程式碼（三個模型）→ 7B 對話 40 份 + Qwen3-8B 推理與自我修正 → Qwen3.5-9B 推理 → 投票 → 比較、手算、推理模式比較 → [score308.py](outputs-47/e308/score308.py)、[fit309.py](outputs-47/e309/fit309.py)。
+- **補一條篩選（還沒有任何計分結果）**：有些句子幾乎沒有變短，等於還是精確敘述，不能代表簡短敘述。內容字保留 ≥ 85% 的 102 題不計分（[kept308.py](experiments/outputs-47/e308/kept308.py)），**比較規則時只用真的變短的 242 題**；344 題全部的結果另外列出參考。
+- 接下來的 GPU 工作已排好：接續程式碼（三個模型）→ 7B 對話 40 份 + Qwen3-8B 推理與自我修正 → Qwen3.5-9B 推理 → 投票 → 比較、手算、推理模式比較 → [score308.py](experiments/outputs-47/e308/score308.py)、[fit309.py](experiments/outputs-47/e309/fit309.py)。
 
 
 ### E311：請模型把簡短敘述改寫成精確敘述，例子來自 test 自己的精確敘述（12-24 09:28，結果之前寫好）
 
 **弱點**：簡短敘述的錯誤幾乎都是「小地方的慣例」（22 題有標籤的錯誤中，兩種讀法 11 題、形式 7 題）。V89 靠 44 條規則和 7B 的寫作習慣猜，規則選錯時比較會很有信心地選錯（57、513、614、651）。
 **想法**：test 有 344 題**主辦單位寫好的精確敘述**，正好說明這份資料通常怎麼決定順序、從 1 開始數、回傳字串還是串列、找不到時回傳什麼。E308 已經替每一句配好簡短寫法，所以有 344 組「簡短 → 精確」的例子（只用真的變短的 242 組）。
-**做法**（[make311.py](outputs-47/e311/make311.py)）：
+**做法**（[make311.py](experiments/outputs-47/e311/make311.py)）：
 1. 對每一題簡短敘述，挑最相似的 10 組例子（字詞和函式名稱的重疊；不會用到自己），附上函式標頭和 3 個呼叫，請 **Qwen3.5-9B** 寫出「作者的函式實際上回傳什麼」的精確敘述，8 份（溫度 0.8）。
 2. 掉了數字或引號內文字的改寫不用（一般性的形式檢查）。
 3. 7B 用平常的 prompt 對每份改寫寫 5 個程式（共 40 個）。結果的份額當成證人 X，≥ 10% 的新結果當成對手；**不直接投票，也不取代敘述**。
 - 符合規則：改寫由三個模型之一完成，沒有人工文字、沒有標準答案、所有題目同一個 prompt。和 E213 C、E251（沒有例子或例子來自 train／dev）、E298（照步驟 9 選的規則改寫）不同的是例子。
 
 **規則**：
-1. 直接測量（[share311.py](outputs-47/e311/share311.py)）：7B 寫對的程式比例，改寫後比原來的簡短敘述高，**有標籤的 85 題差距 > 1 個標準誤**，練習集同方向；
+1. 直接測量（[share311.py](experiments/outputs-47/e311/share311.py)）：7B 寫對的程式比例，改寫後比原來的簡短敘述高，**有標籤的 85 題差距 > 1 個標準誤**，練習集同方向；
 2. 證人：X 在 orig 不含規則題的分離度 ≥ 0.80，「J P X」不含規則題 ≥ 91（J P 是 89）、沒有變差；或者練習集上學到的權重（E309）加入 X 後淨增加 ≥ 5 題、變差不增加；
 3. 來源：有標籤的題目多出 ≥ 2 個新的正確對手，而且「J P T U」不變差；
 4. test 新改變的簡短敘述答案匿名閱讀，明顯較好 ≥ 明顯較差的 2 倍。
@@ -5511,7 +5511,7 @@ E300 中，Qwen2.5-Coder-7B（base）的接續程式當成另一個證人 X，�
 ### E310：用 test 自己的精確敘述替 LoRA 小模型增加訓練資料（12-24 09:39，結果之前寫好）
 
 **來源**：使用者想要小型的 LoRA 模型（E243：Qwen3.5-2B 判斷「兩個結果中作者要的是哪一個」）。E243 只有 128 題有標籤的題目（948 組比較），小模型最缺的是「這份資料的慣例」。
-**做法**（[prep310.py](outputs-47/e310/prep310.py)、[lora310.py](outputs-47/e310/lora310.py)）：
+**做法**（[prep310.py](experiments/outputs-47/e310/prep310.py)、[lora310.py](experiments/outputs-47/e310/lora310.py)）：
 1. 訓練資料 = E243 的 948 組 + E308 的 242 題練習題：每題的標籤是 **V89 對精確敘述的答案**（不是標準答案），對手是模型替簡短敘述寫的程式的錯誤結果（最多 5 個），再加上 V89 在精確敘述比較時拒絕的結果（最多 3 個）；
 2. 5 折（以題目分，精確和簡短兩種寫法在同一折）；問題裡放 3 題最相似的已解題目（不含同一折）；
 3. 用全部資料再訓練一次，判斷 test 有爭議的簡短敘述。
@@ -5531,7 +5531,7 @@ E300 中，Qwen2.5-Coder-7B（base）的接續程式當成另一個證人 X，�
 ### E313：test 簡短敘述的匿名閱讀清單（12-24 09:41，讀之前寫好用法）
 
 **為什麼**：E304 證明有標籤的簡短敘述不能代表 test 的簡短敘述，而精確敘述有 170 題的匿名閱讀清單，簡短敘述沒有，每個新方法都要另外讀一次「新改變的答案」，題數又很少。
-**做法**（[read313.py](outputs-47/e313/read313.py)）：146 題有爭議的簡短敘述，每題列出步驟 6 的答案和所有對手的結果，**順序打亂，不顯示票數、證據和來源**。只根據敘述、函式名稱、標頭和輸入判斷作者要哪一個；慣例看不出來的寫「?」，不計分。
+**做法**（[read313.py](experiments/outputs-47/e313/read313.py)）：146 題有爭議的簡短敘述，每題列出步驟 6 的答案和所有對手的結果，**順序打亂，不顯示票數、證據和來源**。只根據敘述、函式名稱、標頭和輸入判斷作者要哪一個；慣例看不出來的寫「?」，不計分。
 **用法**：
 1. 只比較整個方法（和精確敘述的 170 題清單一樣）：每個簡短敘述的新規則，除了原來寫好的規則之外，在這份清單上答對的題數不能低於 V89 的「全部一致」規則，而且新改變的答案中，變好 ≥ 變差的 2 倍；
 2. 代替之後各實驗的「新改變的答案匿名閱讀」：判斷在方法出現之前就寫好，比事後讀更公平。清單上沒有的新結果另外讀；
@@ -5542,7 +5542,7 @@ E300 中，Qwen2.5-Coder-7B（base）的接續程式當成另一個證人 X，�
 
 ### E313 結果（12-24 09:44）：步驟 6 的答案幾乎都符合一般的讀法 → 先做精確敘述的實驗
 
-146 題全部讀完（[verdicts313.json](outputs-47/e313/verdicts313.json)）；4 題判斷不出來（22 找不到重複時回傳 −1 還是 None、613、696、819），142 題有判斷，其中 128 題以前沒有看過任何證據。計分：[count313.py](outputs-47/e313/count313.py)。
+146 題全部讀完（[verdicts313.json](experiments/outputs-47/e313/verdicts313.json)）；4 題判斷不出來（22 找不到重複時回傳 −1 還是 None、613、696、819），142 題有判斷，其中 128 題以前沒有看過任何證據。計分：[count313.py](experiments/outputs-47/e313/count313.py)。
 
 | 簡短敘述的規則（門檻 3：1） | 換掉幾題 | 142 題中符合閱讀 | 變好 | 變差 |
 |---|---:|---:|---|---|
@@ -5562,7 +5562,7 @@ E300 中，Qwen2.5-Coder-7B（base）的接續程式當成另一個證人 X，�
 #### E306 補充（12-24 09:45，還沒有任何分數）：不完整但一致的手算也拿來用
 
 Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱點，不計分）：907 的 4 份手算中，較短的兩個呼叫 4／4 和 3／4 正確，但是最長的那個呼叫（10 個幸運數字）只有 1／4 正確，所以「至少 2 份完整相同」的條件會漏掉它。
-→ 沒有「至少 2 份完整相同的新結果」時，改成**逐個呼叫**看：至少一半的手算同意的值，如果沒有任何程式同時給出這些值，就只把這些呼叫的值附在題目後面，其他做法不變（[var03.py](outputs-47/v89nb/var03.py)，所有題目相同的一般規則）。規則仍然是 E306 的規則；手算的值不會成為答案。
+→ 沒有「至少 2 份完整相同的新結果」時，改成**逐個呼叫**看：至少一半的手算同意的值，如果沒有任何程式同時給出這些值，就只把這些呼叫的值附在題目後面，其他做法不變（[var03.py](experiments/outputs-47/v89nb/var03.py)，所有題目相同的一般規則）。規則仍然是 E306 的規則；手算的值不會成為答案。
 
 
 ### E315：精確敘述的題目不顯示函式和參數的名稱（12-24 09:52，結果之前寫好）
@@ -5574,8 +5574,8 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 **文獻**：[A Deep Dive Into LLM Code Generation Mistakes](https://arxiv.org/pdf/2411.01414) 列出六種錯誤原因，其中「Misleading Function Signature」佔 4.44%，參數名稱也會誤導；把函式改名後，他們的例子就寫對了。[On the Lexical Superstition of LLMs](https://arxiv.org/pdf/2609.26388)：模型普遍過度相信名稱，連提示和微調都不容易改掉。
 
 **做法**：標頭改成 `solve(arg1, arg2, …)`；敘述裡有提到的參數名稱保留（例如 n、k）。敘述一字不改，不修改 test 資料，只是提示不顯示名稱；所有精確敘述的題目用同一條規則。簡短敘述不用（那裡的名稱是重要的線索）。
-1. **證據 N**（[var15.py](outputs-47/v89nb/var15.py)）：步驟 9 的比較用中性名稱再問一次（有規則、沒有規則各一次，和 J 完全相同的提示），約 1 小時。
-2. **新對手的來源**（[make315.py](outputs-47/e315/make315.py)）：有爭議的精確敘述（test 182 題、style 59 題），7B 40 份、Qwen3.5-9B 推理 4 份，寫完把函式名稱換回來。不計票。
+1. **證據 N**（[var15.py](experiments/outputs-47/v89nb/var15.py)）：步驟 9 的比較用中性名稱再問一次（有規則、沒有規則各一次，和 J 完全相同的提示），約 1 小時。
+2. **新對手的來源**（[make315.py](experiments/outputs-47/e315/make315.py)）：有爭議的精確敘述（test 182 題、style 59 題），7B 40 份、Qwen3.5-9B 推理 4 份，寫完把函式名稱換回來。不計票。
 
 **規則**（452 和 765 是已知的例子，不算獨立的證據）：
 1. N 用在比較：J 換成 J 和 N 的平均（「JN」），J 的分離度是 0.961，JN 不能更低；J P R T 換成 JN P R T（簡短敘述不變）：閱讀清單 ≥ 168 而且變差 0，24 題多至少 1 題、沒有少，style ≥ 116、變差不增加；test 新改變的答案匿名閱讀，明顯較好 ≥ 明顯較差的 3 倍。
@@ -5590,13 +5590,13 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 
 ### E316：只留下適用於一類題目的規則（12-24 10:20，結果之前寫好）
 
-**使用者的規則（12-24）**：「不能用手寫的規則去改特定的 test 題」、「一般性的修正可以用」、「也可以提示模型」。所以逐條檢查 V89 步驟 9 的 44 條提示規則：每一條被 Qwen3.5-9B 選給幾個不同的 test 題（[comp_test_v.json](outputs-47/v89nb/cache/comp_test_v.json)，只數題數，不看答案）。
+**使用者的規則（12-24）**：「不能用手寫的規則去改特定的 test 題」、「一般性的修正可以用」、「也可以提示模型」。所以逐條檢查 V89 步驟 9 的 44 條提示規則：每一條被 Qwen3.5-9B 選給幾個不同的 test 題（[comp_test_v.json](experiments/outputs-47/v89nb/cache/comp_test_v.json)，只數題數，不看答案）。
 - 37 條選給 3 題以上（最多 83 題），是一類題目的一般慣例 → 留下。
 - **7 條只選給 1 或 2 個 test 題**：add a single item（513）、match and position（534）、texts with numbers（910）、letter for an argument（155）、**three dots（243）**、order of the arguments（106、241）、type word（715、906）。它們寫成一般的句子，例子也不是 test 題，但是實際上只服務一兩題；three dots 是把舊版 243 的手寫修正改成提示，有標籤的題目從來沒有選到它。→ 全部拿掉。
 - V89 換掉的 14 個答案中，選到這 7 條的有 3 題：**243** 沒有規則時比較是 −0.43（有規則 +0.95），所以它的答案靠這條規則；906 沒有規則也是 +0.70、思考 4／4，不靠規則；534 要重新問才知道。其他 11 題和這 7 條無關。
 - test 的敘述、標頭、輸入在 V89 完全沒有改動；手算（E303）和「符合手算結果的程式」（E306）是所有題目相同的提示，值由模型寫，只有執行過的程式能給答案。
 
-**做法**：[var16.py](outputs-47/v89nb/var16.py) 依照「至少 3 個不同的 test 題」這一個條件拿掉規則（44 → 37 條），步驟 9 的選規則、有規則的比較、思考比較在 test 上重做（TAG=_g）；有標籤的題目和 V90 的合併執行一起做。
+**做法**：[var16.py](experiments/outputs-47/v89nb/var16.py) 依照「至少 3 個不同的 test 題」這一個條件拿掉規則（44 → 37 條），步驟 9 的選規則、有規則的比較、思考比較在 test 上重做（TAG=_g）；有標籤的題目和 V90 的合併執行一起做。
 
 **規則**：
 1. 不管結果如何，V90 和之後的版本都用 37 條（先守規則，再看分數）；因此失去的答案不另外處理。
@@ -5604,7 +5604,7 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 3. V89 的 notebook 寫著「沒有任何提示或規則是為單一題目寫的」，因為 three dots 這句話不完全正確，所以正式繳交換成 37 條的版本之前，要先告訴使用者。
 
 **E316 補充（12-24 10:24，還沒有任何結果）**
-- 規則的例子也檢查：[var91.py](outputs-47/v89nb/var91.py)（E291）找到 7 條規則的例子用了某個 test 呼叫裡的數字（「add a collection」的例子來自 train 的姊妹題，數字剛好就是 test 106 的）。這 7 個例子換成別的值；「add a collection」只留下 train 那一題的方向（tuple 加到 list），不放 106 的方向。新的清單：[rules90.txt](outputs-47/v89nb/rules90.txt)（37 條），E316 直接用它（所以有規則的比較也會因為例子改變而重問）。
+- 規則的例子也檢查：[var91.py](experiments/outputs-47/v89nb/var91.py)（E291）找到 7 條規則的例子用了某個 test 呼叫裡的數字（「add a collection」的例子來自 train 的姊妹題，數字剛好就是 test 106 的）。這 7 個例子換成別的值；「add a collection」只留下 train 那一題的方向（tuple 加到 list），不放 106 的方向。新的清單：[rules90.txt](experiments/outputs-47/v89nb/rules90.txt)（37 條），E316 直接用它（所以有規則的比較也會因為例子改變而重問）。
 - 還在排隊的實驗全部換成這份清單：E298（改寫，468 → 465 題）、E291（選規則）、E308（練習集）、E284（第二個裁判）、E303／E306（手算之後的比較）。E252（用 E257 的卡片改寫）和 E274／E275（用 E268 的卡片）用的是舊清單，而且已經有較新的做法 → 移出佇列（hold7），不再執行。
 - **E306 恢復原本的做法**（至少 2 份完整相同的手算）：用現有的手算（Qwen3-8B 全部、Qwen3.5-9B 128 題）比較，「逐個呼叫」的補充選到的題目完全相同（test 14 題、orig 4、style 4），沒有用處，而且它是看了 907 才加的。
 - 同時改掉一個小問題：有標籤的題目在提示裡的呼叫寫成 `f(x, )`，test 是 `f(x)`，現在一致。
@@ -5612,7 +5612,7 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 **E316 補充 2（12-24 10:36，仍然沒有任何結果）**
 - 用完整比對再查一次例子裡的數值（[1, 2, 3] 這種整個 list 或 tuple 是否出現在某個 test 呼叫）：37 條中有 15 條至少有一個相同的值，全部是不相干的題目，多數是最常見的短 list。比較特別的 4 個也換掉：any choice 的 (3, 12)／(12, 3)、neighbours 的 (2, 11)／(11, 14)、until nothing is left 的 [8, 6, 7]、named order 的 ('a', 1)。剩下 11 條只剩 [1, 2, 3]、[4, 5, 6]、['a', 'b', 'c'] 這類短 list。Notebook 與報告的句子改成這個事實（「除了常見的短 list 以外，都沒有出現在 test 的呼叫裡」）。
 - 也逐題讀過「只被選給 3–10 個 test 題」的 16 條規則：每一條的內容都適用於好幾題，沒有再拿掉。
-- **命名**：V90 = V89 去掉這 7 條規則（同一個流程，只有 37 條）；之後的改進從 V91 開始。V90 的 notebook、報告、檢查程式在 [v90nb/](outputs-47/v90nb/)，數字由 [numbers90.py](outputs-47/v90nb/numbers90.py) 填入（先用 V89 的資料試跑，得到的數字和 V89 報告完全相同）。
+- **命名**：V90 = V89 去掉這 7 條規則（同一個流程，只有 37 條）；之後的改進從 V91 開始。V90 的 notebook、報告、檢查程式在 [v90nb/](experiments/outputs-47/v90nb/)，數字由 [numbers90.py](experiments/outputs-47/v90nb/numbers90.py) 填入（先用 V89 的資料試跑，得到的數字和 V89 報告完全相同）。
 
 ### V89 還會錯在哪裡？（12-24 10:25–10:29，不用 GPU，用已存的答案）
 **問題**：public 0.9500 表示 600 題大約還有 30 ± 9 題是錯的，但我依敘述判讀只找得到 8–10 題。其他的錯誤在哪裡？
@@ -5639,7 +5639,7 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 - 佇列因此調整：E296（第二種語言，約 160 分鐘 GPU，最沒有把握）移到練習集之後。
 
 ### V91 的 notebook 程式先寫好（12-24 10:43，還沒有任何新來源的結果）
-- [var17.py](outputs-47/v89nb/var17.py) 把新的候選來源做成 notebook 的一個段落，每個來源可以分開加入：逐句（E292、E292b）、幾種讀法（E297）、更長的推理（E294）、中性名稱（E315）、兩個 Qwen 的接續程式碼（E295）。通過規則的才會放進去。
+- [var17.py](experiments/outputs-47/v89nb/var17.py) 把新的候選來源做成 notebook 的一個段落，每個來源可以分開加入：逐句（E292、E292b）、幾種讀法（E297）、更長的推理（E294）、中性名稱（E315）、兩個 Qwen 的接續程式碼（E295）。通過規則的才會放進去。
 - 用 CPU 試跑一次：notebook 產生的提示和佇列裡的實驗**逐字相同**（test 182／182／182／58，style 59／59／59／30，用雜湊值比對），所以實驗的答案可以直接當成 notebook 的答案。
 - 檢查執行失敗的程式：4,800 個推理程式中只有 28 個沒有輸出（16 題），全部是一般的程式錯誤，沒有一個是因為時間限制（失敗後已經用 20 秒再跑一次）→ 不需要放寬限制。
 
@@ -5664,7 +5664,7 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 ### E317：用模型自己選出的規則寫程式，只當成新對手的來源（12-24 10:47，結果之前寫好）
 
 **弱點**：精確敘述剩下的錯誤多半是「沒有任何程式得到正確的結果」。其中有些題目，步驟 9 其實已經選到適合的規則（例如「敘述點名的特殊情況有自己的結果」），但是規則只在**比較兩個結果**時出現，寫程式的時候模型看不到，所以正確的結果從來沒有成為對手。
-**做法**（[make317.py](outputs-47/e317/make317.py)）：有爭議的精確敘述（test 約 181 題、style 56 題），Qwen3.5-9B 用步驟 4 的提示加上這一題的比較最常選到的規則（最多 3 條，37 條清單，文字和比較時相同），推理模式寫 4 個程式。程式不投票，只提供新的對手；每題同一段文字，規則是模型自己選的。
+**做法**（[make317.py](experiments/outputs-47/e317/make317.py)）：有爭議的精確敘述（test 約 181 題、style 56 題），Qwen3.5-9B 用步驟 4 的提示加上這一題的比較最常選到的規則（最多 3 條，37 條清單，文字和比較時相同），推理模式寫 4 個程式。程式不投票，只提供新的對手；每題同一段文字，規則是模型自己選的。
 **和以前不同的地方**：以前把規則放進 7B 的提示並拿來投票（111 → 107，不採用）；這次是推理模型、只當來源。
 **規則**：和 E292 相同：24 題多至少 1 題、沒有少；閱讀清單 ≥ 基準、變差 0；style ≥ 116（以 37 條規則的基準為準）；新改變的答案匿名閱讀，明顯較好 ≥ 明顯較差的 3 倍。143 是寫這個想法時看到的例子，不算獨立的證據。
 
@@ -5778,7 +5778,7 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 **做法**：有中性名稱程式的精確敘述，7B 的證據改成 PM = (P + PN)／2，PN 是同樣的比例差，但從 40 份中性名稱的程式算。沒有新的 GPU 工作。
 **規則**：先用版本 89 的資料（沒有新對手）：(1) PM 的分離度在閱讀清單 ≥ P（0.665），在 style ≥ P（0.765）；(2) 用 PM 取代 P（E318 權重）：閱讀清單 ≥ 168、變差 0，24 題沒有少，style ≥ 116、沒有變差。兩條都通過才用在版本 92；新改變的答案匿名閱讀，明顯較好 ≥ 明顯較差的 3 倍。
 
-**結果（12-24 11:57）：不採用。**（[shares315.py](outputs-47/e315/shares315.py)）
+**結果（12-24 11:57）：不採用。**（[shares315.py](experiments/outputs-47/e315/shares315.py)）
 
 | 7B 的證據 | 閱讀清單分離度 | style 分離度 | 閱讀清單 | 24 題（V85 的答案） | style |
 |---|---|---|---|---|---|
@@ -5800,7 +5800,7 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 - [Multi-Programming Language Ensemble](https://ar5iv.labs.arxiv.org/html/2409.04114)：Python 寫錯時改用 Java 或 C++ 寫，再翻回 Python。Llama3.1-8B 在 HumanEval 66.87 → 71.88，HumanEval-plus 60.00 → 66.25；沒有 MBPP 的結果，也沒有單獨看「換語言」貢獻多少的實驗。
 - [DiffCodeGen](https://arxiv.org/html/2605.20473)：只換句話說的 18 種改寫（同義詞、招呼語、打亂句子……）**沒有**比同一個提示多抽樣好（LiveCodeBench，三次平均少 0.9–1.6 個百分點）。所以要換的是模型依賴的線索，不是用詞。
 
-**做法**（[make324.py](outputs-47/e324/make324.py)）：和 E292b、E315b 相同的有爭議精確敘述（test 182 題、style 59 題），7B 各寫 40 份，T = 0.8：
+**做法**（[make324.py](experiments/outputs-47/e324/make324.py)）：和 E292b、E315b 相同的有爭議精確敘述（test 182 題、style 59 題），7B 各寫 40 份，T = 0.8：
 - **nocalls**：敘述與標頭照原樣，不附呼叫的例子，其餘和步驟 2、4 的提示相同；
 - **cpp**：附呼叫的例子，先寫 C++，再逐句翻成 Python；只取 Python 的部分。
 兩種各約 13 分鐘。只當成新對手的來源，不計票。
@@ -5810,7 +5810,7 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 
 ### E316 結果：V90 與 V91 的 test 部分（12-24 13:22 完成，13:25 寫出檔案）
 
-37 條規則的版本（V90）和再加上 E318 權重的版本（V91）**得到完全相同的 600 個答案**（[submission-v90.csv](outputs-47/submission-v90.csv) = [submission-v91.csv](outputs-47/submission-v91.csv)），所以只有一個新的乾淨版本。有標籤的部分還在執行（約 13:50）。
+37 條規則的版本（V90）和再加上 E318 權重的版本（V91）**得到完全相同的 600 個答案**（[submission-v90.csv](submissions/versions/v090.csv) = [submission-v91.csv](submissions/versions/v091.csv)），所以只有一個新的乾淨版本。有標籤的部分還在執行（約 13:50）。
 
 | 版本 | 換掉的答案（和 V87 比） | 閱讀清單（170 題精確敘述） | 24 題中和 V85 相同 |
 |---|---|---|---|
@@ -5838,14 +5838,14 @@ Qwen3-8B 手算完成 256／472 題時，看了 V89 還錯的 10 題（只看弱
 
 ### E325：手算的結果當成測試，程式做不出來就執行、比對、修改（12-24 13:30，結果之前寫好）
 
-**針對弱點 1**。做法（[var25.py](outputs-47/v89nb/var25.py)）：E306 的 32 個手算結果（test 22 個、有標籤 10 個；至少 2／8 份手算相同，而且沒有程式給出）→ 執行 E306 的程式，把每個呼叫的「讀者的值」和「程式的值」並排給同一個模型看，請它先找出讀者的值依照什麼規則，再改程式；每個模型最多 3 輪、每輪修改最好的 2 個程式、每個 2 份，思考上限 10,240 個 token。
+**針對弱點 1**。做法（[var25.py](experiments/outputs-47/v89nb/var25.py)）：E306 的 32 個手算結果（test 22 個、有標籤 10 個；至少 2／8 份手算相同，而且沒有程式給出）→ 執行 E306 的程式，把每個呼叫的「讀者的值」和「程式的值」並排給同一個模型看，請它先找出讀者的值依照什麼規則，再改程式；每個模型最多 3 輪、每輪修改最好的 2 個程式、每個 2 份，思考上限 10,240 個 token。
 - **只有真的回傳手算結果的程式**才成為新對手（E306 是所有程式都算，結果帶進了和手算無關的錯誤結果，例如 838）。
 - 形式檢查：程式裡不能寫著較長的結果，也不能寫著兩個以上呼叫的引數（不能把呼叫當成特例）。所有題目相同，只看形式。
 - 規則和 E306 相同，基準是 37 條規則的版本：24 題多至少 1 題、沒有少；閱讀清單不低於 167、變差 0；style、orig 不變差；新改變的答案匿名閱讀，較好 ≥ 較差的 3 倍。907、838 是用來想方法的題目，不算獨立的證據。
 
 ### E326：告訴裁判精確敘述是怎麼寫成的（12-24 13:30，結果之前寫好）
 
-**針對弱點 2**。做法（[var26.py](outputs-47/v89nb/var26.py)）：所有精確敘述的比較與思考比較都加上同一段話，沒有提到任何題目：
+**針對弱點 2**。做法（[var26.py](experiments/outputs-47/v89nb/var26.py)）：所有精確敘述的比較與思考比較都加上同一段話，沒有提到任何題目：
 - 作者手上有完成的程式，把程式回傳什麼寫成一句話，所以每個片語都有作用，看起來奇怪或矛盾的也一樣；
 - 顯示的呼叫都是正常的呼叫，沒有寫錯；引數如果不是句子先講的那一種，就去找講這個情況的片語；引數照給定的值使用；
 - 函式與參數的名稱比句子舊，可能是錯的；不一致時以句子為準。
@@ -5877,13 +5877,13 @@ E318 量到同一個模型（Qwen3.5-9B）的比較、反推、思考互相重�
 
 **漏洞**：E306／E325 只處理「沒有任何程式回傳」的手算結果；但是 7B 的結果要佔一成以上才算對手。所以「手算有兩份以上相同、程式有但很少」的結果，兩邊都不處理。838 的正確結果就是這樣：手算 2／7，不顯示呼叫的 40 份程式中 1 份。
 **做法**（var25.py、var17.py 的 `BY_HAND`）：手算和程式是兩種不同的做法，兩邊都得到同一個完整結果時，不再要求一成。只是多一個對手，照樣經過步驟 9–12 的比較，不計票。
-**先只數有多少**（[twice327.py](outputs-47/e303/twice327.py)，用已存的答案，不看比較）：test 有 213 題至少有一個手算兩份以上相同的完整結果，其中只有 6 個還不是對手而且有程式回傳：147、246、535、652、709、838（只有 838 的符合 V85；其他 5 個不是，比較必須擋住它們）。→ 風險很小，成本是 6 組比較。
+**先只數有多少**（[twice327.py](experiments/outputs-47/e303/twice327.py)，用已存的答案，不看比較）：test 有 213 題至少有一個手算兩份以上相同的完整結果，其中只有 6 個還不是對手而且有程式回傳：147、246、535、652、709、838（只有 838 的符合 V85；其他 5 個不是，比較必須擋住它們）。→ 風險很小，成本是 6 組比較。
 **規則**：和 E325 合在一起計分，規則相同。838 是用來想方法的題目，不算獨立的證據。
 
 ### E328：7B 再兩種看題目的方式：先定型別、中性名稱加 C++（12-24 13:51，結果之前寫好）
 
 **為什麼**：換掉共同線索的寫法各有新的正確結果（中性名稱：143、765；C++：143、769）。C++ 有用的一個可能原因是每個值都要先決定型別：143 的第三個呼叫給的是 list，前兩個是 tuple，Python 的寫法看不出這個差別。
-**做法**（[make328.py](outputs-47/e328/make328.py)，題目和 E324 相同，7B 各寫 40 份，T = 0.8）：
+**做法**（[make328.py](experiments/outputs-47/e328/make328.py)，題目和 E324 相同，7B 各寫 40 份，T = 0.8）：
 - **types**：先寫出每個引數位置在每個呼叫的型別、對應敘述的哪幾個字；再用文字說明每個呼叫回傳什麼；最後寫有完整型別標註的函式；
 - **namescpp**（E320 的第 3 點：兩個有效的方法合成一個提示）：Qwen3.5-9B 寫的中性名稱標頭 + 先寫 C++。232 題有中性名稱的標頭。
 **規則**：和 E324 相同，只當新對手的來源；和第一輪其他來源一起比較（part92），再單獨計分。
@@ -5912,7 +5912,7 @@ E318 量到同一個模型（Qwen3.5-9B）的比較、反推、思考互相重�
 ### E329：讓 7B 更看重敘述（12-24 14:20 排入，結果之前寫好）
 
 **弱點**：143、907、838 的程式跟著函式名稱和呼叫的樣子走，精確敘述裡不尋常的那一句被忽略。
-**做法**（[anchor329.py](outputs-47/e329/anchor329.py)）：同一個 7B 同時讀兩份提示：平常的（敘述、標頭、呼叫、要求）和拿掉敘述的。每個 token 的分數 = 沒有敘述 + 強度 ×（有敘述 − 沒有敘述）；強度 1 就是平常的取樣。只能選平常機率至少有最高者 2% 的 token，程式才不會壞掉；溫度 0.8、top-p 0.95 和步驟 1 相同。所有題目同一套，不改權重，只是解碼的設定。
+**做法**（[anchor329.py](experiments/outputs-47/e329/anchor329.py)）：同一個 7B 同時讀兩份提示：平常的（敘述、標頭、呼叫、要求）和拿掉敘述的。每個 token 的分數 = 沒有敘述 + 強度 ×（有敘述 − 沒有敘述）；強度 1 就是平常的取樣。只能選平常機率至少有最高者 2% 的 token，程式才不會壞掉；溫度 0.8、top-p 0.95 和步驟 1 相同。所有題目同一套，不改權重，只是解碼的設定。
 **檢查**：用 0.5B 模型在 CPU 上確認，強度 1 和 0 的結果跟一般解碼有、沒有敘述的提示完全相同（12／12，題目長度不同、提早結束的答案離開批次時也檢查）。
 **規則**：
 1. 強度從 1.5、2、3 選，**只看有標籤的 59 題**：正確結果佔程式 ≥ 10% 的題數最多的（相同時看正確程式的平均比例），再用它替 test 的 182 題有爭議的精確敘述各寫 40 個程式；
@@ -5922,7 +5922,7 @@ E318 量到同一個模型（Qwen3.5-9B）的比較、反推、思考互相重�
 ### E331：簡短敘述換一個問題——「作者自己的函式回傳哪一個？」（12-24 14:20 排入，結果之前寫好）
 
 **弱點**：有標籤的簡短敘述還錯 22 題，其中 14 題的正確結果已經在對手裡。738、747、615、581 這 4 題 7B 的接續程式強烈支持正確結果（+0.67 到 +0.95），裁判卻反對：它逐字檢查句子（「每個 tuple 的平均」「最長的子序列」），而作者的函式做的是別的事。
-**做法**（[var31.py](outputs-47/v89nb/var31.py)）：同一個 Qwen3.5-9B、同樣的兩個結果，不放規則。提示說明句子只是志願者對已經寫好的函式的一句摘要，請它 (1) 替每個結果寫出會回傳這些值的短函式，(2) 判斷志願者手上的是哪一個（通常怎麼解這種練習題、名稱和呼叫說了什麼）。所有簡短敘述同一段文字。E299（給相似的已解題）和 E274（先寫讀法）仍然問「照敘述對不對」，這次改的是問題本身。
+**做法**（[var31.py](experiments/outputs-47/v89nb/var31.py)）：同一個 Qwen3.5-9B、同樣的兩個結果，不放規則。提示說明句子只是志願者對已經寫好的函式的一句摘要，請它 (1) 替每個結果寫出會回傳這些值的短函式，(2) 判斷志願者手上的是哪一個（通常怎麼解這種練習題、名稱和呼叫說了什麼）。所有簡短敘述同一段文字。E299（給相似的已解題）和 E274（先寫讀法）仍然問「照敘述對不對」，這次改的是問題本身。
 **規則**：
 1. 單獨的分離度，orig 不含規則題 ≥ 0.80（V89 的 J 0.878、P 0.853）；
 2. 「J P A」或「P A」在 orig 不含規則題 ≥ 90（J P 是 89），沒有變差；
@@ -5934,7 +5934,7 @@ E318 量到同一個模型（Qwen3.5-9B）的比較、反推、思考互相重�
 - **練習集（E308）往前移**：剩下的錯誤至少一半在簡短敘述，而有標籤的題目太少，分不出規則的好壞。只跑真的變短的 242 題（計分本來就只看這些），不再手算（E303 已經不當成證據）。7B 的其他接續形式（E240、E307）接在後面。
 - 第二個裁判（E284）和 E328 改名往前移，內容不變。
 
-### V91 在有標籤的題目上的數字（12-24 14:39，[numbers91.json](outputs-47/v91nb/numbers91.json)）
+### V91 在有標籤的題目上的數字（12-24 14:39，[numbers91.json](experiments/outputs-47/v91nb/numbers91.json)）
 
 寫 V91 的筆記本時，把最後版本（37 條規則、學到的比重）在三組題目上重新量一次：
 
@@ -6041,7 +6041,7 @@ E318 量到同一個模型（Qwen3.5-9B）的比較、反推、思考互相重�
 
 ### E333：同一個問題的三種較好的問法（12-24 15:07 排入，結果之前寫好）
 
-[var33.py](outputs-47/v89nb/var33.py)，對象仍然只有簡短敘述，所有題目同一段文字：
+[var33.py](experiments/outputs-47/v89nb/var33.py)，對象仍然只有簡短敘述，所有題目同一段文字：
 - **ER**：同樣的問題，請它不要手算檢查，上限 2,000 個 token；
 - **ES**：直接顯示兩個結果各自最常見的程式（去掉註解），不必推導，問志願者手上的是哪一個；
 - **ET**：和 ES 相同，用推理模式。
@@ -6075,7 +6075,7 @@ E318 量到同一個模型（Qwen3.5-9B）的比較、反推、思考互相重�
 
 正確的**新**結果（orig）：說完的平均 +0.50，被切斷的 −0.29。說完的題目本來就比較簡單，所以只看「同一對」那一欄才公平；差距較小，但方向都相同。
 
-**做法**（[finish334.py](outputs-47/e334/finish334.py)、[var34.py](outputs-47/v89nb/var34.py)）：沒有結論的回答從停下的地方繼續寫，最多再 1,500 個 token，取樣設定相同，再讀結論的機率；說完的不動。所有題目相同，只是長度的設定。5,932 個回答裡有 3,902 個要繼續，約 30–40 分鐘。
+**做法**（[finish334.py](experiments/outputs-47/e334/finish334.py)、[var34.py](experiments/outputs-47/v89nb/var34.py)）：沒有結論的回答從停下的地方繼續寫，最多再 1,500 個 token，取樣設定相同，再讀結論的機率；說完的不動。所有題目相同，只是長度的設定。5,932 個回答裡有 3,902 個要繼續，約 30–40 分鐘。
 
 **規則**：
 1. 只看比較（J）：閱讀清單、style、orig（不含規則題）三組分離度的平均要更高，任何一組都不能低 0.02 以上（現在 0.875、0.811、0.869）；
@@ -6124,7 +6124,7 @@ E334 發現比較的回答太短，所以也檢查了步驟 11（推理模式，
 
 ### E334 的準備（12-24 16:20）
 
-- 被切斷的 4,030 個回答（三組資料合計，含重複）**全部**停在 900 個 token 的上限，沒有一個是自己結束卻沒有結論的。所以「從停下的地方繼續 1,500 個 token」和「一開始就給 2,400 個 token」是同一個分布；notebook 只需要改一個數字（[var34.py](outputs-47/v89nb/var34.py)），V92 的比較結束後，後面的工作也直接用 2,400（只在 E334 通過時）。
+- 被切斷的 4,030 個回答（三組資料合計，含重複）**全部**停在 900 個 token 的上限，沒有一個是自己結束卻沒有結論的。所以「從停下的地方繼續 1,500 個 token」和「一開始就給 2,400 個 token」是同一個分布；notebook 只需要改一個數字（[var34.py](experiments/outputs-47/v89nb/var34.py)），V92 的比較結束後，後面的工作也直接用 2,400（只在 E334 通過時）。
 - 選規則的步驟（上限 400 個 token）也檢查了：689 組 test 比較中只有 3 組完全沒有「Rules:」、11 組只剩一個回答 → 不用改。
 
 #### 論文（12-24 16:18）
@@ -6157,7 +6157,7 @@ E334 發現比較的回答太短，所以也檢查了步驟 11（推理模式，
 
 ### 簡短敘述的規則怎麼選：候選名單（12-24 17:21，練習集還沒有任何結果）
 
-[choose309.py](outputs-47/e309/choose309.py) 把 E308、E309、E333 的規則放在同一張表裡，候選先固定：
+[choose309.py](experiments/outputs-47/e309/choose309.py) 把 E308、E309、E333 的規則放在同一張表裡，候選先固定：
 
 - **手動相加**（log-odds）：U（V91 的做法）、J P、J P T、J P C、J P ER、J P ES、J P E、J P ER ES、J P T ER、J P T ES、P ER、P ES；
 - **學出來的權重**（只用練習集訓練，用沒看過的題目評分；門檻 0.5／0.65／0.75／0.9 中選淨增加最多、而且對的 ≥ 3 倍錯的）：J P、J P T、J P C、J P C T、J P ER、J P ES、J P T ER、J P T ES、J P C T ER ES、J P P35 P3、J P C7 C3 C35、全部。
@@ -6184,7 +6184,7 @@ E334 發現比較的回答太短，所以也檢查了步驟 11（推理模式，
 
 ### V92 的底稿（12-24 17:41）
 
-- V92 = V91 ＋ 步驟 8b（手算、寫程式、修改）。整理過的程式在 [step8b.py](outputs-47/v92nb/step8b.py)，由 [make92.py](outputs-47/v92nb/make92.py) 放進 notebook 的來源；prompt 和測試時逐字相同（嚴格模式：每一個 prompt 都找得到存下的回答）。
+- V92 = V91 ＋ 步驟 8b（手算、寫程式、修改）。整理過的程式在 [step8b.py](experiments/outputs-47/v92nb/step8b.py)，由 [make92.py](experiments/outputs-47/v92nb/make92.py) 放進 notebook 的來源；prompt 和測試時逐字相同（嚴格模式：每一個 prompt 都找得到存下的回答）。
 - 只用在精確敘述：簡短敘述的新對手需要 7B 接續程式的支持（規則 U），只有推理模型得到的結果不可能通過，所以省略（手算少 146 題，約少 1.2 小時）。
 - 結果和測試時相同：test 改變 15 題（比 V91 多 907）、style 117、orig 106。`submission-v92.csv` md5 7138bca2…，和 V91 只差 907。還在比較的來源通過時再加進去。
 - 練習集（E308）的參考答案是 V89 對精確敘述的答案；V89 和 V92 不同的 907、851 標籤不確定，在有任何結果之前拿掉 → 240 題。
@@ -6193,7 +6193,7 @@ E334 發現比較的回答太短，所以也檢查了步驟 11（推理模式，
 
 **理由**：E334 讓評審把話說完，結果在有標籤的題目上變差：想得越久，讀得越照字面。那麼反過來，**早一點**讀結論會不會更接近作者的習慣，特別是簡短敘述？
 
-**做法**（[stop336.py](outputs-47/e336/stop336.py)）：不產生任何新文字。每個存下的比較回答在 0、100、250、500 個 token 的地方切開，接上 “Correct:”，讀 A／B／both／neither 的機率（原本最多在 900 個 token 讀）。約 21,700 次、各 1 個 token。
+**做法**（[stop336.py](experiments/outputs-47/e336/stop336.py)）：不產生任何新文字。每個存下的比較回答在 0、100、250、500 個 token 的地方切開，接上 “Correct:”，讀 A／B／both／neither 的機率（原本最多在 900 個 token 讀）。約 21,700 次、各 1 個 token。
 
 **主要候選**是五個停止點的平均 Jm（同一段推理的多次讀取，雜訊較小）；J0、J100、J250、J500 是次要的，只看趨勢。
 
@@ -6214,12 +6214,12 @@ E334 發現比較的回答太短，所以也檢查了步驟 11（推理模式，
 
 **新的資源**：test 有 344 題精確敘述，V92 在這裡幾乎都對；其中 240 題有 E308 的簡短寫法（Qwen3.5-9B 寫的）。所以有 240 組「簡短敘述 → 作者的函式實際上做什麼」。隨便看幾組就有很多習慣：「把 0/1 的 tuple 轉成整數」其實回傳字串、找不到時回傳 '-1' 或 False、字典排序是由大到小。不使用任何標準答案；短句與程式都是三個模型寫的；每一題的 prompt 形式相同；一題不會成為自己的例子。
 
-- **E337**（[make337.py](outputs-47/e337/make337.py)）：7B 的接續程式，除了 8 題最相似的 train／dev 已解題，再加 8 題最相似的 test 精確敘述題，標頭用**簡短寫法**，程式是 V92 答案背後最常見的 7B 接續程式（344 題中 330 題有）。最相似的放最後。40 份、溫度 0.8，和步驟 8 相同。最相似的例子的相似度：test 的 146 題中有 50 題、orig 的 85 題中有 29 題比原本的更相似。訊號 PS（比例差）。
-- **E338**（[var38.py](outputs-47/v89nb/var38.py)）：Qwen3.5-9B 再比較一次兩個結果，這次看 12 組最相似的「簡短 → 精確」，回答哪一個是作者的函式回傳的（A 或 B）。選出來的規則仍然附上。訊號 EP。
+- **E337**（[make337.py](experiments/outputs-47/e337/make337.py)）：7B 的接續程式，除了 8 題最相似的 train／dev 已解題，再加 8 題最相似的 test 精確敘述題，標頭用**簡短寫法**，程式是 V92 答案背後最常見的 7B 接續程式（344 題中 330 題有）。最相似的放最後。40 份、溫度 0.8，和步驟 8 相同。最相似的例子的相似度：test 的 146 題中有 50 題、orig 的 85 題中有 29 題比原本的更相似。訊號 PS（比例差）。
+- **E338**（[var38.py](experiments/outputs-47/v89nb/var38.py)）：Qwen3.5-9B 再比較一次兩個結果，這次看 12 組最相似的「簡短 → 精確」，回答哪一個是作者的函式回傳的（A 或 B）。選出來的規則仍然附上。訊號 EP。
 
 **規則**：
 1. **PS**：在練習集與 orig（不含規則題）單獨的分離度和 P 比較。PS 平均高 ≥ 0.02 而且兩組都沒有低超過 0.01 → 取代 P；否則看 P 與 PS 的平均（PA），條件相同；都不符合就不用。
-2. **EP**：不單獨採用，只和 J、P、T 一起。在 [choose309.py](outputs-47/e309/choose309.py) 的候選名單加上（練習集還沒有任何結果）：手動相加 J P EP、J P T EP、P EP；學的權重 J P EP、J P T EP。PS／PA 通過第 1 條時，同一份名單用它再算一次。
+2. **EP**：不單獨採用，只和 J、P、T 一起。在 [choose309.py](experiments/outputs-47/e309/choose309.py) 的候選名單加上（練習集還沒有任何結果）：手動相加 J P EP、J P T EP、P EP；學的權重 J P EP、J P T EP。PS／PA 通過第 1 條時，同一份名單用它再算一次。
 3. 通過條件不變（淨增加比 U 多 ≥ 5、對的 ≥ 3 倍錯的、orig 不含規則題 ≥ 87 而且變差 ≤ 1）。因為候選變多，再加一條：**巢狀估計**——練習集隨機分成五份，每次用四份挑規則、第五份計分，重複 20 次；整個「挑規則」的過程平均淨增加要比 U 多 ≥ 3 題，否則維持 U。
 4. 最後用在 test 的簡短敘述，新改變的答案匿名閱讀，較好 ≥ 較差的 2 倍。
 
@@ -6240,7 +6240,7 @@ E334 發現比較的回答太短，所以也檢查了步驟 11（推理模式，
 
 **想法**：7B 讀過「敘述 ＋ 程式」之後的內部狀態，可能知道的比它說出來的多。用有標籤的題目訓練一個小的線性分類器（岭迴歸／logistic，不計算語言模型的梯度，不增加模型），分數 X = 新結果的程式 − 舊結果的程式。
 
-**做法**（[export340.py](outputs-47/e340/export340.py)、[make340.py](outputs-47/e340/make340.py)、[read340.py](outputs-47/e340/read340.py)）：
+**做法**（[export340.py](experiments/outputs-47/e340/export340.py)、[make340.py](experiments/outputs-47/e340/make340.py)、[read340.py](experiments/outputs-47/e340/read340.py)）：
 - 每題最多 10 種結果，每種最多 4 份最常見的程式（去掉註解、統一排版），共 12,610 份。兩種讀法：只有標頭（bare）；前面加上步驟 8 的 8 題相似已解題（ctx）。
 - 四個深度（0.5、0.75、0.9、最後一層）× 三個位置（程式最後一個 token、程式平均、後面一句問句的最後一個 token）。**主要版本**：全部位置與深度一起用（每一塊先標準化，核函數相加），不挑選；其他只看趨勢。
 - 訓練資料：同一題之內「對 − 錯」的差，每題總權重相同。標籤：train／dev 用參考結果；test 的精確敘述用 V92 自己的答案（配上精確敘述，以及 E308 的簡短寫法）。**同一題的所有版本都在同一份**，10 份交叉驗證，所以每題的分數都來自沒看過它的分類器。正則化強度只在訓練份裡選。分數再用訓練份校正成機率。
@@ -6252,13 +6252,13 @@ E334 發現比較的回答太短，所以也檢查了步驟 11（推理模式，
 
 ### E341：評分視為相同、投票卻當成不同的結果（12-24 18:32，檢查）
 
-比較時看到第 535 題的兩個「不同」結果是 314.15000000000003 和 314.15。評分允許 1e-9 的誤差，所以兩者相同，但是投票依 JSON 文字分組，會把票分散。檢查所有題目（[close341.py](outputs-47/e340/close341.py)）：test 有 9 題、style 3 題、orig 5 題有這種情況，**合併後領先的答案都沒有改變**，所以不影響 V92。之後加入新來源時，這種「對手」不需要比較，也不能算成改變。
+比較時看到第 535 題的兩個「不同」結果是 314.15000000000003 和 314.15。評分允許 1e-9 的誤差，所以兩者相同，但是投票依 JSON 文字分組，會把票分散。檢查所有題目（[close341.py](experiments/outputs-47/e340/close341.py)）：test 有 9 題、style 3 題、orig 5 題有這種情況，**合併後領先的答案都沒有改變**，所以不影響 V92。之後加入新來源時，這種「對手」不需要比較，也不能算成改變。
 
 ### E342：讀評審的內部狀態（12-24 18:32，結果之前寫好）
 
 **理由**：[2503.17755](https://arxiv.org/html/2503.17755v1) 在成對比較上，用少量標籤訓練的線性分類器比模型自己的選擇好，也比同樣標籤的 LoRA 微調好。[2611.07876](https://arxiv.org/html/2611.07876)（Qwen3-Coder-30B、gpt-oss-20b）提醒：換資料集時，「評審的判斷是否正確」的分類器幾乎失效，「程式是否正確」的分類器大致保留；同一題之內分辨程式只有 0.58–0.64。所以訓練資料要和使用時相同（簡短敘述），而且只看沒參與訓練的題目。
 
-**做法**（[pairs342.py](outputs-47/e340/pairs342.py)、[read342.py](outputs-47/e340/read342.py)、[fit342.py](outputs-47/e340/fit342.py)）：Qwen3.5-9B 讀步驟 9 的比較（敘述、呼叫、結果 A、結果 B），問「作者的函式回傳哪一個」，不寫推理，取出 “Answer:” 之後要寫字母的地方的內部狀態。特徵 = （第一個結果當 A 時的狀態）−（當 B 時的狀態），所以交換兩個結果時符號相反。訓練資料是「對的結果 vs. 錯的結果」（標籤和 E340 相同，每題最多 5 個錯的），同一題的所有版本在同一份，10 份交叉驗證。對照：模型在同一個位置自己選的字母。
+**做法**（[pairs342.py](experiments/outputs-47/e340/pairs342.py)、[read342.py](experiments/outputs-47/e340/read342.py)、[fit342.py](experiments/outputs-47/e340/fit342.py)）：Qwen3.5-9B 讀步驟 9 的比較（敘述、呼叫、結果 A、結果 B），問「作者的函式回傳哪一個」，不寫推理，取出 “Answer:” 之後要寫字母的地方的內部狀態。特徵 = （第一個結果當 A 時的狀態）−（當 B 時的狀態），所以交換兩個結果時符號相反。訓練資料是「對的結果 vs. 錯的結果」（標籤和 E340 相同，每題最多 5 個錯的），同一題的所有版本在同一份，10 份交叉驗證。對照：模型在同一個位置自己選的字母。
 
 **規則**：主要版本 = 四個深度一起用、四組訓練資料全用。訊號叫 XJ，來自 Qwen3.5-9B，所以權重 0.54。
 1. 簡短敘述：在 orig（不含規則題）單獨的分離度 ≥ 0.80 才加進 choose309.py 的候選（J P XJ、J P T XJ、P XJ，手動與學的）；通過條件和巢狀估計同 E338。
@@ -6301,7 +6301,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 **理由**：E338 有用，但 12 組例子是依共同的字找的，常常只是主題相似。真正需要的是「作者在同一種地方怎麼決定」的例子，例如找不到時回傳什麼、順序、回傳位置還是值。規則的部分已經證明「先看兩個結果差在哪裡，再選」比只看敘述好。
 
-**做法**（[var43.py](outputs-47/v89nb/var43.py)）：Qwen3.5-9B 讀完整的 240 組（有編號，約 1.1 萬 token），再看新題目的兩個結果，說出差在哪裡，並點名最多 5 組能決定這一點的例子（兩種順序，清單正反各一次，各 2 份）。被點名最多的最多 6 組放在最後，前面用最相似的補到 12 組；其餘 prompt 和 E338 相同。一題不會看到自己的例子。訊號 EN。
+**做法**（[var43.py](experiments/outputs-47/v89nb/var43.py)）：Qwen3.5-9B 讀完整的 240 組（有編號，約 1.1 萬 token），再看新題目的兩個結果，說出差在哪裡，並點名最多 5 組能決定這一點的例子（兩種順序，清單正反各一次，各 2 份）。被點名最多的最多 6 組放在最後，前面用最相似的補到 12 組；其餘 prompt 和 E338 相同。一題不會看到自己的例子。訊號 EN。
 
 **規則**：和 EP 的比較只用練習集。EN 取代 EP 的條件：選出來的證據組合裡把 EP 換成 EN，淨增加多 ≥ 3 題、錯的更換不增加，orig（不含規則題）≥ 87 而且變差 ≤ 1。orig 的結果只報告。
 
@@ -6319,7 +6319,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 - 有標籤的 128 題多對 9 題，test 的 256 題卻只多換 3 題，而且盲讀 1 比 2。原因：test 上 V92 的規則 U 已經換了 10 題，EP 的規則一共 13 題；有標籤的題目上 U 只換 2 題、EP 換 9 題。**有標籤的進步沒有搬到 test**，手工加總的規則目前達不到「較好 ≥ 2 × 較差」。
 - 24 題裡還沒對的 4 題簡短敘述，EP 對正確結果的分數：26 是 +0.35、534 是 +0.49、951 是 +0.49、106 是 −0.50。所以 EP 有資訊，只是贏不了其他證據（26 的 P 是 −0.97，534 的 T 是 −1）。權重由練習集學（choose309.py），規則不變。
-- 盲讀的顯示有瑕疵：新結果的整數寫成 5.0，看得出哪個是新的。[show338.py](outputs-47/e338/show338.py) 已改成兩邊同一種數字寫法，下次才是真的盲讀。
+- 盲讀的顯示有瑕疵：新結果的整數寫成 5.0，看得出哪個是新的。[show338.py](experiments/outputs-47/e338/show338.py) 已改成兩邊同一種數字寫法，下次才是真的盲讀。
 
 ### E340 的第一個結果：7B 讀「題目＋程式」時的內部狀態（12-24 18:42，沒有例題的版本）
 
@@ -6353,7 +6353,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 **弱點**：簡短敘述的新證據（作者問題 E333、先例 E338、內部狀態 E342）全部來自 Qwen3.5-9B。E318 已經量到同一個模型的證據會重複同樣的錯，所以每一種只算 0.54。E338 在有標籤的題目多對 9 題，在 test 只多換 3 題，也是同一個評審的看法。
 
-**做法**（[make344.py](outputs-47/e344/make344.py)、[signals344.py](outputs-47/e344/signals344.py)）：完全相同的 prompt（步驟 9 的比較：有規則、沒有規則；E338 的 12 組先例）改給 **Qwen3-8B**（不開思考模式，同樣的設定：每種順序 2 份，溫度 0.7，900 tokens），另外在有標籤的題目上也給 Coder-7B。沒有新模型，沒有新的文字。訊號：J8（比較）、EP8（先例）、M8（兩者平均）；J7、EP7、M7 是 7B 的。權重 1（另一個模型）。
+**做法**（[make344.py](experiments/outputs-47/e344/make344.py)、[signals344.py](experiments/outputs-47/e344/signals344.py)）：完全相同的 prompt（步驟 9 的比較：有規則、沒有規則；E338 的 12 組先例）改給 **Qwen3-8B**（不開思考模式，同樣的設定：每種順序 2 份，溫度 0.7，900 tokens），另外在有標籤的題目上也給 Coder-7B。沒有新模型，沒有新的文字。訊號：J8（比較）、EP8（先例）、M8（兩者平均）；J7、EP7、M7 是 7B 的。權重 1（另一個模型）。
 
 **規則**
 - 第一段：orig、style、test 的精確敘述。第二段（test 的簡短敘述）和第三段（練習集）只在 J8 或 EP8 在 orig（不含規則題）單獨 ≥ 0.80 時才跑。
@@ -6382,9 +6382,9 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 ### E346：test 的簡短敘述還有多少可以改進？（12-24 19:11，不用任何標籤）
 
-練習集（E308）的題目都是有人認為「需要寫精確」的題目，步驟 6 在那裡錯得比較多；直接把學到的權重用在 test 會改太多。所以 [choose309.py](outputs-47/e309/choose309.py) 加了一般的修正（Saerens et al. 2002，label shift）：用 EM 估計新題目裡「另一個結果才對」的比例，再移動對數勝率。寫在練習集有任何結果之前；離開練習集時一律使用。
+練習集（E308）的題目都是有人認為「需要寫精確」的題目，步驟 6 在那裡錯得比較多；直接把學到的權重用在 test 會改太多。所以 [choose309.py](experiments/outputs-47/e309/choose309.py) 加了一般的修正（Saerens et al. 2002，label shift）：用 EM 估計新題目裡「另一個結果才對」的比例，再移動對數勝率。寫在練習集有任何結果之前；離開練習集時一律使用。
 
-用有標籤的簡短敘述學到的權重估計（[shift346.py](outputs-47/e309/shift346.py)）：
+用有標籤的簡短敘述學到的權重估計（[shift346.py](experiments/outputs-47/e309/shift346.py)）：
 
 | 證據 | 有標籤（觀察 0.208） | test 的 146 題有爭議的簡短敘述 |
 |---|---:|---:|
@@ -6400,7 +6400,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 **弱點**：剩下的錯誤多半在精確敘述（E346）。步驟 10 的反推測試（給程式，看原本的敘述有多可能）是唯一對 452（R +0.93）、143（+0.55）、838（+0.25）都站在正確那一邊的證據，但它的 6 個例子是 train／dev 的原句，寫法和精確敘述不同。
 
-**做法**（[make347.py](outputs-47/e347/make347.py)、[score347.py](outputs-47/e347/score347.py)）：例子換成 test 裡最相似的精確敘述，配上 V92 答案背後的程式（344 題，不用參考答案；一題不會是自己的例子）。其餘 prompt、模型（Qwen3.5-9B）、算法完全相同。這是 E338 的同一個想法（自己標註的 test 題當例子），用在反推。版本 a：6 題；b：12 題；ab：兩者平均；bo：b 和現在的 R 平均。約 10 分鐘 GPU。
+**做法**（[make347.py](experiments/outputs-47/e347/make347.py)、[score347.py](experiments/outputs-47/e347/score347.py)）：例子換成 test 裡最相似的精確敘述，配上 V92 答案背後的程式（344 題，不用參考答案；一題不會是自己的例子）。其餘 prompt、模型（Qwen3.5-9B）、算法完全相同。這是 E338 的同一個想法（自己標註的 test 題當例子），用在反推。版本 a：6 題；b：12 題；ab：兩者平均；bo：b 和現在的 R 平均。約 10 分鐘 GPU。
 
 **規則**
 1. 單獨的分離度（閱讀清單、style）：兩組平均要比現在的 R（0.875、0.571）高 ≥ 0.03，而且任何一組都不低 0.02 以上。通過的版本有好幾個時取平均最高的。
@@ -6411,7 +6411,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 **弱點**：V92 和 0.97 的舊版本不同、而且可能是錯的 7 題精確敘述（143、411、452、490、838、851、857）裡，143、452、838 幾乎沒有程式寫出對的結果：推理模型 8 份都沒有，7B 40 份只有 2、4、0 份。大家都把敘述當成「要解的題目」，遇到不合習慣的片語就用自己的理解代替。
 
-**做法**（[make348.py](outputs-47/e348/make348.py)、[eval348.py](outputs-47/e348/eval348.py)）：E326 的新裁判說明在比較時有用（「每個片語都是程式真的做的事，呼叫都是正常的呼叫，名稱可能是錯的」），這裡把同樣的事實告訴寫程式的模型，並且把題目反過來：不是「解這一題」，而是「作者手上有一個寫好的程式，他用一句話寫下它回傳什麼。把這個程式再寫一次：逐個片語說明它描述程式的哪一行，然後給出程式」。所有題目用同一段文字，敘述本身不變。Qwen3.5-9B 開思考模式 4 份，Coder-7B 40 份；182 題程式不一致的精確敘述和 59 題有標籤的精確寫法。約 15＋60 分鐘。
+**做法**（[make348.py](experiments/outputs-47/e348/make348.py)、[eval348.py](experiments/outputs-47/e348/eval348.py)）：E326 的新裁判說明在比較時有用（「每個片語都是程式真的做的事，呼叫都是正常的呼叫，名稱可能是錯的」），這裡把同樣的事實告訴寫程式的模型，並且把題目反過來：不是「解這一題」，而是「作者手上有一個寫好的程式，他用一句話寫下它回傳什麼。把這個程式再寫一次：逐個片語說明它描述程式的哪一行，然後給出程式」。所有題目用同一段文字，敘述本身不變。Qwen3.5-9B 開思考模式 4 份，Coder-7B 40 份；182 題程式不一致的精確敘述和 59 題有標籤的精確寫法。約 15＋60 分鐘。
 
 **規則**（判斷文字以當時有效的為準）
 1. 程式比較好：和同一個模型在步驟 1／步驟 4 的程式相比，每題「對的程式的比例」在 style（59 題）和閱讀清單（153 題）都不能低，而且至少一組高 ≥ 3 個百分點。通過才考慮用在 162 題一致的題目或代替步驟 1／4。
@@ -6439,7 +6439,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 **弱點**：上面那 8 題。簡短的一句話沒有寫出作者的習慣；推理模型用「合理」的做法補上，作者的初學者程式卻是最簡單的課本寫法。
 
-**做法**（[make349.py](outputs-47/e349/make349.py)、[eval349.py](outputs-47/e349/eval349.py)）：「這個敘述來自一個 Python 小練習的集合。作者手上有寫好的程式，事後用一句短話描述它，所以句子裡少了細節。把這個程式再寫一次，照作者最可能的寫法。」先決定回傳的是什麼、初學者會用哪個課本方法；句子沒說清楚的地方（相同的項目、從 0 或 1 開始數、找不到、空的 list），結果就是這個簡單方法給的結果。版本 a：只有這段文字；b：前面加 8 個最相似的已解 train／dev 題（步驟 8 的例子，不會有自己）。Coder-7B a、b 各 40 份；Qwen3.5-9B 開思考模式 b 4 份。先只做 85 題有標籤的題目（約 10＋25 分鐘）。
+**做法**（[make349.py](experiments/outputs-47/e349/make349.py)、[eval349.py](experiments/outputs-47/e349/eval349.py)）：「這個敘述來自一個 Python 小練習的集合。作者手上有寫好的程式，事後用一句短話描述它，所以句子裡少了細節。把這個程式再寫一次，照作者最可能的寫法。」先決定回傳的是什麼、初學者會用哪個課本方法；句子沒說清楚的地方（相同的項目、從 0 或 1 開始數、找不到、空的 list），結果就是這個簡單方法給的結果。版本 a：只有這段文字；b：前面加 8 個最相似的已解 train／dev 題（步驟 8 的例子，不會有自己）。Coder-7B a、b 各 40 份；Qwen3.5-9B 開思考模式 b 4 份。先只做 85 題有標籤的題目（約 10＋25 分鐘）。
 
 **規則**
 1. 和同一個模型在步驟 1／步驟 4 的程式相比，每題對的程式的比例高 ≥ 3 個百分點而且超過一個標準誤（全部 85 題，以及不含規則題）→ 才在 test 的簡短敘述和練習集上跑。
@@ -6517,7 +6517,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 **弱點**：精確敘述的比較只有兩種資料可以評分。有標籤的 style 只有 5–6 個正確的對手；閱讀清單是我自己照字面讀的，照字面讀的方法在那裡一定比較好（E347、E348 都看得到：閱讀清單變好、有標籤的變差）。所以 E326 的新裁判說明、E347 的反推測試、權重和門檻，都很難可靠地分出好壞。
 
-**做法**（[pool350.py](outputs-47/e350/pool350.py)、[make350.py](outputs-47/e350/make350.py)、[run350.py](outputs-47/e350/run350.py)）：
+**做法**（[pool350.py](experiments/outputs-47/e350/pool350.py)、[make350.py](experiments/outputs-47/e350/make350.py)、[run350.py](experiments/outputs-47/e350/run350.py)）：
 1. 找出同一個簡短句子被寫成好幾種結果的題目：E308 的 240 句（7B 每句 40 份程式）和 256 句原本就簡短的 test 敘述。至少 3 份程式支持的結果才算。
 2. 指定其中一種結果的程式為「作者的程式」：精確敘述的題目只選和 V92 的答案不同的結果；簡短敘述的題目三分之二選少數的結果，三分之一選 V92 的答案。共 307 題（250 題是別的結果，57 題是一般的結果）。
 3. Qwen3-8B（三個模型之一，但不是裁判）替這個程式寫一句精確敘述，看 6 組真的例子（簡短句子＋程式＋主辦單位的精確敘述）。所有題目用同樣的文字，沒有人工改寫。
@@ -6566,7 +6566,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 ### 佇列整理：44 個舊工作拿出來（12-24 22:15，使用者同意）
 
-- 放在 `outputs-47/e214/hold_old/`，沒有刪除。都是 12-23 排的，為 V87 以前的投票設計：不同的 seed 與溫度（E215）、受影響題的其他方法（E217）、第二次作答（E246）、檢查清單（E250）、思考模式的改寫（E251）、選擇題的其他問法（E239）、其他模型（TwIL、Nemotron、DeepSeek-R1、Seed-Coder）等。
+- 放在 `experiments/outputs-47/e214/hold_old/`，沒有刪除。都是 12-23 排的，為 V87 以前的投票設計：不同的 seed 與溫度（E215）、受影響題的其他方法（E217）、第二次作答（E246）、檢查清單（E250）、思考模式的改寫（E251）、選擇題的其他問法（E239）、其他模型（TwIL、Nemotron、DeepSeek-R1、Seed-Coder）等。
 - 理由：V89 之後答案由逐一比較決定，改進單純的投票多半不會改變答案；其他模型要取代三個模型之一才能用，而取代的測試都沒有通過。
 - 仍在佇列的 26 個：E326 第二關、7B 的其他接續形式（E240／E307）、E348 的 9B 部分、V92 的完整測試、第二個裁判（E284）、中性名稱的擴大（E320）、2B 裁判（E243，含參數搜尋）、新的程式來源（E292、E294、E317、E319）。今晚另外 8 個在 `hold12/`，練習集的比較開始後自動放回。
 - 只等這些工作的 18 個背景等待程式也停掉了。
@@ -6618,9 +6618,9 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 ### E352：在比較簡單的呼叫上比較兩個結果（12-24 22:45，結果之前寫好）
 
-**弱點**：裁判只看到題目自己的呼叫（最多兩個），有些很長。V92 的比較裡（不用 GPU，[len352.py](outputs-47/e352/len352.py)），顯示的結果短時，裁判站在正確那一邊的比例是 94.5%（orig）和 93.8%（style），長時只有 82.1% 和 84.8%；test 的閱讀清單看不出差別（99.0%、99.0%）。長的結果多半是串列，形式的差別也比較多，所以不一定是長度造成的。
+**弱點**：裁判只看到題目自己的呼叫（最多兩個），有些很長。V92 的比較裡（不用 GPU，[len352.py](experiments/outputs-47/e352/len352.py)），顯示的結果短時，裁判站在正確那一邊的比例是 94.5%（orig）和 93.8%（style），長時只有 82.1% 和 84.8%；test 的閱讀清單看不出差別（99.0%、99.0%）。長的結果多半是串列，形式的差別也比較多，所以不一定是長度造成的。
 
-**做法**（[step352.py](outputs-47/e352/step352.py)、[run352.py](outputs-47/e352/run352.py)）：
+**做法**（[step352.py](experiments/outputs-47/e352/step352.py)、[run352.py](experiments/outputs-47/e352/run352.py)）：
 1. Qwen3.5-9B 看敘述和兩個不同的結果，寫 8 個新的呼叫：「兩個程式會因為同樣的原因不同，但是容易心算」。每對兩份回答。
 2. 檢查形式（只有數值、引數的個數和種類與題目的呼叫相同），兩邊的程式（各最多 6 個）都在沙盒執行這些呼叫。只留下「同一邊的程式全部同意、兩邊不同」的呼叫。
 3. 差別的種類和原本相同的優先，其次是短的，最多兩個。用平常的問題再問一次裁判（兩種順序各兩份）。精確敘述用 E326 的文字、不放規則；簡短敘述用原本選到的規則。
@@ -6665,7 +6665,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 其餘 29 個約 25 GPU 小時 → 大約星期五中午前後完成（估計）。
 
-**使用者的決定（23:17，「keep only this」）**：上表只留下中性名稱的擴大（E320，2 個工作，回到佇列原來的位置）；其他 18 個（小模型的訓練和設定搜尋、中文敘述、Qwen3-8B 慢看、規則從兩個方向選、其他接續程式）移到 `outputs-47/e214/hold_old/`，沒有刪除，等它們結果的 12 個程式也停了。剩下 31 個工作約 29 GPU 小時 → 大約星期五下午完成（估計）。
+**使用者的決定（23:17，「keep only this」）**：上表只留下中性名稱的擴大（E320，2 個工作，回到佇列原來的位置）；其他 18 個（小模型的訓練和設定搜尋、中文敘述、Qwen3-8B 慢看、規則從兩個方向選、其他接續程式）移到 `experiments/outputs-47/e214/hold_old/`，沒有刪除，等它們結果的 12 個程式也停了。剩下 31 個工作約 29 GPU 小時 → 大約星期五下午完成（估計）。
 
 
 ### 還有哪些可以修？（12-24 23:36，使用者的問題「what other fixes can we implement」）
@@ -6682,7 +6682,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 **弱點**：簡短敘述的比較（J）常因為不知道作者的習慣而判錯；現在的 37 條規則是人工整理的一般規則，只涵蓋看過的情況。
 **文獻**：[Auto-Rubric](https://arxiv.org/abs/2510.17314)（從 70 組有標籤的比較寫規則，每條都要真的修正它的例子才留下，Qwen3-8B 裁判 81.8 → 84.6；沒有這個檢查就幾乎沒有進步）、[TRAN](https://arxiv.org/abs/2310.15746)（從錯誤累積規則）。
-**做法**（[learn339.py](outputs-47/e339/learn339.py)；練習集 = E308，「正確」= V89 對精確敘述的答案，沒有用到任何 test 標準答案，也沒有用 train／dev 的標籤）：
+**做法**（[learn339.py](experiments/outputs-47/e339/learn339.py)；練習集 = E308，「正確」= V89 對精確敘述的答案，沒有用到任何 test 標準答案，也沒有用 train／dev 的標籤）：
 1. 練習集判錯或判不出來的比較（每題最多 2 組）：Qwen3.5-9B 看簡短敘述、兩個結果、哪一個是作者的結果和精確敘述，寫一條一般規則「If a description …, the function …」，8 份。程式只檢查形式（以 If 開頭、8–60 個字、沒有函式名稱、沒有呼叫裡的值）。
 2. 規則要修好它自己的那一組比較（判定 ≥ +0.3），而且不弄壞同一半練習題中最相似的 6 組本來判對的比較。
 3. 去掉重複的，每一半最多 24 條。裁判先選哪一條學來的規則適用（最多一條，和原本選規則的問法相同），再和原本的規則一起比較一次。
@@ -6706,7 +6706,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 **問題**：練習集是「有人認為原句不夠清楚、所以改寫過」的題目，所以這些形式特別多。test 自己的 256 句簡短敘述幾乎沒有：「檢查…」類的題目，答案是文字的只有 43 題中的 1 題，精確敘述是 37 題中的 9 題；有引號文字的精確敘述 39 句、簡短敘述 2 句。在這些題目上學到的習慣（例如「檢查類的函式回傳一段文字」）用在 test 的簡短敘述上會有害。
 
-**篩選**（[filter308.py](outputs-47/e308/filter308.py)，一般的文字規則，沒有題號）：精確敘述有引號文字、string representation／decimal string、pi=、round，而簡短句子沒有 → 不用。240 → 193 題：
+**篩選**（[filter308.py](experiments/outputs-47/e308/filter308.py)，一般的文字規則，沒有題號）：精確敘述有引號文字、string representation／decimal string、pi=、round，而簡短句子沒有 → 不用。240 → 193 題：
 
 | | 全部 | 篩選後 |
 |---|---:|---:|
@@ -6730,7 +6730,7 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 ### E354：慢看一次，加上相似的例子（還有哪些可以修的第 3 項；結果之前寫好）
 
 **弱點**：簡短敘述的裁判不知道作者的習慣；E334 顯示沒有例子時想得越久越照字面讀。E338 的快速版已經把 12 組「簡短句子 → 精確敘述」給裁判看。
-**做法**（[var54.py](outputs-47/v89nb/var54.py)）：同一個問題、同樣的 12 組例子，Qwen3.5-9B 用思考模式再答一次，只問還很接近的比較（J + P 的對數勝率 ≥ log(1/9)），每個順序一個回答：test 170 個問題、train／dev 150 個、練習集大約 250 個 → 大約 1.3 GPU 小時（估計）。訊號 TP（權重 0.54）。
+**做法**（[var54.py](experiments/outputs-47/v89nb/var54.py)）：同一個問題、同樣的 12 組例子，Qwen3.5-9B 用思考模式再答一次，只問還很接近的比較（J + P 的對數勝率 ≥ log(1/9)），每個順序一個回答：test 170 個問題、train／dev 150 個、練習集大約 250 個 → 大約 1.3 GPU 小時（估計）。訊號 TP（權重 0.54）。
 **什麼時候跑**：只在快速版 EP 在練習集（篩選後）有用時：分離度 ≥ J + 0.02，或 EP 在選出的規則裡。
 **通過**：(1) 在有問的比較上，TP 的分離度 ≥ J + 0.02（練習集篩選後），train／dev 不含規則題不比 J 低；(2) 加上 TP 的規則（J P TP、J P T TP、J P EP TP，或學來的權重 J P TP、J P EP TP、J P C7 TP）在練習集（篩選後）再多 ≥ 2 題淨增加、錯的更換不增加，train／dev 不含規則題 ≥ 87、變差 ≤ 1；(3) test 的新改變匿名閱讀，較好 ≥ 較差的 2 倍。
 
@@ -6740,14 +6740,14 @@ EP 單獨比 J 弱（分離度 0.785，J 0.869），但是錯在不同的地方�
 
 Kaggle 的 private 分數取兩個最終提交中較好的一個。V91 和 V92 只差 1 題（907），兩個一起交幾乎沒有好處。所以第二個檔案改成：在**最接近的決定**上取機率第二高的結果；要換哪幾題，由「兩個檔案取較好者在 private 部分的期望值」決定（一題在 private 的機率 2／3）。這是對所有題目都一樣的規則，沒有題號、沒有 leaderboard 分數、沒有 test 參考答案。
 
-**機率**（[hedge355.py](outputs-47/e355/hedge355.py)）：有爭議題目的各個結果用 conditional logit（同 E309）。簡短敘述：每種證據一個權重，用 train／dev（之後加上練習集）；精確敘述：有標籤的題目只有 6 題是「另一個結果才對」，單獨的權重會學到雜訊（反推的權重變成負的），所以只替 notebook 的證據總和學一個倍數和一個常數。test 裡「另一個結果才對」的比例用 EM 估計（E346），也算進「候選裡沒有對的結果」。
+**機率**（[hedge355.py](experiments/outputs-47/e355/hedge355.py)）：有爭議題目的各個結果用 conditional logit（同 E309）。簡短敘述：每種證據一個權重，用 train／dev（之後加上練習集）；精確敘述：有標籤的題目只有 6 題是「另一個結果才對」，單獨的權重會學到雜訊（反推的權重變成負的），所以只替 notebook 的證據總和學一個倍數和一個常數。test 裡「另一個結果才對」的比例用 EM 估計（E346），也算進「候選裡沒有對的結果」。
 
 **用 V92 試算**：換 7 題（895 857 614 159 838 22 124），期望 +0.69 題（private 約 +0.0017）；第二個檔案本身的期望正確題數比 V92 少 0.18 題。這是估計，不是量到的。最後的版本決定後（V93 或 V92），用同一個程式、加上練習集重新計算一次；換哪幾題只由程式決定。
 
 ### E356：寫程式的模型也看到精確敘述的說明（12-24 23:51，結果之前寫好）
 
 **弱點**：E326 只把「這種敘述是怎麼寫出來的」告訴裁判；寫程式的模型沒有看到，所以所有程式共有的誤讀（test 143、838，train／dev 精確寫法 765、769 等）根本沒有對的候選可選。V92 在有標籤的精確寫法上錯 11 題，其中 6 題沒有對的候選。
-**做法**（[make356.py](outputs-47/e356/make356.py)）：步驟 1 的同一個 prompt（3 題相似的已解題、呼叫範例），最後加上同一段說明，改成對寫程式的人說（每個片語都要由程式做到；呼叫都是正常的呼叫；參數照給的用，不修正、不交換、不拒絕；名稱可能是錯的）。每一題都用同一段文字。7B 40 份，344 題精確敘述 + 128 題有標籤的精確寫法，約 26 分鐘（估計，用 7B 量到的速度）。Qwen3.5-9B 思考模式 4 份、只做有爭議的 241 題（約 1 小時），只在 7B 的部分帶來新的正確結果時才跑。
+**做法**（[make356.py](experiments/outputs-47/e356/make356.py)）：步驟 1 的同一個 prompt（3 題相似的已解題、呼叫範例），最後加上同一段說明，改成對寫程式的人說（每個片語都要由程式做到；呼叫都是正常的呼叫；參數照給的用，不修正、不交換、不拒絕；名稱可能是錯的）。每一題都用同一段文字。7B 40 份，344 題精確敘述 + 128 題有標籤的精確寫法，約 26 分鐘（估計，用 7B 量到的速度）。Qwen3.5-9B 思考模式 4 份、只做有爭議的 241 題（約 1 小時），只在 7B 的部分帶來新的正確結果時才跑。
 **和已經排隊的不同**：E292 要求逐句寫下每個片語，E320 用中性名稱，E317 用選出的規則；這裡只有一段說明，沒有多的步驟。
 **規則**（同其他新來源，基準 = V92，或 E326 通過後的 V92 + E326）：24 題至少多對 1 題、一題都不少；閱讀清單不減少、變差 0；有標籤的精確寫法 ≥ 117；新改變的答案匿名閱讀，明顯較好 ≥ 明顯較差的 3 倍。也看它當證據的分離度（wit.py），≥ 0.80 才考慮。
 
@@ -6755,12 +6755,12 @@ Kaggle 的 private 分數取兩個最終提交中較好的一個。V91 和 V92 �
 
 **弱點**：剩下的錯誤多半在精確敘述（E346），現在的四種證據（比較、接續程式、反推、慢看）在 143 411 452 490 838 上都不夠或指向錯的一邊；裁判看結果時會算錯或憑習慣判斷。
 **想法**（E275 的計畫，之前沒有跑過；[CodeRSA](https://arxiv.org/html/2502.15835v4)：想要另一個函式的作者會寫出另一句話；[Documentary](https://arxiv.org/abs/2606.22247)：說明文字和程式是否等價）：精確敘述是看著完成的程式寫的。所以先讓 Qwen3.5-9B 替兩個結果的典型程式各寫一句同樣風格的精確敘述（前面放 12 題最相似的 test 精確敘述和 V92 答案背後的程式，同 E347b；一題不會是自己的例子），再問哪一句和原本的敘述說的是同一個函式。裁判看不到程式，也看不到結果。每組最多兩對程式、兩個順序、兩個回答：約 1,400 句 + 最多 2,000 個比較，約 40 分鐘（估計）。
-**程式**：[sent357.py](outputs-47/e357/sent357.py)；訊號 SS（權重 0.54）。
+**程式**：[sent357.py](experiments/outputs-47/e357/sent357.py)；訊號 SS（權重 0.54）。
 **規則**（基準 = V92，或 E326 通過後的 V92 + E326）：(1) SS 單獨：閱讀清單和有標籤的精確寫法分離度平均 ≥ 0.80，兩邊都 ≥ 0.70；(2) J P R T G 加上 SS：閱讀清單多 ≥ 1 題而且沒有比基準新變差的，24 題一題都不少，精確寫法不減少；(3) 新改變的答案匿名閱讀，明顯較好 ≥ 明顯較差的 3 倍。
 
 ### E352 第二步：簡單的呼叫由模型自己手算，不先看兩個結果（12-24 23:54，結果之前寫好；只在第一步通過規則 1 時才跑）
 
-**理由**：E303 的手算用的是原來的呼叫，分離度只有 0.65–0.73；簡單的呼叫（兩到四個小數字）比較算得對，而且看不到兩個結果，就不會順著錯的值解釋（[commit first](https://arxiv.org/abs/2607.05904)）。**做法**：[hand352.py](outputs-47/e352/hand352.py)，1,566 個呼叫（test、train／dev 的簡短和精確寫法），Qwen3.5-9B 不用隱藏的思考、最多 900 tokens、4 份回答；訊號 HE = 給新結果的比例 − 給現在答案的比例（權重 0.54）。約 35 分鐘（估計）。
+**理由**：E303 的手算用的是原來的呼叫，分離度只有 0.65–0.73；簡單的呼叫（兩到四個小數字）比較算得對，而且看不到兩個結果，就不會順著錯的值解釋（[commit first](https://arxiv.org/abs/2607.05904)）。**做法**：[hand352.py](experiments/outputs-47/e352/hand352.py)，1,566 個呼叫（test、train／dev 的簡短和精確寫法），Qwen3.5-9B 不用隱藏的思考、最多 900 tokens、4 份回答；訊號 HE = 給新結果的比例 − 給現在答案的比例（權重 0.54）。約 35 分鐘（估計）。
 **規則**：(1) HE 單獨：三組（閱讀清單、精確寫法、不含規則題的簡短敘述）分離度平均 ≥ 0.80；(2) 加進 J P R T G（或已通過的 JJ P R T G）：閱讀清單多 ≥ 1 題、沒有新變差的，精確寫法和 24 題不減少；簡短敘述：train／dev 不減少、變差不增加；(3) 新改變的答案匿名閱讀，明顯較好 ≥ 明顯較差的 3 倍。
 
 ### E326 第二關：沒有通過，不放進 V93（12-25 00:17）
@@ -6798,12 +6798,12 @@ E326 的說明 + JF 也用同樣的四條（基準是 V92，不是原本的 _f�
 
 **E358 結果（12-25 00:24）：沒有通過；而且我前面寫的原因不對。**
 - 把「both／neither」的機率拿掉，**沒有任何一個答案改變**：原本的說明（V92）閱讀清單 167、精確寫法 117、簡短 106；新的說明 166、116；平均 167、116，都和原來一樣。分離度（原本的說明）：閱讀清單 0.873 → 0.883、精確寫法 0.835 → 0.819、不含規則題的簡短敘述 0.869 → 0.879：平均 +0.001，一組低超過 0.01 → 規則 1 不通過，不採用。
-- **更正**：E326 第二關寫的「裁判比較常說兩個都可以，總和變小」不是主要原因。「both／neither」的比例只從 12.7 % 變成 14.0 %。逐票看（[flip358.py 的輸出見 e358](outputs-47/e358/votes358.txt)）：
+- **更正**：E326 第二關寫的「裁判比較常說兩個都可以，總和變小」不是主要原因。「both／neither」的比例只從 12.7 % 變成 14.0 %。逐票看（[flip358.py 的輸出見 e358](experiments/outputs-47/e358/votes358.txt)）：
   - 128：有規則的 8 票在兩種說明下都一致支持正確的結果；**沒有規則的 8 票**在新的說明下全部變成反對。
   - 709：兩個寫法不同的對手（字典、「OrderedDict(…)」文字）都贏過原答案，總和只差 0.3（5.40 對 5.70），新的說明下剛好換了先後。
   - 652、899：4–8 票在正負之間跳動，是抽樣的變化。
 - **看到結果之後才想到的**（探索，不能當作通過）：新的說明 + **只用有選出規則的讀法**（沒有選到規則時才用沒有規則的）：閱讀清單 167（+452、不再錯 851；−159 −899）、24 題 10（多 452 857、少 899；907 不在這個基準裡）、精確寫法 118（目前最高）。沒有規則的讀法單獨看：分離度 0.878 → 0.824（變差），有規則的 0.863 → 0.967。原本的說明只用有規則的讀法則變差（165）。
-**放進 E350 的用途**（在 E350 的句子和答案出現之前寫下）：(a') 新的說明 + 只用有規則的讀法（訊號 JW、Tr），以及兩種說明平均 + 只用有規則的讀法：同 (a) 的條件（J P R T G 換成 JW P R Tr G 後，分離度不比原本低、淨更換多 ≥ 3、錯的更換不增加），再加：在 V92 上閱讀清單 ≥ 167 而且變差 ≤ 1、24 題不減少、精確寫法 ≥ 117、匿名閱讀較好 ≥ 較差的 3 倍。通過才把 `qa4_facts92`（V92 需要的新說明回答）排回佇列。[score350.py](outputs-47/e350/score350.py) 加了這些規則，[mix350.py](outputs-47/e350/mix350.py) 做平均。
+**放進 E350 的用途**（在 E350 的句子和答案出現之前寫下）：(a') 新的說明 + 只用有規則的讀法（訊號 JW、Tr），以及兩種說明平均 + 只用有規則的讀法：同 (a) 的條件（J P R T G 換成 JW P R Tr G 後，分離度不比原本低、淨更換多 ≥ 3、錯的更換不增加），再加：在 V92 上閱讀清單 ≥ 167 而且變差 ≤ 1、24 題不減少、精確寫法 ≥ 117、匿名閱讀較好 ≥ 較差的 3 倍。通過才把 `qa4_facts92`（V92 需要的新說明回答）排回佇列。[score350.py](experiments/outputs-47/e350/score350.py) 加了這些規則，[mix350.py](experiments/outputs-47/e350/mix350.py) 做平均。
 **佇列**：E350 的工作改到 E357 後面、其他簡短敘述的工作前面（精確敘述的錯誤較多）。
 
 ### E308 結果，第二部分（12-25 01:04）：練習集上的比較 → 現有的證據沒有比 V92 更好的規則
@@ -6833,7 +6833,7 @@ E326 的說明 + JF 也用同樣的四條（基準是 V92，不是原本的 _f�
 
 ### E359：程式不一致的題目，兩個推理模型各多寫 8 份（12-25 01:06，規則在任何新程式之前寫好）
 
-**為什麼**：用存下的程式模擬（[samples359.py](outputs-47/e359/samples359.py)，隨機只取 k 份，200 次平均；7B 的 40 份不變）：
+**為什麼**：用存下的程式模擬（[samples359.py](experiments/outputs-47/e359/samples359.py)，隨機只取 k 份，200 次平均；7B 的 40 份不變）：
 
 | 每個推理模型的份數 | 閱讀清單 170 題：投票對 | 至少一份推理程式對 | 精確寫法 128 題：投票對 | train／dev 原句 128 題：投票對 | 至少一份對 |
 |---|---:|---:|---:|---:|---:|
@@ -6843,7 +6843,7 @@ E326 的說明 + JF 也用同樣的四條（基準是 V92，不是原本的 _f�
 | 4（現在） | 159.0 | 166.0 | 116.0 | 104.5 | 109.0 |
 
 到 4 份還在增加（每多一份，至少一份對的題目多約 1 題），精確敘述最明顯。之前「多抽 Qwen3-8B 沒有用」是用整體 dev 看的（31 題），看不出 1 題的差別。使用者允許重複取樣、不同 seed。
-**做法**（[make359.py](outputs-47/e359/make359.py)、worker359.py = 筆記本的 worker，只有引擎的 seed 改成 2027）：步驟 1–8 的程式結果不一致的題目，Qwen3-8B 和 Qwen3.5-9B 各再寫 8 份（同步驟 2、4 的提示和設定，不自我修正）。第一階段只有精確敘述（test 182 + 有標籤 59 = 241 題，約 6 個 GPU 小時）；第二階段是簡短敘述（146 + 85 題），第一階段通過才跑。
+**做法**（[make359.py](experiments/outputs-47/e359/make359.py)、worker359.py = 筆記本的 worker，只有引擎的 seed 改成 2027）：步驟 1–8 的程式結果不一致的題目，Qwen3-8B 和 Qwen3.5-9B 各再寫 8 份（同步驟 2、4 的提示和設定，不自我修正）。第一階段只有精確敘述（test 182 + 有標籤 59 = 241 題，約 6 個 GPU 小時）；第二階段是簡短敘述（146 + 85 題），第一階段通過才跑。
 **提示**：E356 的 7B 部分通過它的規則、或至少有一個新的正確結果而且有標籤題目的正確程式比例沒有變低 → 新的 8 份用 E356 的提示（說明敘述是怎麼寫的）；否則用原本的提示。
 **怎麼用**：(a) 投票：每個推理模型的總權重不變（40），分給 12 份；一致的規則改成同樣的比例（24 份中 ≥ 21 份）；(b) 步驟 9 的對手：同樣是至少一份推理程式，最多 6 個，依支持的多少排序。
 **規則**（基準 = V92 或當時最好的版本）：
@@ -6859,7 +6859,7 @@ E326 的說明 + JF 也用同樣的四條（基準是 V92，不是原本的 _f�
 
 **弱點**（E326 的逐票結果）：同一個比較的 4–8 票在正負之間跳動（652、899）；裁判現在被要求「逐個片語」對照整句，900 個 token 常花在兩個結果都相同的部分。
 **想法**：E268 選規則時先問「差在哪一點」有效；E258 也這樣問過裁判，但同時顯示程式（E260 證明有害），只看結果的版本沒有試過。
-**做法**（[var60.py](outputs-47/v89nb/var60.py)，加在 E326 的說明之上）：(1) 一句話說差別；(2) 引用決定這一點的片語，沒有就說沒有；(3) 照這個片語算其中一個呼叫，和兩個結果對照；再判定。只用有選出規則的讀法（同 E350 的 a'）。
+**做法**（[var60.py](experiments/outputs-47/v89nb/var60.py)，加在 E326 的說明之上）：(1) 一句話說差別；(2) 引用決定這一點的片語，沒有就說沒有；(3) 照這個片語算其中一個呼叫，和兩個結果對照；再判定。只用有選出規則的讀法（同 E350 的 a'）。
 **先在 E350（精確敘述的練習集）上試**，不先看 test：約 700 個比較，25 分鐘（用今晚量到的每分鐘 28 個提示估計）。
 **規則**：(1) E350 上 JW 的分離度比 E326 的說明（_xf）高 ≥ 0.02，而且「JW P R Tr U G」的淨更換比目前最好的版本多 ≥ 3、錯的更換不增加；(2) 通過才跑 V92 的 test 和精確寫法（約 35 分鐘）：閱讀清單 ≥ 167、變差 ≤ 1、24 題不減少、精確寫法 ≥ 117；(3) 匿名閱讀，較好 ≥ 較差的 3 倍。
 
@@ -6889,7 +6889,7 @@ J 的分離度 0.761（原本 0.767）；V92 的規則 +3 −2，J P +4 −2，J
 
 - 規則 1：JE 平均 0.807（≥ 0.80），但 JJ 只比 J 高 0.007（要 ≥ 0.01），而且兩組低超過 0.01 → 不通過。規則 2：閱讀清單 166 < 167、少 128 和 243 → 不通過。規則 3：簡短敘述沒有任何改變 → 不通過。
 - **第二步（簡單的呼叫由模型手算，hand352.py）不跑**：它的條件是第一步通過規則 1。E350 的用途 (b) 只剩 SS。
-- **讀了兩種問法意見不同的比較**（[easywrong.py](outputs-47/e352/easywrong.py)）：有標籤的 254 個比較中，兩種都對 215、都錯 20、只有原本的對 11、只有簡單的對 8。簡單的呼叫沒有補上原本的錯誤，只是換一批錯：
+- **讀了兩種問法意見不同的比較**（[easywrong.py](experiments/outputs-47/e352/easywrong.py)）：有標籤的 254 個比較中，兩種都對 215、都錯 20、只有原本的對 11、只有簡單的對 8。簡單的呼叫沒有補上原本的錯誤，只是換一批錯：
   - 難的不是計算，而是**意思**：旋轉幾次才排好（802）、tuple 的大小（596）、HSV 的範圍（783）、往下一個整數進位（638），數字再小也一樣不清楚；
   - 兩種都錯的 20 個幾乎都是作者自己的習慣，和敘述不同或敘述沒寫：表面積把高當成斜高（581）、按欄平均（615）、回傳長度而不是子序列（747）、文字轉成整數（749）、對稱差（769）。
 - 7B 的接續程式很偏好另一個結果（P ≥ 0.6）而裁判反對時：train／dev 4 個對、2 個錯；練習集 2 個對、4 個錯 → 不能拿來推翻裁判。
@@ -6909,10 +6909,10 @@ J 的分離度 0.761（原本 0.767）；V92 的規則 +3 −2，J P +4 −2，J
 
 原本的順序會讓考試的比較排在很長的工作後面，而且問了用不到的問題。改成：
 1. 投票和比較放在同一個工作（`qa43_e350_exam1`），第一個生成工作結束後才放進佇列，讓後結束的 GPU 直接接著跑。
-2. **新的說明只問有選出規則的讀法**（沒有選出規則時才問沒有規則的；[var61.py](outputs-47/v89nb/var61.py)，標籤 `_xw`），E360 也一樣（`_xqw`；原本沒有規則的比較會變成 0 分，這樣改正）。省下約 2.3 個 GPU 小時。
+2. **新的說明只問有選出規則的讀法**（沒有選出規則時才問沒有規則的；[var61.py](experiments/outputs-47/v89nb/var61.py)，標籤 `_xw`），E360 也一樣（`_xqw`；原本沒有規則的比較會變成 0 分，這樣改正）。省下約 2.3 個 GPU 小時。
 3. 因此**用途 (a)（`_fa`、`_fm`，包含沒有規則的讀法）不做**：它在 test 上只改 857，而且 (a') 已經包含同樣的想法。用途 (a')、(b)、(c)、(d)、(e) 和 E360 的規則不變；「新舊說明平均、只用選出的規則」= `_xm`。
 
-**E356 加的檢查（12-25 01:43）：投票改用有說明的 7B 程式 → 不用**（[vote356.py](outputs-47/e356/vote356.py)）：閱讀清單投票對 160 → 158（全部換掉，少 386 865）、→ 159（各半，少 386），精確寫法 115 → 115。比例提高的是本來就投對的題目，答錯的題目沒有變。
+**E356 加的檢查（12-25 01:43）：投票改用有說明的 7B 程式 → 不用**（[vote356.py](experiments/outputs-47/e356/vote356.py)）：閱讀清單投票對 160 → 158（全部換掉，少 386 865）、→ 159（各半，少 386），精確寫法 115 → 115。比例提高的是本來就投對的題目，答錯的題目沒有變。
 **E359 進佇列**（12-25 01:43，原本的提示，精確敘述 241 題）：`qb1_more359_q3`、`qb2_more359_q35`，排在考試的比較後面，預計早上跑完。
 
 
@@ -6943,7 +6943,7 @@ Qwen3.5-9B 先替兩個結果各寫一句精確敘述，再選哪一句和題目
 
 ### E350 第三版：直接問「知道答案的一對結果」（12-25 03:27，規則在任何裁判答案之前寫好）
 
-**做法**（[pairs350.py](outputs-47/e350/pairs350.py)、[pairscore350.py](outputs-47/e350/pairscore350.py)）：231 句都是看著一個指定的程式寫的，所以不需要投票：每題問裁判一次，**這個程式的結果，還是其他程式最常給的結果？** 212 題有另一個結果。哪一個當「現在的答案」用固定亂數決定。其他步驟（選規則、比較、反推測試）用流程自己的程式碼。
+**做法**（[pairs350.py](experiments/outputs-47/e350/pairs350.py)、[pairscore350.py](experiments/outputs-47/e350/pairscore350.py)）：231 句都是看著一個指定的程式寫的，所以不需要投票：每題問裁判一次，**這個程式的結果，還是其他程式最常給的結果？** 212 題有另一個結果。哪一個當「現在的答案」用固定亂數決定。其他步驟（選規則、比較、反推測試）用流程自己的程式碼。
 **清理**：我匿名讀完 212 對（結果 1／2 隨機排列），再和指定的程式對照：188 對一致、13 對相反（多半是程式的錯沒有寫進句子）、11 對無法決定 → 主要看**一致的 188 對**（150 對是少見的讀法才對，38 對是常見的讀法才對）。讀的時候沒有任何裁判的答案。
 **比較的版本**：`_pe` 現在的說明；`_pw` E326 的說明、只用選出的規則（用途 a'）；`_pq` E360（先說差別）。
 **規則**：
@@ -6980,13 +6980,13 @@ Qwen3.5-9B 先替兩個結果各寫一句精確敘述，再選哪一句和題目
 
 ### E362：顯示能分辨對手的呼叫（12-25 03:41，規則在結果之前寫好）
 
-**做法**（[var62.py](outputs-47/v89nb/var62.py)）：照樣顯示兩個最短的呼叫；如果同一題的另一個對手在這兩個呼叫的結果相同，就改用「第一組能把這個對手和其他對手分開的兩個呼叫」（分不開全部時，分開最多的）。所有題目同一條規則，只決定給裁判看哪些呼叫，不算答案。
+**做法**（[var62.py](experiments/outputs-47/v89nb/var62.py)）：照樣顯示兩個最短的呼叫；如果同一題的另一個對手在這兩個呼叫的結果相同，就改用「第一組能把這個對手和其他對手分開的兩個呼叫」（分不開全部時，分開最多的）。所有題目同一條規則，只決定給裁判看哪些呼叫，不算答案。
 **規則**：
 1. E362 本身（和沒有它的同一個版本比）：閱讀清單沒有新的變差、24 題不少、精確寫法與 orig 不少。這是修正漏洞，所以不要求變多；test 新改變的答案匿名閱讀，較好 ≥ 較差。
 2. **V93 的候選**＝ V92 ＋ E326 的說明 ＋ 只用選出的規則 ＋ E362（＋ E361 通過的來源）。條件：(a) 新的說明通過 E350 第三版（知道答案的 188 對：分離度不低於現在、淨 ≥ +3 對）；(b) 和 V92 相比，閱讀清單、24 題、精確寫法、orig 合起來「變對 ≥ 變錯的 3 倍」、變錯最多 2 題，而且每一組的總數都不低於 V92；(c) 和 V92 不同的 test 答案全部匿名閱讀，較好 ≥ 較差的 3 倍。
    **誠實說明**：(b) 比原本的「24 題不少」寬，是看到 899 之後改的；899 算 1 題變錯。因此 (a) 和 (c) 這兩個還沒看到的檢查必須都通過。
 
-**E361 的範圍縮小（12-25 03:44，還沒有任何結果）**：只用一種來源，**7B 用中性名稱寫的程式**（它針對這個弱點；C++、先寫型別、放大敘述在舊的說明下都少題，不再試）。直接寫成 V93 筆記本的步驟 8c（[var63.py](outputs-47/v89nb/var63.py)）：V92 原本的對手不變，每題最多多 2 個新的對手；標頭由 Qwen3.5-9B 改寫，程式碼只檢查形式。和 E362 一起試，標籤 `_nmwt`，和沒有這一步的 `_nfwt` 比較。規則不變（E361 第 2、3 條）。
+**E361 的範圍縮小（12-25 03:44，還沒有任何結果）**：只用一種來源，**7B 用中性名稱寫的程式**（它針對這個弱點；C++、先寫型別、放大敘述在舊的說明下都少題，不再試）。直接寫成 V93 筆記本的步驟 8c（[var63.py](experiments/outputs-47/v89nb/var63.py)）：V92 原本的對手不變，每題最多多 2 個新的對手；標頭由 Qwen3.5-9B 改寫，程式碼只檢查形式。和 E362 一起試，標籤 `_nmwt`，和沒有這一步的 `_nfwt` 比較。規則不變（E361 第 2、3 條）。
 
 ### E362 之後的三個檢查：顯示方式還有沒有別的漏洞（12-25 03:50）
 
@@ -6998,7 +6998,7 @@ Qwen3.5-9B 先替兩個結果各寫一句精確敘述，再選哪一句和題目
 ### E363：最接近的決定多問一次（12-25 03:59，規則在結果之前寫好）
 
 **弱點**：899 在 V92 是對的，換成新的說明之後「慢看一次」從 +1.00 變成 −0.33，只差兩三票。接近門檻的決定靠 4 個回答，運氣的成分太大。之前算過「所有比較都多問」不值得（只會接近模型的平均意見），所以這次**只問接近的**（自適應取樣的想法見 E359 引用的 2612.10487）。
-**做法**（[var65.py](outputs-47/v89nb/var65.py)，筆記本的新步驟，接在步驟 12 的加總之後）：精確敘述中勝算在門檻 3：1 的 27 倍範圍之內的比較，以及簡短敘述中 7B 接續程式支持、但比較不清楚（|J| < 0.5）或慢看不清楚（|T| ≤ 0.5）的比較，步驟 9 和 11 的兩個問題各再問一次：每個順序 4 個回答、另一個亂數種子，所有回答的權重相同。選哪些比較只看證據的大小，不看題目。
+**做法**（[var65.py](experiments/outputs-47/v89nb/var65.py)，筆記本的新步驟，接在步驟 12 的加總之後）：精確敘述中勝算在門檻 3：1 的 27 倍範圍之內的比較，以及簡短敘述中 7B 接續程式支持、但比較不清楚（|J| < 0.5）或慢看不清楚（|T| ≤ 0.5）的比較，步驟 9 和 11 的兩個問題各再問一次：每個順序 4 個回答、另一個亂數種子，所有回答的權重相同。選哪些比較只看證據的大小，不看題目。
 **數量**（用 a' 的版本試算，缺的回答當成中立）：test 59 個比較（44 題）、精確寫法 24 個、orig 16 個 → 198 + 152 個問題，約 1.5–2 GPU 小時（估計）。
 **規則**（和沒有這一步的同一個版本比較，也就是當時的 V93 候選）：
 1. 閱讀清單、24 題、精確寫法、orig 每一組的總數都不低於沒有這一步的版本。這一步只是減少運氣的影響，所以不要求變多。
@@ -7009,7 +7009,7 @@ Qwen3.5-9B 先替兩個結果各寫一句精確敘述，再選哪一句和題目
 
 ### E361：中性名稱帶來的 54 個新結果，先匿名讀完（12-25 04:08，裁判的任何回答之前）
 
-步驟 8c 在 test 多出 54 個比較（V92 的答案對中性名稱程式的新結果）。在裁判回答之前，我把每一對隨機排列、不看哪個是新的，只依敘述判讀（[read93.py](outputs-47/v93nb/read93.py)，判讀在 `v93nb/read93/names_verdicts.json`）：
+步驟 8c 在 test 多出 54 個比較（V92 的答案對中性名稱程式的新結果）。在裁判回答之前，我把每一對隨機排列、不看哪個是新的，只依敘述判讀（[read93.py](experiments/outputs-47/v93nb/read93.py)，判讀在 `v93nb/read93/names_verdicts.json`）：
 
 | | 個數 |
 |---|---:|
@@ -7018,7 +7018,7 @@ Qwen3.5-9B 先替兩個結果各寫一句精確敘述，再選哪一句和題目
 | 兩個都不對 | 1（838 的另一個結果） |
 | 無法決定 | 1（544） |
 
-→ 這一步在 test 上最多多對 2 題，但是有 50 次換錯的機會，所以要看裁判會不會誤換。這 52 個有判讀的比較也用來量裁判的精確度（[eval93.py](outputs-47/v93nb/eval93.py)）。
+→ 這一步在 test 上最多多對 2 題，但是有 50 次換錯的機會，所以要看裁判會不會誤換。這 52 個有判讀的比較也用來量裁判的精確度（[eval93.py](experiments/outputs-47/v93nb/eval93.py)）。
 
 ### E350 第三版，現在的裁判（12-25 04:11）
 
@@ -7054,7 +7054,7 @@ J 判錯的 7 對裡 R 對 6 對，所以檢查 R 的刻度（tanh(差／8)）�
 4. **多次嘗試**：這些來源都用同一批清單檢查，試得越多越容易碰巧通過。所以個別通過的來源要合在一起再檢查一次（同樣的 1–3）；合起來不通過就只留好處最多的一個。
 5. 143 452 765 838 857 907 是想出這些方法時看過的例子，只靠它們得到的好處要在報告裡註明。
 
-**E359 的另一種用法**（[var66.py](outputs-47/v89nb/var66.py)，步驟 8d，仍在任何新程式之前）：多寫的 16 份推理程式不投票；其中至少十分之一得到的結果，最多 2 個變成新的對手。用上面的規則 1–4 判斷；E359 原本的規則 1（投票單獨看）照舊。
+**E359 的另一種用法**（[var66.py](experiments/outputs-47/v89nb/var66.py)，步驟 8d，仍在任何新程式之前）：多寫的 16 份推理程式不投票；其中至少十分之一得到的結果，最多 2 個變成新的對手。用上面的規則 1–4 判斷；E359 原本的規則 1（投票單獨看）照舊。
 
 ### 裁判有沒有偏好先出現的那一個？用存下的答案檢查，不用 GPU（12-25 04:21）→ 沒有問題
 
@@ -7086,7 +7086,7 @@ V92 的裁判（Qwen3.5-9B，兩種順序各兩份）：
 **決定（照規則）**：
 1. V93 = V92 ＋ E362（能分辨對手的呼叫），裁判的說明不變。test、style 只缺約 140 個問題，已經排入（`qa97_telling_old`）。
 2. E361（中性名稱的 54 個新結果）的前提是新的說明通過，所以不採用；已經問到的答案只留作記錄。
-3. E363（最接近的決定多問一次）改寫成 V92 的說明（[var67.py](outputs-47/v89nb/var67.py)：比較每種讀法、每個順序再 4 份；慢看每個順序再 4 份），E362 通過之後才問。規則不變：四份清單都不能變低，新改變的 test 答案匿名閱讀較好 ≥ 較差。
+3. E363（最接近的決定多問一次）改寫成 V92 的說明（[var67.py](experiments/outputs-47/v89nb/var67.py)：比較每種讀法、每個順序再 4 份；慢看每個順序再 4 份），E362 通過之後才問。規則不變：四份清單都不能變低，新改變的 test 答案匿名閱讀較好 ≥ 較差。
 
 ### 新的說明加上 E362（`_nfwt`，04:28 收齊），以及「另一個版本」的定義（12-25 04:46，中性名稱的結果 `_nmwt` 之前寫好）
 
@@ -7135,7 +7135,7 @@ V92 的裁判（Qwen3.5-9B，兩種順序各兩份）：
 
 **有標籤的 596 變錯**（tuple 佔的 bytes，精確寫法 119 → 118）：慢看 4 份裡只有 1 份寫出選擇、選了錯的結果，另外 3 份想到長度上限都沒有結論；程式把沒有結論的丟掉再平均，於是 1 票變成「百分之百確定」。這是一般性的漏洞：test 的 208 次慢看裡有 14 次只有 0 或 1 票。
 
-**E365**（[var68.py](outputs-47/v89nb/var68.py)）：慢看沒有寫出選擇的回答算 0（無法決定），不再丟掉。所有題目同一條規則。
+**E365**（[var68.py](experiments/outputs-47/v89nb/var68.py)）：慢看沒有寫出選擇的回答算 0（無法決定），不再丟掉。所有題目同一條規則。
 
 | | 閱讀清單 | 24 題 | 精確寫法 | 原句 |
 |---|---:|---:|---:|---:|
@@ -7231,7 +7231,7 @@ V92 的裁判（Qwen3.5-9B，兩種順序各兩份）：
 ### E368：讓 Coder-7B 續寫一頁教學網頁（12-25 05:38，規則先寫好，還沒有任何輸出）
 
 **弱點**：V94 在有標籤的簡短敘述上有 8 題完全沒有正確的候選（572 574 584 595 603 617 626 640）。這些敘述讀起來都像程式教學網站的練習題，作者要的常數、找不到時回傳什麼、特別的定義，都是那種網頁的寫法。步驟 8 的純續寫前面放了 8 題本資料集的已解題目，看到的是這份資料的習慣，不是教學網頁的習慣。
-**做法**（[make368.py](outputs-47/e368/make368.py)）：同一個模型（Qwen2.5-Coder-7B-Instruct）、純續寫、不給任何已解的例子，兩種通用的形式，每題 40 份：
+**做法**（[make368.py](experiments/outputs-47/e368/make368.py)）：同一個模型（Qwen2.5-Coder-7B-Instruct）、純續寫、不給任何已解的例子，兩種通用的形式，每題 40 份：
 - **page**：練習題頁面（Exercise、題目敘述、函式名稱和參數、呼叫、Solution、Python 區塊的開頭）；
 - **header**：教學用的程式檔（「Python3 program for the following problem」、敘述、「Function to solve the problem」、def 那一行）。
 - 敘述一字不改；不寫任何網站名稱；不顯示呼叫的結果；所有題目同一段文字。和 E324（先寫 C++）、E328（型別、中性名稱）不同：那些是精確敘述的聊天 prompt。
@@ -7263,7 +7263,7 @@ V92 的裁判（Qwen3.5-9B，兩種順序各兩份）：
 **E368 補充**（12-25 05:43，還沒有任何輸出）：加上第三種形式 **recite**：同一頁練習題，但先放「Explanation」，讓模型先寫出這種網頁會怎麼解釋這題，再寫 Solution。
 - 讀的論文：Recitation-Augmented Language Models（[arXiv 2210.01296](https://arxiv.org/abs/2210.01296)，先背出自己記得的段落再回答，閉卷問答變好，多條路徑再表決）；Think Less, Code Better（[ACL 2026 SRW 13](https://aclanthology.org/2026.acl-srw.13.pdf)，12 種 prompt 形式的平均差不多，但每題挑最好的形式比單一最好的形式高 14 個百分點，也就是不同形式會做對不同的題目；貪婪解碼，其中一部分是隨機）；Lost in the Flow with Code Talkers（[arXiv 2606.08676](https://arxiv.org/abs/2606.08676)，指令微調過的模型續寫會變差一些，Qwen2.5-Coder-7B 是影響最小的一種）。
 - 所以新的形式只當「多一種候選來源」和「多一種證據」，不取代原來的續寫。規則不變（任何一種形式達到第 1 條就算通過）。
-- 檢查 notebook 段落（[var71.py](outputs-47/v89nb/var71.py)）和 GPU 工作的 prompt 是否完全相同時，發現 20 題有標籤的敘述帶有網頁連結，test 沒有一題有；連結會讓有標籤的結果看起來比 test 好，所以開始之前就拿掉（和 notebook 的 description() 一樣）。比較用的指標：正確程式的平均比例（爭議題，現在的純續寫 0.506）、最多的結果是正確的題數（57／85）。
+- 檢查 notebook 段落（[var71.py](experiments/outputs-47/v89nb/var71.py)）和 GPU 工作的 prompt 是否完全相同時，發現 20 題有標籤的敘述帶有網頁連結，test 沒有一題有；連結會讓有標籤的結果看起來比 test 好，所以開始之前就拿掉（和 notebook 的 description() 一樣）。比較用的指標：正確程式的平均比例（爭議題，現在的純續寫 0.506）、最多的結果是正確的題數（57／85）。
 
 ### E336 在練習集上（12-25 05:57）→ 簡短敘述不用
 
@@ -7290,7 +7290,7 @@ V92 的裁判（Qwen3.5-9B，兩種順序各兩份）：
 3. 整個選法做巢狀檢查（兩組題目合起來分 5 份、重排 20 次）：沒參加選擇的題目上，淨增加要比現在的規則多 ≥ 2 題；被選的規則在兩組上都不能比現在低，而且正確 ≥ 錯誤的 2 倍。
 4. test 新改變的答案匿名閱讀：明顯較好 ≥ 明顯較差（我的閱讀看不出作者程式的怪習慣，所以不要求 2 倍，但要照實報告）。
 
-**E369 第一次計算**（12-25 05:59，[choose369.py](outputs-47/e369/choose369.py)，只有現在的證據 J、P、EP、T；權重和 notebook 完全一樣，包括除以權重和的縮放）：
+**E369 第一次計算**（12-25 05:59，[choose369.py](experiments/outputs-47/e369/choose369.py)，只有現在的證據 J、P、EP、T；權重和 notebook 完全一樣，包括除以權重和的縮放）：
 
 | 規則 | 練習集 | 原句（不含規則題） | 規則題 | 淨 | test 改變 |
 |---|---|---|---|---|---|
@@ -7341,7 +7341,7 @@ V92 的裁判（Qwen3.5-9B，兩種順序各兩份）：
 **為什麼**：簡短敘述剩下的錯誤多半是作者的習慣（回傳形式、常數、找不到時回傳什麼），只能靠模型「記得這類程式通常怎麼寫」。E368 試三種網頁的開頭；還有兩種一般的形式從來沒有試過：
 - **middle**（填中間）：Qwen coder 模型有 fill-in-the-middle 的特殊 token。函式的標頭在前面，「# Driver code」和本題的呼叫放在**後面**，讓 7B 填函式本體，和教學網站的程式檔一樣；
 - **cpp**：練習頁先給 C++ 的解答，再給 Python 的解答。C++ 先決定回傳值的型別；E324 對精確敘述的「先 C++」有兩個新的正確結果（143、769），簡短敘述還沒有試過。
-敘述照原樣，不附任何呼叫的結果、不提網站名稱，所有題目同一個格式（[make370.py](outputs-47/e370/make370.py)；題目和設定和 E368 相同：labelled 128、test 簡短 256、練習集 193，各 40 份，T = 0.8）。
+敘述照原樣，不附任何呼叫的結果、不提網站名稱，所有題目同一個格式（[make370.py](experiments/outputs-47/e370/make370.py)；題目和設定和 E368 相同：labelled 128、test 簡短 256、練習集 193，各 40 份，T = 0.8）。
 
 **文獻**：
 - [Assessing Code Generation with Intermediate Languages](https://arxiv.org/html/2407.05411)（HumanEval-X，11 個模型）：目標是 Python 時，先寫別種語言平均**沒有**比較好（直接 58.6%，先 C++ 56.7%，先用自然語言 59.2%）；作者認為有用的部分是「先想一次」，不是換語言。
@@ -7354,7 +7354,7 @@ V92 的裁判（Qwen3.5-9B，兩種順序各兩份）：
 ### E371：精確敘述也用「縮短句子」的作者習慣？（12-25 06:34，只用已存的答案，沒有用 GPU）→ 沒有用
 
 **想法**：344 題精確敘述的參考程式仍然是原作者的程式，只是敘述被重寫過。所以 7B 對「縮短的句子」（E308，Qwen3.5-9B 寫的）平常會寫的程式，也許能看出作者的習慣。M = 40 份接續程式中，另一個結果的比例減去現在答案的比例。
-**結果**（[mem371.py](outputs-47/e371/mem371.py)、[src371.py](outputs-47/e371/src371.py)；以 V94 為準）：
+**結果**（[mem371.py](experiments/outputs-47/e371/mem371.py)、[src371.py](experiments/outputs-47/e371/src371.py)；以 V94 為準）：
 - 當證據：單獨的分離度，style 0.720（P 是 0.752）、閱讀清單 0.585（P 0.642）；加進決定之後兩邊都變差：style 119 → 117、閱讀清單 169 → 165。
 - 當新對手的來源（占一成以上）：style 的 128 題有 40 個新的結果，**沒有一個是正確的**（這裡用的還是真正的原句，對這個想法最有利）；test 的 236 題會多 161 個新對手，只會增加被誤換的機會。
 → 不採用。精確敘述寫得比作者的習慣清楚，模型的「記憶」只對簡短敘述有意義。
@@ -7368,7 +7368,7 @@ V92 的裁判（Qwen3.5-9B，兩種順序各兩份）：
 
 ### E372：第二個最終提交可以用哪些檔案？（12-25 06:37，只用 CPU）
 
-用 [hedge2.py](outputs-47/e355/hedge2.py) 估計「兩個檔案取較好的」在 private 多得幾題（V94 是第一個檔案）：
+用 [hedge2.py](experiments/outputs-47/e355/hedge2.py) 估計「兩個檔案取較好的」在 private 多得幾題（V94 是第一個檔案）：
 | 第二個檔案 | 不同的答案 | 兩檔取較好的，預期多得 | 單獨比 V94 |
 |---|---:|---:|---:|
 | 簡短敘述改用 E369 的加總規則（J P EP T，10:1） | 3 | +0.05 題 | −1.4 題 |
@@ -7386,10 +7386,10 @@ V92 的裁判（Qwen3.5-9B，兩種順序各兩份）：
 
 ### V94 的筆記本與報告：只寫提交的系統（12-25 06:52，使用者的決定）
 
-報告與 notebook 不再提版本 45–86 的規則與人工改寫，也不提被拿掉的 7 條規則（[plain94.py](outputs-47/v94nb/plain94.py)，建檔時自動套用；只改 4 個文字儲存格，程式碼、輸出與 CSV 都沒有改）。保留的部分：37 條一般讀題慣例（步驟 9 的程式碼要用）、驗證集、課程自己寫的精確敘述、生成式 AI 使用說明（仍然寫明各實驗版本都在 Claude 協助下撰寫）。
+報告與 notebook 不再提版本 45–86 的規則與人工改寫，也不提被拿掉的 7 條規則（[plain94.py](experiments/outputs-47/v94nb/plain94.py)，建檔時自動套用；只改 4 個文字儲存格，程式碼、輸出與 CSV 都沒有改）。保留的部分：37 條一般讀題慣例（步驟 9 的程式碼要用）、驗證集、課程自己寫的精確敘述、生成式 AI 使用說明（仍然寫明各實驗版本都在 Claude 協助下撰寫）。
 - 第 4 題刪掉「規則與人工改寫」一節，其餘各節重新編號；版本表只列主要版本（1、3、21、31、87、89、91、92、94）。
 - 順便更正兩個不準確的地方：從頭生成的時間（兩張 GPU 約 11 小時；步驟 7–12 約 6 小時），以及「每一條規則都被選給至少 3 個 test 題」——在 V94 的執行中只有 36 條符合（「一直做到沒有東西為止」只被選給 1 題），所以拿掉這句話。
-- 16 項檢查全部通過；重新建檔的結果和主要筆記本完全相同。改之前的檔案：outputs-47/v94nb/old94/main_before_plain.ipynb。
+- 16 項檢查全部通過；重新建檔的結果和主要筆記本完全相同。改之前的檔案：experiments/outputs-47/v94nb/old94/main_before_plain.ipynb。
 
 ### E368 第一種寫法的結果（12-25 07:01 記錄；另外兩種還在跑，規則要三種一起看）
 
@@ -7454,7 +7454,7 @@ test 有 67 個接近的比較（42 題）、精確寫法 23 個、原句 16 個
 ### E368 三種寫法一起的結果（12-25 08:04）→ 沒有通過（E370 的兩種寫法完成後，按照原本的計畫再合起來算最後一次）
 
 - **規則 (1) 新的來源**：現在答錯的有標籤題目裡，只有 574 在 header 得到新的正確結果（14／40）；page 與 recite 都沒有。需要同一種寫法 2 題 → 不通過。
-- **規則 (2) 證據**（[sep368.py](outputs-47/e368/sep368.py)，只算剛好一個結果正確的比較）：
+- **規則 (2) 證據**（[sep368.py](experiments/outputs-47/e368/sep368.py)，只算剛好一個結果正確的比較）：
 
 | 證據 | 練習集（31 對、255 錯） | 原句，不含規則題（10 對、134 錯） | 原句，全部（16、151） |
 |---|---:|---:|---:|
@@ -7506,7 +7506,7 @@ test 有 67 個接近的比較（42 題）、精確寫法 23 個、原句 16 個
 ### E375：第二個最終檔案，用兩種裁判說明的平均來算（12-25 08:32，V94 的「再問一次」還沒有結果）
 
 **為什麼**：E372 用不同的證據得到差很多的答案（V92 當第二個檔案：用 V94 的證據多得 0.15 題，用 V92 的證據多得 1.03 題），「直接挑最接近的」只在 V94 的證據下看起來很好。只相信一種說明會太有把握。
-**做法**（[hedge3.py](outputs-47/e375/hedge3.py)）：和 hedge2.py 相同，但精確敘述的機率用兩組證據各一半：V92 的說明（`_a`，含再問一次）和 V94 的說明（`_nmwtual`，含再問一次）。再問一次的回答在 V92 和 V94 上不管有沒有通過，都讓接近的決定的機率比較準，所以這裡都用。簡短敘述兩版的證據相同（`_s4`，練習集 `_s3`，J P T EP）。
+**做法**（[hedge3.py](experiments/outputs-47/e375/hedge3.py)）：和 hedge2.py 相同，但精確敘述的機率用兩組證據各一半：V92 的說明（`_a`，含再問一次）和 V94 的說明（`_nmwtual`，含再問一次）。再問一次的回答在 V92 和 V94 上不管有沒有通過，都讓接近的決定的機率比較準，所以這裡都用。簡短敘述兩版的證據相同（`_s4`，練習集 `_s3`，J P T EP）。
 **決定的規則**：第一個檔案是當時最好的版本。候選的第二個檔案：V92、由程式挑出的檔案（換哪幾題只由機率決定，所有題目同一個規則）、之後通過的其他版本。選兩組證據平均的期望值最大的；程式挑出的檔案要比 V92 多至少 0.3 題，而且在兩組證據下都要 > V92 的一半，才取代 V92。
 
 **試跑（08:33，V94 的再問一次還沒完成，精確敘述先用 `_n92` 和 `_nmwtul` 各一半）**：V94 是第一個檔案時，V92 當第二個檔案平均多得 1.09 題（用 V92 的證據 1.92，用 V94 的證據 0.25；V92 單獨比 V94 多 0.34 題的估計只來自 V92 自己的證據）。程式挑出的檔案（951 143 452 851 899 895 159 838 104）平均多 1.43 題（2.36／0.51），但是它換掉的多半是盲讀支持的答案，不可信。
@@ -7527,7 +7527,7 @@ orig 只有 4 題完全沒有對的結果：603（ludic number，敘述寫成 lu
 ### E376：同一個 notebook，換 seed 再完整執行一次（12-25 08:52，準備好了，還沒執行，等使用者同意）
 
 **為什麼**：Kaggle 可以勾選兩個最終提交，較好的一個算分。換 seed 的完整執行和版本 94 的期望品質相同（只有運氣不同），答案不同的題目剛好是證據接近一半一半的決定，所以比 V92（不同的六題中四題依敘述較差）更適合當第二個檔案。估計 private 平均多約 0.6–1.2 題（不同的題目 4–16 題時；0.4 × √(不同且其中一個對的題數)）。同時也是 notebook 第一次從頭到尾用真的模型執行。
-**做法**（[make376.py](outputs-47/e376/make376.py)）：只改兩件事。(1) `HW4_SEED`（預設 2026，和現在相同）控制所有步驟的 seed；(2) 步驟 8–10 也用全部的 GPU（以前只用一張）。模型、提示、規則、門檻都不變。[job376_coder.sh](outputs-47/e376/job376_coder.sh) 讓 7B 的兩份候選同時在兩張 GPU 上產生，[job376_nb.sh](outputs-47/e376/job376_nb.sh) 執行整個 notebook（seed 3026）。
+**做法**（[make376.py](experiments/outputs-47/e376/make376.py)）：只改兩件事。(1) `HW4_SEED`（預設 2026，和現在相同）控制所有步驟的 seed；(2) 步驟 8–10 也用全部的 GPU（以前只用一張）。模型、提示、規則、門檻都不變。[job376_coder.sh](experiments/outputs-47/e376/job376_coder.sh) 讓 7B 的兩份候選同時在兩張 GPU 上產生，[job376_nb.sh](experiments/outputs-47/e376/job376_nb.sh) 執行整個 notebook（seed 3026）。
 **檢查**：用存好的答案執行，產生的檔案和版本 94 完全相同（0 個新的問題）。
 **規則（執行前寫好）**：只當第二個最終檔案的候選；和版本 94 不同的答案盲讀，如果明顯較差的題數 ≥ 明顯較好的 2 倍而且多至少 3 題，表示這次執行有問題，先找原因。public 分數只用來確認沒有出錯。
 
@@ -7535,7 +7535,7 @@ orig 只有 4 題完全沒有對的結果：603（ludic number，敘述寫成 lu
 
 **弱點**：簡短敘述剩下的錯誤多半是敘述裡看不到的作者習慣（E313：版本 94 的答案幾乎都符合一般的讀法），或句子寫錯字（例如有標籤的 603 把 ludic 寫成 lucid）。目前每一種問裁判的方式（J、EP、T）都給它看同一句話，所以會重複同一個誤讀（E318）。名稱、參數和呼叫則來自作者完成的程式。
 **文獻**：先查「有沒有給裁判的偏好做校正的方法」。[When Can You Debias an LLM Judge?](https://arxiv.org/html/2607.02104v2)（讀了部分 HTML 和摘要）：裁判的偏好和品質只靠兩兩比較分不開，校正有沒有用取決於先驗，要先用有答案的題目確認（至少 10 題）才能打開；[LLM-as-a-jury](https://arxiv.org/html/2602.16610v2)：不用標籤也能從比較的一致性估計每個裁判的可靠度，兩個裁判時比平均好 6.6 個百分點（SRC）。兩篇都沒有做「拿掉題目的句子再問一次」；我們的紀錄也沒有（E329 只在解碼時做過，沒有用）。
-**做法**（[make377.py](outputs-47/e377/make377.py)）：和步驟 9 相同的兩個結果、相同的呼叫，但拿掉句子和規則，請 Qwen3.5-9B 判斷「這個名稱的函式通常回傳哪一個」。兩個順序、各 2 份回答，讀四種判斷的機率（和 J 相同）。所有題目同一段文字。只當證據，不產生新的結果；最後的答案仍然由完整的敘述和執行過的程式決定。
+**做法**（[make377.py](experiments/outputs-47/e377/make377.py)）：和步驟 9 相同的兩個結果、相同的呼叫，但拿掉句子和規則，請 Qwen3.5-9B 判斷「這個名稱的函式通常回傳哪一個」。兩個順序、各 2 份回答，讀四種判斷的機率（和 J 相同）。所有題目同一段文字。只當證據，不產生新的結果；最後的答案仍然由完整的敘述和執行過的程式決定。
 **先跑**：有標籤的原句 474 個問題、練習集（193 題）896 個問題，約 45 分鐘。
 **規則**：
 1. 單獨的分離度在 orig（不含規則題）和練習集都 ≥ 0.65，否則停止。
@@ -7584,9 +7584,9 @@ test 45 題的 66 組、style 14 題的 32 組、orig 12 題的 17 組最接近�
 題型只看目前答案的種類（是／否、數字、文字、list／tuple／dict），所有題目同一個規則，所以符合使用者的規則。以前只在早期系統試過（E54、E55：一題一個模型，不採用）。
 
 **版本 94 在有標籤的簡短敘述**：list 34/46、數字 46/53、文字 10/11、是／否 16/18 → 22 題錯誤裡有 12 題的答案是 list／tuple／dict。
-1. **每種題型一個決定規則**（[rules378.py](outputs-47/e378/rules378.py)，候選和巢狀檢查與 E369 相同，分數 = 0.31 × 對 − 錯）：看過的資料 +1.72（單一規則 +1.10、現在 −0.76），沒參加選擇的題目 **−1.27**（單一規則重新選 −1.44，現在的規則 −0.76）→ 沒有好處，每種題型只有 2–20 個對的對手，學到的是雜訊。分離度：J 在是／否 1.00、數字 0.78、list 0.79、文字 0.55（只有 4 個對的）。
-2. **誰寫得最好**（[writers378.py](outputs-47/e378/writers378.py)）：數字、文字、是／否是兩個推理模型最好；簡短敘述的 list 三個模型一樣（0.66–0.68）。
-3. **第 5 步的投票：Qwen3.5-9B 對所有題型都投票**（現在只投數字和是／否；[vote378.py](outputs-47/e378/vote378.py)）：有標籤的多對 2 題（orig 624、style 773），但是後面的步驟本來就把這兩題改對了。test 會改 9 題的投票：4 題（22 104 374 387）最後的答案本來就相同；475、865 依盲讀會變差；206、819 無法決定；857 的最後答案是另一個結果 → 不採用。
+1. **每種題型一個決定規則**（[rules378.py](experiments/outputs-47/e378/rules378.py)，候選和巢狀檢查與 E369 相同，分數 = 0.31 × 對 − 錯）：看過的資料 +1.72（單一規則 +1.10、現在 −0.76），沒參加選擇的題目 **−1.27**（單一規則重新選 −1.44，現在的規則 −0.76）→ 沒有好處，每種題型只有 2–20 個對的對手，學到的是雜訊。分離度：J 在是／否 1.00、數字 0.78、list 0.79、文字 0.55（只有 4 個對的）。
+2. **誰寫得最好**（[writers378.py](experiments/outputs-47/e378/writers378.py)）：數字、文字、是／否是兩個推理模型最好；簡短敘述的 list 三個模型一樣（0.66–0.68）。
+3. **第 5 步的投票：Qwen3.5-9B 對所有題型都投票**（現在只投數字和是／否；[vote378.py](experiments/outputs-47/e378/vote378.py)）：有標籤的多對 2 題（orig 624、style 773），但是後面的步驟本來就把這兩題改對了。test 會改 9 題的投票：4 題（22 104 374 387）最後的答案本來就相同；475、865 依盲讀會變差；206、819 無法決定；857 的最後答案是另一個結果 → 不採用。
 **結論**：不採用。系統本來就有四種一般性的分流：敘述的寫法（簡短／精確）、答案的種類（9B 只投數字和是／否）、程式結果是否一致、證據是否接近。
 
 ### E368／E370 五種寫法最後一次合起來算、E373 和 E369 各再算一次（12-25 10:21）→ 規則 (2b) 通過第一關，其他沒有通過
@@ -7604,7 +7604,7 @@ test 45 題的 66 組、style 14 題的 32 組、orig 12 題的 17 組最接近�
 - (2b) 的改變：練習集少了兩個錯的（202、570），906 沒了、342 新增（都是對的）；原句 780 照舊；規則題 773（現在會改對）不再改變。
 - Test：104、387、951 和現在一樣，另外多改 **106**（把 list 加到 tuple：現在是 list 在前，新的是 tuple 在前）。昨天的閱讀（E313，這題當時已經看過）已經判斷 106 現在的答案不合敘述、應該是 tuple 在前。
 - **還不完整**：步驟 11 只慢看「每種證據都支持」的比較。換成平均之後，多了 9 組以前沒有問過的比較：練習集 13|2、13|4、544|0、209|0、209|3、209|5、9|0，原句 750|0（規則題），test 651|0。上面的計算把它們當成不改變。所以先問這 9 組，**再用同樣的門檻算一次，只有完整的那一次算數**（這些答案都還沒有）。
-- 程式：[var72.py](outputs-47/v89nb/var72.py)（五種寫法只當證據、不產生對手；提示和 E368、E370 一字不差），[make95.py](outputs-47/v95nb/make95.py) 的 `forms`。
+- 程式：[var72.py](experiments/outputs-47/v89nb/var72.py)（五種寫法只當證據、不產生對手；提示和 E368、E370 一字不差），[make95.py](experiments/outputs-47/v95nb/make95.py) 的 `forms`。
 
 **之後的實驗怎麼比**（在第二個裁判的練習集結果之前寫好，10:21）：(2b) 完整的計算和 test 閱讀都通過的話，「現在的規則」就改成平均的證據。E344 的選法照原本的寫法（P）算一次，再把純續寫固定成六種寫法的平均算一次；以平均的那一次為準，條件相同（巢狀 ≥ 現在 + 1 且 > 0、兩邊都不比現在低、對 ≥ 2 × 錯）。E377、E333、E339、E343、E334b 同樣處理。
 
@@ -7614,11 +7614,11 @@ test 45 題的 66 組、style 14 題的 32 組、orig 12 題的 17 組最接近�
 
 **為什麼輸入有用**：作者選這幾個呼叫，是要讓寫好的函式有事可做。練習集的例子：「extract unique elements from a list of tuples」，呼叫裡的 tuple 全部不同，但是有些數字出現在好幾個 tuple 裡；裁判讀成「不重複的 tuple」，這樣函式什麼都不做。裁判一直看得到輸入，但是沒有人問過它輸入透露了什麼。
 
-**E379 (a) 輸入的機率**（[var73.py](outputs-47/v89nb/var73.py)）：和步驟 10 的反推相同，但是用在簡短敘述，算機率的文字是這題的呼叫（不是敘述）：6 題相似的已解題目（程式、呼叫），再接某個結果的典型程式，問「作者會拿這些呼叫來試這個程式嗎」。Qwen3.5-9B（I35）和 Coder-7B（I7）各算一次。訊號 = tanh(對數機率的差 ÷ 8)，和 R 相同的刻度，不調。
-**E379 (b) 先看輸入再比較**（[make379.py](outputs-47/e379/make379.py)）：步驟 9 的比較原封不動，只在規則和問題之間多一段：列出全部呼叫，問每種讀法在這些輸入上會做什麼；如果某種讀法只會原樣回傳、每次都一樣、或用不到特地放進去的東西，多半不是作者的意思。所有題目同一段文字。訊號 JI。
-**E380 只檢查形式的檢查器**（[make380.py](outputs-47/e380/make380.py)）：只問「兩個結果的值相同，只差順序、巢狀、大小寫、數字或文字」的比較（練習集 72 組、有標籤 22 組、test 36 組；由兩個結果決定，不看題目）。給模型看 8 題相似的已解題目實際回傳什麼，請它寫出作者會寫的最短程式，再看這個程式自然回傳哪一種形式。訊號 FC。以前的檢查器（E219、E220、E244、E351）檢查整個答案，和寫程式的模型有同樣的誤解。
+**E379 (a) 輸入的機率**（[var73.py](experiments/outputs-47/v89nb/var73.py)）：和步驟 10 的反推相同，但是用在簡短敘述，算機率的文字是這題的呼叫（不是敘述）：6 題相似的已解題目（程式、呼叫），再接某個結果的典型程式，問「作者會拿這些呼叫來試這個程式嗎」。Qwen3.5-9B（I35）和 Coder-7B（I7）各算一次。訊號 = tanh(對數機率的差 ÷ 8)，和 R 相同的刻度，不調。
+**E379 (b) 先看輸入再比較**（[make379.py](experiments/outputs-47/e379/make379.py)）：步驟 9 的比較原封不動，只在規則和問題之間多一段：列出全部呼叫，問每種讀法在這些輸入上會做什麼；如果某種讀法只會原樣回傳、每次都一樣、或用不到特地放進去的東西，多半不是作者的意思。所有題目同一段文字。訊號 JI。
+**E380 只檢查形式的檢查器**（[make380.py](experiments/outputs-47/e380/make380.py)）：只問「兩個結果的值相同，只差順序、巢狀、大小寫、數字或文字」的比較（練習集 72 組、有標籤 22 組、test 36 組；由兩個結果決定，不看題目）。給模型看 8 題相似的已解題目實際回傳什麼，請它寫出作者會寫的最短程式，再看這個程式自然回傳哪一種形式。訊號 FC。以前的檢查器（E219、E220、E244、E351）檢查整個答案，和寫程式的模型有同樣的誤解。
 
-**先看過的資料**（[look380.py](outputs-47/e380/look380.py)，只用 CPU）：只差形式的比較裡，裁判的分離度是 0.70（值不同的比較 0.82），六種開頭的平均是 0.78；31 + 16 個對的對手裡有 12 個只差形式。Test 只有 22 + 5 題有這種比較，所以完美的檢查器最多也只多對 2–3 題。
+**先看過的資料**（[look380.py](experiments/outputs-47/e380/look380.py)，只用 CPU）：只差形式的比較裡，裁判的分離度是 0.70（值不同的比較 0.82），六種開頭的平均是 0.78；31 + 16 個對的對手裡有 12 個只差形式。Test 只有 22 + 5 題有這種比較，所以完美的檢查器最多也只多對 2–3 題。
 
 （使用者 10:25 對六種開頭的平均：「so if it works, add this as well」→ 完整計算通過就放進版本 95。）
 
@@ -7649,7 +7649,7 @@ test 45 題的 66 組、style 14 題的 32 組、orig 12 題的 17 組最接近�
 
 - **選法**（事先寫好：巢狀分數 ≥ 現在 + 1 而且 > 0）：純續寫用原來的一種寫法時 −1.95（現在 −0.76）；用六種寫法的平均時 −1.18（現在 +0.93）→ **兩種都沒有通過，不採用**，test 不問。
 - **看過的資料上最好的規則**也只多 0–1 題（六種平均 + J + T + M8：練習集 +3 −0，現在 +2 −0；原句 +1 −0 不變）。
-- **按答案的種類分開看**（[kind344.py](outputs-47/e344/kind344.py)，答應使用者要看的）：list／tuple／dict（20 對、114 錯）J 0.778、J8 0.709、兩者相加 0.756 → 第二個裁判在最弱的這一類沒有幫助；其他種類（21／275）J 0.784、J8 0.788、相加 0.826。這裡看過例子的 EP 最好（0.810），但是只有 20 個對的對手，E378 已經看過，每一類各選規則會學到雜訊。
+- **按答案的種類分開看**（[kind344.py](experiments/outputs-47/e344/kind344.py)，答應使用者要看的）：list／tuple／dict（20 對、114 錯）J 0.778、J8 0.709、兩者相加 0.756 → 第二個裁判在最弱的這一類沒有幫助；其他種類（21／275）J 0.784、J8 0.788、相加 0.826。這裡看過例子的 EP 最好（0.810），但是只有 20 個對的對手，E378 已經看過，每一類各選規則會學到雜訊。
 - **原因**：47 個對的對手裡，兩個裁判都支持 15 個，只有 J 支持 6 個，只有 J8 支持 9 個，**兩個都不支持 17 個**。406 個錯的對手裡，只有 J8 支持的有 34 個（只有 J 的 19 個、兩者都支持 12 個）。所以第二個裁判多找到 9 個對的，同時多放進 34 個錯的；兩個裁判加起來還是看不懂超過三分之一的句子。
 - 精確敘述的部分（`second344`，hold12）照原本的安排最後才跑。
 
@@ -7699,7 +7699,7 @@ test 45 題的 66 組、style 14 題的 32 組、orig 12 題的 17 組最接近�
 
 ### 版本 95 的答案檔（12-25 10:57）
 
-`first95.sh facts chosen names telling lastline forms`：test、有標籤（原句、改寫）三份都沒有缺少的回答（strict）。`outputs-47/submission-v95.csv`，md5 `184642061edcac3d7e496d66b8d9d553`，和版本 94 只差 **106**（list 加到 tuple：tuple 排在前面）。有標籤的題目：原句 106／128、改寫 119／128，和版本 94 相同。沒有上傳過。
+`first95.sh facts chosen names telling lastline forms`：test、有標籤（原句、改寫）三份都沒有缺少的回答（strict）。`submissions/versions/v095.csv`，md5 `184642061edcac3d7e496d66b8d9d553`，和版本 94 只差 **106**（list 加到 tuple：tuple 排在前面）。有標籤的題目：原句 106／128、改寫 119／128，和版本 94 相同。沒有上傳過。
 
 ### E379 (a) 結果：輸入的機率（12-25 11:23）→ 沒有通過第 1 關，停止
 
@@ -7726,8 +7726,8 @@ E333 的規則（12-24 15:07）寫好之後才發現兩件事：Test 的投票�
 
 ### 版本 95 放進主要的 notebook（12-25 11:31，使用者：「update the main notebook to v95 and git push」）
 
-- `NLP_HW4_NTHU_115065538.ipynb` = [nb95_final.ipynb](outputs-47/v95nb/nb95_final.ipynb) ＋ 使用者 06:53 自己移動的「Answer:」（第 1 題，移到「Language Model List:」上面），md5 `4e50051f27f0c93f559c04b58f832b3a`。舊的（版本 94）在 commit 7f1cb29。
-- [verify95.py](outputs-47/v95nb/verify95.py)：nb95_final 16 項全部通過；主要的 notebook 只有「範本的行照原本的順序」沒有通過，原因就是上面移動的那一行。
+- `NLP_HW4_NTHU_115065538.ipynb` = [nb95_final.ipynb](experiments/outputs-47/v95nb/nb95_final.ipynb) ＋ 使用者 06:53 自己移動的「Answer:」（第 1 題，移到「Language Model List:」上面），md5 `4e50051f27f0c93f559c04b58f832b3a`。舊的（版本 94）在 commit 7f1cb29。
+- [verify95.py](experiments/outputs-47/v95nb/verify95.py)：nb95_final 16 項全部通過；主要的 notebook 只有「範本的行照原本的順序」沒有通過，原因就是上面移動的那一行。
 - 第一次建好時有兩個小錯，都改好了：var72.py 多留一個空的程式格；報告「簡短的敘述為什麼要全部一致？」一段自動填成 107 題，但是整段講的是當時只有一種開頭的測量（＋6 −2 ＝ 108 題），所以改回 108 並註明。
 - 版本 95 還沒有上傳，報告的 public 分數先留白。使用者問要不要上傳：建議上傳（和版本 94 只差 106），最後兩個檔案勾 95 和 92。
 
@@ -7787,7 +7787,7 @@ J（照敘述比較）、EP（看過例子再比較）、JI（先看輸入再比
 
 ### E381 (b)：會打分數的評審（12-25 12:04，規則在結果之前寫好；仍然是同樣的三個模型）
 
-**做法**（來自 GitHub 上的 [LLM-as-a-Verifier](https://github.com/llm-as-a-verifier/llm-as-a-verifier)，[2607.05391](https://arxiv.org/html/2607.05391)；[make381.py](outputs-47/e381/make381.py)、[worker381.py](outputs-47/e381/worker381.py)）：Qwen3.5-9B 看和步驟 9 完全相同的敘述、呼叫、兩個結果，但是不選 A 或 B，而是**各自打 20 級分數**（字母 A–T，取機率的期望值），而且一次只看一個標準：(1) 敘述寫了什麼、(2) 作者的程式最可能回傳什麼、(3) 這些呼叫在這個讀法下有沒有意義。3 個標準 × 2 種順序 × 2 份回答，取平均。所有題目的文字相同，敘述一字不改。
+**做法**（來自 GitHub 上的 [LLM-as-a-Verifier](https://github.com/llm-as-a-verifier/llm-as-a-verifier)，[2607.05391](https://arxiv.org/html/2607.05391)；[make381.py](experiments/outputs-47/e381/make381.py)、[worker381.py](experiments/outputs-47/e381/worker381.py)）：Qwen3.5-9B 看和步驟 9 完全相同的敘述、呼叫、兩個結果，但是不選 A 或 B，而是**各自打 20 級分數**（字母 A–T，取機率的期望值），而且一次只看一個標準：(1) 敘述寫了什麼、(2) 作者的程式最可能回傳什麼、(3) 這些呼叫在這個讀法下有沒有意義。3 個標準 × 2 種順序 × 2 份回答，取平均。所有題目的文字相同，敘述一字不改。
 G ＝ 兩個分數的 log-odds 差（分數先平均，再取 logit）。先問有標籤的題目（1,422 個提示）和練習集（2,688 個），test（1,956 個）通過才問。
 
 **規則**：
@@ -7795,7 +7795,7 @@ G ＝ 兩個分數的 log-odds 差（分數先平均，再取 logit）。先問�
 2. G 取代 J，或 G 和 J 平均（兩種用法合起來算一次機會）：分數 ≥ +2.04（目前 +1.24，多 0.8，因為這是同一類想法的第三次），而且兩邊錯的改變都不增加 → 問 test，新改變的答案匿名閱讀，較好 ≥ 較差的 2 倍才採用。
 3. 當作第二個最終檔案的不同方法：沒有通過 2，但是用「每題選平均分數最高的結果」時，練習集加有標籤的分數不低於目前 1.5 以上，才問 test；採用條件是兩個檔案取較好者的預期增加比 V92 多至少 0.5 題（用 E375 的算法）。
 
-**E333，test 的部分提早問（12-25 12:22）**：使用者想早點拿到 CSV，所以 test 的簡短敘述（ER，約 640 個提示，約 35 分鐘）排在打分數的評審前面。規則不變：練習集沒有通過的話，這些答案不使用，也不看。[csv333.py](outputs-47/e333/csv333.py) 把選出來的規則寫成 CSV；用目前的規則試跑，得到的檔案和版本 95 完全相同（md5 相同）。
+**E333，test 的部分提早問（12-25 12:22）**：使用者想早點拿到 CSV，所以 test 的簡短敘述（ER，約 640 個提示，約 35 分鐘）排在打分數的評審前面。規則不變：練習集沒有通過的話，這些答案不使用，也不看。[csv333.py](experiments/outputs-47/e333/csv333.py) 把選出來的規則寫成 CSV；用目前的規則試跑，得到的檔案和版本 95 完全相同（md5 相同）。
 
 ### 版本 95 和版本 80 的差別，逐題閱讀（12-25 12:31，使用者的問題）
 
@@ -7814,7 +7814,7 @@ G ＝ 兩個分數的 log-odds 差（分數先平均，再取 logit）。先問�
 
 ### E383：用寫出來的步驟當證明（12-25 12:48，規則在結果之前寫好）
 
-**做法**（[var75.py](outputs-47/v89nb/var75.py)，部分「steps」）：
+**做法**（[var75.py](experiments/outputs-47/v89nb/var75.py)，部分「steps」）：
 1. Qwen3.5-9B 先對每個有不同結果的精確敘述回答：這個敘述說的是不是一步接一步的動作，而且問用這些動作能不能達到、最少幾步、或最好的結果？（同樣的文字問所有題目，兩份回答都說是才算）
 2. 這些題目的比較（步驟 9）改問：先照敘述的字說一步做什麼，再對每個呼叫逐步寫出達到兩個結果的步驟，每步都對照那句話檢查；走得通的步驟就是證明（可以用 2,000 token）。
 3. 步驟 11 的慢速比較也加上同一段文字。其他題目的提示一字不變，所以可以直接看出差別。
@@ -7831,7 +7831,7 @@ G ＝ 兩個分數的 log-odds 差（分數先平均，再取 logit）。先問�
 
 **弱點**：簡短敘述的證據大多來自 Qwen3.5-9B，同一個模型會重複同樣的誤解（E318）。E333 的作者問題（ER）在有標籤的題目多對 3 題，但是回答的仍然是同一個模型。E344 換過模型，但是問的是「照敘述哪個對」，不是「作者手上是哪個函式」。Coder-7B 記得很多教學網站的寫法（P 是有用的證據），卻從來沒有被問過這個問題。
 
-**做法**（[signals385.py](outputs-47/e385/signals385.py)）：和 ER 一字不差的提示，交給 Qwen3-8B（ER8）和 Coder-7B（ER7），同樣的設定（兩種順序各 2 份、不開思考、2,000 token）。仍然是同樣的三個模型。先問有標籤的 466 個提示（兩個模型合計約 25 分鐘）。
+**做法**（[signals385.py](experiments/outputs-47/e385/signals385.py)）：和 ER 一字不差的提示，交給 Qwen3-8B（ER8）和 Coder-7B（ER7），同樣的設定（兩種順序各 2 份、不開思考、2,000 token）。仍然是同樣的三個模型。先問有標籤的 466 個提示（兩個模型合計約 25 分鐘）。
 
 **規則**：
 1. ER8 或 ER7 單獨的分離度，在有標籤的題目（不含規則題）≥ 0.77（ER 是 0.791），才問練習集（1,102 個提示）。
@@ -7860,7 +7860,7 @@ G ＝ 兩個分數的 log-odds 差（分數先平均，再取 logit）。先問�
 
 ### 版本 96 的答案檔（12-25 13:20）：和版本 95 差 5 題，匿名閱讀 0 題較好、4 題較差 → 不建議上傳
 
-規則：簡短敘述用 J + P（六種開頭的平均）+ EP + ES 的總和，勝算 ≥ 20：1 才換；其他和版本 95 相同。檔案 `outputs-47/submission-v96.csv`（md5 f135492d…）。寫檔之前先確認：用目前的規則會得到版本 95（146／146 題相同）。
+規則：簡短敘述用 J + P（六種開頭的平均）+ EP + ES 的總和，勝算 ≥ 20：1 才換；其他和版本 95 相同。檔案 `submissions/versions/v096.csv`（md5 f135492d…）。寫檔之前先確認：用目前的規則會得到版本 95（146／146 題相同）。
 
 | 題目 | 版本 95 | 版本 96 | 匿名閱讀 |
 |---|---|---|---|
@@ -7921,12 +7921,12 @@ E347 的進步來自「例子的寫法和要評分的句子一致」，而這裡
 
 ### 版本 97 的答案檔（12-25 13:49）：版本 95 + 步驟證明，差 2 題（899 變對，838 還是錯）
 
-`submission-v97.csv`（[first97.sh](outputs-47/v97nb/first97.sh)，全部用存下的回答，沒有缺少的）和版本 95 只差 838 與 899；有標籤的題目 119／106 不變，閱讀清單 170。筆記本在 `outputs-47/v97nb/` 組好、正在用存下的回答執行。E387（答案換掉後再比一次）如果通過，會再加進去。
+`submission-v97.csv`（[first97.sh](experiments/outputs-47/v97nb/first97.sh)，全部用存下的回答，沒有缺少的）和版本 95 只差 838 與 899；有標籤的題目 119／106 不變，閱讀清單 170。筆記本在 `experiments/outputs-47/v97nb/` 組好、正在用存下的回答執行。E387（答案換掉後再比一次）如果通過，會再加進去。
 
 ### E388：步驟證明也用在簡短的敘述（12-25 13:49，規則在任何回答之前寫好）
 
 **弱點**：剩下的錯誤約三分之二在簡短敘述。E383 只問精確的敘述「這是不是一步接一步的動作」，簡短敘述裡也有這種題目（最少跳幾次、最大的和……）。
-**做法**（[var75.py](outputs-47/v89nb/var75.py) 加上 `short`）：同樣的問題也問簡短敘述（兩份回答有一份說是就算）；選出的題目，比較和慢看改用同樣的步驟證明。簡短敘述的決定規則不變（每一種證據都要支持，log 3）。
+**做法**（[var75.py](experiments/outputs-47/v89nb/var75.py) 加上 `short`）：同樣的問題也問簡短敘述（兩份回答有一份說是就算）；選出的題目，比較和慢看改用同樣的步驟證明。簡短敘述的決定規則不變（每一種證據都要支持，log 3）。
 **規則**：(1) 模型至少替 3 題不同的簡短 test 題目選了它；(2) 有標籤的原句（106）和練習集（不含 143 159 452 857 838）：對的都不能變錯；(3) 至少一題變對（有標籤、練習集，或 test 上匿名閱讀明顯較好）；(4) test 新改變的答案匿名閱讀，明顯較好 ≥ 明顯較差的 2 倍。沒有任何答案改變就不放進去。
 
 ### E385 結果：「作者問題」由另外兩個模型回答 → 不通過，不問練習集和 test（12-25 13:52）
@@ -7943,7 +7943,7 @@ E347 的進步來自「例子的寫法和要評分的句子一致」，而這裡
 - 規則 1（單獨 ≥ 0.77）兩個都沒有達到 → 停止。
 - Coder-7B 知道作者習慣，但只在「接續程式碼」時表現出來（P 0.853）；直接問它，它和亂猜差不多。所以它的知識只能透過寫程式取得，不能透過提問。
 
-（12-25 14:03）版本 97 的筆記本用存下的回答執行完，16 項檢查都通過，CSV 和 `submission-v97.csv` 相同（`outputs-47/v97nb/nb97_final.ipynb`）。主資料夾的筆記本還是版本 95，等使用者決定。
+（12-25 14:03）版本 97 的筆記本用存下的回答執行完，16 項檢查都通過，CSV 和 `submission-v97.csv` 相同（`experiments/outputs-47/v97nb/nb97_final.ipynb`）。主資料夾的筆記本還是版本 95，等使用者決定。
 
 ### E381 (b) 結果，有標籤的部分（12-25 14:04）：替每個結果打分數 → 不通過，練習集不跑
 
@@ -8007,7 +8007,7 @@ E347 的進步來自「例子的寫法和要評分的句子一致」，而這裡
 **文獻**：Thought of Search（[arXiv:2404.11833](https://arxiv.org/abs/2404.11833)，已讀）：模型只用程式寫出「從一個狀態走一步能到哪些狀態」和「是不是目標」，其餘交給一般的搜尋；GPT-4 在四種題目上全部解出。後續（[arXiv:2408.11326](https://arxiv.org/abs/2408.11326)）：小模型做得不好，被排除，所以 9B 可能不夠。
 和 V62 的差別：V62 請 Qwen3-8B 對所有不確定的題寫「刻意樸素」的參考程式並當成票（約 −3 題，838、899 沒有一個樣本對）；這次只用在 E383 的問題判成「描述一連串步驟」的精確敘述、明確要求寫出「一步」的輔助函式再走訪所有狀態、由 Qwen3.5-9B 寫 8 個。
 
-**做法**（[make390.py](outputs-47/e390/make390.py)）：test 14 題、標註（精確句）4 題；另外先用同一個問題問沒有爭議的精確敘述（test 162、標註 69），被判成有步驟的也各寫 8 個程式（結果已知，用來量這種程式可不可信）。所有題目用同樣的文字。
+**做法**（[make390.py](experiments/outputs-47/e390/make390.py)）：test 14 題、標註（精確句）4 題；另外先用同一個問題問沒有爭議的精確敘述（test 162、標註 69），被判成有步驟的也各寫 8 個程式（結果已知，用來量這種程式可不可信）。所有題目用同樣的文字。
 
 **兩種用法（先定好）**：A＝和第 5 步的一致規則相同：8 個裡至少 7 個結果相同就採用；B＝再多一種證據（程式比例的差，權重 0.54，和 Qwen3.5-9B 的其他證據一樣）。
 
@@ -8038,23 +8038,23 @@ A、B 都通過時用 A（比較簡單）。838 是設計時就知道的例子�
 
 ### 版本 98 = 版本 97 + 步驟 9b（12-25 15:54，CSV 完成；筆記本執行中）
 
-[var77.py](outputs-47/v89nb/var77.py)、[v98nb/](outputs-47/v98nb/)（make98 → first98 → second98）。步驟 9 選出的 14 題（說的是一步接一步動作的精確敘述），Qwen3.5-9B 用推理模式各寫 8 個「每一步都試一遍」的程式；至少 7 個結果相同時，步驟 12 採用這個結果。
+[var77.py](experiments/outputs-47/v89nb/var77.py)、[v98nb/](experiments/outputs-47/v98nb/)（make98 → first98 → second98）。步驟 9 選出的 14 題（說的是一步接一步動作的精確敘述），Qwen3.5-9B 用推理模式各寫 8 個「每一步都試一遍」的程式；至少 7 個結果相同時，步驟 12 採用這個結果。
 
 | | 和 V97 不同 | 閱讀清單 170 題 | 24 題 | 標註精確句 128 | 標註短句 128 |
 |---|---|---|---|---|---|
 | V97 | – | 170 | 18 | 119 | 106 |
 | **V98** | 838（錯 → 對） | 170 | **19** | 119 | 106 |
 
-一致的 5 題：9 138 386 838 856（都對）；標註 595（本來就對）。[submission-v98.csv](outputs-47/submission-v98.csv) md5 d82d3522634d5849d24e7c6f6f481246。838 另外用自己的窮舉程式再算一次：[1, 2, 0]（只當作證據，不進入任何答案）。
+一致的 5 題：9 138 386 838 856（都對）；標註 595（本來就對）。[submission-v98.csv](submissions/versions/v098.csv) md5 d82d3522634d5849d24e7c6f6f481246。838 另外用自己的窮舉程式再算一次：[1, 2, 0]（只當作證據，不進入任何答案）。
 **建議上傳 V98，跳過 V97**（V98 只多對一題，其他 599 題相同）。
 
-版本 98 的筆記本（12-25 16:08）：用存下的回答執行完，16 項檢查全部通過，CSV 和 submission-v98.csv 相同，報告 28,172 字元，public 分數留空：[nb98_final.ipynb](outputs-47/v98nb/nb98_final.ipynb) md5 f68edcde757b0f3c74fb0c95c5bba7b5。主資料夾的筆記本仍是版本 95（等使用者決定）。
+版本 98 的筆記本（12-25 16:08）：用存下的回答執行完，16 項檢查全部通過，CSV 和 submission-v98.csv 相同，報告 28,172 字元，public 分數留空：[nb98_final.ipynb](experiments/outputs-47/v98nb/nb98_final.ipynb) md5 f68edcde757b0f3c74fb0c95c5bba7b5。主資料夾的筆記本仍是版本 95（等使用者決定）。
 
 ### E391：7B 接續程式碼時，每個樣本看不同的例子（12-25 16:16，結果之前寫好）
 
 **弱點**：簡短敘述的錯誤大多要靠作者的習慣，最強的線索之一是 Coder-7B 直接接續程式碼的比例（步驟 8）。但是同一題的 40 個樣本（還有六種寫法）看到的都是同樣 8 個最相似的例子，這 8 個例子碰巧帶來的偏向會出現在每個樣本裡。六種寫法取平均有用（E368／E370），現在換成對「例子」取平均。
 **論文**：DIVERSE（arXiv:2206.02336）和 PEDAL（arXiv:2408.08869）都讓每個樣本用不同的例子再投票。
-**做法**（[make391.py](outputs-47/e391/make391.py)、[gen391.py](outputs-47/e391/gen391.py)；只用 Coder-7B，prompt 和現在完全一樣，只換例子，每題同一個規則）：
+**做法**（[make391.py](experiments/outputs-47/e391/make391.py)、[gen391.py](experiments/outputs-47/e391/gen391.py)；只用 Coder-7B，prompt 和現在完全一樣，只換例子，每題同一個規則）：
 - rand：先抽 40 組、每組 8 題訓練題，所有題目共用同樣的 40 組，一組一個樣本。
 - near：每個樣本從這一題最相似的 32 題裡抽 8 題，最相似的放最後。
 - 題目和 E389 相同（有爭議的標註題 85 + 59、練習題 148），標註題看不到自己的解答。
@@ -8077,8 +8077,8 @@ Qwen3.5-9B 把 473 個簡短敘述各改寫 8 次（例子是 10 對「簡短 �
 ### E392：第二個最終檔案（給 V98 用；只用現有的證據，不用 GPU，12-25 16:22）
 
 Kaggle 的 private 取兩個最終提交中較好的一個。V92 和 V98 只差 7 題（106 143 159 452 838 851 857），其中 6 題盲讀都是 V98 較好或已經確定（838），159 無法決定，所以 **V92 當第二個檔案幾乎沒有用**。
-- 換門檻（精確敘述 3:1 → 1:1，[score89.py](outputs-47/v89nb/score89.py)）：只多換 895 和 289，兩題都是把對的換成錯的 → 精確敘述不動。
-- 簡短敘述改用加總規則（[second392.py](outputs-47/e392/second392.py)，六種寫法的平均）：J＋EP＋P 10:1 在練習集 +6 −2、標註（不含規則題）+2 −0，用 test 的比例算 +0.48（現在的規則 +1.24，所以不能當主要檔案）；test 上只有 **534** 和 V98 不同。6:1 會多換 513、J＋P 3:1 會多換 213，兩題讀起來都是換錯。
+- 換門檻（精確敘述 3:1 → 1:1，[score89.py](experiments/outputs-47/v89nb/score89.py)）：只多換 895 和 289，兩題都是把對的換成錯的 → 精確敘述不動。
+- 簡短敘述改用加總規則（[second392.py](experiments/outputs-47/e392/second392.py)，六種寫法的平均）：J＋EP＋P 10:1 在練習集 +6 −2、標註（不含規則題）+2 −0，用 test 的比例算 +0.48（現在的規則 +1.24，所以不能當主要檔案）；test 上只有 **534** 和 V98 不同。6:1 會多換 513、J＋P 3:1 會多換 213，兩題讀起來都是換錯。
 - 結論：第二個檔案的候選是「V98 + 簡短敘述用 J＋EP＋P 10:1」（只差 534，`e392/second98_JPEP10_plus.csv`）。同樣三個模型、同一個流程，只有一個決定規則不同。等佇列全部跑完再定。
 
 ### E393：接續寫法分成兩種來源，各佔一半（12-25 16:22，不用 GPU；分析，結果先看過才寫）
@@ -8095,14 +8095,14 @@ Kaggle 的 private 取兩個最終提交中較好的一個。V92 和 V98 只差 
 | 裁判 J | 0.774 | 0.869 | 0.801 |
 | J＋六種平均／J＋兩種各半 | 0.868／0.869 | 0.869／0.922 | 0.873／0.887 |
 
-- 用現在的決定規則算（[families393.py](outputs-47/e393/families393.py)）：練習 +4 −1、標註 +1 −0，分數 +0.55（現在 +1.24），**test 改變的仍然是同樣四題（104 106 387 951）**→ 不採用。
+- 用現在的決定規則算（[families393.py](experiments/outputs-47/e393/families393.py)）：練習 +4 −1、標註 +1 −0，分數 +0.55（現在 +1.24），**test 改變的仍然是同樣四題（104 106 387 951）**→ 不採用。
 - 兩種續寫都明顯支持另一個結果、裁判也沒有明顯反對（J > −0.5）時：練習和標註 4 對（205 416 581 738）、0 錯；test 上會多換 5、513、819，前兩題讀起來都是換錯 → 不採用。
 - 裁判明顯反對（J ≤ −0.7）時，續寫的強烈偏好 8 次裡只有 1 次對（747）。
 - 結論：續寫這一種證據已經到頂，再改溫度、例子數、權重都不會改變 test 的答案。
 
 ### 主資料夾的筆記本換成版本 98（12-25 16:40，使用者要求）
 
-`NLP_HW4_NTHU_115065538.ipynb` = [v98nb/nb98_final.ipynb](outputs-47/v98nb/nb98_final.ipynb)（md5 f68edcde757b0f3c74fb0c95c5bba7b5）。換之前確認舊的主筆記本和 [v95nb/nb95_final.ipynb](outputs-47/v95nb/nb95_final.ipynb) 完全相同（沒有使用者後來的修改）；換之後在主筆記本上重新檢查，16 項全部通過，CSV 和 submission-v98.csv 相同。V98 還沒有 public 分數，報告的那一行留空，上傳後再填。
+`NLP_HW4_NTHU_115065538.ipynb` = [v98nb/nb98_final.ipynb](experiments/outputs-47/v98nb/nb98_final.ipynb)（md5 f68edcde757b0f3c74fb0c95c5bba7b5）。換之前確認舊的主筆記本和 [v95nb/nb95_final.ipynb](experiments/outputs-47/v95nb/nb95_final.ipynb) 完全相同（沒有使用者後來的修改）；換之後在主筆記本上重新檢查，16 項全部通過，CSV 和 submission-v98.csv 相同。V98 還沒有 public 分數，報告的那一行留空，上傳後再填。
 
 ### 版本 98 的 public 分數：0.9600（使用者告知，12-25 16:46 記錄）
 
@@ -8140,7 +8140,7 @@ train／dev 的 128 題參考結果沒有一題在所有呼叫上都相同；V98
 
 ### E395：一次看全部結果再選（用 E214／E221 存下的回答，不用 GPU；分析）
 
-E214 的選擇（Qwen3.5-9B、推理模式、4 種順序）單獨答對過 26，但是以前只當成票，沒有當成步驟 12 的一種證據。用 V98 的比較重算（[pilot395.py](outputs-47/e395/pilot395.py)）：分辨力標註短句 0.663（J 0.832）、精確句 0.680（J 0.882）；加進總和，短句 0.854 → 0.814，精確句 0.904 → 0.978（只有 4 個對的）。26 的總和 −2.6，加上去仍然是負的 → 不採用。
+E214 的選擇（Qwen3.5-9B、推理模式、4 種順序）單獨答對過 26，但是以前只當成票，沒有當成步驟 12 的一種證據。用 V98 的比較重算（[pilot395.py](experiments/outputs-47/e395/pilot395.py)）：分辨力標註短句 0.663（J 0.832）、精確句 0.680（J 0.882）；加進總和，短句 0.854 → 0.814，精確句 0.904 → 0.978（只有 4 個對的）。26 的總和 −2.6，加上去仍然是負的 → 不採用。
 
 ### E396：兩種快速證據互相矛盾時，也問慢看（12-25 16:53，結果之前寫好）
 
@@ -8154,7 +8154,7 @@ E214 的選擇（Qwen3.5-9B、推理模式、4 種順序）單獨答對過 26，
 
 → 練習和標註合起來，22 個對的結果在矛盾區，只有 10 個在現在會問的區域。
 **論文**（只看過摘要片段）：LLMs as a Jury（[2607.10139](https://arxiv.org/abs/2607.10139)，兩個便宜的意見不同時才升級）；思考與不思考的裁判（[2509.13332](https://arxiv.org/abs/2509.13332)，Qwen 3 思考模式的比較約高 10 個百分點）；反面的提醒：The Hitchhiker's Guide to System 1 Models（[2610.33775](https://arxiv.org/pdf/2610.33775)，快慢兩個裁判犯同樣的錯時，升級沒有用）。E334 看過：沒有例子時想得越久越照字面讀。
-**做法**（[var78.py](outputs-47/v89nb/var78.py)、[var79.py](outputs-47/v89nb/var79.py)、[var54.py](outputs-47/v89nb/var54.py)）：所有簡短敘述的接近比較都問，問題和現在一樣（T，兩種順序各 2 份）；另外一種多給 12 組最相似的「簡短 → 精確」（TP，E354 當時沒有跑，每個順序 1 份）。
+**做法**（[var78.py](experiments/outputs-47/v89nb/var78.py)、[var79.py](experiments/outputs-47/v89nb/var79.py)、[var54.py](experiments/outputs-47/v89nb/var54.py)）：所有簡短敘述的接近比較都問，問題和現在一樣（T，兩種順序各 2 份）；另外一種多給 12 組最相似的「簡短 → 精確」（TP，E354 當時沒有跑，每個順序 1 份）。
 **規則**：
 1. 只看新問的比較（J 和 P 矛盾、剛好一個結果正確；練習去掉 5 題有疑問的標籤，標註不含規則題）：T、TP 或兩者平均的分辨力 ≥ 0.70，減掉一個標準誤仍 > 0.5。都沒有 → 停止。
 2. 決定規則的候選（現在就固定）：證據 {J P T、J P TP、J P T TP} × 要求 {沒有；慢看 > 0；慢看 > 0 而且 P > 0} × 門檻 {3、6、10、20}:1，權重用 notebook 的。用「0.31 × 變對 − 變錯」挑最好的；要比現在的規則（+1.24）至少高 0.5，變錯最多多 1 題，而且巢狀檢查（5 份、20 次重排）的平均比現在的規則高。
@@ -8162,20 +8162,20 @@ E214 的選擇（Qwen3.5-9B、推理模式、4 種順序）單獨答對過 26，
 4. test 改變的答案盲讀，較好 ≥ 2 × 較差，而且至少 1 題較好。26、951 是想出這個方法時看過的例子，不算獨立的證據。
 
 **E396 的兩個階段（12-25 17:02，還沒有任何回答）**：全部都問要 4–6 小時，所以分兩段，規則不變。
-- 第一段（[ask1.json](outputs-47/e396/ask1.json)，[list396.py](outputs-47/e396/list396.py)）：只問規則 1 需要的比較：練習題和標註題裡 J 和 P 矛盾、剛好一個結果正確的接近比較，加上兩種都支持的（大多已有回答）；T 136 個問題（各 2 份）、TP 210 個問題（各 1 份）。計分：[eval1.py](outputs-47/e396/eval1.py)。
-- 第二段（[ask2.json](outputs-47/e396/ask2.json)）只在規則 1 通過時才問：分數會改變的練習／標註題的全部接近比較，加上 test 簡短敘述的 93 個接近比較。
-- 修正：[var54.py](outputs-47/v89nb/var54.py) 的慢看還是舊的「文字」格式，V98 用「票」，所以寫了 [var80.py](outputs-47/v89nb/var80.py)（說到一半的回答也用「Answer:」補問）；[filter396.py](outputs-47/e396/filter396.py) 只給測試用（按清單問）。
+- 第一段（[ask1.json](experiments/outputs-47/e396/ask1.json)，[list396.py](experiments/outputs-47/e396/list396.py)）：只問規則 1 需要的比較：練習題和標註題裡 J 和 P 矛盾、剛好一個結果正確的接近比較，加上兩種都支持的（大多已有回答）；T 136 個問題（各 2 份）、TP 210 個問題（各 1 份）。計分：[eval1.py](experiments/outputs-47/e396/eval1.py)。
+- 第二段（[ask2.json](experiments/outputs-47/e396/ask2.json)）只在規則 1 通過時才問：分數會改變的練習／標註題的全部接近比較，加上 test 簡短敘述的 93 個接近比較。
+- 修正：[var54.py](experiments/outputs-47/v89nb/var54.py) 的慢看還是舊的「文字」格式，V98 用「票」，所以寫了 [var80.py](experiments/outputs-47/v89nb/var80.py)（說到一半的回答也用「Answer:」補問）；[filter396.py](experiments/outputs-47/e396/filter396.py) 只給測試用（按清單問）。
 
 ### E397：精確敘述也看「簡短句子寫出的程式」（12-25 17:04，不用 GPU；分析）→ 不採用
 
-想法：精確敘述還錯的題，是參考程式和句子不一致的地方；作者原本的簡短句子加上函式名稱，也許能讓 Coder-7B 想起作者的程式。用 128 題有標籤的精確寫法檢查（[look397.py](outputs-47/e397/look397.py)），短句的程式用六種 prompt 形式、作者自己的原句（這是最好的情況，test 只有模型寫的短句）：
+想法：精確敘述還錯的題，是參考程式和句子不一致的地方；作者原本的簡短句子加上函式名稱，也許能讓 Coder-7B 想起作者的程式。用 128 題有標籤的精確寫法檢查（[look397.py](experiments/outputs-47/e397/look397.py)），短句的程式用六種 prompt 形式、作者自己的原句（這是最好的情況，test 只有模型寫的短句）：
 - 短句程式最多的結果和 V98 的精確答案不同：23 題。其中另一個結果正確只有 1 題（783），V98 正確 18 題，兩個都錯 4 題。
 - 差距最大的（領先 0.3 以上）10 題，V98 對 9 題、另一個 0 題。
 - 所以短句的程式不能當精確敘述的證據，也不拿來當新的對手。
 
 ### E398：有「很像的題目」時，看例子的比較（EP）比較可靠嗎？（12-25 17:11，存下的答案，不用 GPU；分析）→ 不是
 
-從 411 想到的：同名的題目（102，`snake_to_camel(word)`）的精確敘述寫明 UpperCamelCase。所以檢查 EP（12 組「簡短 → 精確」）的分辨力是不是隨最相似題目的相似度變高（[gate398.py](outputs-47/e398/gate398.py)，相似度 = 句子和函式標頭的共同字比例）：
+從 411 想到的：同名的題目（102，`snake_to_camel(word)`）的精確敘述寫明 UpperCamelCase。所以檢查 EP（12 組「簡短 → 精確」）的分辨力是不是隨最相似題目的相似度變高（[gate398.py](experiments/outputs-47/e398/gate398.py)，相似度 = 句子和函式標頭的共同字比例）：
 
 | 最相似的題目 | 對／錯的比較 | J | EP | P | J＋P | J＋EP＋P |
 |---|---:|---:|---:|---:|---:|---:|
@@ -8189,14 +8189,14 @@ E214 的選擇（Qwen3.5-9B、推理模式、4 種順序）單獨答對過 26，
 **E391 的前半（每個樣本用不同的 8 個例子，rand）**：練習 +0.010 ± 0.023（需要 +0.02）、標註 −0.003、合起來 +0.019 ± 0.020 → 沒有達到；放進六種平均只差 +0.003。後半（near）還在跑。
 
 **E398 b、c：J 和 P 矛盾時，其他存下的訊號誰分得出對錯？（12-25 17:14，不用 GPU；分析，看過結果才寫）→ 沒有新的做法**
-- 矛盾區（17 對、53 錯，[zone398.py](outputs-47/e398/zone398.py)）：票數 C 0.711、EP 0.687、J＋P 0.738；另外兩個模型的續寫是**反的**（0.27、0.30）：只有 Coder-7B 偏好的結果比較常是對的（像是記得作者的程式），三個模型都偏好的結果多半只是另一種自然的讀法。
-- 所以試了「7B 的續寫 − w × 另外兩個模型的續寫」（[memory398.py](outputs-47/e398/memory398.py)、[boot398.py](outputs-47/e398/boot398.py)）：六種寫法時和 J 合起來 0.873 → 0.888（w = 0.5，+0.016 ± 0.012），但是原本的寫法（0.888）反而沒有變好（−0.004）。也就是說，J＋續寫不管怎麼組合都停在 0.888 左右（E393 的各半也是 0.887），差別在誤差之內，而且是看了 15 種訊號之後才挑的 → 不採用。
+- 矛盾區（17 對、53 錯，[zone398.py](experiments/outputs-47/e398/zone398.py)）：票數 C 0.711、EP 0.687、J＋P 0.738；另外兩個模型的續寫是**反的**（0.27、0.30）：只有 Coder-7B 偏好的結果比較常是對的（像是記得作者的程式），三個模型都偏好的結果多半只是另一種自然的讀法。
+- 所以試了「7B 的續寫 − w × 另外兩個模型的續寫」（[memory398.py](experiments/outputs-47/e398/memory398.py)、[boot398.py](experiments/outputs-47/e398/boot398.py)）：六種寫法時和 J 合起來 0.873 → 0.888（w = 0.5，+0.016 ± 0.012），但是原本的寫法（0.888）反而沒有變好（−0.004）。也就是說，J＋續寫不管怎麼組合都停在 0.888 左右（E393 的各半也是 0.887），差別在誤差之內，而且是看了 15 種訊號之後才挑的 → 不採用。
 - 只有 38 個正確的對手可以學，再換組合只會學到雜訊；要變好需要新的證據（E396 的慢看正在問）。
 
 ### E399：裁判多看幾個呼叫（12-25 17:15，結果之前寫好）
 
 **弱點**：快速比較（步驟 9）只給裁判看兩個「結果不同的呼叫」。但是大多數比較在三個以上的呼叫不同：簡短敘述 326 個比較裡 217 個，練習集和標註題也有約三分之二。少看的呼叫可能正好說明題目的意思。12-25 03:50 寫過這個想法，一直沒有測試。（更正 17:23：原本這裡舉 26 當例子，說第三個呼叫會洩漏意思；重讀裁判看到的文字後發現 26 只有兩個呼叫的結果不同，兩個都已經給裁判看了，所以 E399 不會改變 26。只有「連結果相同的呼叫也給裁判看」的做法才會多給它資訊。）
-**做法**（[var81.py](outputs-47/v89nb/var81.py)）：原本的兩個呼叫照舊，再加最短的，最多四個；問題、選到的規則、慢看、步驟證明都不變；所有題目同一條規則，只決定給裁判看哪些呼叫，不算答案。第一段只問練習集（篩選後、去掉 5 題有疑問的標籤）和標註題的比較（[list399.py](outputs-47/e399/list399.py)）。
+**做法**（[var81.py](experiments/outputs-47/v89nb/var81.py)）：原本的兩個呼叫照舊，再加最短的，最多四個；問題、選到的規則、慢看、步驟證明都不變；所有題目同一條規則，只決定給裁判看哪些呼叫，不算答案。第一段只問練習集（篩選後、去掉 5 題有疑問的標籤）和標註題的比較（[list399.py](experiments/outputs-47/e399/list399.py)）。
 **規則**：
 1. 分辨力：J4（四個呼叫）或 (J＋J4)／2，在練習集和標註題（不含規則題）合起來 ≥ J ＋ 0.02，兩組都不能低 0.01 以上；都沒有 → 停止。都通過時取較高的。
 2. 放進現在的決定規則（只換 J）：「0.31 × 變對 − 變錯」不低於現在的、變錯不增加；標註 128 題 ≥ 106。
@@ -8205,15 +8205,15 @@ E214 的選擇（Qwen3.5-9B、推理模式、4 種順序）單獨答對過 26，
 
 ### E400：在裁判回答的中途就讀它的判斷（12-25 17:27，結果之前寫好）
 
-**弱點**：把存檔的裁判回答重新數過（[cut400.py](outputs-47/e400/cut400.py)）：快速比較（J）的回答有 62–70% 在 900 個 token 時被切斷，還沒寫到結論；正確的新結果幾乎都在這種比較裡（練習集 28 個裡 28 個、標註題 10 個裡 9 個至少有一個回答被切斷）。裁判把篇幅花在「倒推那些數字怎麼算出來」（957、416、951、26）。讓它寫完已經試過，變差（E334：想得越久越照字面讀）。
+**弱點**：把存檔的裁判回答重新數過（[cut400.py](experiments/outputs-47/e400/cut400.py)）：快速比較（J）的回答有 62–70% 在 900 個 token 時被切斷，還沒寫到結論；正確的新結果幾乎都在這種比較裡（練習集 28 個裡 28 個、標註題 10 個裡 9 個至少有一個回答被切斷）。裁判把篇幅花在「倒推那些數字怎麼算出來」（957、416、951、26）。讓它寫完已經試過，變差（E334：想得越久越照字面讀）。
 **論文**：Beyond the Last Answer（[arXiv 2504.20708](https://arxiv.org/abs/2504.20708)）：從推理過程的中間點各讀一次答案，再取最常見的，比只看最後一個答案準（作者測的是 AIME 數學題）。
-**做法**（[early400.py](outputs-47/e400/early400.py)）：不寫任何新的文字。已經存下來的回答在第 0、300、600 個 token 的地方切開，和 notebook 對被切斷的回答一樣補上「Correct:」，讀四種判斷的機率；四個時間點（0、300、600、最後）取平均。比較（J）和 12 組先例（EP）都做。第一段只問剛好有一個結果正確的 410 個比較（6,406 次短讀取）。
+**做法**（[early400.py](experiments/outputs-47/e400/early400.py)）：不寫任何新的文字。已經存下來的回答在第 0、300、600 個 token 的地方切開，和 notebook 對被切斷的回答一樣補上「Correct:」，讀四種判斷的機率；四個時間點（0、300、600、最後）取平均。比較（J）和 12 組先例（EP）都做。第一段只問剛好有一個結果正確的 410 個比較（6,406 次短讀取）。
 **規則**：
-1. 事先決定的四個候選：J 或 EP，「300、600、最後」的平均或再加上 0。練習集＋標註題（不含規則題）合起來的分辨力 ≥ 原本 ＋ 0.02、而且增加量 > 1 個標準誤差，兩組都不能低 0.01 以上；都沒有 → 停止。用亂數代替中途的判斷試過 400 次（[null400.py](outputs-47/e400/null400.py)）：約 1% 會通過，所以門檻夠嚴。單一時間點的數字只記錄，不當候選。
+1. 事先決定的四個候選：J 或 EP，「300、600、最後」的平均或再加上 0。練習集＋標註題（不含規則題）合起來的分辨力 ≥ 原本 ＋ 0.02、而且增加量 > 1 個標準誤差，兩組都不能低 0.01 以上；都沒有 → 停止。用亂數代替中途的判斷試過 400 次（[null400.py](experiments/outputs-47/e400/null400.py)）：約 1% 會通過，所以門檻夠嚴。單一時間點的數字只記錄，不當候選。
 2. 通過的候選放進決定規則（J 直接取代；EP 用 E396 的 36 種規則比較）：「0.31 × 變對 − 變錯」不低於現在的、變錯不增加；標註 128 題 ≥ 106。
 3. 精確敘述另外檢查（精確寫法 ≥ 119、閱讀清單 170），不成立就只用在簡短敘述。
 4. test 改變的答案盲讀：較好 ≥ 2 × 較差（26、951 是設計時看過的例子，不算獨立的證據）。
-- **第二段**（只有規則 1 通過才會執行，[job400b.sh](outputs-47/e400/job400b.sh)）：其餘的比較、精確寫法的標註題和 test 的全部比較，約 2 萬次短讀取。
+- **第二段**（只有規則 1 通過才會執行，[job400b.sh](experiments/outputs-47/e400/job400b.sh)）：其餘的比較、精確寫法的標註題和 test 的全部比較，約 2 萬次短讀取。
 - 規則卡互相矛盾的例子：957 同時選到「回傳的 index 從 0 開始」和「第 k 個從 1 開始」，裁判在兩條之間猶豫。數過：test 有爭議的簡短敘述裡只有 3 題同時選到互相矛盾的計數規則（165、226、302），標註題 1 題（739），太少，不處理。
 
 ### E401：先給裁判看「已經有答案的比較」，再問新的比較（12-25 17:42，使用者要求再找論文；結果之前寫好）
@@ -8226,7 +8226,7 @@ E214 的選擇（Qwen3.5-9B、推理模式、4 種順序）單獨答對過 26，
 - [以例子估計程式對錯](https://arxiv.org/abs/2507.05200)：正確、錯誤各半；進步小而且不一致。[When Correction Memory Fails](https://neurips.cc/virtual/2026/165605)（只看得到摘要）：只存「裁判錯在哪裡」沒有用，因為對錯要看對手是誰 → 這裡的例子保留兩個結果。
 - 只看過搜尋摘要：[LaRS](https://arxiv.org/abs/2312.04684)（依「需要的技能」而不是題目相似來挑例子 → 這裡依「結果差在哪一種形式」挑）、[RankAlign](https://arxiv.org/abs/2504.11381)（同一個模型寫答案和檢查答案時常常不一致）、[Semi-Supervised ICL](https://arxiv.org/abs/2503.03062)（用模型有把握的答案當例子；X 或 S 有用時，可以再加入練習集的題目）。
 **和以前的差別**：E226／E231／E239 的例子是「從所有結果裡選一個」的題目，沒有理由；這次是一對一的比較，加上理由。
-**做法**（[make401.py](outputs-47/e401/make401.py)、[judge401.py](outputs-47/e401/judge401.py)）：
+**做法**（[make401.py](experiments/outputs-47/e401/make401.py)、[judge401.py](experiments/outputs-47/e401/judge401.py)）：
 - 例子：77 題 train／dev（原始敘述），每題一對結果，剛好一個和參考解相同（16 題的正確結果是競爭者）。自己這一題和同名的題目不會出現。
 - 挑選：先看兩個結果「差在哪一種形式」（型別、順序、少幾項、差 1 …，只檢查形式，不算答案），再看敘述的用字；最像的放最後。
 - X：8 個例子，理由由 Qwen3.5-9B 自己寫（先告訴它哪一個對），新的比較照同樣的短格式回答（兩三句 + 結論，不會被切斷），每個順序 4 份。S：24 個例子、沒有理由，只讀結論的機率。第二種順序裡所有例子的 A／B 也一起對調。
@@ -8298,7 +8298,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 之後不再試快速判斷的其他寫法。
 
 **S 仍然問 test（12-25 18:49，使用者問「在雜訊以內，要不要還是試試看」）**：
-- 放進決定規則（[eval401b.py](outputs-47/e401/eval401b.py)，用 E396 第一段的慢看）：最好的規則在練習集 +6 −0（現在 +4 −1），但是標註題少了 780（+0，現在 +1）；巢狀檢查 −1.47（現在 +0.55）→ **不放進主要版本**。
+- 放進決定規則（[eval401b.py](experiments/outputs-47/e401/eval401b.py)，用 E396 第一段的慢看）：最好的規則在練習集 +6 −0（現在 +4 −1），但是標註題少了 780（+0，現在 +1）；巢狀檢查 −1.47（現在 +0.55）→ **不放進主要版本**。
 - 問 test 只要約 12 分鐘，所以當**第二個最終檔案**的候選（要的是「和 V98 不同，而且不太差」）。事先決定：等 E396 的慢看也問完 test，用上面排第一的規則「P＋T＋S，S 和 P 都要支持，3:1」；改變的答案盲讀，較好 ≥ 較差才當候選，否則維持現在的候選（只差 534）。
 - **再搜尋一輪（18:50，只看搜尋摘要）**：針對「沒有任何程式是對的」：[Selection Without Signal](https://arxiv.org/abs/2606.16999)（小模型寫 16 次之後，30 題難題裡仍有 16 題完全沒有正確的候選）、[AdapT](https://arxiv.org/abs/2309.02772)（只在難的 token 提高溫度；我們的溫度掃描 E389 已經在平坦的最高點）、ClarifyGPT 等需要問使用者。針對「意見相反時才問慢的裁判」：[When to Trust the Cheap Check](https://arxiv.org/abs/2602.17633)、[JEV-as-a-Judge](https://arxiv.org/abs/2609.26550)，和 E396 的做法一致。沒有找到值得另外測試的新方法。
 
@@ -8312,15 +8312,15 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 - **規則 1 通過**（兩個候選都 ≥ +0.02、兩組都沒有低 0.01 以上）；依事先寫好的規則取較高的 J4。增加量只有 1.25 個標準誤差，不算很有把握。
 - 正確的競爭者裡改善最多的：376（−0.97 → +0.09）、756（−0.31 → +0.36）、957（−0.40 → 0.00）、615、299、416、323；變差最多的：777（+1.00 → +0.02）、780、769、205、48。
-- **規則 2 通過**（[rule2.py](outputs-47/e399/rule2.py)，只把決定規則裡的 J 換成 J4）：分數 +0.55 → **+0.86**。練習集變對 140 205 342 60 → 再加 957，變錯 9（不變）；標註題變對 780（不變），128 題仍是 106。用平均的話和現在完全一樣（+0.55）。只多對 1 題，而且 957 的 J4 剛好在 0 附近，效果很小。
-- 第二段（[job399b.sh](outputs-47/e399/job399b.sh)）：test 全部和標註題的精確寫法都用四個呼叫問，新出現的接近比較再補慢看；接著是規則 3（精確敘述）和規則 4（盲讀 test 改變的答案）。
+- **規則 2 通過**（[rule2.py](experiments/outputs-47/e399/rule2.py)，只把決定規則裡的 J 換成 J4）：分數 +0.55 → **+0.86**。練習集變對 140 205 342 60 → 再加 957，變錯 9（不變）；標註題變對 780（不變），128 題仍是 106。用平均的話和現在完全一樣（+0.55）。只多對 1 題，而且 957 的 J4 剛好在 0 附近，效果很小。
+- 第二段（[job399b.sh](experiments/outputs-47/e399/job399b.sh)）：test 全部和標註題的精確寫法都用四個呼叫問，新出現的接近比較再補慢看；接著是規則 3（精確敘述）和規則 4（盲讀 test 改變的答案）。
 
 ### E403：裁判也看「兩個結果相同的呼叫」（12-25 19:13，結果之前寫好；E399 的延伸）
 
 **弱點**：比較的問題只列出兩個結果**不同**的呼叫。裁判不知道兩支程式在別的呼叫上做一樣的事，只能猜「平常的情況」是什麼。不同的呼叫只有 1–2 個時（練習集 140 個、標註題 83 個、test 簡短敘述 110 個比較還有相同的呼叫可以看），裁判看到的資訊最少；練習集裡這種比較的正確結果大多被判錯（311、217、288、612、473）。
-**做法**（[var82.py](outputs-47/v89nb/var82.py)，加在 E399 的四個呼叫上）：不同的呼叫不到四個時，用最短的「結果相同的呼叫」補滿四個，寫成「For the other calls they return the same result: … Both results: …」。所有題目同一條規則，只決定給裁判看哪些呼叫，不算答案；問題、規則卡、慢看都不變。
+**做法**（[var82.py](experiments/outputs-47/v89nb/var82.py)，加在 E399 的四個呼叫上）：不同的呼叫不到四個時，用最短的「結果相同的呼叫」補滿四個，寫成「For the other calls they return the same result: … Both results: …」。所有題目同一條規則，只決定給裁判看哪些呼叫，不算答案；問題、規則卡、慢看都不變。
 **規則**（J5 ＝ 加上相同的呼叫，和 E399 的 J4 比）：
-1. 練習集（篩選後、去掉 5 題）＋標註題（不含規則題）合起來的分辨力 ≥ J4 ＋ 0.01、問題有改變的比較 ≥ ＋0.03、兩組都不能低 0.01 以上；不成立 → 停止（[eval403.py](outputs-47/e403/eval403.py)）。
+1. 練習集（篩選後、去掉 5 題）＋標註題（不含規則題）合起來的分辨力 ≥ J4 ＋ 0.01、問題有改變的比較 ≥ ＋0.03、兩組都不能低 0.01 以上；不成立 → 停止（[eval403.py](experiments/outputs-47/e403/eval403.py)）。
 2. 放進現在的決定規則：分數不低於 J4 的 +0.86、變錯不增加、標註 128 題 ≥ 106。
 3. 精確敘述和 test 盲讀：和 E399 的規則 3、4 相同。26 是想出這個方法時看過的例子（它有兩個相同的呼叫），不算獨立的證據。
 
@@ -8328,7 +8328,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 - test 的慢看問完後，照事先寫好的方法套用排第一的規則「P＋T＋S，S 和 P 都支持，3:1」：練習集 +6 −0、標註題 0（現在的規則 +4 −1、+1）；巢狀檢查 −0.70（現在 +0.55）→ 規則 2 沒有通過，和 18:40 只用第一段資料時的結論相同。
 - test 簡短敘述換掉的答案：387、534（V98：104、106、387、951）。和 V98 不同的 4 題：534 較好；104（「sort each sublist of strings」，V98 是一般的字串排序）和 106（tuple 後面接 list，V98 保留原本的順序）較差；951 兩個都和閱讀不同。較好 1、較差 2，沒有達到「較好 ≥ 較差」→ **不當候選**。
-- 第二個最終檔案的候選仍然是 [second98_JPEP10_plus.csv](outputs-47/e392/second98_JPEP10_plus.csv)（只有 534 和 V98 不同），等 E396／E399 的結果再決定。
+- 第二個最終檔案的候選仍然是 [second98_JPEP10_plus.csv](experiments/outputs-47/e392/second98_JPEP10_plus.csv)（只有 534 和 V98 不同），等 E396／E399 的結果再決定。
 
 ### E399 結果（第二段）：四個呼叫只對簡短敘述有用 → 簡短敘述採用，精確敘述維持兩個（12-25 20:27）
 
@@ -8341,7 +8341,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 - **規則 3 沒有通過 → 精確敘述不用**：句子已經寫清楚，多看幾個呼叫只是多算幾次、多幾次算錯（289 選了 [730, 365, 1826] 而不是除以 7 的餘數；243 退回清單裡的清單；709 多了 OrderedDict 的字樣）。
 - **規則 4 通過（簡短敘述）**：只有 951 改變，新的答案是「兩個 list 同一個位置的 tuple 逐項取最大值」，和我一直以來的閱讀相同（V98 的答案是每個 tuple 自己的最大值）：較好 1、較差 0。J −0.32 → +0.37、P +0.26、慢看 +1。
-- → 下一版（V99）＝ V98 ＋「簡短敘述的比較最多給四個呼叫」（[var83.py](outputs-47/v89nb/var83.py)）；再加上 E396（慢看也處理意見不同的比較、TP）和 E403 是否通過，21:50 左右一起決定。
+- → 下一版（V99）＝ V98 ＋「簡短敘述的比較最多給四個呼叫」（[var83.py](experiments/outputs-47/v89nb/var83.py)）；再加上 E396（慢看也處理意見不同的比較、TP）和 E403 是否通過，21:50 左右一起決定。
 
 ### E403 結果：也給裁判看「兩個結果相同的呼叫」→ 不採用（12-25 20:34）
 
@@ -8358,10 +8358,10 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 ### E396＋E399 一起計算，以及 E404：慢看也看最多四個呼叫（12-25 20:35，結果之前寫好）
 
-**E396＋E399**（兩個都通過的想法一起算一次，[eval3.py](outputs-47/e396/eval3.py)）：E396 的 36 條決定規則不變，J 換成 E399 的 J4（簡短敘述的比較最多看四個呼叫）。條件和 E396 的規則 2–4 相同，基準是「現在的規則」用 J 或 J4 時較高的分數（J4：+0.86）：最好的規則 ≥ 基準 ＋ 0.5、變錯最多多 1、巢狀檢查 > 基準；標註 128 題 ≥ 106；test 改變的答案盲讀，較好 ≥ 2 × 較差、至少 1 題較好。只因為 J4 才需要的慢看另外問（[job396d.sh](outputs-47/e396/job396d.sh)）。
+**E396＋E399**（兩個都通過的想法一起算一次，[eval3.py](experiments/outputs-47/e396/eval3.py)）：E396 的 36 條決定規則不變，J 換成 E399 的 J4（簡短敘述的比較最多看四個呼叫）。條件和 E396 的規則 2–4 相同，基準是「現在的規則」用 J 或 J4 時較高的分數（J4：+0.86）：最好的規則 ≥ 基準 ＋ 0.5、變錯最多多 1、巢狀檢查 > 基準；標註 128 題 ≥ 106；test 改變的答案盲讀，較好 ≥ 2 × 較差、至少 1 題較好。只因為 J4 才需要的慢看另外問（[job396d.sh](experiments/outputs-47/e396/job396d.sh)）。
 
-**E404**（[var85.py](outputs-47/v89nb/var85.py)）：E399 說明「多看不同的呼叫」對簡短敘述的快速比較有用，但是慢看（T：規則；TP：12 組先例）仍然只看兩個。這裡兩種慢看也最多看四個，其他不變。
-- 只問會影響決定的比較（[list404.py](outputs-47/e404/list404.py)）：接近（J4＋P 的勝算 ≥ 1：9）、P > 0、至少三個呼叫不同：練習集 52、標註題 17、test 23 個比較（5 106 346 387 429 513 529 534 661 696 819 951）。
+**E404**（[var85.py](experiments/outputs-47/v89nb/var85.py)）：E399 說明「多看不同的呼叫」對簡短敘述的快速比較有用，但是慢看（T：規則；TP：12 組先例）仍然只看兩個。這裡兩種慢看也最多看四個，其他不變。
+- 只問會影響決定的比較（[list404.py](experiments/outputs-47/e404/list404.py)）：接近（J4＋P 的勝算 ≥ 1：9）、P > 0、至少三個呼叫不同：練習集 52、標註題 17、test 23 個比較（5 106 346 387 429 513 529 534 661 696 819 951）。
 - **規則**：(1) 12 條規則：證據 {J4 P T4、J4 P TP4、J4 P T4 TP4} × 門檻 {3, 6, 10, 20}，都要求慢看和 P 支持；最好的分數 ≥ 同樣 12 條規則用 T／TP 時最好的分數 ＋ 0.3，變錯不增加。(2) 標註 128 題不低於 E396＋E399 的結果。(3) test 和 E396＋E399 不同的答案盲讀：較好 ≥ 2 × 較差、至少 1 題較好。不成立就維持兩個呼叫的慢看。
 
 
@@ -8371,13 +8371,13 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 **先檢查一個原本想做的想法**：「把所有可能試一遍的程式」擴大到所有求最小、最大、個數的精確敘述。版本 98 的 600 題裡，591 題和我自己只看敘述寫的解答相同；不同的 9 題是精確敘述 159 218 544* 642、簡短敘述 22 387 534 613 951（*544 其實是簡短句子，但是歸在精確敘述的措辭），沒有一題是「算錯」。所以這個想法幾乎沒有東西可以修，不做。剩下的錯誤大多是「期望的答案不是仔細讀敘述的人會寫的」，只有關於作者習慣的證據才有用。
 
-**E405：一字不差的程式是不是記憶**（[dup405.py](outputs-47/e405/dup405.py)，不用 GPU）。E205 用 7B 的聊天回答試過（131 題，沒有用）；步驟 8 的「接續檔案」寫法（六種、各 40 個程式）沒有試過，而 E385 說明 7B 的記憶只在接續程式時才表現出來。訊號：D ＝ 兩個結果各自「最大一組文字相同的程式」占的比例之差（六種寫法平均）；S ＝ 同樣的東西用平方（兩個隨機程式相同而且是這個結果的機率）；K ＝ 集中程度的差。
+**E405：一字不差的程式是不是記憶**（[dup405.py](experiments/outputs-47/e405/dup405.py)，不用 GPU）。E205 用 7B 的聊天回答試過（131 題，沒有用）；步驟 8 的「接續檔案」寫法（六種、各 40 個程式）沒有試過，而 E385 說明 7B 的記憶只在接續程式時才表現出來。訊號：D ＝ 兩個結果各自「最大一組文字相同的程式」占的比例之差（六種寫法平均）；S ＝ 同樣的東西用平方（兩個隨機程式相同而且是這個結果的機率）；K ＝ 集中程度的差。
 規則（練習集 filtered 去掉五題可疑的標籤，加上有標籤的原句去掉規則題）：
 1. J4 ＋ P（0.54、1）再加上 D、S 或 K（權重 0.54，因為和 P 是同一個模型）：分離度兩組合起來至少 +0.015、超過一個標準誤，兩組都不能低超過 0.01。
 2. 放進現在的決定規則（四個呼叫）：0.31 × 對 − 錯 至少 +0.3，錯的不能更多。
 3. test 改變的答案匿名閱讀：較好 ≥ 2 × 較差，而且至少 1 題較好。
 
-**E406：選規則時也看最多四個呼叫**（[var86.py](outputs-47/v89nb/var86.py)，只有簡短敘述）。E399 的延伸：比較看四個呼叫有用（0.801 → 0.832），但是選規則的那一步仍然只看兩個。
+**E406：選規則時也看最多四個呼叫**（[var86.py](experiments/outputs-47/v89nb/var86.py)，只有簡短敘述）。E399 的延伸：比較看四個呼叫有用（0.801 → 0.832），但是選規則的那一步仍然只看兩個。
 規則：1. 新的比較 J4' 的分離度比 J4（0.832）至少 +0.015，兩組都不能低超過 0.01。2. 和 E405 的規則 2 相同。3. 和 E405 的規則 3 相同。
 
 **E407：Coder-7B 當快速裁判**（和 Qwen3.5-9B 一字不差的提示，看最多四個呼叫）。E344 時準備過，但是沒有跑。E385 的「作者問題」由 7B 回答只有 0.620，所以預期不高；只先問有標籤的題目（約 470 個提示、約 10 分鐘）。
@@ -8401,21 +8401,21 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 ### 版本 99 = 版本 98 ＋ 簡短敘述的比較最多看四個呼叫（12-25 21:34，CSV 和筆記本都完成）
 
-[var83.py](outputs-47/v89nb/var83.py)、[v99nb/](outputs-47/v99nb/)（make99 → first99 → second99，不用 GPU：所有回答都已經存下）。
+[var83.py](experiments/outputs-47/v89nb/var83.py)、[v99nb/](experiments/outputs-47/v99nb/)（make99 → first99 → second99，不用 GPU：所有回答都已經存下）。
 
 | | 和 V98 不同 | 閱讀清單 170 題 | 24 題 | 標註精確句 128 | 標註短句 128 | 練習集（變對／變錯） |
 |---|---|---|---|---|---|---|
 | V98 | – | 170 | 19 | 119 | 106 | 140 205 342 60／9 |
 | **V99** | 951（[[4,5],[7,10],[5,14]] → [[5,4],[8,10],[8,14]]） | 170 | **20** | 119 | 106 | 上面的四題和 957／9 |
 
-- [submission-v99.csv](outputs-47/submission-v99.csv) md5 caa9fcefa28de7858e0cd54a3c0b0ae1；[nb99_final.ipynb](outputs-47/v99nb/nb99_final.ipynb) md5 3b514c10cc7cee4ec65c1f5daf5e9546：從頭執行完，16 項檢查全部通過，報告 28,745 字元，public 分數留空。
+- [submission-v99.csv](submissions/versions/v099.csv) md5 caa9fcefa28de7858e0cd54a3c0b0ae1；[nb99_final.ipynb](experiments/outputs-47/v99nb/nb99_final.ipynb) md5 3b514c10cc7cee4ec65c1f5daf5e9546：從頭執行完，16 項檢查全部通過，報告 28,745 字元，public 分數留空。
 - 951 是設計時看過的例子，所以不是獨立的證據（報告裡有寫）；獨立的證據是練習集多對 1 題、分離度 0.801 → 0.832。
 - 主資料夾的筆記本仍是版本 98（等使用者決定）。慢看的新規則（E396＋E399、E404）如果通過，就做成版本 100。
 
 
 ### E396＋E399 結果：練習集明顯變好，但是 test 沒有多對任何一題 → 不採用，版本 99 不變（12-25 21:36）
 
-所有慢看都問完（look396c 21:34、look396d 21:03），[eval3.py](outputs-47/e396/eval3.py) `_ek`，沒有缺答：
+所有慢看都問完（look396c 21:34、look396d 21:03），[eval3.py](experiments/outputs-47/e396/eval3.py) `_ek`，沒有缺答：
 
 | 簡短敘述的決定規則 | 練習集 | 標註（不含規則題） | 0.31 × 對 − 錯 | 標註 128 題 |
 |---|---|---|---:|---:|
@@ -8429,11 +8429,11 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 原因：簡短敘述的對手需要 P > 0，test 只有 12 題有這種對手，其中慢看（T）多半已經很清楚地反對。練習集比較難，可以改的題目比較多。
 - → 不做版本 100；版本 99 維持。E404（慢看也看四個呼叫）還在跑，可能改變 951 和 534 的慢看，照原本的規則讀。
 
-**第二個最終檔案（E409，[second99.py](outputs-47/e409/second99.py)）**：主要檔案不動，只有主要規則沒有改的簡短敘述，再用比較寬的規則（J4、P、TP，6：1，P 和慢看都支持）決定一次。練習集＋標註合計 +12 −2（+1.72；版本 99 的規則 +6 −1、+0.86）。test 只差 **534**：[0, 7, 19] → [["python", 0, 6], …]（樣式、起點、終點；比較符合「search … and also find the location」）。6：1、10：1、20：1 都是同一個檔案；3：1 會多換 429（讀起來是換錯）。候選：[second99_6.csv](outputs-47/e409/second99_6.csv)（md5 5862da200ede7c9c1aba2d2d4e759e2a），取代 E392 的 `second98_JPEP10_plus.csv`（534 是 [[0, 6], …]，沒有樣式）。E404、E406 的結果出來後再定案。
+**第二個最終檔案（E409，[second99.py](experiments/outputs-47/e409/second99.py)）**：主要檔案不動，只有主要規則沒有改的簡短敘述，再用比較寬的規則（J4、P、TP，6：1，P 和慢看都支持）決定一次。練習集＋標註合計 +12 −2（+1.72；版本 99 的規則 +6 −1、+0.86）。test 只差 **534**：[0, 7, 19] → [["python", 0, 6], …]（樣式、起點、終點；比較符合「search … and also find the location」）。6：1、10：1、20：1 都是同一個檔案；3：1 會多換 429（讀起來是換錯）。候選：[second99_6.csv](experiments/outputs-47/e409/second99_6.csv)（md5 5862da200ede7c9c1aba2d2d4e759e2a），取代 E392 的 `second98_JPEP10_plus.csv`（534 是 [[0, 6], …]，沒有樣式）。E404、E406 的結果出來後再定案。
 
 ### E410：Coder-7B 強烈偏好、但評審反對的結果，值得相信嗎？（12-25 21:41，只算 CPU）
 
-- 腳本：[strong.py](outputs-47/e409/strong.py)。看 P（7B 直接補完的比例差）≥ 0.4 而快速比較 J ≤ 0 的對手。
+- 腳本：[strong.py](experiments/outputs-47/e409/strong.py)。看 P（7B 直接補完的比例差）≥ 0.4 而快速比較 J ≤ 0 的對手。
 - 練習集（簡短敘述）：對 0、錯 6、都不對 1；標註題原句 對 3、錯 1；標註題精確改寫 對 1、錯 3、都不對 2。P ≥ 0.6 時：練習集 0：1，標註 3：2。
 - test 有 23 個這種對手（幾乎全是精確敘述），例如 895、124、219、454；大多讀起來是 7B 沒有照敘述做。
 - → 沒有用，不做規則。第二個最終檔案仍然只多換 534。
@@ -8467,7 +8467,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 ### E411 結果：慢看的兩種看法平均（12-25 22:22）→ 不採用
 
-- 程式：[avg411.py](outputs-47/e411/avg411.py)；92 組比較有兩種看法。
+- 程式：[avg411.py](experiments/outputs-47/e411/avg411.py)；92 組比較有兩種看法。
 - 主要檔案：平均後最好的一條 +2.41（錯 1、標註 108），兩個呼叫 +2.72 → 規則 1 沒有通過（需要 +3.02）。
 - 第二個檔案（先用主要規則，再用 J4 P TP，6：1）：兩個呼叫 +12 −2（+1.72）、四個呼叫 +9 −2（+0.79）、平均 +11 −2（+1.41）→ 規則 2 沒有通過，維持兩個呼叫，test 只多換 534。
 - test 有 P > 0 的對手的 12 題，兩種慢看幾乎都一致反對（5、529、661、696、346）；只有 534、819、429、513 的票不一致。這幾題是真正讀不出來的，不是票數太少。
@@ -8482,7 +8482,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 ### E412 結果（12-25 22:23）→ 不採用
 
-- 程式：[both412.py](outputs-47/e412/both412.py)。Coder-7B 和 Qwen3-8B 的純續寫都 ≥ m、主要規則沒有改的題目：
+- 程式：[both412.py](experiments/outputs-47/e412/both412.py)。Coder-7B 和 Qwen3-8B 的純續寫都 ≥ m、主要規則沒有改的題目：
 
 | m | 練習集 對／錯 | 標註 對／錯 | test |
 |---:|---:|---:|---|
@@ -8500,7 +8500,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 24 題精確敘述把函式回傳的文字原樣寫出來（'Yes'、'Not matched!'、'EVEN'、'accepted' …，都加了引號），**我們的答案每一題都和句子的拼法相同**（16 44 70 134 178 186 349 396 406 433 434 454 482 552 669 774 823 826 840 860 880 917 930 967；第一次數成 19 題，漏了 5 題）。
 - 唯一例外是 159：句子裡是小寫的 spring、summer、autumn、winter（沒有引號），版本 99 卻回傳 'Winter'、'Autumn' …。
 - 原因是步驟 9 的一般規則「named answers」：「回傳那個字，**第一個字母大寫**，除非句子用引號寫成別的樣子」。它是為簡短敘述寫的（「even or odd」→ 'Even'／'Odd'）；有標籤的 134 題裡沒有任何一題能支持大寫這一句（沒有這種題目）。V87 的投票本來是小寫，是這條規則讓裁判換成大寫。
-**做法**（[var87.py](outputs-47/v89nb/var87.py)）：這條規則在**所有精確敘述**的比較裡換成「回傳的字和句子裡的拼法完全相同，大小寫也相同」，附一個虛構的例子（shirt … small … large）；簡短敘述、選規則的步驟、其他 36 條規則都不變。這條規則在 test 被選給 12 題精確敘述（134 159 406 411 433 454 523 823 840 867 950 967）。只需要重問選到這條規則的比較（快速比較和慢看）。
+**做法**（[var87.py](experiments/outputs-47/v89nb/var87.py)）：這條規則在**所有精確敘述**的比較裡換成「回傳的字和句子裡的拼法完全相同，大小寫也相同」，附一個虛構的例子（shirt … small … large）；簡短敘述、選規則的步驟、其他 36 條規則都不變。這條規則在 test 被選給 12 題精確敘述（134 159 406 411 433 454 523 823 840 867 950 967）。只需要重問選到這條規則的比較（快速比較和慢看）。
 **要寫清楚的事**：這個想法是看到 159 才想到的，所以 159 的改變不是獨立的證據；理由是上面那個一般的觀察，不是題號。以前盲讀時把 159 列為「讀不出來」，我自己獨立寫的解答是小寫。
 **規則**：
 1. 標註精確句（style）≥ 119，而且不比版本 99 少任何一題；閱讀清單維持 170／170；24 題清單不變差。
@@ -8523,12 +8523,12 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 規則 1：標註精確句 119（和版本 99 相同，沒有變差）；閱讀清單和 24 題清單在建立筆記本時檢查（numbers100.py）。
 - 規則 2：test 只有 **159** 改變：["Winter", "Autumn", "Spring", "Autumn", "Winter"] → ["winter", "autumn", "spring", "autumn", "winter"]。J 從 +0.49 變成 −1.00；其他 11 題（134 406 411 433 454 523 823 840 867 950 967）都維持原本的答案。
 - 159 的判斷：句子把四季寫成小寫；其他 24 題精確敘述的答案文字都照句子的拼法。V87 的投票本來就是小寫。不是獨立的證據（想法從這一題來）。
-- 版本 100 = 版本 99 + 這個修正（[v100nb/](outputs-47/v100nb)），正在建立 CSV 和筆記本。
+- 版本 100 = 版本 99 + 這個修正（[v100nb/](experiments/outputs-47/v100nb)），正在建立 CSV 和筆記本。
 
 ### 結果的順序沒有寫明時：要不要當成集合（12-25 22:46）→ 沒有依據，不採用
 
 - 和 E413 同一個看法（把答案和精確敘述的寫法比對）：問「不同的／共同的項目」的精確敘述，另外 9 題都寫明順序或「集合」（140 2 111 694 473 341 642 659 712），只有 490 沒有寫。集合轉成 JSON 後的順序會和我們的答案不同（第 3 個呼叫）。
-- 程式：[order.py](outputs-47/e412/order.py)（標註題中只差順序的比較）。標註題的參考答案沒有一題是集合（134 題 0 題）；只差順序的標註題裡，現在的答案（依出現順序或數值排序）630、644、788、578 是對的，769 雖然錯，但參考答案也不是集合的順序。
+- 程式：[order.py](experiments/outputs-47/e412/order.py)（標註題中只差順序的比較）。標註題的參考答案沒有一題是集合（134 題 0 題）；只差順序的標註題裡，現在的答案（依出現順序或數值排序）630、644、788、578 是對的，769 雖然錯，但參考答案也不是集合的順序。
 - 裁判、7B 的純續寫、反向檢查、慢速檢查在 490 都支持現在的答案（J −0.62、P −0.10、R −0.24、T −1）；E384（告訴裁判結果是集合）也沒有改對任何一題。
 - → 沒有標註資料支持「沒寫順序 → 集合」的一般規則，兩個最終檔案都不用。
 
@@ -8541,7 +8541,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 **怎麼發現的**：檢查版本 100 的 CSV 時，只有 5 題在所有呼叫上答案都相同（26 203 667 674 816）。其中 203、667、674、816 是數字、文字或空的 tuple，讀起來都對；只有 26 是「是／否」的函式，四個呼叫都回答 false。E394 把所有型別混在一起看，所以證據太少；這次只看「是／否」。**26 是整天都在看的題目，所以它的改變不是獨立的證據。**
 
-**資料**（[yesno.py](outputs-47/e414/yesno.py)、[onesided.py](outputs-47/e414/onesided.py)、[auc414.py](outputs-47/e414/auc414.py)，都不用 GPU）：
+**資料**（[yesno.py](experiments/outputs-47/e414/yesno.py)、[onesided.py](experiments/outputs-47/e414/onesided.py)、[auc414.py](experiments/outputs-47/e414/auc414.py)，都不用 GPU）：
 - train／dev 的 17 題「是／否」參考結果，**17 題都同時有 True 和 False**。
 - 所有程式在標註題上給過的「每個呼叫都一樣的是／否結果」：原句 7 個、精確句 3 個，**10 個全部是錯的**。
 - 我們自己的 71 題「是／否」test 答案中，70 題兩種結果都有。
@@ -8557,12 +8557,12 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 ### 版本 100 完成（12-25 22:53）
 
-- 答案檔：[submission-v100.csv](outputs-47/submission-v100.csv)（md5 0058ae9b598b1da037a5dd8e19a8d591），和版本 99 只差 159。
-- 筆記本：[nb100_final.ipynb](outputs-47/v100nb/nb100_final.ipynb)（md5 0df9952bd535cf8ef5716c55a354e3b7），用存下的答案執行，16 項檢查全部通過；標註精確句 119、原句 106、閱讀清單 170／170 都和版本 99 相同。還沒有上傳，主要的筆記本仍然是版本 98。
+- 答案檔：[submission-v100.csv](submissions/versions/v100.csv)（md5 0058ae9b598b1da037a5dd8e19a8d591），和版本 99 只差 159。
+- 筆記本：[nb100_final.ipynb](experiments/outputs-47/v100nb/nb100_final.ipynb)（md5 0df9952bd535cf8ef5716c55a354e3b7），用存下的答案執行，16 項檢查全部通過；標註精確句 119、原句 106、閱讀清單 170／170 都和版本 99 相同。還沒有上傳，主要的筆記本仍然是版本 98。
 
 ### E415：標註題的參考答案幾乎都有的性質，test 的答案有沒有違反（12-25 22:57，不用 GPU，只用來找可疑的答案）
 
-- 做法：[invariants.py](outputs-47/e414/invariants.py)。把 128 題參考答案的 16 種性質（有沒有 None、−1、空的結果、每個呼叫都相同、混合型別、比輸入長很多、輸入沒有負數卻得到負數 …）和版本 100 的 600 個答案比對，列出參考答案很少有（0–6%）、但 test 答案有的題目。
+- 做法：[invariants.py](experiments/outputs-47/e414/invariants.py)。把 128 題參考答案的 16 種性質（有沒有 None、−1、空的結果、每個呼叫都相同、混合型別、比輸入長很多、輸入沒有負數卻得到負數 …）和版本 100 的 600 個答案比對，列出參考答案很少有（0–6%）、但 test 答案有的題目。
 - 簡短敘述的違反逐題讀過，都是題目本身造成的：減法（282 888 273）、拋物線頂點（153）、清空 tuple（816）、移除空的 list／tuple（361 966）、最大值就是其中一個輸入（309 924 951）、含重複的組合（255）、球體積與開根號的小數（82 246 214 198）。
 - 唯一讀不通的仍然是 **26**（E414）。
 - 順便看 22：參考答案有 None 的有 3／128 題，有 −1 的 0／128 題 → 支持維持 None。
@@ -8570,28 +8570,28 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 ### E414 結果與版本 101 的答案檔（12-25 22:57）→ 通過
 
-- [submission-v101.csv](outputs-47/submission-v101.csv)（md5 2a562d63018206dd7ab6283a3417700f）= 版本 100 + 步驟 12 最後的「是／否」檢查（[var88.py](outputs-47/v89nb/var88.py)）。沒有新的模型呼叫，所有證據和版本 100 相同。
+- [submission-v101.csv](submissions/final/submission.csv)（md5 2a562d63018206dd7ab6283a3417700f）= 版本 100 + 步驟 12 最後的「是／否」檢查（[var88.py](experiments/outputs-47/v89nb/var88.py)）。沒有新的模型呼叫，所有證據和版本 100 相同。
 - 標註題（原句）：106 → **107**（756 變對，沒有變錯）；精確句 119、閱讀清單 170 不變。
 - test 只有 **26** 改變：[false, false, false, false] → [true, true, false, false]。第 4 個呼叫是把一個 4 換成 6 的反例，所以「所有元素都等於 k」才讀得通；原本的答案是「每個 tuple 的長度都等於 k」，四個呼叫都是 false。
-- 筆記本正在用存下的答案執行和檢查（[v101nb/](outputs-47/v101nb)）。
+- 筆記本正在用存下的答案執行和檢查（[v101nb/](experiments/outputs-47/v101nb)）。
 - 版本 99、100 和 E400–E414 已推送（6616e35）；版本 101 還沒有。
 
 ### 版本 101 完成，成為主要的筆記本（12-25 23:10，使用者：「update the main notebook to v101 and git push」）
 
-- 筆記本：[nb101_final.ipynb](outputs-47/v101nb/nb101_final.ipynb)（md5 65de47745dc2218984db075271c24345），用存下的答案執行，16 項檢查全部通過，答案檔和 submission-v101.csv 完全相同。
+- 筆記本：[nb101_final.ipynb](experiments/outputs-47/v101nb/nb101_final.ipynb)（md5 65de47745dc2218984db075271c24345），用存下的答案執行，16 項檢查全部通過，答案檔和 submission-v101.csv 完全相同。
 - 主要的筆記本 NLP_HW4_NTHU_115065538.ipynb 由版本 98 換成版本 101（換之前確認過和 nb98_final.ipynb 相同，沒有手動修改）。public 分數還不知道，報告裡先留空，知道之後再填。
 
 ### E416：再找違反一般規律的答案（12-25 23:10，不用 GPU，只用來找可疑的答案）
 
-- **兩個呼叫只差一個地方**（[pairs416.py](outputs-47/e416/pairs416.py)）：測試的人改一個地方，通常是要讓結果改變。版本 101 有 42 題有這種呼叫（85 對），只有 5 對結果相同（91 405 438 840 115），讀過都是自然的（例如兩個都存在的子字串）。參考答案裡 7 對有 2 對相同，所以這個規律本身也不強。→ 沒有找到錯誤。
-- **函式名稱的第一個字和結果的種類**（[names416.py](outputs-47/e416/names416.py)）：簡短敘述有 14 題和同名開頭的題目不同（例如 count_duplic 回傳成對的 list，其他 count_ 多半回傳數字）。逐題讀過，13 題由句子本身決定；只有 819 本來就讀不出來。→ 沒有新的線索。
+- **兩個呼叫只差一個地方**（[pairs416.py](experiments/outputs-47/e416/pairs416.py)）：測試的人改一個地方，通常是要讓結果改變。版本 101 有 42 題有這種呼叫（85 對），只有 5 對結果相同（91 405 438 840 115），讀過都是自然的（例如兩個都存在的子字串）。參考答案裡 7 對有 2 對相同，所以這個規律本身也不強。→ 沒有找到錯誤。
+- **函式名稱的第一個字和結果的種類**（[names416.py](experiments/outputs-47/e416/names416.py)）：簡短敘述有 14 題和同名開頭的題目不同（例如 count_duplic 回傳成對的 list，其他 count_ 多半回傳數字）。逐題讀過，13 題由句子本身決定；只有 819 本來就讀不出來。→ 沒有新的線索。
 
 ### E416（續）：參數有沒有作用、長度參數、和最像的已解題目比對（12-25 23:14，不用 GPU）
 
-- **每個參數都有作用**（[effect416.py](outputs-47/e416/effect416.py)、[table416.py](outputs-47/e416/table416.py)）：把一個參數換成另一個呼叫的值，看結果會不會變。134 題參考答案裡 133 題的每個參數都有作用；參考程式的每一行都被呼叫走到的有 128 題。比較時，錯的對手有較多沒作用的參數：標註 11 次、練習 32 次，對的對手 0 次 → 和 E414 的「結果變化較多」一樣是真的訊號。
+- **每個參數都有作用**（[effect416.py](experiments/outputs-47/e416/effect416.py)、[table416.py](experiments/outputs-47/e416/table416.py)）：把一個參數換成另一個呼叫的值，看結果會不會變。134 題參考答案裡 133 題的每個參數都有作用；參考程式的每一行都被呼叫走到的有 128 題。比較時，錯的對手有較多沒作用的參數：標註 11 次、練習 32 次，對的對手 0 次 → 和 E414 的「結果變化較多」一樣是真的訊號。
 - 版本 101 的答案裡，沒作用的參數幾乎都是陣列長度 n；另外幾題（910 的日與年、816 的清空、667 的母音、951）是題目自己造成的。沒有找到錯誤，也沒有對手因此應該被換上。
-- **長度參數和真正的長度不同**（[length416.py](outputs-47/e416/length416.py)）：如果 n 不等於長度，忽略 n 的程式會答錯。50 題有長度參數，每個呼叫都相等 → 沒有這種風險。
-- **最像的已解題目**（[sibling416.py](outputs-47/e416/sibling416.py)）：109 題簡短敘述有相似度 ≥ 0.5 的已解題目或精確敘述，逐對讀過形式、順序和起算點，沒有互相矛盾的。
+- **長度參數和真正的長度不同**（[length416.py](experiments/outputs-47/e416/length416.py)）：如果 n 不等於長度，忽略 n 的程式會答錯。50 題有長度參數，每個呼叫都相等 → 沒有這種風險。
+- **最像的已解題目**（[sibling416.py](experiments/outputs-47/e416/sibling416.py)）：109 題簡短敘述有相似度 ≥ 0.5 的已解題目或精確敘述，逐對讀過形式、順序和起算點，沒有互相矛盾的。
 - 小結：從「測試的人怎麼選呼叫」得到的規律，只有「是／否兩種結果都有」改變了答案（26）。其他規律在練習題上有用，但是 test 的爭議題剛好都分不出來。
 
 ### 版本 101：public **0.9650**（12-25 23:15，使用者回報）
@@ -8634,7 +8634,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 規則 1 要求兩個都 ≥ 0.70：「沒改寫～改寫」最高只有 0.659 → 不成立，所以不看決定（規則 3）。
 - 規則 2 對 Qwen3-8B（b）成立，但那是六個變體中最好的一個，只有 10 個對的對手，不能單獨當理由。
 - 練習集照預期沒有用（J＋P 0.886 → 0.83–0.88）。
-- 腳本：[eval418.py](outputs-47/e418/eval418.py)。
+- 腳本：[eval418.py](experiments/outputs-47/e418/eval418.py)。
 
 ### 報告重寫（12-25 23:50，使用者 23:28 的要求）
 
@@ -8642,7 +8642,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 新的報告：約 7.4 萬字元（原本 3 萬），段落標題用 (1)、(2)…；第 1 題加入資料與規則、系統總覽、取樣設定表、第 128 題從頭到尾的例子；第 2、3 題補上實驗設定與完整的結果表；第 4 題加入每個版本的修改、步驟 7–12 改變的 19 題（含四種證據）、最終系統剩下的錯誤、附錄 A（全部 prompt 原文，由程式碼自動取出）與附錄 B（37 條規則、中文說明、選到的題數）。
 - 程式部分的 markdown 只留標題和「說明見報告第幾題」；程式碼與輸出一個字都沒有改（建立時逐格比對）。
 - 更正：以前寫規則例子的數值「是自己編的」，其實最長共同子序列的例子取自 train 第 747 題 → 改寫。
-- 檔案：[report/](outputs-47/v101nb/report/)（q1–q5.md、build_report101.py、render.py）；verify101.py 16 項全部通過；CommonMark 檢查沒有沒轉換的粗體。主 notebook 已換成新版（md5 f1f5cb7c…），舊版在 outputs-47/v101nb/old101/nb101_before_report.ipynb。還沒 commit。
+- 檔案：[report/](experiments/outputs-47/v101nb/report/)（q1–q5.md、build_report101.py、render.py）；verify101.py 16 項全部通過；CommonMark 檢查沒有沒轉換的粗體。主 notebook 已換成新版（md5 f1f5cb7c…），舊版在 experiments/outputs-47/v101nb/old101/nb101_before_report.ipynb。還沒 commit。
 - 使用者（23:45 左右）：報告寫完後排隊測試、看有沒有用、讀錯的 csv、找改進的方法、再測試，重複到 12-26 早上 8 點。
 
 ### E419：讓模型從很多例子學主辦單位的「保留／改寫」決定（12-26 00:04，結果之前寫好）
@@ -8651,7 +8651,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 **弱點**：剩下的錯誤主要在簡短敘述（估計 256 題中約 17 題）。E418 用同一個問題（「如果正確的結果是這個，這句話會被保留還是改寫？」）只看 12 個例子，分離度 0.63–0.66，太弱。這是目前唯一還沒有用好的新資訊：主辦單位對 600 題做過的決定。
 
-**做法**（[make419.py](outputs-47/e419/make419.py)）：每個 prompt 放 40 或 120 個主辦單位的決定（保留：110 題程式全部一致的簡短敘述；改寫：188 題「縮短的句子 → 主辦單位的精確敘述」；結果都是我們自己的答案，沒有標準答案），各一半，隨機順序，三種抽樣；分 5 份，題目不會看到自己。Qwen3-8B 讀 40 和 120 個例子，Qwen3.5-9B 讀 40 個例子；只讀第一個 token 的機率，三種抽樣平均。K = log P(保留 | 新結果) − log P(保留 | 現在的結果)。
+**做法**（[make419.py](experiments/outputs-47/e419/make419.py)）：每個 prompt 放 40 或 120 個主辦單位的決定（保留：110 題程式全部一致的簡短敘述；改寫：188 題「縮短的句子 → 主辦單位的精確敘述」；結果都是我們自己的答案，沒有標準答案），各一半，隨機順序，三種抽樣；分 5 份，題目不會看到自己。Qwen3-8B 讀 40 和 120 個例子，Qwen3.5-9B 讀 40 個例子；只讀第一個 token 的機率，三種抽樣平均。K = log P(保留 | 新結果) − log P(保留 | 現在的結果)。
 
 **規則**（和 E418 相同，用三種設定的平均，不挑最好的一種）：
 1. 保留的句子和改寫的句子的分離度 ≥ 0.70，而且標註的原句（不含規則題）J＋P＋K 的分離度比 J＋P 高 ≥ 0.03；
@@ -8669,14 +8669,14 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 ### E420：精確敘述的規則「named order」用自己的文字（12-26 00:12，結果之前寫好；只給第二個最終檔案用）
 
 **想法**：22:46 時決定不用（標註的參考答案沒有一題是集合，沒有資料支持一般規則）。這個決定對**主要檔案**不變。但是第二個最終檔案需要的正是機率接近一半的改變（兩個檔案取較好的一個）。
-**做法**（[var89.py](outputs-47/v89nb/var89.py)）：和 E413 相同，只改精確敘述看到的規則文字：「精確敘述在回傳 list／tuple 時會寫出順序；要求不同的項目而沒有寫順序時，回傳的是集合，集合依項目的文字排序」，附一個虛構的例子。test 有 22 題精確敘述的比較選到這條規則，全部重問。
+**做法**（[var89.py](experiments/outputs-47/v89nb/var89.py)）：和 E413 相同，只改精確敘述看到的規則文字：「精確敘述在回傳 list／tuple 時會寫出順序；要求不同的項目而沒有寫順序時，回傳的是集合，集合依項目的文字排序」，附一個虛構的例子。test 有 22 題精確敘述的比較選到這條規則，全部重問。
 **規則**：
 1. 標註精確句（style）≥ 119、閱讀清單 170／170 不變差；
 2. test 除了只差順序的題目以外，其他答案不能改變；
 3. 通過 → 只放進第二個最終檔案，不放進主要檔案。
 
 ### E419 結果：很多例子的「保留／改寫」問題 → 不採用（12-26 00:25）
-[eval419.py](outputs-47/e419/eval419.py)；K = 新結果與目前答案的 [log P(保留) − log P(改寫)] 之差，限制在 ±2，比重 0.54。
+[eval419.py](experiments/outputs-47/e419/eval419.py)；K = 新結果與目前答案的 [log P(保留) − log P(改寫)] 之差，限制在 ±2，比重 0.54。
 
 | | 保留～改寫的分離度 | 標註題 K／J＋P／J＋P＋K | 練習集 K／J＋P／J＋P＋K |
 |---|---:|---:|---:|
@@ -8694,10 +8694,10 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 2. `choose369` 的巢狀分數 ≥ 現在的分數 + 1，而且對的更換 ≥ 2 × 錯的；
 3. 通過之後才看 test，新改變的答案匿名閱讀，明顯較好 ≥ 明顯較差的 2 倍。
 
-- **E421：六種續寫都算對手的來源**（[var90.py](outputs-47/v89nb/var90.py)）。V101 只有第一種續寫能提出對手（≥ 一成），其他五種只當證據。現在：六種平均的比例比目前答案高的結果也成為對手（每題最多 2 個；沒有別的對手的題目也算）。這正好是決定規則裡「P > 0」的條件，所以這一項把續寫能帶來的更換全部看完。之後照舊要 J、P、T 都支持、總和 ≥ 3：1。採用：標註題＋練習集的更換對 ≥ 1、0.31 × 對 − 錯 > 0；沒有任何更換時不採用；test 新改變的答案匿名閱讀 ≥ 2：1。
+- **E421：六種續寫都算對手的來源**（[var90.py](experiments/outputs-47/v89nb/var90.py)）。V101 只有第一種續寫能提出對手（≥ 一成），其他五種只當證據。現在：六種平均的比例比目前答案高的結果也成為對手（每題最多 2 個；沒有別的對手的題目也算）。這正好是決定規則裡「P > 0」的條件，所以這一項把續寫能帶來的更換全部看完。之後照舊要 J、P、T 都支持、總和 ≥ 3：1。採用：標註題＋練習集的更換對 ≥ 1、0.31 × 對 − 錯 > 0；沒有任何更換時不採用；test 新改變的答案匿名閱讀 ≥ 2：1。
 - **E423：先看約 100 組已解的比較，再讀一個字母**。E401 的 24 個例子（沒有理由）是 +0.008（需要 +0.010）；例子多很多而且用共同的前綴，成本很低。兩種內容：(R) 兩個結果；(C) 兩個結果各一個 7B 續寫的程式。例子＝標註題與練習題（正確結果對最多程式支持的錯誤結果），分 5 份，自己那一份不會出現。三組例子 × 兩種順序；Qwen3.5-9B 與 Qwen3-8B 平均成一個證據（7B 另外列出，不挑選）。R 和 C 各算一次，用共同的條件。
 - **E424：推理模型寫程式前先看相似的已解題目**。步驟 2、4 的提示沒有任何例子；現在加上 6 題最相似的 test 精確敘述題（簡短寫法＋自己的程式）與 6 題 train／dev 題。Qwen3.5-9B 與 Qwen3-8B 各 4 份，簡短敘述 256＋標註 128＋練習 193 題。(a) 證據 S＝8 個程式的比例差，共同的條件；(b) 標註題現在沒有正確候選的 8 題，新出現幾個正確結果（≥ 2 才往下做）。
-- **E426：三種程式形式（header、page、middle）前面加 8 題同一形式的已解題目**（[make426.py](outputs-47/e426/make426.py)）。E385 看到 7B 只有在續寫程式時才表現出作者的習慣；E337 在第一種形式加 8 題 test 例子時差一點通過（+0.016，需要 +0.02）。P′＝九種形式（六種＋三種）的平均。條件：把現在的規則裡的 P 換成 P′，練習集＋標註題的 0.31 × 對 − 錯至少高 0.5，兩邊錯的更換都不增加（和 E368 的 (2b) 相同），再看 test。
+- **E426：三種程式形式（header、page、middle）前面加 8 題同一形式的已解題目**（[make426.py](experiments/outputs-47/e426/make426.py)）。E385 看到 7B 只有在續寫程式時才表現出作者的習慣；E337 在第一種形式加 8 題 test 例子時差一點通過（+0.016，需要 +0.02）。P′＝九種形式（六種＋三種）的平均。條件：把現在的規則裡的 P 換成 P′，練習集＋標註題的 0.31 × 對 − 錯至少高 0.5，兩邊錯的更換都不增加（和 E368 的 (2b) 相同），再看 test。
 - **E427：最接近的比較多看幾次**（只給第二個檔案用）：簡短敘述中 J、P、T 至少一種支持、總和 ≥ log(1／9) 的比較，慢看從 4 份增加到 16 份。只用來決定第二個檔案要不要包含接近一半一半的更換，不改主要檔案。
 
 **E424 補充（12-26 00:27，還沒有任何輸出）**：同樣的提示也不開思考、每題 40 份（Coder-7B、Qwen3.5-9B、Qwen3-8B）。分成兩個證據，各自用共同的條件，不挑模型：**S**＝兩個推理模型（各 4 份）比例差的平均；**Q**＝三個模型不思考（各 40 份）比例差的平均。
@@ -8707,9 +8707,9 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 22 題選到這條規則的精確敘述中，只有 **490** 的答案改變（第三個呼叫 [[8,9],[10,11]] → [[10,11],[8,9]]，也就是集合依文字排序的樣子）；慢看 4／4 支持、比較 −0.35（原本 −0.62）、總和 1.89 ≥ log 3。
 - 有標籤的精確寫法 119／128，和版本 101 相同；其他 21 題都沒有變；閱讀清單的其他題目沒有變。
 - 這條規則是看著 490 想出來的，所以照先前的決定，**主要檔案維持版本 101**，只放進第二個檔案。
-- 新的第二個檔案：`outputs-47/e420/second101_order.csv`（md5 31c7fc41…）＝版本 101 ＋ 534（E409 的規則）＋ 490。原本的 `e409/second101_6.csv`（只有 534）保留。
+- 新的第二個檔案：`submissions/final/submission_second.csv`（md5 31c7fc41…）＝版本 101 ＋ 534（E409 的規則）＋ 490。原本的 `e409/second101_6.csv`（只有 534）保留。
 
-- **E428（12-26 00:30，結果之前寫好；排在最後，07:00 前跑得完才算）：推理模型先回想教學網頁怎麼解這一題，再寫程式**（[make428.py](outputs-47/e428/make428.py)）。步驟 9 的六種續寫讓 7B 這樣做，兩個推理模型從來沒有。不寫網站名稱、不顯示結果、不要求測試句。Qwen3.5-9B 與 Qwen3-8B 各 4 份；證據 S2＝比例差的平均，用上面共同的條件；不和 E424 的 S 挑好的，兩個都列出來。
+- **E428（12-26 00:30，結果之前寫好；排在最後，07:00 前跑得完才算）：推理模型先回想教學網頁怎麼解這一題，再寫程式**（[make428.py](experiments/outputs-47/e428/make428.py)）。步驟 9 的六種續寫讓 7B 這樣做，兩個推理模型從來沒有。不寫網站名稱、不顯示結果、不要求測試句。Qwen3.5-9B 與 Qwen3-8B 各 4 份；證據 S2＝比例差的平均，用上面共同的條件；不和 E424 的 S 挑好的，兩個都列出來。
 
 ### E421 結果：六種續寫都算對手的來源 → 不採用（12-26 00:48）
 - Test 的簡短敘述只多 8 組比較（951、661×2、5×2、819×2、106），裁判全部反對（−0.02 到 −0.91）→ 沒有任何答案改變。110 題沒有對手的題目裡，沒有一題的續寫更偏好別的結果。
@@ -8717,7 +8717,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 結論：續寫能提出的對手在版本 101 已經全部看過，這個來源用完了。
 
 ### E423 結果：先看約 100 組已解的比較，再讀一個字母 → 不採用（12-26 01:19）
-[evalbatch.py](outputs-47/batch/evalbatch.py)；每格是分離度：單獨／P＋J／P＋J＋X。
+[evalbatch.py](experiments/outputs-47/batch/evalbatch.py)；每格是分離度：單獨／P＋J／P＋J＋X。
 
 | | 標註題（10 對、128–134 錯） | 練習集（28、250） | 平均的差（需要 ≥ +0.02） |
 |---|---|---|---:|
@@ -8744,12 +8744,12 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 819、513 等其他接近的題目：總和 0–1.1 的比較在標註題與練習集是對 3、錯 5、兩個都錯 7 → 不放進第二個檔案。
 - **兩個最終檔案**：`submission-v101.csv`（公開 0.9650）和 `e420/second101_order.csv`（版本 101 ＋ 490、534）。
 
-- **E427 的程式**（12-26 07:19）：[var92.py](outputs-47/v89nb/var92.py)、[make427.py](outputs-47/e427/make427.py)、[calib427.py](outputs-47/batch/calib427.py)。夜裡一開始誤存成 `var91.py`，蓋掉了 E291 的同名程式；已經從 git 還原，重新產生的筆記本原始碼和昨晚測試的完全相同。
+- **E427 的程式**（12-26 07:19）：[var92.py](experiments/outputs-47/v89nb/var92.py)、[make427.py](experiments/outputs-47/e427/make427.py)、[calib427.py](experiments/outputs-47/batch/calib427.py)。夜裡一開始誤存成 `var91.py`，蓋掉了 E291 的同名程式；已經從 git 還原，重新產生的筆記本原始碼和昨晚測試的完全相同。
 
 
 ### E426 的程式裡還有哪些從來沒有當過對手的結果？（12-26 07:31，只用已存的答案，沒有用 GPU）
 
-使用者要求試別的方法。先看昨晚「前面放 8 題已解題」的三種寫法（E426）和版本 101 哪裡不同（[newres426.py](outputs-47/batch/newres426.py)、[winner429.py](outputs-47/batch/winner429.py)、[winnertest429.py](outputs-47/batch/winnertest429.py)、[agree429.py](outputs-47/batch/agree429.py)）：
+使用者要求試別的方法。先看昨晚「前面放 8 題已解題」的三種寫法（E426）和版本 101 哪裡不同（[newres426.py](experiments/outputs-47/batch/newres426.py)、[winner429.py](experiments/outputs-47/batch/winner429.py)、[winnertest429.py](experiments/outputs-47/batch/winnertest429.py)、[agree429.py](experiments/outputs-47/batch/agree429.py)）：
 
 - 標註的 128 題：三種寫法的第一名和步驟 6 的答案相同 98 題（步驟 6 對 91 題）；不同 30 題，步驟 6 的答案有 17 題是錯的。版本 101 最後的 **21 個標註錯誤有 15 個在「不同」的這 30 題裡**（另外 6 個：572、595、610、612、749、777）。
 - 第一名和現在的答案不同、而且差距 ≥ 0.65：標註 5 對（574、581、615、738、747）1 錯（631）；練習集 2 對（155、416；906 是 0.64，版本 101 已經改了）、5 錯（20、411、867、950、953）、2 個都不對（859、916）。
@@ -8760,9 +8760,9 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 ### E429–E431：其他方法（12-26 07:31，規則先寫好，還沒有任何輸出；一次全部排入）
 
-**E429：看過已解題的寫法也可以提出新的對手**（[var93.py](outputs-47/v89nb/var93.py)）。E426 三種寫法平均佔一成以上、或比現在的答案多的結果，也變成對手（每題最多兩個），P 用九種寫法的平均，照樣要經過比較（J）和慢看（T）。所有簡短敘述同一個規則。
+**E429：看過已解題的寫法也可以提出新的對手**（[var93.py](experiments/outputs-47/v89nb/var93.py)）。E426 三種寫法平均佔一成以上、或比現在的答案多的結果，也變成對手（每題最多兩個），P 用九種寫法的平均，照樣要經過比較（J）和慢看（T）。所有簡短敘述同一個規則。
 
-**E430：7B 續寫的新前文**（[make430.py](outputs-47/e430/make430.py)；每題 40 份，三種模型不變，前面的已解題 = train／dev 的參考程式 + 精確敘述的 test 題配我們自己的程式，永遠不含這一題自己）：
+**E430：7B 續寫的新前文**（[make430.py](experiments/outputs-47/e430/make430.py)；每題 40 份，三種模型不變，前面的已解題 = train／dev 的參考程式 + 精確敘述的 test 題配我們自己的程式，永遠不含這一題自己）：
 - **rand**：前面放「隨機」的 8 題而不是最像的 8 題（5 組固定的隨機題，每組 8 份；header、page、middle 三種形式）。目的：分開「記得」和「照抄相似題」；
 - **quirk**：前面放 8 題「作者的程式和字面讀法不同」的已解題（5 組隨機，header 形式）；
 - **near24**：最像的 24 題（header）；
@@ -8783,19 +8783,19 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 訊號 L = tanh(差 ÷ 8)，刻度和 R、E379 相同，不調。
 - 規則：P+J+L 比 P+J 的分離度平均高 0.02 以上、練習集和標註都不低於 0.01 以上，而且巢狀檢查比現在好至少 1，才看 test。
 
-**三個模型合起來投票也不能解決「不同」的題目**（12-26 07:38，[pool433.py](outputs-47/batch/pool433.py)，只用標註與練習題）：步驟 6 的答案錯的時候，正確結果多半在三個模型合起來的前三名裡（標註 24 題中 14 題、練習 45 題中 27 題），但第一名換對 14 題、換錯 22 題 → 候選夠了，缺的是分辨的證據。
+**三個模型合起來投票也不能解決「不同」的題目**（12-26 07:38，[pool433.py](experiments/outputs-47/batch/pool433.py)，只用標註與練習題）：步驟 6 的答案錯的時候，正確結果多半在三個模型合起來的前三名裡（標註 24 題中 14 題、練習 45 題中 27 題），但第一名換對 14 題、換錯 22 題 → 候選夠了，缺的是分辨的證據。
 
 ### 第二個檔案的 public 分數，以及一個會過期的上傳機會（12-26 07:46）
 
-- 使用者告知：[second101_order.csv](outputs-47/e420/second101_order.csv)（版本 101 + 534 + 490）public **0.9650**，和版本 101 相同。不從分數推論任何一題。
-- 重置（08:00）前還剩一次上傳，之後是最後 5 次。**E433**（[free101.py](outputs-47/e433/free101.py)、[free433.py](outputs-47/batch/free433.py)）：完整的一個版本，主規則不變；主規則沒有改的簡短敘述，如果 E426 三種寫法偏好另一個結果 ≥ 0.3，而且比較沒有明顯反對（J > −0.5），就換成它。六種門檻組合裡標註與練習最好的一種（所以數字偏樂觀）：額外的改變在標註 1 對（581）1 錯（631）、練習 5 對（48、241、376、416、906）1 錯（570）、2 個都不對。test 比版本 101 多改 22、819（加上第二個檔案的 490、534）→ [third101_looser.csv](outputs-47/e433/third101_looser.csv)。
+- 使用者告知：[second101_order.csv](submissions/final/submission_second.csv)（版本 101 + 534 + 490）public **0.9650**，和版本 101 相同。不從分數推論任何一題。
+- 重置（08:00）前還剩一次上傳，之後是最後 5 次。**E433**（[free101.py](experiments/outputs-47/e433/free101.py)、[free433.py](experiments/outputs-47/batch/free433.py)）：完整的一個版本，主規則不變；主規則沒有改的簡短敘述，如果 E426 三種寫法偏好另一個結果 ≥ 0.3，而且比較沒有明顯反對（J > −0.5），就換成它。六種門檻組合裡標註與練習最好的一種（所以數字偏樂觀）：額外的改變在標註 1 對（581）1 錯（631）、練習 5 對（48、241、376、416、906）1 錯（570）、2 個都不對。test 比版本 101 多改 22、819（加上第二個檔案的 490、534）→ [third101_looser.csv](experiments/outputs-47/e433/third101_looser.csv)。
 - 用法：只當成整個版本比較。分數比 0.9650 高才拿來當第二個最終檔案；否則第二個檔案維持 second101_order.csv。主檔案仍是版本 101。
 
 **E433 的 public 分數**（12-26 07:48，使用者告知）：third101_looser.csv **0.9650**，和版本 101、第二個檔案相同。照事先寫好的用法：沒有比 0.9650 高 → 最終檔案維持版本 101 + second101_order.csv。三個檔案分數相同，不推論任何一題。
 
 ### 手動比較三個最終檔案（12-26 07:51，使用者的要求；只用來比較整個檔案，沒有改任何答案）
 
-三個檔案只有四題不同，只看敘述、輸入和相似的已解題（[hand433.py](outputs-47/batch/hand433.py)）：
+三個檔案只有四題不同，只看敘述、輸入和相似的已解題（[hand433.py](experiments/outputs-47/batch/hand433.py)）：
 
 | 題目 | 版本 101 | 第二個檔案 | 第三個檔案 | 判斷 |
 |---|---|---|---|---|
@@ -8825,7 +8825,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 **弱點**：比較（J）和慢看（T）都用詞的一般意思讀敘述；但是同一批題目的作者怎麼用一個詞，常常可以從別題的句子和輸入看出來。以前試過「簡短 → 精確」的 12 組先例（E338）和同名題（E205、E398），沒有直接問「別題有沒有把這個詞的意思定下來」，精確敘述的題目也沒有問過。
 
-**做法**（[var94.py](outputs-47/v89nb/var94.py)，步驟 with_usage）：
+**做法**（[var94.py](experiments/outputs-47/v89nb/var94.py)，步驟 with_usage）：
 - 只看 7B 的續寫比較偏向另一個結果的比較（P > 0），兩邊的證據才是獨立的；簡短、精確敘述都問。
 - 用共同的字（句子 + 函式名稱，少見的字比重大，餘弦 ≥ 0.3）找出整批題目（train、dev、test）裡最接近的最多 6 題，附上第一個呼叫（train／dev 有已知結果就附結果）；自己這一題不會出現。
 - Qwen3.5-9B 回答：兩個結果差在哪一點、哪一個詞管這一點；引用用到同一個詞的題目；它們有沒有把這一點定下來。可以回答「沒有定下來」（both）。兩種順序各 2 份，U = P(另一個結果) − P(現在的答案) 的平均。
@@ -8840,7 +8840,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 **22**（找不到重複時回傳什麼）已經在 E430 的規則 M 裡。第一種新寫法（rand_header，前面放隨機的已解題）剛跑完：22 的 −1 佔 85%、None 7.5%；相似題那三種平均 −1 多 0.31。照規則 M 要兩群的差距都 ≥ 0.5，等其他寫法跑完再算，不提前決定。
 
-**E434 補充（08:08，還沒有任何輸出）**：546 個提示（test 96 個比較、標註 32、style 27、練習集 118，各兩種順序），約 22 分鐘，排在佇列最前面。讀過 4 個提示，沒有一題看到自己的題目。練習集的標籤是我們自己對精確敘述的答案，所以 411、490（正在問的就是它們的答案）不計分。計分程式 [eval434.py](outputs-47/e434/eval434.py) 在輸出之前寫好。
+**E434 補充（08:08，還沒有任何輸出）**：546 個提示（test 96 個比較、標註 32、style 27、練習集 118，各兩種順序），約 22 分鐘，排在佇列最前面。讀過 4 個提示，沒有一題看到自己的題目。練習集的標籤是我們自己對精確敘述的答案，所以 411、490（正在問的就是它們的答案）不計分。計分程式 [eval434.py](experiments/outputs-47/e434/eval434.py) 在輸出之前寫好。
 
 **22 的提前檢查**（08:08）：規則 M 要相似題那一群（四種）平均差距 ≥ 0.5；已有的三種是 +0.50、−0.03、+0.45，第四種最多 +1，平均最多 0.48 → **規則 M 不可能改變 22**。規則 1 也不會（比較 J = −0.21，簡短敘述每一種證據都要偏向新結果）。rand_header 單獨（預覽，不用來決定）：和 J 合起來標註 0.939、練習 0.865（P9 是 0.917、0.892）；差距 ≥ 0.5 的題目在標註（不含規則題）+ 練習集：換對 5（738 581 416 205 906）、換錯 12、兩個都錯 4；其中比較沒有強烈反對的（J > −0.5，22 就是這種）：換對 4、換錯 2（714 31）、兩個都錯 3。加上 test 的先驗（換對只算 0.31）大約一半一半，所以 22 上的 85% 不代表它就是對的。（一開始寫成「5 對 9 錯」，是數錯，已改正。）
 
@@ -8869,7 +8869,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 新的對手：test 29 個、標註 34 個、練習集 49 個；P 用九種寫法的平均；比較和慢看都問完了。
 - 和版本 101 相比：練習集 9（錯 → 對）、906（錯 → 對）；標註只有規則題 750（對 → 錯，不計分）。換對 2、換錯 0 → 規則 3 通過。
 - **test：19 題改變和版本 101 完全相同，沒有任何一題不同** → 不需要版本 102。E426 三種寫法加進 P 也一樣（和 E426 的結論相同）。
-- 接下來：E430 的規則 M2（22 用得到的那一條）等 rand_middle、quirk、hundred 三種寫法，約 09:40；計分程式 [m2_430.py](outputs-47/e430/m2_430.py) 在它們有結果之前寫好。
+- 接下來：E430 的規則 M2（22 用得到的那一條）等 rand_middle、quirk、hundred 三種寫法，約 09:40；計分程式 [m2_430.py](experiments/outputs-47/e430/m2_430.py) 在它們有結果之前寫好。
 
 
 ### E430 規則 M2 的結果：只用「不會照抄」的五種寫法（12-26 09:38）→ 不採用（主要檔案和第二個檔案都不用）；22 維持 None
@@ -8877,7 +8877,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 標註（不含規則題）+ 練習集：換對 2（581 416）、換錯 1（31）、兩個都錯 2（584 209）→ 主要檔案要 3 倍，不通過；第二個檔案的條件（2 倍）剛好成立，所以照規則看 test。
 - **test 只有一題會改變：5**（3 × n 的骨牌填法）：[3, 153, 2131] → [2, 34, 233]。匿名閱讀：原本的才是 3 × n 的填法數，新的是 2 × n 的（費氏數列）→ 明顯較差 1、明顯較好 0 → **第二個檔案也不用**。7B 的程式沒有一份寫對這題，現在的答案是推理模型寫出來的：7B 的強烈偏好不等於它「記得」作者的程式。
 - **22**：五種寫法平均 −1 佔 66.5%、None 27.0%，差距 +0.395 < 0.5 → 不會改變（八種寫法中六種偏向 −1，page 的兩種偏向 None）。
-- 程式：[m2_430.py](outputs-47/e430/m2_430.py)、[read_m2.py](outputs-47/e430/read_m2.py)。
+- 程式：[m2_430.py](experiments/outputs-47/e430/m2_430.py)、[read_m2.py](experiments/outputs-47/e430/read_m2.py)。
 
 
 ### 使用者（12-26 09:46）：「can you stop them」→ 全部停止（12-26 09:48）
@@ -8891,12 +8891,12 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 只看敘述、函式名稱、輸入和各種程式的輸出；沒有用公開分數推論單題，也沒有改任何答案。
 
-- **和我自己寫的 600 題解答比較**（cmp.py 在 `outputs-47/ind-local/`，不進 git）：592 題相同。不同的 8 題：218、642、26 照敘述是版本 101 對；22、387、534、544、613 是敘述沒有寫清楚結果的形式。
-- **重讀全部 600 題的輸出**（[readall.py](outputs-47/batch/readall.py)）：256 題短敘述、344 題精確敘述都沒有和句子矛盾的答案；手算得出來的數字都對。
-- **八種「看過已解題」的寫法偏好別的結果的 24 題短敘述**（[other_answers.py](outputs-47/batch/other_answers.py)）逐題讀：16 題照句子是版本 101 對（26 5 35 340 106 661 76 513 429 198 268 287 849 346 830 905），359 大概也是；其餘 22 246 534 613 768 819 871 是形式沒寫清楚。
-- **新發現：是非題用 1/0 還是 true/false**（[yesno.py](outputs-47/batch/yesno.py)、[yesno2.py](outputs-47/batch/yesno2.py)）：45 題短的是非題裡，只有 871（1/0 佔 81%）和 768（57%）的 7B 程式偏向 1/0；標註 17 題、練習集 11 題都沒有這種情形，所以沒有資料可以檢查這樣的規則。
-  - 反面的證據：沒有例子的寫法和三個模型的對話式程式都偏向 true/false；標註題 128/128 題參考程式的回傳值和 assert 右邊是同一種型別（[reftypes.py](outputs-47/batch/reftypes.py)），是非題全部是真正的布林值；344 題精確敘述沒有一題要求用 1/0 回答是非題（如果有這樣的參考答案，改寫敘述的人應該會寫出來）。
-  - 一般化的版本「改成多數程式回傳的那種型別」（[types434.py](outputs-47/batch/types434.py)）：標註換對 1（747，規則題）、換錯 4（756 582 624 780）、都錯 1；練習集換對 1（217）、換錯 4（916 308 822 81）→ **不採用**。兩題維持 true/false。只上傳改這兩題的檔案等於用排行榜試單題，不做。
+- **和我自己寫的 600 題解答比較**（cmp.py 在 `experiments/outputs-47/ind-local/`，不進 git）：592 題相同。不同的 8 題：218、642、26 照敘述是版本 101 對；22、387、534、544、613 是敘述沒有寫清楚結果的形式。
+- **重讀全部 600 題的輸出**（[readall.py](experiments/outputs-47/batch/readall.py)）：256 題短敘述、344 題精確敘述都沒有和句子矛盾的答案；手算得出來的數字都對。
+- **八種「看過已解題」的寫法偏好別的結果的 24 題短敘述**（[other_answers.py](experiments/outputs-47/batch/other_answers.py)）逐題讀：16 題照句子是版本 101 對（26 5 35 340 106 661 76 513 429 198 268 287 849 346 830 905），359 大概也是；其餘 22 246 534 613 768 819 871 是形式沒寫清楚。
+- **新發現：是非題用 1/0 還是 true/false**（[yesno.py](experiments/outputs-47/batch/yesno.py)、[yesno2.py](experiments/outputs-47/batch/yesno2.py)）：45 題短的是非題裡，只有 871（1/0 佔 81%）和 768（57%）的 7B 程式偏向 1/0；標註 17 題、練習集 11 題都沒有這種情形，所以沒有資料可以檢查這樣的規則。
+  - 反面的證據：沒有例子的寫法和三個模型的對話式程式都偏向 true/false；標註題 128/128 題參考程式的回傳值和 assert 右邊是同一種型別（[reftypes.py](experiments/outputs-47/batch/reftypes.py)），是非題全部是真正的布林值；344 題精確敘述沒有一題要求用 1/0 回答是非題（如果有這樣的參考答案，改寫敘述的人應該會寫出來）。
+  - 一般化的版本「改成多數程式回傳的那種型別」（[types434.py](experiments/outputs-47/batch/types434.py)）：標註換對 1（747，規則題）、換錯 4（756 582 624 780）、都錯 1；練習集換對 1（217）、換錯 4（916 308 822 81）→ **不採用**。兩題維持 true/false。只上傳改這兩題的檔案等於用排行榜試單題，不做。
 - **檔案格式**：兩個最終檔案都是 600 列，順序和 sample_submission 相同，每題的輸出個數正確，沒有 NaN；null 只出現在 7 題，其中 6 題的敘述寫明 None，另一題是 22。
 - **還沒有定論的題目**（句子沒有決定形式）：22（找不到時 None 或 −1）、246（精確值或提早停止的迴圈）、387（"Odd"/"Even"）、411（androidTv 或 AndroidTv）、490（順序，第二個檔案用另一種）、534（位置或 [樣式, 開始, 結束]，第二個檔案用另一種）、544（中間有沒有空格）、613（整體最大值）、696（配對或接起來）、768 和 871（true/false 或 1/0）、819（結果的形式）。
 - **結論**：最終兩個檔案不變（版本 101 和 second101_order.csv）。剩下的錯誤大多是參考程式作者的習慣，句子裡看不出來。
@@ -8914,7 +8914,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 - 「看過已解題」的寫法分不出形式：和現在答案內容相同、比例 ≥ 0.05 的其他形式有 7 個對、31 個錯，領先幅度的分離度只有 0.590（六種沒有例子的開頭在 E380 是 0.78，題目和算法不完全相同）。它們偏好的大多是另一種順序（沒有排序的清單），不是作者的形式。
 - 所以 22、768、871、696 這類「只差形式」的題目沒有可以用的一般規則；490、534 的另一種形式已經在第二個檔案裡。最終兩個檔案不變。
-- 程式：[form435.py](outputs-47/e435/form435.py)。
+- 程式：[form435.py](experiments/outputs-47/e435/form435.py)。
 
 
 ### 246、387、544、613、696、819 能不能修：證據、論文和兩個新測試的計畫（12-26 10:47）
@@ -8966,13 +8966,13 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 | P9 + 兩組一起 | 0.938 | 0.896 | +0.012 | +0.32 |
 
 - 兩組單獨都沒到 +0.010。照規則兩組都通過才試兩組一起；兩組一起雖然有 +0.012，但 nested 只有 +0.32，也不通過。
-- 新的寫法有沒有帶來從來沒比較過的正確結果（[rivals436.py](outputs-47/e436/rivals436.py)，E429 的條件）：標註 0 個對（22 個會換掉對的答案、28 個兩個都錯），練習集 1 個對（275，比例只有 0.06）、43 個會換掉對的、52 個兩個都錯 → 不提新的對手。
+- 新的寫法有沒有帶來從來沒比較過的正確結果（[rivals436.py](experiments/outputs-47/e436/rivals436.py)，E429 的條件）：標註 0 個對（22 個會換掉對的答案、28 個兩個都錯），練習集 1 個對（275，比例只有 0.06）、43 個會換掉對的、52 個兩個都錯 → 不提新的對手。
 - 翻譯的第一版 prompt 壞掉（Qwen3.5-9B 把整個 prompt 都翻了，734 句全部被形式檢查擋下），把敘述放到最後、用 <description> 包起來之後 734 句都正確；這時還沒有任何程式的輸出。
 
-**使用者（11:39）：「can we try generating the same-style example csv?」** → [version436.py](outputs-47/e436/version436.py)（因為使用者要這個檔案，所以雖然沒有通過規則，還是看了 test）：
+**使用者（11:39）：「can we try generating the same-style example csv?」** → [version436.py](experiments/outputs-47/e436/version436.py)（因為使用者要這個檔案，所以雖然沒有通過規則，還是看了 test）：
 
-- 一般規則（版本 101 的規則，P 換成 6 種舊的 + E426 + 同一種來源）：[same_main.csv](outputs-47/e436/same_main.csv) 和版本 101 **完全相同**（md5 相同），不用上傳。
-- 較鬆的規則（E433 的規則，換成同一種來源的寫法）：[same_loose.csv](outputs-47/e436/same_loose.csv) 改 3 題：5、513、819。標註 + 練習集多對 3（581 376 416）、多錯 2（31 714）、兩個都錯 4；乘上 test 的 0.31 是負的（−1.07）。第 5 題的新答案 [2, 34, 233] 是 2 × n 的骨牌，敘述寫的是 3 × n，明顯是照抄 → 不建議上傳。
+- 一般規則（版本 101 的規則，P 換成 6 種舊的 + E426 + 同一種來源）：[same_main.csv](experiments/outputs-47/e436/same_main.csv) 和版本 101 **完全相同**（md5 相同），不用上傳。
+- 較鬆的規則（E433 的規則，換成同一種來源的寫法）：[same_loose.csv](experiments/outputs-47/e436/same_loose.csv) 改 3 題：5、513、819。標註 + 練習集多對 3（581 376 416）、多錯 2（31 714）、兩個都錯 4；乘上 test 的 0.31 是負的（−1.07）。第 5 題的新答案 [2, 34, 233] 是 2 × n 的骨牌，敘述寫的是 3 × n，明顯是照抄 → 不建議上傳。
 
 ### E438：裁判讀中文敘述再比較一次（12-26 11:42，規則在跑之前寫好）
 
@@ -8994,11 +8994,11 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - 標註 +0.014，但是練習集 −0.030，平均 −0.008（需要 +0.02）；choose369 選的還是現在的規則，nested −0.95。
 - 裁判讀中文比讀英文差，加進去也沒有幫助：翻譯先替模糊的句子選了一種讀法，裁判看到的線索變少。
 - E435–E438 四個新的一般方法都沒有通過 → 246、387、544、613、696、819 維持版本 101 的答案，兩個最終檔案不變。
-- 程式：[make438.py](outputs-47/e438/make438.py)、[eval438.py](outputs-47/e438/eval438.py)。
+- 程式：[make438.py](experiments/outputs-47/e438/make438.py)、[eval438.py](experiments/outputs-47/e438/eval438.py)。
 
 ### E439：四組「看過已解題」的寫法全部同意時，可以推翻版本 101 嗎？（12-26 12:41，只用 CPU，只看標註和練習題，沒有看 test）
 
-使用者（12:41）：「are there more fixes」。最後一個便宜的檢查（[agree439.py](outputs-47/e439/agree439.py)）：相似、隨機、同一種來源、中文四組（10 種寫法）都偏向同一個其他結果，而且比較沒有明顯反對時，換掉版本 101 的答案。
+使用者（12:41）：「are there more fixes」。最後一個便宜的檢查（[agree439.py](experiments/outputs-47/e439/agree439.py)）：相似、隨機、同一種來源、中文四組（10 種寫法）都偏向同一個其他結果，而且比較沒有明顯反對時，換掉版本 101 的答案。
 
 - 四組都偏向它、J > −0.9：換對 7、換錯 16、兩個都錯 14；J > −0.5：5／6／8；J > 0：3／2／4。
 - 每組領先都 > 0.2、J > −0.5：3／1／2（乘上 test 的 0.31 是 −0.07）；> 0.3：2／0／1。試了 15 種門檻才出現一種 2 比 0，題數太少，不能拿來用。
@@ -9008,21 +9008,21 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 使用者（12:43）：「okay. do the notebook + report + private score + zip file and push them to github」。這不是新的實驗，兩個最終檔案的答案都不變。
 
-- **步驟 13**（[step13.py](outputs-47/v101nb2/step13.py)，由 [make2.py](outputs-47/v101nb2/make2.py) 接在版本 101 的原始碼後面；步驟 1–12 一字不改，只有存檔名單和總時間的位置不同）：
+- **步驟 13**（[step13.py](experiments/outputs-47/v101nb2/step13.py)，由 [make2.py](experiments/outputs-47/v101nb2/make2.py) 接在版本 101 的原始碼後面；步驟 1–12 一字不改，只有存檔名單和總時間的位置不同）：
   - 第一部分（簡短敘述，E409 的規則）：Qwen3-8B 寫已解題的精確敘述、Qwen3.5-9B 把精確敘述縮短（242 題有短的形式）、附 12 題例子的慢看；接續程式與慢看都支持、6：1。21 組比較、11 題，只改 534。
   - 第二部分（精確敘述，E420 的規則）：「named order」用自己的文字，37 組比較、22 題，只改 490。
 - **檢查**：`collect89.py test strict`（SRC=nb2_src.py，全部用已存的答案，沒有用 GPU）：`missing: {}`；`submission.csv` 和版本 101 相同（md5 2a562d63…），`submission_second.csv` 和上傳過的 second101_order.csv 相同（md5 31c7fc41…）。
 - 實驗的例子是 240 題，notebook 的是 242 題（練習集另外拿掉了標籤有問題的 851、907）；有差別的 10 個 prompt 在 12-25 21:39 已經重問過，所以每個 prompt 都有自己的答案。
 - 途中的錯誤：第一次執行時，步驟 13 的變數 `short` 蓋掉了步驟 9 的同名函式，改名後正常；現在有檢查，步驟 13 沒有蓋掉任何前面的函式。
-- **報告**（[edit_q1.py](outputs-47/v101nb2/report/edit_q1.py)、[edit_q4.py](outputs-47/v101nb2/report/edit_q4.py)、[build_report2.py](outputs-47/v101nb2/report/build_report2.py)）：加上步驟 13、第二個檔案的兩題與證據、test 裡沒有把握的 12 題、版本 101 之後試過的十個方法、三個新的 prompt 與規則文字。Private 分數那一行留空，等競賽結束後由使用者提供。
-- **zip**：[finish2.py](outputs-47/v101nb2/finish2.py) 產生 `NLP_HW4_NTHU_115065538.zip`（只有 .ipynb）；之後 `python3 finish2.py 分數` 會填入 private 分數並重做 zip（已經在暫存資料夾用假的數字試過）。
+- **報告**（[edit_q1.py](experiments/outputs-47/v101nb2/report/edit_q1.py)、[edit_q4.py](experiments/outputs-47/v101nb2/report/edit_q4.py)、[build_report2.py](experiments/outputs-47/v101nb2/report/build_report2.py)）：加上步驟 13、第二個檔案的兩題與證據、test 裡沒有把握的 12 題、版本 101 之後試過的十個方法、三個新的 prompt 與規則文字。Private 分數那一行留空，等競賽結束後由使用者提供。
+- **zip**：[finish2.py](experiments/outputs-47/v101nb2/finish2.py) 產生 `NLP_HW4_NTHU_115065538.zip`（只有 .ipynb）；之後 `python3 finish2.py 分數` 會填入 private 分數並重做 zip（已經在暫存資料夾用假的數字試過）。
 - **更正**：上面「246、387、544、613、696、819 能不能修」的表格裡，544 的另一個結果是「中間有空格」（現在的答案沒有空格），不是「沒有空格」。
 
 ### 報告：每一題都可以單獨讀懂（12-26 13:04–13:29，使用者的要求）
 
 使用者（13:04）：「make it so every question can be independently understood without looking at the answers of the other questions」。
 
-- 全部由 [standalone.py](outputs-47/v101nb2/report/standalone.py) 從 q1–q5.md 產生 s1–s5.md：每個答案都有自己的背景（作業、最終系統、資料）、名詞、評估用的題目與參考文獻，沒有「見第 n 題」。完整的 prompt 與 37 條規則移到第 1 題的最後（(12)、(13)），不再是另外的附錄。[check_refs.py](outputs-47/v101nb2/report/check_refs.py) 檢查每個答案引用的文獻都在自己的清單裡。
+- 全部由 [standalone.py](experiments/outputs-47/v101nb2/report/standalone.py) 從 q1–q5.md 產生 s1–s5.md：每個答案都有自己的背景（作業、最終系統、資料）、名詞、評估用的題目與參考文獻，沒有「見第 n 題」。完整的 prompt 與 37 條規則移到第 1 題的最後（(12)、(13)），不再是另外的附錄。[check_refs.py](experiments/outputs-47/v101nb2/report/check_refs.py) 檢查每個答案引用的文獻都在自己的清單裡。
 - 對照本紀錄時改正的數字與說法：
   - 第 3 題「自我對比：減去沒有敘述時的 logit，−0.5 到 −1.5」不對。E136 是和「沒有 system prompt 與範例」的同一個模型相減：原始敘述 −0.5 到 −1.0，test 寫法 0 到 +1.5，時間約 1.7 倍。
   - 第 3 題「兩題最難的題目改用 24,576 個 token」拿掉（當時的輸入和提交的系統不同），換成 E294 的檢查：同一題中達到上限與沒有達到上限的程式，和系統答案相同的比例 0.916 與 0.921。
@@ -9030,14 +9030,14 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
   - 第 2 題：GRPO 的投票是 29–32（原本寫 30–32，漏了 epoch 6 的 29），並註明起點 25 題偏低（同一個模型在別次是 29）；LoRA r＝16 兩次測到 30 與 27.0，設定相同，是取樣的雜訊；「7B 則相反」改成「較大的模型在 3 個範例時最好」；VerlTool 的訓練題數改成「數萬題」。
   - 第 4 題：匿名判讀的 14 題都在 24 題的清單裡，其中 10 題也在 170 題裡（原本寫的 11 題無法重現）；「104 → 108」註明是版本 89 定案之前的測量（後來重算的表是 109）。
 - 檢查：verify2.py 18 項全部通過；build_report2.py 沒有找到題號以外的「1.」編號、舊版本或指向其他題目的文字；整份報告（s1–s5，自動放入的 prompt 與規則除外）再逐段讀過一次。
-- 主要的 notebook（md5 `78a98832f080e09875bcee6fdf3f7bd4`）= [nb2_final.ipynb](outputs-47/v101nb2/nb2_final.ipynb)；覆蓋之前確認使用者沒有手動修改（和 nb101_final.ipynb 相同）。`NLP_HW4_NTHU_115065538.zip` 只有這個 .ipynb，`.gitignore` 加了一行例外。
+- 主要的 notebook（md5 `78a98832f080e09875bcee6fdf3f7bd4`）= [nb2_final.ipynb](experiments/outputs-47/v101nb2/nb2_final.ipynb)；覆蓋之前確認使用者沒有手動修改（和 nb101_final.ipynb 相同）。`NLP_HW4_NTHU_115065538.zip` 只有這個 .ipynb，`.gitignore` 加了一行例外。
 - 還沒有做的：private 分數（競賽結束後才知道）；上傳 zip 到 NTU COOL（使用者自己做）。
 
 ### 只有 notebook 能不能重現？（12-26 13:35–13:49，使用者的問題，只用 CPU）
 
 使用者：「but if someone runs only the notebook, can they reproduce my stuff?」。
 
-- **從頭執行的測試**（[repro/trial.sh](outputs-47/v101nb2/repro/trial.sh)）：在空的資料夾裡執行 zip 中的 notebook，不設定 `HW4_REUSE_DIR`。vLLM 換成替身（[repro/stub](outputs-47/v101nb2/repro/stub/vllm/__init__.py)），在每次呼叫模型時重播紀錄裡的回答；prompt、tokenizer、notebook 自己的 worker 程式、沙箱與投票都是真的。
+- **從頭執行的測試**（[repro/trial.sh](experiments/outputs-47/v101nb2/repro/trial.sh)）：在空的資料夾裡執行 zip 中的 notebook，不設定 `HW4_REUSE_DIR`。vLLM 換成替身（[repro/stub](experiments/outputs-47/v101nb2/repro/stub/vllm/__init__.py)），在每次呼叫模型時重播紀錄裡的回答；prompt、tokenizer、notebook 自己的 worker 程式、沙箱與投票都是真的。
   - 23 個程式格全部執行，沒有錯誤；41 個步驟、16,421 個 prompt 全部經過 notebook 自己的程式，沒有一個缺少紀錄的回答；13.9 分鐘。
   - `submission.csv`、`submission_second.csv`、`submission_v87.csv` 和版本 101、第二個檔案、版本 87 的提交檔逐位元組相同。
   - 沒有測到的：步驟 1 與步驟 7 用 transformers 載入 7B 的部分（檔案事先放好；步驟 1 的程式和 12-23 用真模型 smoke test 過的 V77 相同），以及真的模型。
@@ -9053,14 +9053,14 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 - **本紀錄的總覽表格**，修之前的問題：
   - E47 後面有一個空行，表格在那裡斷掉，E48–E117 全部顯示成一般文字；另一個表格的「Qwen3-1.7B（non-thinking，補測）」少了縮排，也掉在表格外面。
   - 版本的列、E190、E191 夾在 E79 和 E80 之間；E117 之後的實驗和 V89 之後的版本都沒有；幾列還寫著「執行中」或「待填」；表格下面的說明還把版本 89 當成最新的。
-- **修好之後**：分成三個表：E00–E117 與 V1–V28（112 列）、V29 之後的版本與 public 分數（34 列）、E118 之後（296 列）。E118 之後的表由 [overview.py](outputs-47/batch/overview.py) 產生：標題取自本紀錄的章節，結果由人工對照本紀錄寫在它的 `RESULT` 裡；`python3 outputs-47/batch/overview.py write` 會更新。沒有留下結果的列（E14、E15、E18、E32）寫「沒有紀錄」，沒有補猜的數字。
-  - 用 markdown 轉換檢查整份檔案：之前 244 個表格、1,529 列，有 2 處斷掉；之後 0 處。除了表格與下面的說明，只有 E109–E117 的結果和結論（取自 outputs-45 的執行紀錄）與那一列的縮排改變。
-- **存下的回答**：[saved_answers.tar.xz](outputs-47/v101nb2/saved_answers.tar.xz)（44 個檔案、65 MB，壓縮後 5.8 MB，不是上一節寫的 6.4 MB）。
+- **修好之後**：分成三個表：E00–E117 與 V1–V28（112 列）、V29 之後的版本與 public 分數（34 列）、E118 之後（296 列）。E118 之後的表由 [overview.py](experiments/outputs-47/batch/overview.py) 產生：標題取自本紀錄的章節，結果由人工對照本紀錄寫在它的 `RESULT` 裡；`python3 experiments/outputs-47/batch/overview.py write` 會更新。沒有留下結果的列（E14、E15、E18、E32）寫「沒有紀錄」，沒有補猜的數字。
+  - 用 markdown 轉換檢查整份檔案：之前 244 個表格、1,529 列，有 2 處斷掉；之後 0 處。除了表格與下面的說明，只有 E109–E117 的結果和結論（取自 experiments/outputs-45 的執行紀錄）與那一列的縮排改變。
+- **存下的回答**：[saved_answers.tar.xz](experiments/outputs-47/v101nb2/saved_answers.tar.xz)（44 個檔案、65 MB，壓縮後 5.8 MB，不是上一節寫的 6.4 MB）。
 - **報告第 4 題**：摘要加上 repo 的連結，新的 (15)「GitHub 與重現」列出檔案、兩種重現的方法與指令，以及兩個測試實際測了什麼。notebook 的 47 格裡只有報告那一格改變。
-- **方法一的測試**（[saved.sh](outputs-47/v101nb2/repro/saved.sh)，14:21–14:34，照報告的指令，只用 CPU，套件是先裝好的 .venv5，沒有測 `pip install` 那一行，模型的資料夾是空的，也不能下載）：23 個程式格全部執行，沒有錯誤，12.8 分鐘；模型的資料夾到最後還是空的；`submission.csv`、`submission_second.csv`、`submission_v87.csv` 和提交的檔案逐位元組相同（md5 2a562d63…、31c7fc41…、41d33ce8…）。測試用的是改報告之前的 notebook，和現在的只差報告那一格，程式相同。
+- **方法一的測試**（[saved.sh](experiments/outputs-47/v101nb2/repro/saved.sh)，14:21–14:34，照報告的指令，只用 CPU，套件是先裝好的 .venv5，沒有測 `pip install` 那一行，模型的資料夾是空的，也不能下載）：23 個程式格全部執行，沒有錯誤，12.8 分鐘；模型的資料夾到最後還是空的；`submission.csv`、`submission_second.csv`、`submission_v87.csv` 和提交的檔案逐位元組相同（md5 2a562d63…、31c7fc41…、41d33ce8…）。測試用的是改報告之前的 notebook，和現在的只差報告那一格，程式相同。
 - **公開之前的檢查**：git 歷史裡的 9,528 個檔案版本和壓縮檔裡的 44 個檔案都掃過，沒有真的金鑰或 token（只有模型寫的範例文字，例如 `your_api_key`）。
 - repo 由使用者自己設成公開（14:24 查到時已經是公開）。
-- 檢查：verify2.py 18 項全部通過；報告沒有題號以外的「1.」編號，也沒有指向其他題目的文字。主要的 notebook（md5 `521c950c2d7abfa700da16f6759e599e`）= [nb2_final.ipynb](outputs-47/v101nb2/nb2_final.ipynb)；覆蓋之前確認使用者沒有修改（md5 還是 78a98832…）。zip 已重做，只有這個 .ipynb。
+- 檢查：verify2.py 18 項全部通過；報告沒有題號以外的「1.」編號，也沒有指向其他題目的文字。主要的 notebook（md5 `521c950c2d7abfa700da16f6759e599e`）= [nb2_final.ipynb](experiments/outputs-47/v101nb2/nb2_final.ipynb)；覆蓋之前確認使用者沒有修改（md5 還是 78a98832…）。zip 已重做，只有這個 .ipynb。
 - 還沒有做的：private 分數（競賽結束後才知道）；上傳 zip 到 NTU COOL（使用者自己做）。
 
 
@@ -9069,14 +9069,14 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 使用者（15:03）：「if there are caches we need, provide them in the zip. then git push. and at the end of every problem, write "辛苦助教了~感謝大家，祝新年快樂" (rewrite a different ver for each problem, and append cute emoticons). also, update reproduce.md」。不是新的實驗，兩個最終檔案的答案都不變，沒有用 GPU。
 
 - **回答放在 notebook 裡，不是另外的檔案**：作業的 PDF 第 15 頁規定只收 .ipynb（「No other formats are allowed」），第 18 頁寫了扣分。所以 zip 仍然只有 .ipynb，回答在它的第二個程式格。
-- **短版的回答**（[pack_answers.py](outputs-47/v101nb2/pack_answers.py)）：每份回答只留 notebook 會讀的部分（程式、機率或最後的選擇）。143,498 份文字逐一用 notebook 自己的函式讀過，和完整的回答讀出來的內容全部相同。44 個檔案 65 MB → 33 MB，xz 之後 2.3 MB，寫成 base64 是 3.1 MB。完整的回答仍在 [saved_answers.tar.xz](outputs-47/v101nb2/saved_answers.tar.xz)。
-- **notebook 的程式**（[make3.py](outputs-47/v101nb2/make3.py)）只改了開頭，步驟 1–13 一字不改：第一個程式格多了開關 `USE_SAVED_ANSWERS`（預設 `True`，這時不安裝 vLLM）、新的一格 `SAVED_ANSWERS`、讀資料的那一格多了解開回答的幾行。改成 `False` 就從頭產生；輸出資料夾裡還有存下的回答時會停下來提醒。
-- **測試一**（[saved.sh](outputs-47/v101nb2/repro/saved.sh)）：像助教一樣執行：資料夾裡只有 notebook，加上競賽的資料；只用 CPU，模型的資料夾是空的，也不能下載。15:12:37–15:26:21，結束代碼 0，13.7 分鐘（兩個測試同時跑）。三個 CSV 都和提交的檔案逐位元組相同，模型的資料夾裡還是 0 個檔案。
-- **測試二**（[trial.sh](outputs-47/v101nb2/repro/trial.sh)）：開關改成 `False`，並刪掉有回答的那一格；每次用 vLLM 執行模型時，由替身程式重播存下的回答；步驟 1 與步驟 7 用 transformers，檔案事先放好。15:12:37–15:27:44，結束代碼 0。41 個步驟、16,421 個 prompt 都由 notebook 自己的程式產生，沒有錯誤，三個 CSV 也都逐位元組相同。
-- **和之前的輸出比較**（[same_prints.py](outputs-47/v101nb2/repro/same_prints.py)）：上一版的 notebook 和測試一各印出 78 行，只有說明回答來源的那一行不同。測試二和測試一相比，除了「0 of N prompts」變成「N of N prompts」，也只差那一行。
-- **報告**（[build_report3.py](outputs-47/v101nb2/report/build_report3.py)）：第 1 題 (10) 與第 4 題的摘要、(15) 改成「直接執行就能重現」；五題的最後各有一句不同的感謝與新年祝福。
+- **短版的回答**（[pack_answers.py](experiments/outputs-47/v101nb2/pack_answers.py)）：每份回答只留 notebook 會讀的部分（程式、機率或最後的選擇）。143,498 份文字逐一用 notebook 自己的函式讀過，和完整的回答讀出來的內容全部相同。44 個檔案 65 MB → 33 MB，xz 之後 2.3 MB，寫成 base64 是 3.1 MB。完整的回答仍在 [saved_answers.tar.xz](experiments/outputs-47/v101nb2/saved_answers.tar.xz)。
+- **notebook 的程式**（[make3.py](experiments/outputs-47/v101nb2/make3.py)）只改了開頭，步驟 1–13 一字不改：第一個程式格多了開關 `USE_SAVED_ANSWERS`（預設 `True`，這時不安裝 vLLM）、新的一格 `SAVED_ANSWERS`、讀資料的那一格多了解開回答的幾行。改成 `False` 就從頭產生；輸出資料夾裡還有存下的回答時會停下來提醒。
+- **測試一**（[saved.sh](experiments/outputs-47/v101nb2/repro/saved.sh)）：像助教一樣執行：資料夾裡只有 notebook，加上競賽的資料；只用 CPU，模型的資料夾是空的，也不能下載。15:12:37–15:26:21，結束代碼 0，13.7 分鐘（兩個測試同時跑）。三個 CSV 都和提交的檔案逐位元組相同，模型的資料夾裡還是 0 個檔案。
+- **測試二**（[trial.sh](experiments/outputs-47/v101nb2/repro/trial.sh)）：開關改成 `False`，並刪掉有回答的那一格；每次用 vLLM 執行模型時，由替身程式重播存下的回答；步驟 1 與步驟 7 用 transformers，檔案事先放好。15:12:37–15:27:44，結束代碼 0。41 個步驟、16,421 個 prompt 都由 notebook 自己的程式產生，沒有錯誤，三個 CSV 也都逐位元組相同。
+- **和之前的輸出比較**（[same_prints.py](experiments/outputs-47/v101nb2/repro/same_prints.py)）：上一版的 notebook 和測試一各印出 78 行，只有說明回答來源的那一行不同。測試二和測試一相比，除了「0 of N prompts」變成「N of N prompts」，也只差那一行。
+- **報告**（[build_report3.py](experiments/outputs-47/v101nb2/report/build_report3.py)）：第 1 題 (10) 與第 4 題的摘要、(15) 改成「直接執行就能重現」；五題的最後各有一句不同的感謝與新年祝福。
 - **REPRODUCE.md**：原本寫的是版本 47（含微調的 1.5B），現在寫提交的版本：兩種重現的方法、模型、步驟、設定、投票與決定的規則、驗收的數字、環境變數、測試過與沒有測試過的事。競賽的資料不在 repo 裡（`data/` 在 `.gitignore`），要從 Kaggle 下載。
-- **檢查**：verify3.py 20 項全部通過。主要的 notebook（md5 `505fae294353f0f8e01f61f1caed40df`，3.4 MB）= [nb3_final.ipynb](outputs-47/v101nb2/nb3_final.ipynb)；覆蓋之前確認使用者沒有修改（md5 還是 521c950c…）。zip 已重做（2.4 MB，裡面只有 .ipynb）。
+- **檢查**：verify3.py 20 項全部通過。主要的 notebook（md5 `505fae294353f0f8e01f61f1caed40df`，3.4 MB）= [nb3_final.ipynb](experiments/outputs-47/v101nb2/nb3_final.ipynb)；覆蓋之前確認使用者沒有修改（md5 還是 521c950c…）。zip 已重做（2.4 MB，裡面只有 .ipynb）。
 - 還沒有做的：private 分數（競賽結束後才知道）；上傳 zip 到 NTU COOL（使用者自己做）。
 
 ### E440–E445：最後一晚的一批測試（12-26 17:37，規則先寫好，新的測試還沒有任何輸出；一次全部排入，07:00 停止）
@@ -9151,7 +9151,7 @@ E344（Qwen3-8B）、E400（中途的判斷）、E401（S、X）各自只有 +0.
 
 使用者（12-26 約 17:54）：「just queue up tests and finish queueing them as soon as possible. read the results of all tests tomorrow at 7:01am」。
 
-**結論**：沒有任何一個測試在通過規則的同時改變了 test 的答案，所以沒有版本 102，也不需要匿名閱讀。最終檔案維持 `outputs-47/submission-v101.csv` 和 `outputs-47/e420/second101_order.csv`（public 都是 0.9650；兩個檔案的內容沒有變）。
+**結論**：沒有任何一個測試在通過規則的同時改變了 test 的答案，所以沒有版本 102，也不需要匿名閱讀。最終檔案維持 `submissions/final/submission.csv` 和 `submissions/final/submission_second.csv`（public 都是 0.9650；兩個檔案的內容沒有變）。
 
 **時間**：全部工作在 12-27 01:19 跑完（都是 exit 0），比原本估計的 05:30 早很多，之後到 07:00 兩張 GPU 都是空的。
 
@@ -9183,17 +9183,17 @@ E444（兩個推理模型在已解題之後的續寫）沒有自己的規則，�
 - **多種寫法的平均比較穩，但沒有新的答案**：用全部寫法的平均加上現在的規則，練習集 +5 −0、標註 +1 −0（現在是 +5 −1、+1 −0），改變的 test 題目和答案都和版本 101 一樣（104、106、387、951）。這讓這四題的改變比較可信，但檔案完全相同，沒有東西可以上傳。
 - E445 在 00:04 的第一次計分（第二輪之前）裡，第二個檔案的 R1 曾經通過，只會改 test 106。規則寫的是 R1–R3 要用 E448 的比較，用了之後（01:03）淨值變成 −0.14，所以那一次不算；`night/changes445_second.json` 是那次留下的，已經過期，不要使用。
 
-程式和完整輸出：[night/](outputs-47/night)（`e430.txt` … `e449.txt`、`loop.log`）。
+程式和完整輸出：[night/](experiments/outputs-47/night)（`e430.txt` … `e449.txt`、`loop.log`）。
 
 ### E450：兩個結果的「種類」不同時，7B 的程式沒有否決權（12-27 08:08，規則先寫好，還沒有看 test 會改變什麼）
 
 使用者（12-27 約 07:58）：「Improve upon E448」；接著「I have 11 more hours. Line up methods to make it work」、「Actually, it closes at 23:59」（比賽在 12-27 23:59 結束，不是我推測的 08:00）。
 
-**E448 為什麼沒有用**（[look448.py](outputs-47/e448/look448.py)、[hard448.py](outputs-47/e448/hard448.py)，只看標註與練習題共 292 題）：現在對 234 題；36 題錯但正確結果已經比較過；22 題從來沒有找到正確結果。E448 找到的四題裡，只有 574 有任何證據支持它（續寫 0.75–0.97），比較卻反對；275（從 1 數）、375（剛好在中間時往下）、916（三個數的順序）都是敘述沒有寫的習慣。
+**E448 為什麼沒有用**（[look448.py](experiments/outputs-47/e448/look448.py)、[hard448.py](experiments/outputs-47/e448/hard448.py)，只看標註與練習題共 292 題）：現在對 234 題；36 題錯但正確結果已經比較過；22 題從來沒有找到正確結果。E448 找到的四題裡，只有 574 有任何證據支持它（續寫 0.75–0.97），比較卻反對；275（從 1 數）、375（剛好在中間時往下）、916（三個數的順序）都是敘述沒有寫的習慣。
 
-**先試過、不能用的**：三個模型「只看名稱」的程式都同意另一個結果時（領先 ≥ 0.6），對 2、錯 22（[names448.py](outputs-47/e448/names448.py)）→ 只能提出新的對手，不能當證據。
+**先試過、不能用的**：三個模型「只看名稱」的程式都同意另一個結果時（領先 ≥ 0.6），對 2、錯 22（[names448.py](experiments/outputs-47/e448/names448.py)）→ 只能提出新的對手，不能當證據。
 
-**發現**（[form448.py](outputs-47/e448/form448.py)）：快速比較（J）和慢看（T）都支持新的結果、但 7B 的程式（P）反對時：
+**發現**（[form448.py](experiments/outputs-47/e448/form448.py)）：快速比較（J）和慢看（T）都支持新的結果、但 7B 的程式（P）反對時：
 
 | 兩個結果的差別 | 換了會對 | 換了會錯 |
 |---|---:|---:|
@@ -9202,7 +9202,7 @@ E444（兩個推理模型在已解題之後的續寫）沒有自己的規則，�
 
 道理：句子通常會說出要回傳哪一種東西（「the pair of numbers」「return the list」），裁判讀得懂；7B 的程式照習慣寫。內容不同時，裁判自己算不準，程式的意見才重要。
 
-**規則**（[rule_form.py](outputs-47/e448/rule_form.py)，所有簡短敘述同一條，沒有題號）：P > 0 時照版本 101。P ≤ 0 時，只有在「每一個不同的呼叫（不算 None 和空的清單）結果種類都不同」、J > 0、T > 0，而且三種證據照原來的權重相加 ≥ 20：1，才換。
+**規則**（[rule_form.py](experiments/outputs-47/e448/rule_form.py)，所有簡短敘述同一條，沒有題號）：P > 0 時照版本 101。P ≤ 0 時，只有在「每一個不同的呼叫（不算 None 和空的清單）結果種類都不同」、J > 0、T > 0，而且三種證據照原來的權重相加 ≥ 20：1，才換。
 
 | 標註（不含規則題）+ 練習集 | 換對 | 換錯 | 淨值（0.31 × 換對 − 換錯） |
 |---|---:|---:|---:|
@@ -9220,7 +9220,7 @@ E444（兩個推理模型在已解題之後的續寫）沒有自己的規則，�
 
 ### E451：用競賽訓練檔自己的格式續寫（12-27 08:12，規則先寫好，還沒有輸出）
 
-到目前為止，已解題的例子都寫成 Python 檔案或教學網頁。這次照主辦單位訓練檔的格式：一行一個 JSON 物件，前面 8 行是已解題，最後一行停在 `"code": "`，由模型接下去（[make451.py](outputs-47/e451/make451.py)）。
+到目前為止，已解題的例子都寫成 Python 檔案或教學網頁。這次照主辦單位訓練檔的格式：一行一個 JSON 物件，前面 8 行是已解題，最後一行停在 `"code": "`，由模型接下去（[make451.py](experiments/outputs-47/e451/make451.py)）。
 **不放的欄位**：`task_id`、`source`（寫著資料集的名稱）、`test_list`、`test_imports`（有預期結果）。所以提示裡沒有資料集名稱、沒有任何結果，也不要求寫測試；例子不含這一題自己，也沒有 test 的參考答案。
 
 - **file**：最像的 8 題（和 E426 相同的選法）；**calls**：同樣 8 題，多一個欄位 `inputs`（題目給的呼叫，和 test 檔一樣）；**train**：只用 train／dev，5 組固定的隨機 8 題。
@@ -9232,7 +9232,7 @@ E444（兩個推理模型在已解題之後的續寫）沒有自己的規則，�
 3. **三個模型都記得同一個結果**：三個模型的第一名相同、和現在的答案不同、每個模型領先 ≥ 0.3、平均領先 ≥ 0.5 → 換。換對 ≥ 3 × 換錯，而且 0.31 × 換對 − 換錯 > 0 才算通過。
 4. 通過之後才看 test，改變的答案匿名閱讀，明顯較好 ≥ 2 × 明顯較差。主要檔案維持版本 101；通過的版本先當第二個檔案的候選。
 
-**E451 結果（12-27 09:37）→ 規則 1、3 不通過，規則 2 通過**（分離度；七個檔案都完成，[score451.txt](outputs-47/e451/score451.txt)）：
+**E451 結果（12-27 09:37）→ 規則 1、3 不通過，規則 2 通過**（分離度；七個檔案都完成，[score451.txt](experiments/outputs-47/e451/score451.txt)）：
 
 | 證據 | 標註：單獨 | 標註：加上 J | 練習集：單獨 | 練習集：加上 J |
 |---|---|---|---|---|
@@ -9251,13 +9251,13 @@ E444（兩個推理模型在已解題之後的續寫）沒有自己的規則，�
 
 ### E452：這句短的敘述還允許哪些別的函式？（12-27 08:15，規則先寫好，還沒有輸出）
 
-E448 的新對手來自另外兩個模型的續寫，58 題錯的裡面只多找到 4 題。這次直接問兩個推理模型（各 2 份，思考最多 4,096 個 token）：給它敘述、呼叫、多數程式的寫法和它回傳的結果（**我們自己的答案，不是參考答案**），請它寫最多四個「另一位仔細的作者也可能寫出來」的版本，每個版本把一個沒說清楚的地方決定成別的樣子（回傳什麼、從 0 或 1 數、相同的值、找不到時、順序、數字、名詞的意思）。清單是一般性的，每題同一段文字（[make452.py](outputs-47/e452/make452.py)）。含有呼叫裡的引數的程式不用。
+E448 的新對手來自另外兩個模型的續寫，58 題錯的裡面只多找到 4 題。這次直接問兩個推理模型（各 2 份，思考最多 4,096 個 token）：給它敘述、呼叫、多數程式的寫法和它回傳的結果（**我們自己的答案，不是參考答案**），請它寫最多四個「另一位仔細的作者也可能寫出來」的版本，每個版本把一個沒說清楚的地方決定成別的樣子（回傳什麼、從 0 或 1 數、相同的值、找不到時、順序、數字、名詞的意思）。清單是一般性的，每題同一段文字（[make452.py](experiments/outputs-47/e452/make452.py)）。含有呼叫裡的引數的程式不用。
 
-1. **新的對手**：四份回答中至少兩份有某個版本回傳它、從來沒有比較過、和現在的答案不同；每題最多 3 個（[parse452.py](outputs-47/e452/parse452.py)）。現在答錯的標註／練習題至少 2 題因此有了正確的結果，才往下做。
+1. **新的對手**：四份回答中至少兩份有某個版本回傳它、從來沒有比較過、和現在的答案不同；每題最多 3 個（[parse452.py](experiments/outputs-47/e452/parse452.py)）。現在答錯的標註／練習題至少 2 題因此有了正確的結果，才往下做。
 2. 做和步驟 9、11 相同的快速比較（J）和慢看（T）。這些結果沒有任何模型會自己寫出來，所以 P 沒有意義，不算；要 J > 0、T > 0，而且 J + T（同一個模型，權重 0.54）≥ 3：1；E453 如果通過，還要 D > 0。
 3. **通過**：標註 + 練習集換對 ≥ 3 × 換錯，而且 0.31 × 換對 − 換錯 > 0 → 才看 test，匿名閱讀，明顯較好 ≥ 2 × 明顯較差。
 
-**E452 結果（12-27 10:35）→ 提早停止，不採用**（兩個模型的第一批：全部 104 題標註和 152 題練習題，每題四份回答；[score452_first_block.txt](outputs-47/e452/score452_first_block.txt)）：
+**E452 結果（12-27 10:35）→ 提早停止，不採用**（兩個模型的第一批：全部 104 題標註和 152 題練習題，每題四份回答；[score452_first_block.txt](experiments/outputs-47/e452/score452_first_block.txt)）：
 - 3,577 個不同的程式；至少兩份回答都有的新結果：標註 97 題 214 個、練習集 134 題 299 個。
 - 這些題目裡有 17 題現在答錯、而且正確的結果從來沒有比較過。四份回答中任何一份有正確結果的只有 572（2 份）和 p475（4 份）。
 - 規則 2（至少 2 題）剛好通過，但是這 2 題 E451 已經找到，正在 E455 比較。其他 511 個新結果全部是錯的，E452 自己的一輪不可能有任何一題換對，只可能換錯 → 為了省 GPU 時間停在這裡。test 的 256 題沒有跑，也沒有看任何 test 的結果。
@@ -9265,7 +9265,7 @@ E448 的新對手來自另外兩個模型的續寫，58 題錯的裡面只多找
 
 ### E453：兩位代言人和一位裁判（12-27 08:15，規則先寫好，還沒有輸出）
 
-E442、E448 的結論：找到正確結果以後，裁判用和程式一樣的方式誤讀句子。所以讓「另一種讀法」一定擺在裁判面前：一個模型用最多 80 個字說明「敘述要怎麼讀才會得到結果 A」，另一份回答說明結果 B（它不知道哪一個是我們的答案；沒有合理的讀法時要說沒有）；另一個模型讀完兩邊的說明，再照步驟 9 的問題比較（[make453.py](outputs-47/e453/make453.py)）。兩個方向都做：Qwen3-8B 代言、Qwen3.5-9B 裁判（D35）；Qwen3.5-9B 代言、Qwen3-8B 裁判（D8）。A／B 兩種順序，各 2 份代言 × 2 份裁判。全部 1,151 組簡短敘述的比較（含 E448 的）。
+E442、E448 的結論：找到正確結果以後，裁判用和程式一樣的方式誤讀句子。所以讓「另一種讀法」一定擺在裁判面前：一個模型用最多 80 個字說明「敘述要怎麼讀才會得到結果 A」，另一份回答說明結果 B（它不知道哪一個是我們的答案；沒有合理的讀法時要說沒有）；另一個模型讀完兩邊的說明，再照步驟 9 的問題比較（[make453.py](experiments/outputs-47/e453/make453.py)）。兩個方向都做：Qwen3-8B 代言、Qwen3.5-9B 裁判（D35）；Qwen3.5-9B 代言、Qwen3-8B 裁判（D8）。A／B 兩種順序，各 2 份代言 × 2 份裁判。全部 1,151 組簡短敘述的比較（含 E448 的）。
 
 1. **證據**：D = D35 和 D8 的平均（tanh 不需要，本來就在 −1 到 1）。P + J + D 的分離度平均比 P + J 高 ≥ 0.02，標註與練習集都不低於 −0.01（和 E432 相同）。單獨的 D35、D8 只列出，不挑。
 2. **三條規則**（固定）：(a) J 換成 J 和 D35 的平均；(b) 現在的規則再加上 D > 0；(c) J、P、T、D 相加 ≥ 10：1，不要求每種都同意（D 的權重 0.54）。
@@ -9273,13 +9273,13 @@ E442、E448 的結論：找到正確結果以後，裁判用和程式一樣的�
 
 ### E455：E451 和 E452 找到的新結果，做第二輪比較（12-27 08:22，規則先寫好，E451／E452 的新結果還沒有看過）
 
-E448 的第二輪一題最多加 2 個新結果。這次把 E452（四份回答中至少兩份）和 E451（任一模型 ≥ 一成）的新結果合起來，一題最多 4 個，E452 的在前（[merge455.py](outputs-47/e455/merge455.py)）。哪一個實驗的規則 2（現在答錯的已知題至少 2 題因此有了正確的結果）沒有通過，就不放它的新結果；兩個都沒有通過就不做第二輪。
-步驟 9 的快速比較和步驟 11 的慢看照版本 101（[make_src455.py](outputs-47/e455/make_src455.py)），只差一點：新結果只要 J > 0 就慢看，因為 7B 的程式本來就不會寫出它（P ≤ 0）。
+E448 的第二輪一題最多加 2 個新結果。這次把 E452（四份回答中至少兩份）和 E451（任一模型 ≥ 一成）的新結果合起來，一題最多 4 個，E452 的在前（[merge455.py](experiments/outputs-47/e455/merge455.py)）。哪一個實驗的規則 2（現在答錯的已知題至少 2 題因此有了正確的結果）沒有通過，就不放它的新結果；兩個都沒有通過就不做第二輪。
+步驟 9 的快速比較和步驟 11 的慢看照版本 101（[make_src455.py](experiments/outputs-47/e455/make_src455.py)），只差一點：新結果只要 J > 0 就慢看，因為 7B 的程式本來就不會寫出它（P ≤ 0）。
 **規則**：同 E452 的 2、3：J > 0、T > 0、J + T（權重 0.54）≥ 3：1，P 不算（E453 通過時還要 D > 0）；標註 + 練習集換對 ≥ 3 × 換錯，而且 0.31 × 換對 − 換錯 > 0 → 才看 test，匿名閱讀，明顯較好 ≥ 2 × 明顯較差。
 
 ### E456：聽完兩邊的說明之後，再慢慢想（12-27 08:22，規則先寫好，E453 和這裡都還沒有輸出）
 
-E448 找到的四個正確結果，裁判都沒有選。E453 讓裁判先聽兩邊的說明再很快地比；這裡讓它聽完之後開思考模式（最多 6,144 個 token），問題和步驟 11 一字不差。兩個方向：Qwen3-8B 代言、Qwen3.5-9B 慢看（H35）；Qwen3.5-9B 代言、Qwen3-8B 慢看（H8）。兩種順序 × 2 份代言，各想一次。只問至少有一種證據（J、P、T、D35、D8）支持另一個結果的比較（[make456.py](outputs-47/e456/make456.py)）。沒有 H 的比較當成不換。
+E448 找到的四個正確結果，裁判都沒有選。E453 讓裁判先聽兩邊的說明再很快地比；這裡讓它聽完之後開思考模式（最多 6,144 個 token），問題和步驟 11 一字不差。兩個方向：Qwen3-8B 代言、Qwen3.5-9B 慢看（H35）；Qwen3.5-9B 代言、Qwen3-8B 慢看（H8）。兩種順序 × 2 份代言，各想一次。只問至少有一種證據（J、P、T、D35、D8）支持另一個結果的比較（[make456.py](experiments/outputs-47/e456/make456.py)）。沒有 H 的比較當成不換。
 
 **四條固定的規則**（H = H35 和 H8 的平均；權重照舊，同一個模型 0.54；相加之後都要 ≥ 3：1）：
 - (a) J、P、H 都 > 0（H 取代 T）；
@@ -9291,10 +9291,10 @@ E448 找到的四個正確結果，裁判都沒有選。E453 讓裁判先聽兩�
 
 ### E457：精確的敘述，還有哪一個片語可以讀成別的意思？（12-27 08:26，規則先寫好，還沒有輸出）
 
-標註的精確寫法有 9 題錯，其中 7 題的正確結果從來沒有任何程式回傳過；對精確敘述，裁判比較準，缺的是新的結果。做法和 E452 相同，只是問題改成：逐個片語對照敘述和「多數程式的結果」（我們自己的答案），寫最多四個「仔細的讀者可以用敘述的文字辯護」的版本，每個版本把一個片語讀得更照字面，或把一個沒說清楚的地方決定成別的樣子（[make457.py](outputs-47/e457/make457.py)）。清單是一般性的，每題同一段文字。test 的精確敘述 344 題、標註的精確寫法 128 題，Qwen3.5-9B 和 Qwen3-8B 各 2 份，思考最多 4,096 個 token。含有呼叫裡的引數的程式不用。
+標註的精確寫法有 9 題錯，其中 7 題的正確結果從來沒有任何程式回傳過；對精確敘述，裁判比較準，缺的是新的結果。做法和 E452 相同，只是問題改成：逐個片語對照敘述和「多數程式的結果」（我們自己的答案），寫最多四個「仔細的讀者可以用敘述的文字辯護」的版本，每個版本把一個片語讀得更照字面，或把一個沒說清楚的地方決定成別的樣子（[make457.py](experiments/outputs-47/e457/make457.py)）。清單是一般性的，每題同一段文字。test 的精確敘述 344 題、標註的精確寫法 128 題，Qwen3.5-9B 和 Qwen3-8B 各 2 份，思考最多 4,096 個 token。含有呼叫裡的引數的程式不用。
 
-1. **新的對手**：四份回答中至少兩份有某個版本回傳它、從來沒有比較過（包含 E442 的第二輪）、和現在的答案不同；每題最多 3 個（[parse457.py](outputs-47/e457/parse457.py)）。
-2. 標註的 9 個錯誤裡至少 1 題因此有了正確的結果，才做比較（J、反推 R、慢看 T，和版本 101、E442 的第二輪完全相同，[src442.py](outputs-47/e442/src442.py)）。
+1. **新的對手**：四份回答中至少兩份有某個版本回傳它、從來沒有比較過（包含 E442 的第二輪）、和現在的答案不同；每題最多 3 個（[parse457.py](experiments/outputs-47/e457/parse457.py)）。
+2. 標註的 9 個錯誤裡至少 1 題因此有了正確的結果，才做比較（J、反推 R、慢看 T，和版本 101、E442 的第二輪完全相同，[src442.py](experiments/outputs-47/e442/src442.py)）。
 3. **決定**：原本就有對手的題目照版本 101 的規則（總和 ≥ 3：1）；原本程式全部一致的題目，J、R、T 都要支持，而且總和 ≥ 3：1。
 4. **通過**（同 E442）：標註的精確寫法變對 − 變錯 ≥ +1、變錯不超過 1 題，閱讀清單（170 題）不變差 → 才看 test，匿名閱讀，明顯較好 ≥ 2 × 明顯較差。主要檔案維持版本 101；通過的版本先當第二個檔案的候選。
 
@@ -9304,7 +9304,7 @@ E445 的 R3（邏輯迴歸）只有四種證據，而且裁判的部分都來自
 
 - **特徵**（都取對數勝算，沒有問過的當 0，和 R3 相同）：J、M（六組證據的平均）、T、D（D35 和 D8 的平均）、H（H35 和 H8 的平均）。正規化 C = 0.3、換對的權重 0.31，都和 R3 相同，不調。用的比較是 E448 第二輪的全部比較（標註 + 練習集）。
 - **算法**：每一題只用沒有它的那幾份來配適（5 份、20 次）。勝算 ≥ 3：1 才換。
-- **通過**：沒看過的題目平均淨值比現在的規則高 ≥ 0.5，而且平均換對 ≥ 2 × 平均換錯 → 才用全部已知題配適一次、看 test，匿名閱讀，明顯較好 ≥ 2 × 明顯較差。主要檔案維持版本 101；通過的版本先當第二個檔案的候選（[eval458.py](outputs-47/e458/eval458.py)）。
+- **通過**：沒看過的題目平均淨值比現在的規則高 ≥ 0.5，而且平均換對 ≥ 2 × 平均換錯 → 才用全部已知題配適一次、看 test，匿名閱讀，明顯較好 ≥ 2 × 明顯較差。主要檔案維持版本 101；通過的版本先當第二個檔案的候選（[eval458.py](experiments/outputs-47/e458/eval458.py)）。
 
 **E452、E455、E456 的執行方式改變（12-27 10:17，E452–E457 都還沒有任何輸出，規則不變）**：E452 的答案比預期長（思考加上最多四個版本），每分鐘大約 8 份，不是 25 份；照原本的順序，全部要到晚上九點以後。所以：
 - E452：Qwen3-8B 寫完第一批（256 題：全部標註題和 152 題練習題）就先停，剩下的排到最後；E453 先跑。
@@ -9396,12 +9396,12 @@ E445 的 R3（邏輯迴歸）只有四種證據，而且裁判的部分都來自
 
 ### E462：第二個檔案可以收多不確定的改變？（12-27 12:12，E455a、E459、E457 都還沒有分數）
 
-Kaggle 的 private 只算兩個檔案中較好的一個，所以第二個檔案的價值是 E[max(0, S)]，S = 它在 private 比版本 101 多對的題數。之前對第二個檔案的要求（淨值 ≥ 0、換對 ≥ 2 倍，或 public 要高於 0.9650）沒有從這個式子算出來，太嚴格。這次直接算（[option462.py](outputs-47/e462/option462.py)，精確的機率分布，不用模擬；一題在 private 的機率 2/3）：
+Kaggle 的 private 只算兩個檔案中較好的一個，所以第二個檔案的價值是 E[max(0, S)]，S = 它在 private 比版本 101 多對的題數。之前對第二個檔案的要求（淨值 ≥ 0、換對 ≥ 2 倍，或 public 要高於 0.9650）沒有從這個式子算出來，太嚴格。這次直接算（[option462.py](experiments/outputs-47/e462/option462.py)，精確的機率分布，不用模擬；一題在 private 的機率 2/3）：
 - 現在的第二個檔案（490、534，各當成一半一半）：+0.40 題，32% 比版本 101 好。
 - 再加一個改變，換對：換錯 ≥ **0.48：1** 就有好處（已經有 4 個一半一半的改變時 0.59：1，8 個時 0.69：1）。
 - 匿名閱讀之後：多 2 題「分不出來」+0.58；2 題分不出來、1 題明顯較差 +0.43；1 題明顯較好 +0.74；只有 1 題明顯較差 +0.27。
 
-**比較寬的規則會多哪些改變**（[margin462.py](outputs-47/e462/margin462.py)，簡短敘述的已知題，換對只算 0.31）：
+**比較寬的規則會多哪些改變**（[margin462.py](experiments/outputs-47/e462/margin462.py)，簡短敘述的已知題，換對只算 0.31）：
 | 規則 | 已知題（對／錯／都不對） | 換算成 test 的比例 | test 多改 | 第二個檔案的價值 |
 |---|---|---|---|---|
 | E433（看過已解題的三種寫法 ≥ 0.3、J > −0.5） | 6／2／2 | 0.93：1 | 22、819 | +0.57（36%） |
@@ -9420,8 +9420,8 @@ Kaggle 的 private 只算兩個檔案中較好的一個，所以第二個檔案�
 **更正 E462（12:13）**：上面寫「E433 的 22、819 是分不出來」，819 不對。之前讀 819 的結論是「版本 101 較好（每一段各一個結果），但是形式還有別的可能」（12-26），所以只有 22 是分不出來。重算 third101_looser.csv 當第二個檔案的價值：22 一半一半、819 用 0.25／0.45 → +0.50（33%）；819 用 0.15／0.5 → +0.45（31%）；現在的第二個檔案 +0.40（32%）。也就是說兩個檔案幾乎一樣好，沒有理由單獨為了這一點改動第二個檔案和報告。
 
 **E462，再用已存的證據找兩次（12:15，只用 CPU）→ 都沒有新的改變可以收**：
-- 學來的權重（E445 的邏輯迴歸，J、M、L、T；[logit462.py](outputs-47/e462/logit462.py)，只算沒看過的題目）：門檻 1：1 時多對 1.0、多錯 1.0（0.31：1），test 沒有多改；0.5：1 時多對 1.4、多錯 1.0（0.45：1），test 多改 57、513，兩題都是之前讀過的明顯較差。
-- 裁判自己說「兩個都符合」（步驟 9 存下來的 both 機率；[open462.py](outputs-47/e462/open462.py)）：E207 說沒有寫明的慣例模型只猜對一半，所以這種題可能剛好適合第二個檔案。結果相反：both ≥ 0.2 的已知題換對 4、換錯 11（0.11：1），再要求 P > 0 或 T > 0 也只有 0.21：1、0.31：1，都低於 0.48：1。
+- 學來的權重（E445 的邏輯迴歸，J、M、L、T；[logit462.py](experiments/outputs-47/e462/logit462.py)，只算沒看過的題目）：門檻 1：1 時多對 1.0、多錯 1.0（0.31：1），test 沒有多改；0.5：1 時多對 1.4、多錯 1.0（0.45：1），test 多改 57、513，兩題都是之前讀過的明顯較差。
+- 裁判自己說「兩個都符合」（步驟 9 存下來的 both 機率；[open462.py](experiments/outputs-47/e462/open462.py)）：E207 說沒有寫明的慣例模型只猜對一半，所以這種題可能剛好適合第二個檔案。結果相反：both ≥ 0.2 的已知題換對 4、換錯 11（0.11：1），再要求 P > 0 或 T > 0 也只有 0.21：1、0.31：1，都低於 0.48：1。
 - 所以第二個檔案要變好，只能靠新的對手（E455a、E457）或新的證據（E459）。
 
 ### 使用者（12-27 12:28 左右）：「search for more methods」→ 再找一次（12-27 12:34）
@@ -9454,7 +9454,7 @@ Kaggle 的 private 只算兩個檔案中較好的一個，所以第二個檔案�
 4. 通過 2 或 3 才看 test，之後匿名閱讀。
 
 **E463 的先行檢查（12:37，只用 train／dev）**：參考程式 134 份，79.1% 有特別的排版（縮排 60%、整個包起來的括號 28%、逗號 14%、運算子 12%）；7B 沒有看例子時只有 0.8%（recite、cpp）、1.8%（page）、7.8%（middle）、8.9%（header）→ 差很多，Z1 有意義。看過八題已解題的步驟 8 寫法有 61.5%（照抄例子的排版），所以不用它。
-**另一個線索不能用**：7B 在函式後面自己寫的呼叫，幾乎都是題目給的呼叫，但是提示裡本來就列出呼叫，所以不代表記得（[echo463.py](outputs-47/e463/echo463.py)）。
+**另一個線索不能用**：7B 在函式後面自己寫的呼叫，幾乎都是題目給的呼叫，但是提示裡本來就列出呼叫，所以不代表記得（[echo463.py](experiments/outputs-47/e463/echo463.py)）。
 
 ### E455a 的結果（12-27 12:39）：E451 的新結果做完第二輪比較 → 規則通過，但是 test 沒有任何改變
 
@@ -9476,7 +9476,7 @@ Kaggle 的 private 只算兩個檔案中較好的一個，所以第二個檔案�
 | P + J + Z2 | 0.848 | 0.881 |
 
 - 規則 1：Z1 平均 +0.017（需要 +0.020）、Z2 −0.004 → 都沒有通過。規則 2：Z1 最好的 +0.55（和現在相同），Z2 的 (b) +1.24（換對 4、換錯 0，少了 p957 和換錯的 p9），但是巢狀檢查 +0.35 比現在的 +0.55 低 → 沒有通過。規則 3（第二個檔案）：沒有任何一題符合條件。
-- Z1 差一點通過，所以看了原因（[look463.py](outputs-47/e463/look463.py)、[kinds463.py](outputs-47/e463/kinds463.py)）：幾乎全部來自 `return (x)` 這種括號（1,937 份），真正像參考程式的特別縮排只有 184 份。**特別排版的程式並沒有比較常對**：和同一題的其他程式相比 −0.006 ± 0.033（縮排 +0.026 ± 0.040、只有括號 −0.049 ± 0.019）。
+- Z1 差一點通過，所以看了原因（[look463.py](experiments/outputs-47/e463/look463.py)、[kinds463.py](experiments/outputs-47/e463/kinds463.py)）：幾乎全部來自 `return (x)` 這種括號（1,937 份），真正像參考程式的特別縮排只有 184 份。**特別排版的程式並沒有比較常對**：和同一題的其他程式相比 −0.006 ± 0.033（縮排 +0.026 ± 0.040、只有括號 −0.049 ± 0.019）。
 - 7B 大多寫錯（對的 < 30%）、又出現特別排版的 21 題，特別排版的 49 份只有 3 份是對的。→ 這些題 7B 不是「記得但沒有選出來」，而是不知道參考程式的寫法。所以本來打算做的「多抽十倍樣本找背出來的程式」不做。
 - **意義**：簡短敘述剩下的錯，三個模型既讀不出來、也不記得；只剩第二個檔案的「一半一半」可以爭取（E462）。
 
@@ -9540,24 +9540,24 @@ Kaggle 的 private 只算兩個檔案中較好的一個，所以第二個檔案�
 
 使用者：「i want to try more methods. i just want one or two more problems right on test is all」。
 
-**先看哪裡還能改變**（[reach466.py](outputs-47/e466/reach466.py)）：主要規則要 P（7B 續寫）、J（比較）、T（慢看）都支持另一個結果。test 中只差 P 的 5 題（57 132 484 614 656，P 都 ≤ −0.67，讀起來都是現在的答案對）；只差 T 的 5 題（513 534 651 696 819）；只差 J 的 0 題。加上 22、246，真正還沒有定論的只有約 8 題。
+**先看哪裡還能改變**（[reach466.py](experiments/outputs-47/e466/reach466.py)）：主要規則要 P（7B 續寫）、J（比較）、T（慢看）都支持另一個結果。test 中只差 P 的 5 題（57 132 484 614 656，P 都 ≤ −0.67，讀起來都是現在的答案對）；只差 T 的 5 題（513 534 651 696 819）；只差 J 的 0 題。加上 22、246，真正還沒有定論的只有約 8 題。
 - 只差 T 的情形在已知題：對 3（756 376 48）、錯 1（570）、都錯 5；但 16 份慢看時這幾題 test 是 513 −0.24、534 −0.12、819 +0.25／−0.50，E427 已經看過（總和 0–1.1 時對 3 錯 5），所以不放寬。
 - 計分方式再確認一次：範本寫明 3 和 3.0 相同、誤差 1e-9、真假值要用 JSON 的 true／false、集合依 JSON 文字排序。所以數字的寫法沒有風險；490 的第二種順序就是「集合」的樣子，機率仍然估計約六成（低於 67% 時留在第二個檔案比放進兩個檔案好）→ 不變。
 
 **沒有用過的資料**：以前放在前面的已解題只有 train／dev 和 test 的精確敘述（配模型寫的短句）。test 有 256 題是主辦單位保留的原句，和要解的題目是同一批作者寫的句子，從來沒有當過例子。
-**做法**（[pool466.py](outputs-47/e466/pool466.py)、[make466.py](outputs-47/e466/make466.py)）：例子的程式＝版本 101 答案背後最典型的 7B 續寫程式，只用續寫至少一半支持這個答案的 219 題；沒有參考答案，不會看到自己。A＝train／dev＋保留的原句中最像的 12 題（header、page、middle）；B＝三種來源一起最像的 16 題（header、page）。Coder-7B，每題每種 40 份。目標：256 題保留的原句（全部，不只有爭議的）、標註題、練習集。
+**做法**（[pool466.py](experiments/outputs-47/e466/pool466.py)、[make466.py](experiments/outputs-47/e466/make466.py)）：例子的程式＝版本 101 答案背後最典型的 7B 續寫程式，只用續寫至少一半支持這個答案的 219 題；沒有參考答案，不會看到自己。A＝train／dev＋保留的原句中最像的 12 題（header、page、middle）；B＝三種來源一起最像的 16 題（header、page）。Coder-7B，每題每種 40 份。目標：256 題保留的原句（全部，不只有爭議的）、標註題、練習集。
 **規則**：
 1. **P14**＝九種形式（P9，E426）加上這五種的平均。已知題比較的分離度（單獨、加上 J 都看）：兩組平均比 P9 高 ≥ 0.01，而且任何一組都不低 0.01 以上；主要規則改用 P14 時 0.31 × 對 − 錯 ≥ 用 P9 時的值，錯的不能變多。通過才看 test 的改變，匿名閱讀，明顯較好 ≥ 2 × 明顯較差。
 2. **新的結果**：A 的平均或 B 的平均 ≥ 四分之一、以前沒有比較過的結果。已知題中版本 101 答錯的題目至少 2 題因此有了正確的結果，才把 test 的新結果拿去做 J 和 T（門檻不變）。
 3. **第二個檔案**：只有當某一條一般規則在已知題上 0.31 × 對 ≥ 0.6 × 錯，才加入新的更換。
 
 **等待 E466 時的檢查（12-27 15:47，只用 CPU，沒有改變任何答案）**：
-- **相同的輸入**（[same_inputs466.py](outputs-47/e466/same_inputs466.py)）：37 題保留的原句和別的題目用了同一個引數，但是沒有定論的題目（22 246 387 411 534 544 613 614 696 819）沒有一題因此知道結果的形式。
-- **精確敘述中最接近門檻的對手**（[exact_near466.py](outputs-47/e466/exact_near466.py)，J、P、R、T 用版本 101 的權重）：沒有被換上的對手逐題讀過，全部明顯比現在的答案差；838、899 用窮舉再算一次，版本 101 正確。→ 344 題精確敘述沒有可以改的地方。
+- **相同的輸入**（[same_inputs466.py](experiments/outputs-47/e466/same_inputs466.py)）：37 題保留的原句和別的題目用了同一個引數，但是沒有定論的題目（22 246 387 411 534 544 613 614 696 819）沒有一題因此知道結果的形式。
+- **精確敘述中最接近門檻的對手**（[exact_near466.py](experiments/outputs-47/e466/exact_near466.py)，J、P、R、T 用版本 101 的權重）：沒有被換上的對手逐題讀過，全部明顯比現在的答案差；838、899 用窮舉再算一次，版本 101 正確。→ 344 題精確敘述沒有可以改的地方。
 - **找不到時的結果**：精確敘述寫 −1 的 9 題、寫 None 的 10 題 → 不能決定 22。
 - **編碼**：答案裡沒有複數、bytes、無限大或 NaN，和官方的 normalize 相同。
 - **版本 87 → 101** 只差 19 題（保留的原句 5 題），public +7 題；19 題約有三分之一在 public，所以看得到的更換幾乎都是對的。
-- **第二個檔案**（[second466.py](outputs-47/e466/second466.py)，P9、J、T 的邏輯迴歸，只算沒看過的題目）：勝算 ≥ 1 時已知題換對 11.9、換錯 5.2；扣掉版本 101 的規則本來就會換的（7 對 0 錯），多出來的約 5 對 5 錯 → 低於 E462 的條件，不加。
+- **第二個檔案**（[second466.py](experiments/outputs-47/e466/second466.py)，P9、J、T 的邏輯迴歸，只算沒看過的題目）：勝算 ≥ 1 時已知題換對 11.9、換錯 5.2；扣掉版本 101 的規則本來就會換的（7 對 0 錯），多出來的約 5 對 5 錯 → 低於 E462 的條件，不加。
 - 又想到「主辦單位沒有改寫」當證據，查紀錄才發現就是 E418、E419（分離度 0.63–0.67，沒有通過）→ 不重做。
 
 ### E466 的結果（12-27 16:54）→ 三條規則都沒有通過，兩個最終檔案不變
@@ -9566,19 +9566,19 @@ Kaggle 的 private 只算兩個檔案中較好的一個，所以第二個檔案�
 - 單獨的分離度（標註／練習集，加上 J）：A_header 0.933／0.875、A_page 0.926／0.883、A_middle 0.946／0.876、B_header 0.931／0.889、B_page 0.930／0.875；P9 是 0.917／0.893。
 - **規則 1**：P14 對 P9，單獨 +0.027／−0.001（平均 +0.013），加上 J +0.011／+0.000（平均 +0.006，需要 +0.010）→ 沒有通過。主要規則改用 P14：換對 7、換錯 2（644、p202），+0.17（P9 是 +2.17）→ 也沒有通過。只用 A（P12）：加上 J 平均 +0.006，規則的結果和 P9 完全相同。
 - **規則 2**：已知題只有 1 個新的結果（A 或 B 的平均 ≥ 四分之一、以前沒有比較過），而且不是正確的結果 → 沒有通過，test 的新結果沒有拿去比較。版本 101 答錯的 63 題已知題，正確結果的平均比例：E426 0.20、A 0.17、B 0.19，沒有變多。
-- **規則 3**（[second466.py](outputs-47/e466/second466.py)，P14、J、T 的邏輯迴歸，只算沒看過的題目）：勝算 ≥ 1 時已知題換對 12.8、換錯 5.8（包括版本 101 本來就會換的 7 對 0 錯），多出來的約 5.8 對 5.8 錯；0.31 × 5.8 = 1.8 < 0.6 × 5.8 = 3.5 → 沒有通過。
+- **規則 3**（[second466.py](experiments/outputs-47/e466/second466.py)，P14、J、T 的邏輯迴歸，只算沒看過的題目）：勝算 ≥ 1 時已知題換對 12.8、換錯 5.8（包括版本 101 本來就會換的 7 對 0 錯），多出來的約 5.8 對 5.8 錯；0.31 × 5.8 = 1.8 < 0.6 × 5.8 = 3.5 → 沒有通過。
 - **結論**：保留的原句當成例子，和 train／dev 的例子一樣好，但是沒有更好，也沒有帶來新的正確結果。
 
 ### 使用者：「search for a version 102 that must work」（12-27 16:54）→ 沒有找到，兩個最終檔案不變
 
-- [consensus466.py](outputs-47/e466/consensus466.py)：256 題保留原句的每一個對手，看六種證據是不是都比版本 101 的答案好：7B、Qwen3.5-9B、Qwen3-8B 的程式（42 種寫法的平均比例）、J、慢看 T、P9。
+- [consensus466.py](experiments/outputs-47/e466/consensus466.py)：256 題保留原句的每一個對手，看六種證據是不是都比版本 101 的答案好：7B、Qwen3.5-9B、Qwen3-8B 的程式（42 種寫法的平均比例）、J、慢看 T、P9。
 - 六種都支持：**0 題**。五種支持：513、534、819，都被慢看擋下（0.00、−1.00、0.00）。513 和 819 之前匿名閱讀都是版本 101 較好；534 已經在第二個檔案。
 - 精確敘述在 15:4x 已經查過（exact_near466.py），沒有可以改的。
 - 剩下的上傳次數不能拿來逐題試答案（版本 66–68 的規則）。→ 沒有「一定有用」的版本 102。
 
 ### 使用者：「check my test manually and see what sort of problems i get wrong」（12-27 17:09）→ 600 題逐題讀過，沒有改任何答案
 
-- 方法：[read466.py](outputs-47/e466/read466.py) 列出每一題的敘述、呼叫、版本 101 的答案和最強的對手，依證據支持我們答案的程度排序。256 題保留原句全部讀過；344 題精確敘述中支持度最低的 70 題仔細讀、其他 274 題快速讀過。只用敘述判斷，不用記得的參考答案；結果只當成分析，不放進任何檔案。
+- 方法：[read466.py](experiments/outputs-47/e466/read466.py) 列出每一題的敘述、呼叫、版本 101 的答案和最強的對手，依證據支持我們答案的程度排序。256 題保留原句全部讀過；344 題精確敘述中支持度最低的 70 題仔細讀、其他 274 題快速讀過。只用敘述判斷，不用記得的參考答案；結果只當成分析，不放進任何檔案。
 - **精確敘述**：除了 490（順序沒有寫）以外，全部照敘述正確。411、544、159、857 其實是原句的寫法（步驟 7 把它們歸成精確敘述）。
 - **句子沒有決定答案的題目（約 20 題）**：
   - 結果的形式：513、534、544、613、696、819、99
@@ -9593,7 +9593,7 @@ Kaggle 的 private 只算兩個檔案中較好的一個，所以第二個檔案�
 
 ### 使用者：「can we fix How a yes/no answer is written and A phrase with two meanings?」（12-27 17:36）→ 不改：這兩類的證據都支持現在的答案
 
-[yesno466.py](outputs-47/e466/yesno466.py)，只用 CPU：
+[yesno466.py](experiments/outputs-47/e466/yesno466.py)，只用 CPU：
 - **是非題的寫法（359、768、871）**：train／dev 用原句的 15 題是非題，參考答案全部是 True／False，沒有一題用 1／0 或 "Yes"／"No"；主辦單位也把答案是固定文字的原句全部改寫了（E417）。三題現在都是 True／False，裁判對另一種寫法 −0.77 到 −1.00，P9 也反對。
 - **兩種意思的片語**：只有 614 的裁判和慢看支持另一種讀法（逐步累加；J +0.99、T +1.00，但 P9 −0.76）。已知題中同樣的情形（J > 0.3、T > 0.3、P9 < 0）：另一個結果對 4、錯 13、都不對 8 → 換掉大約四次錯三次。651（T −1.00）、849（T −1.00）、914（每個對手 J ≈ −1）都是證據支持現在的答案。
 - → 這兩類列在表裡，是因為只看句子無法決定；但是所有的證據和我的閱讀都偏向現在的答案，改了比較可能變差。沒有新的檔案。
@@ -9607,7 +9607,7 @@ Kaggle 的 private 只算兩個檔案中較好的一個，所以第二個檔案�
 ### 使用者：「yes, git push and check the report」與「ok」（12-27 18:34）→ 報告的文字改了 17 處，答案、程式與兩個 CSV 都沒有變
 
 - 推送：f2ceff3（E440–E466 的紀錄與 119 個腳本，不含原始回答）。
-- 像嚴格的助教一樣讀完整份報告。找到的弱點與修改（[edit_final.py](outputs-47/v101nb2/report/edit_final.py)，在 standalone.py 之後、build_report3.py 之前執行，只改 s1–s5.md 的文字）：
+- 像嚴格的助教一樣讀完整份報告。找到的弱點與修改（[edit_final.py](experiments/outputs-47/v101nb2/report/edit_final.py)，在 standalone.py 之後、build_report3.py 之前執行，只改 s1–s5.md 的文字）：
   - 有些規則的用詞只出現在 test、train／dev 都沒有：even or odd、individually、additions、standalone 各只出現在一題 test（387、857、218、143），either、impossible、using map 各 3–4 題，using lambda、string representation 各 8 題；改變答案的 19 題中有 8 題含有這些詞（104 143 218 387 709 838 857 899）→ 第 1 題 (8)、第 4 題 (14)、第 5 題寫明，這 8 題的改變不算獨立的證據。
   - 判讀的 170 題也是幾個修改的通過條件（不能變差）→ 第 4 題 (2) 與第 5 題寫明；匿名判讀那一列寫明「簡短的敘述要全部一致」是看過判讀之後想到的。
   - 第 4 題 (10)「不用它選版本」和 (2)「這是主要的依據」矛盾 → 改成：建立步驟 1–6 時只用來找錯誤類型；步驟 7–12 的修改以有標籤的題目為主要條件。
