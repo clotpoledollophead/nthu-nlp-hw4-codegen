@@ -1,0 +1,2 @@
+# E334b: the cut comparison answers of the practice set (E308) go on until their verdict
+cd ../v89nb; ../../.venv-vllm/bin/python ../e334/finish334.py ../e334/fin_x.jsonl todo_x/with_rules.jsonl+store/with_rules@_x.jsonl

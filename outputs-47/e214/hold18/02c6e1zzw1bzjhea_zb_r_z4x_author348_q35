@@ -1,0 +1,2 @@
+# E348: the same prompt, Qwen3.5-9B in thinking mode, 4 answers; labelled tasks first
+$VP ../e213/worker.py ../e348/in_lab.jsonl ../e348/out_lab.0.jsonl 0 1 8192 $Q35; $VP ../e213/worker.py ../e348/in_test.jsonl ../e348/out_test.0.jsonl 0 1 8192 $Q35

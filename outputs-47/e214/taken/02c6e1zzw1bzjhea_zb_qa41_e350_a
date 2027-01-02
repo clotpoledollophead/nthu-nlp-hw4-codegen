@@ -1,0 +1,2 @@
+# E350: Coder-7B's 40 programs and Qwen3-8B's four programs for the practice set of exact descriptions
+$VP ../e251/chat251.py ../e350/coder_in.jsonl ../e350/coder_out.jsonl Qwen/Qwen2.5-Coder-7B-Instruct c03e6d358207e414f1eca0bb1891e29f1db0e242 && $PY ../e350/run350.py a

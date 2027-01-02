@@ -1,0 +1,2 @@
+# V92 end to end with the real models on 16 test and 4 dev tasks (all other answers are the saved ones)
+bash ../v92nb/small92.sh

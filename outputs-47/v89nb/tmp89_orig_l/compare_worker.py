@@ -2,7 +2,7 @@
 # Generative AI usage: written with help from Claude (Anthropic).
 """Generation without hidden reasoning. "plain": continuations of a Python file. "answers": chat answers. "verdicts": chat
 answers that end with "Correct: ..." and the probabilities of the four verdicts at this place. "reverse": log-probability of a
-given text after a prompt."""
+given text after a prompt. "choices": an own answer that stopped before its last line, with "Answer:" added; the probabilities of A and B."""
 import json, math, re, sys
 from pathlib import Path
 
@@ -48,6 +48,17 @@ def main():
                 records = [{"id": row["id"], "ll": sum(result.prompt_logprobs[len(a) + i][token].logprob
                                                        for i, token in enumerate(b))}
                            for row, (a, b), result in zip(chunk, pairs, results)]
+            elif kind == "choices":
+                prompts = [TokensPrompt(prompt_token_ids=(chat(row) + encode(row["text"].rstrip() + "\n\nAnswer:"))[-8100:])
+                           for row in chunk]
+                records = []
+                for row, result in zip(chunk, llm.generate(prompts, SamplingParams(temperature=0.0, max_tokens=1, logprobs=20),
+                                                           use_tqdm=False)):
+                    p = {"a": 0.0, "b": 0.0}
+                    for token, info in result.outputs[0].logprobs[0].items():
+                        if names.get(token) in p:
+                            p[names[token]] += math.exp(info.logprob)
+                    records.append({"id": row["id"], "p": p})
             else:
                 prompts = [encode(row["prefix"]) if kind == "plain" else chat(row) for row in chunk]
                 sampling = {"plain": SamplingParams(n=40, temperature=0.8, top_p=0.95, max_tokens=512, stop=[

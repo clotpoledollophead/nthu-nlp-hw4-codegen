@@ -1,0 +1,57 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 2 s]
+[cell 3 done, 2 s]
+[cell 4 done, 2 s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 34 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 34 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 43 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 47 s]
+Own wording: 256 of 600 test descriptions (border -0.057)
+[cell 10 done, 48 s]
+[cell 11 done, 48 s]
+plain: 200 of 200 answers known
+plain_qwen35: 0 of 0 answers known
+plain_qwen3: 0 of 0 answers known
+[cell 12 done, 48 s]
+216 comparisons for 106 test tasks
+choose: 432 of 432 answers known
+with_rules: 426 of 426 answers known
+without_rules: 6 of 6 answers known
+[cell 13 done, 49 s]
+reverse: 885 of 885 answers known
+[cell 14 done, 51 s]
+81 of 216 comparisons are close
+think: 0 of 162 answers known
+[cell 15 done, 51 s]
+Step 12 replaced 8 answers: MBPP/68 MBPP/386 MBPP/120 MBPP/724 MBPP/76 MBPP/387 MBPP/9 MBPP/243
+Wrote 200 rows to submission.csv; 0 without outputs.
+Total time of this run: 0.8 min
+[cell 16 done, 51 s]
+missing: {'think': 162}
+8 answers replaced: 9 68 76 120 243 386 387 724
+exact2: V87 172 -> 177 of 200 | better 386 387 68 724 76 9 | worse 120

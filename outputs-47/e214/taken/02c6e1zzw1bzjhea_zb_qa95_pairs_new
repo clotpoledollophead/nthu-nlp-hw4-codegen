@@ -1,0 +1,4 @@
+# E350, third version: the same 212 pairs with the new explanation (E326) and with the difference first (E360), both read only with the chosen rules; the rule choice comes from job qa44 (same prompts)
+for i in $(seq 400); do [ "$(ls ../v89nb/store/choose@_pe.jsonl 2>/dev/null)" ] && ! pgrep -f "todo_pe/choose.jsonl" > /dev/null && break; sleep 3; done
+DUMP=with_rules ../v89nb/other89.sh _pw cache/nb89_src_factsw.py "pairs2" "choose with_rules without_rules"
+DUMP=with_rules ../v89nb/other89.sh _pq cache/nb89_src_pointw.py "pairs2" "with_rules without_rules"

@@ -1,0 +1,11 @@
+orig: 32 of 237 comparisons asked; settled for the rival 6, for the present answer 6, not settled (|U| < 0.1) 2
+short2: 86 of 430 comparisons asked; settled for the rival 9, for the present answer 23, not settled (|U| < 0.1) 10
+style: 27 of 141 comparisons asked; settled for the rival 1, for the present answer 5, not settled (|U| < 0.1) 2
+test: 96 of 752 comparisons asked; settled for the rival 8, for the present answer 22, not settled (|U| < 0.1) 10
+rule 3: test tasks that the exercises settle: 26
+rule 1, orig: version 101 has 106 of 128 right; right 0:  | wrong 1: 604 | neither 1: 584 | rule task 0: 
+rule 1, short2: version 101 has 145 of 187 right; right 2: 376 48 | wrong 1: 31 | neither 2: 209 243 | rule task 0: 
+rule 1, style: version 101 has 119 of 128 right; right 0:  | wrong 0:  | neither 0:  | rule task 0: 
+rule 2, labelled: U alone 0.600 (J alone 0.950), P+J 0.950, P+J+U 0.800 (-0.150), 5 right and 4 wrong rivals
+rule 2, practice: U alone 0.748 (J alone 0.789), P+J 0.749, P+J+U 0.746 (-0.003), 15 right and 31 wrong rivals
+rule 2, exact labelled: U alone 0.767 (J alone 0.967), P+J 1.000, P+J+U 1.000 (+0.000), 2 right and 15 wrong rivals

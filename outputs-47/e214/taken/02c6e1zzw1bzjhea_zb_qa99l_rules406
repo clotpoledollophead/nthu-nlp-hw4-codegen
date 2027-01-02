@@ -1,0 +1,3 @@
+#!/bin/bash
+# E406: rule choice with up to four calls (short descriptions). Written with Claude.
+bash ../e406/job406.sh

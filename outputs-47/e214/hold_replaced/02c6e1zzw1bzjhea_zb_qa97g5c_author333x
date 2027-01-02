@@ -1,0 +1,3 @@
+#!/bin/bash
+# Version 96: the author questions of the test that version 95's notebook words a little differently (other calls shown) than the queued list
+$VP ../v89nb/tmp89_test_t333/compare_worker.py ../v96nb/extra_author_test.jsonl ../v89nb/store/author@_x96.jsonl "long verdicts" $Q35

@@ -1,0 +1,3 @@
+# E357: one precise sentence per typical program (Qwen3.5-9B), then: which of the two sentences says the same as the given description?
+$VP ../e275/continue275.py ../e357/d_in.jsonl ../e357/d_out.jsonl $Q35 && $PY ../e357/sent357.py ask
+for i in 0 1; do $VP ../v89nb/store/compare_worker.py ../e357/q${i}_in.jsonl ../e357/q${i}_out.jsonl verdicts $Q35; done

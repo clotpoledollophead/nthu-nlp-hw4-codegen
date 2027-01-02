@@ -1,0 +1,3 @@
+#!/bin/bash
+# V99: the last few slower looks for the notebook version. Written with Claude.
+bash ../v99nb/job99b.sh

@@ -1,0 +1,15 @@
+== _nmwtu0: J [0.96, 10, 326], T [0.971, 10, 80]
+   reading  169 -> 169  (+ - | - -)
+   24       16 -> 16  (+ - | - -)
+   style    119 -> 119  (+ - | - -)
+   orig     106 -> 106  (+ - | - -)
+   different from version 92: 143 exact (1.3) [2.0, 3.0, 1.0] | 159 exact (1.6) ["Winter", "Autumn", "Spring", "Autumn", "Winter"] | 452 exact (1.96) [null, 100.0, 3000.0] | 851 exact (-0.4) [2.0, 1.44, 4.0] | 857 exact (6.88) [[["R", "e", "d"], ["B", "l", "u", "e"], ["B", "l", "a", "c", "k"], [" | 899 exact (-1.8) [false, false, false, false, false]
+   results of the neutral names: 54 | sum >= 3 : 1 for {'143.0': ['new', -0.32673956871257936, 1.0, 1.3], '391.0': ['old', 0.7400214556163238, 0.75, 2.94]} | fitting ones: {'143.0': ['new', -0.32673956871257936, 1.0, 1.3], '838.1': ['new', -0.25300528223590296, 0.0, -0.82]} | J > 0 but the old one fits: {'391.0': ['old', 0.7400214556163238, 0.75, 2.94]}
+== _nmwtul: J [0.96, 10, 326], T [0.987, 10, 80]
+   reading  169 -> 169  (+ - | - -)
+   24       16 -> 16  (+ - | - -)
+   style    119 -> 119  (+ - | - -)
+   orig     106 -> 106  (+ - | - -)
+   together (every task once per set): right 0, wrong 0 | test answers that differ from _nmwtu0: -
+   different from version 92: 143 exact (1.3) [2.0, 3.0, 1.0] | 159 exact (1.6) ["Winter", "Autumn", "Spring", "Autumn", "Winter"] | 452 exact (1.96) [null, 100.0, 3000.0] | 851 exact (-0.4) [2.0, 1.44, 4.0] | 857 exact (6.88) [[["R", "e", "d"], ["B", "l", "u", "e"], ["B", "l", "a", "c", "k"], [" | 899 exact (-2.29) [false, false, false, false, false]
+   results of the neutral names: 54 | sum >= 3 : 1 for {'143.0': ['new', -0.32673956871257936, 1.0, 1.3], '391.0': ['old', 0.7400214556163238, 0.9825416393928803, 4.54]} | fitting ones: {'143.0': ['new', -0.32673956871257936, 1.0, 1.3], '838.1': ['new', -0.25300528223590296, 0.390358750535831, -0.14]} | J > 0 but the old one fits: {'391.0': ['old', 0.7400214556163238, 0.9825416393928803, 4.54]}

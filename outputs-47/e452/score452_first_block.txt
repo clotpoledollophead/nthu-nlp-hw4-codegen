@@ -1,0 +1,4 @@
+256 tasks, 3577 different programs; not used because they contain an argument: 22
+{'orig any': 707, 'orig results': 214, 'orig tasks': 97, 'short2 any': 941, 'short2 results': 299, 'short2 tasks': 134}
+wrong now and right result never compared: 17 | right result in any version: [('orig', '572', 2), ('short2', '475', 4)] | among the new rivals: [('orig', '572', 2), ('short2', '475', 4)]
+-> go on

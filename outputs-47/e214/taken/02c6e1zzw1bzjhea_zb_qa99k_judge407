@@ -1,0 +1,3 @@
+#!/bin/bash
+# E407, rule 1: Coder-7B answers the quick comparisons of the labelled short descriptions. Written with Claude.
+. ../e407/job407.sh

@@ -1,0 +1,3 @@
+#!/bin/bash
+# E363 + E366 on version 92: like zb_qa98_again_v92, and answers of the slower look without a last line get it completed (also those of the second look); only the prompts that are still missing
+../v89nb/other89.sh _al cache/nb93_al.py "test style orig" "last_line again again_think again_last_line"

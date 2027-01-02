@@ -1,0 +1,4 @@
+rule 1 not passed or no answers: stop
+    sets = {"practice": M5, "labelled": ~M5, "both": M5 | ~M5}; ids = [f"{r[0]}{r[1]}" for r in X5]; groups = {n: [np.array([i for i in np.flatnonzero(z) if ids[i] == t]) for t in sorted({ids[i] for i in np.flatnonzero(z)})] for n, z in sets.items()}
+                                        ^^^
+TypeError: ufunc 'invert' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''

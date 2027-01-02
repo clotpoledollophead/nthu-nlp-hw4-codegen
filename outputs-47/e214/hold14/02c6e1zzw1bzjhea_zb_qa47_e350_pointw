@@ -1,0 +1,2 @@
+# E360 on the practice set for exact descriptions: the judge starts from the difference between the two results (with the new explanation; read only with the chosen rules)
+DUMP=with_rules ../v89nb/other89.sh _xqw cache/nb89_src_pointw.py "exact2" "with_rules without_rules think"

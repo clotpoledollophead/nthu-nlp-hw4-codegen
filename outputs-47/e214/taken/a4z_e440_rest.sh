@@ -1,0 +1,4 @@
+#!/bin/bash
+# E440: programs, comparisons, reverse test and slower look for the results that two answers by hand give and no program returns, exact descriptions on which all programs agree. Needs both answer files (a2x, a2y); waits for them for at most two hours. Written with Claude.
+cd ../v89nb; for i in $(seq 1440); do n=$(cat "store/hand_qwen35_think@_h40.jsonl" "store/hand_qwen3_think@_h40.jsonl" 2> /dev/null | wc -l); [ "$n" = 456 ] && break; sleep 5; done; [ "$n" = 456 ] || { echo "only $n of 456 answers by hand"; exit 1; }
+./other89.sh _h40 ../e440/src440.py "test style" "fit_qwen3_think fit_qwen35_think mend1_q3_think mend1_q35_think mend2_q3_think mend2_q35_think mend3_q3_think mend3_q35_think choose choose_steps with_rules without_rules by_steps every_step_think reverse think last_line"

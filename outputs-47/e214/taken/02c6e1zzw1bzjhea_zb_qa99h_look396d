@@ -1,0 +1,3 @@
+#!/bin/bash
+# E396 + E399: the slower looks that are only needed with four calls in the quick comparison. Written with Claude.
+bash ../e396/job396d.sh

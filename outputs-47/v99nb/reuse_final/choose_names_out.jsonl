@@ -1,0 +1,182 @@
+{"texts": ["def solve(arg1, n):", "def solve(d, n):"], "id": "MBPP/464"}
+{"texts": ["def solve(patterns, text):", "def solve(patterns, text):"], "id": "MBPP/178"}
+{"texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/328"}
+{"texts": ["def solve(arg1, k):", "def solve(arg1, k):"], "id": "MBPP/31"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/709"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/462"}
+{"texts": ["def solve(arr, n):", "def solve(arr, n):"], "id": "MBPP/856"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/33"}
+{"texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/916"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/248"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/372"}
+{"texts": ["def solve(string, sample):", "def solve(string, sample):"], "id": "MBPP/823"}
+{"texts": ["def solve(texts, str):", "def solve(texts, str):"], "id": "MBPP/861"}
+{"texts": ["def solve(words):", "def solve(words):"], "id": "MBPP/305"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/376"}
+{"texts": ["def solve(a, b, n):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/160"}
+{"texts": ["def solve(n):", "def solve(arg1):"], "id": "MBPP/957"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/806"}
+{"texts": ["def solve(arg1, arg2):", "def solve(a, b):"], "id": "MBPP/344"}
+{"texts": ["def solve(text):", "def solve(text):"], "id": "MBPP/482"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/298"}
+{"texts": ["def solve(n, m):", "def solve(n, m):"], "id": "MBPP/103"}
+{"texts": ["def solve(str1):", "def solve(arg1):"], "id": "MBPP/480"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/311"}
+{"texts": ["def solve(test_list):", "def solve(test_list):"], "id": "MBPP/117"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/652"}
+{"texts": ["def solve(r):", "def solve(arg1):"], "id": "MBPP/535"}
+{"texts": ["def solve(n):", "def solve(arg1):"], "id": "MBPP/138"}
+{"texts": ["def solve(test_tup, N):", "def solve(test_tup, N):"], "id": "MBPP/368"}
+{"texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/108"}
+{"texts": ["def solve(arg1, arg2):", "def solve(str1, str2):"], "id": "MBPP/885"}
+{"texts": ["def solve(arr, number):", "def solve(arg1, arg2):"], "id": "MBPP/433"}
+{"texts": ["def solve(arg1, arg2):", "def solve(ar, n):"], "id": "MBPP/953"}
+{"texts": ["def solve(arg1, x):", "def solve(str, x):"], "id": "MBPP/684"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/907"}
+{"texts": ["def solve(arg1):", "def solve(arr):"], "id": "MBPP/522"}
+{"texts": ["def solve(arg1):", "def solve(arg1, arg2):"], "id": "MBPP/15"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/459"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/211"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/155"}
+{"texts": ["def solve(text):", "def solve(arg1):"], "id": "MBPP/917"}
+{"texts": ["def solve(arr, k):", "def solve(arr, k):"], "id": "MBPP/510"}
+{"texts": ["def solve(N, K):", "def solve(N, K):"], "id": "MBPP/236"}
+{"texts": ["def solve(string, vowels):", "def solve(string, vowels):"], "id": "MBPP/667"}
+{"texts": ["def solve(year):", "def solve(year):"], "id": "MBPP/950"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1):"], "id": "MBPP/490"}
+{"texts": ["def solve(m, n):", "def solve(m, n):"], "id": "MBPP/239"}
+{"texts": ["def solve(arg1, n):", "def solve(arg1, arg2):"], "id": "MBPP/867"}
+{"texts": ["def solve(arr, n):", "def solve(arr, n):"], "id": "MBPP/25"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/544"}
+{"texts": ["def solve(s):", "def solve(s):"], "id": "MBPP/318"}
+{"texts": ["def solve(test_tup):", "def solve(test_tup):"], "id": "MBPP/494"}
+{"texts": ["def solve(string):", "def solve(arg1):"], "id": "MBPP/967"}
+{"texts": ["def solve(arg1, arg2):", "def solve(string):"], "id": "MBPP/396"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1):"], "id": "MBPP/920"}
+{"texts": ["def solve(arg1):", "def solve(my_list):"], "id": "MBPP/54"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/829"}
+{"texts": ["def solve(arg1):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/114"}
+{"texts": ["def solve(x):", "def solve(arg1):"], "id": "MBPP/20"}
+{"texts": ["def solve(s):", "def solve(s):"], "id": "MBPP/386"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/324"}
+{"texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/351"}
+{"texts": ["def solve(string):", "def solve(string):"], "id": "MBPP/182"}
+{"texts": ["def solve(str):", "def solve(arg1, arg2):"], "id": "MBPP/207"}
+{"texts": ["def solve(lst):", "def solve(lst):"], "id": "MBPP/648"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/303"}
+{"texts": ["def solve(line1, line2):", "def solve(line1, line2):"], "id": "MBPP/525"}
+{"texts": ["def solve(arg1):", "def solve(test_str):"], "id": "MBPP/776"}
+{"texts": ["def solve(a, b, c):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/241"}
+{"texts": ["def solve(arg1):", "def solve(string):"], "id": "MBPP/349"}
+{"texts": ["def solve(arg1):", "def solve(arg1, arg2):"], "id": "MBPP/438"}
+{"texts": ["def solve(arg1):", "def solve(my_matrix):"], "id": "MBPP/129"}
+{"texts": ["def solve(n):", "def solve(arg1):"], "id": "MBPP/48"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/301"}
+{"texts": ["def solve(string, char):", "def solve(string, char):"], "id": "MBPP/546"}
+{"texts": ["def solve(nums1, nums2, k):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/408"}
+{"texts": ["def solve(arg1):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/906"}
+{"texts": ["def solve(Input):", "def solve(arg1):"], "id": "MBPP/417"}
+{"texts": ["def generate_matrix(n):", "def solve(arg1):"], "id": "MBPP/834"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arr, n):"], "id": "MBPP/245"}
+{"texts": ["def solve(arg1, arg2, arg3, arg4, arg5):", "def solve(list1):"], "id": "MBPP/290"}
+{"texts": ["def solve(A, B, N):", "def solve(A, B, N):"], "id": "MBPP/609"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1):"], "id": "MBPP/415"}
+{"texts": ["def solve(heap, a):", "def solve(heap, a):"], "id": "MBPP/209"}
+{"texts": ["def solve(S):", "def solve(arg1):"], "id": "MBPP/39"}
+{"texts": ["def solve(arg1, arg2):", "def solve(test_tup):"], "id": "MBPP/553"}
+{"texts": ["def solve(array_nums):", "def solve(array_nums):"], "id": "MBPP/915"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/326"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/199"}
+{"texts": ["def solve(arg1, arg2):", "def solve(str):"], "id": "MBPP/374"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, n):"], "id": "MBPP/323"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/78"}
+{"texts": ["def solve(n, m):", "def dealnnoy_num(n, m):"], "id": "MBPP/934"}
+{"texts": ["def solve(arg1, k):", "def solve(price, k):"], "id": "MBPP/469"}
+{"texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/275"}
+{"texts": ["def solve(arg1):", "def solve(nestedlist):"], "id": "MBPP/111"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/714"}
+{"texts": ["def solve(n, k):", "def solve(n, k):"], "id": "MBPP/844"}
+{"texts": ["def solve(tri, m, n):", "def solve(tri, m, n):"], "id": "MBPP/147"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/254"}
+{"texts": ["def solve(arr, n, k):", "def solve(arr, n, k):"], "id": "MBPP/158"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/949"}
+{"texts": ["def solve(stdata):", "def solve(arg1, arg2):"], "id": "MBPP/299"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/316"}
+{"texts": ["def solve(d, a):", "def solve(d, a):"], "id": "MBPP/761"}
+{"texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/840"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/843"}
+{"texts": ["def solve(arg1, str):", "def solve(arg1, arg2):"], "id": "MBPP/128"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/148"}
+{"texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, strt_val, stop_val):"], "id": "MBPP/110"}
+{"texts": ["def solve(a, b, c):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/185"}
+{"texts": ["def solve(x):", "def solve(arg1):"], "id": "MBPP/406"}
+{"texts": ["def solve(text):", "def solve(arg1):"], "id": "MBPP/930"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/473"}
+{"texts": ["def solve(arr, n, p):", "def solve(arr, n, p):"], "id": "MBPP/134"}
+{"texts": ["def solve(x, y):", "def solve(arg1, arg2):"], "id": "MBPP/501"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/837"}
+{"texts": ["def solve(arg1, arg2):", "def solve(l):"], "id": "MBPP/472"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/260"}
+{"texts": ["def solve(N):", "def solve(N):"], "id": "MBPP/89"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/102"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/218"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/859"}
+{"texts": ["def solve(str1):", "def solve(arg1):"], "id": "MBPP/202"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/375"}
+{"texts": ["def solve(L, R):", "def solve(L, R):"], "id": "MBPP/107"}
+{"texts": ["def solve(Input):", "def solve(arg1):"], "id": "MBPP/143"}
+{"texts": ["def solve(string, char):", "def solve(string, char):"], "id": "MBPP/668"}
+{"texts": ["def solve(arg1, arg2, arg3):", "def solve(m, d, y):"], "id": "MBPP/910"}
+{"texts": ["def solve(n):", "def solve(n):"], "id": "MBPP/448"}
+{"texts": ["def solve(N, Sum):", "def solve(N, Sum):"], "id": "MBPP/851"}
+{"texts": ["def solve(arg1, k):", "def solve(arg1, k):"], "id": "MBPP/219"}
+{"texts": ["def solve(arg1, arg2, arg3):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/391"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1):"], "id": "MBPP/475"}
+{"texts": ["def solve(arg1, k):", "def solve(N):"], "id": "MBPP/289"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/857"}
+{"texts": ["def solve(arg1, arg2):", "def solve(a, size):"], "id": "MBPP/836"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/411"}
+{"texts": ["def solve(arg1):", "def solve(arg1, arg2):"], "id": "MBPP/44"}
+{"texts": ["def solve(sale, cost):", "def solve(actual_cost, sale_amount):"], "id": "MBPP/452"}
+{"texts": ["def solve(text, patterns):", "def solve(text, patterns):"], "id": "MBPP/186"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/50"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/259"}
+{"texts": ["def solve(test_list, k):", "def solve(test_list, k):"], "id": "MBPP/75"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arr, n):"], "id": "MBPP/149"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/159"}
+{"texts": ["def solve(arg1, arg2, arg3, arg4, arg5):", "def solve(str1):"], "id": "MBPP/523"}
+{"texts": ["def solve(radius):", "def solve(radius):"], "id": "MBPP/355"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/932"}
+{"texts": ["def solve(a, b, c):", "def solve(arg1, arg2, arg3):"], "id": "MBPP/826"}
+{"texts": ["def solve(s):", "def solve(s):"], "id": "MBPP/350"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/342"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/895"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/362"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/838"}
+{"texts": ["def solve(arr, n):", "def solve(arr, n):"], "id": "MBPP/60"}
+{"texts": ["def solve(arg1, arg2):", "def solve(test_list, ord_list):"], "id": "MBPP/936"}
+{"texts": ["def solve(L, R):", "def solve(L, R):"], "id": "MBPP/177"}
+{"texts": ["def solve(nums, n):", "def solve(nums, n):"], "id": "MBPP/865"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/208"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/124"}
+{"texts": ["def solve(M):", "def find_ways(n):"], "id": "MBPP/348"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/74"}
+{"texts": ["def solve(arg1):", "def solve(arg1, arg2):"], "id": "MBPP/9"}
+{"texts": ["def solve(arg1):", "def solve(text):"], "id": "MBPP/933"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/243"}
+{"texts": ["def solve(n, m):", "def solve(n, m):"], "id": "MBPP/926"}
+{"texts": ["def solve(text):", "def solve(text):"], "id": "MBPP/454"}
+{"texts": ["def solve(strr):", "def solve(strr):"], "id": "MBPP/83"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/439"}
+{"texts": ["def solve(arg1):", "def solve(arg1):"], "id": "MBPP/659"}
+{"texts": ["def solve(string):", "def solve(string):"], "id": "MBPP/674"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/81"}
+{"texts": ["def solve(list1):", "def solve(list1):"], "id": "MBPP/253"}
+{"texts": ["def solve(arg1, arg2, arg3, arg4, arg5):", "def solve(arg1):"], "id": "MBPP/295"}
+{"texts": ["def solve(arg1):", "def solve(nums):"], "id": "MBPP/130"}
+{"texts": ["def solve(arg1, arg2):", "def solve(test_list):"], "id": "MBPP/969"}
+{"texts": ["def solve(arg1, arg2):", "def solve(arg1, arg2):"], "id": "MBPP/899"}
+{"texts": ["def solve(arg1, arg2):", "def solve(list1, charlist):"], "id": "MBPP/570"}
+{"texts": ["def solve(arg1, n):", "def solve(arg1, n):"], "id": "MBPP/536"}
+{"texts": ["def solve(arg1, arg2):", "def solve(text):"], "id": "MBPP/944"}
+{"texts": ["def solve(arg1, arg2):", "def solve(n, k):"], "id": "MBPP/506"}

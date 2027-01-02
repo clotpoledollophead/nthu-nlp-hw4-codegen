@@ -1,0 +1,31 @@
+### 12-27 00:04 ../.venv5/bin/python -W ignore night/eval445.py
+comparisons: version 101 (no second round) | groups: all
+===== main 3:1
+R0: right 6 (780 p140 p957 p205 p342 p60), wrong 1 (p9), neither 4, value +0.86
+R1: right 7 (780 p140 p957 p205 p906 p342 p60), wrong 2 (p202 p9), neither 6, value +0.17
+R2: right 6 (780 p140 p957 p205 p906 p60), wrong 2 (p202 p9), neither 8, value -0.14
+R3 (left-out tasks): right 0.2, wrong 0.3, value -0.24 (sd 0.60)
+===== second 1:1
+R0: right 7 (780 p140 p957 p298 p205 p342 p60), wrong 1 (p9), neither 5, value +1.17
+R1: right 7 (780 p140 p957 p205 p906 p342 p60), wrong 2 (p202 p9), neither 7, value +0.17
+R2: right 6 (780 p140 p957 p205 p906 p60), wrong 2 (p202 p9), neither 8, value -0.14
+R3 (left-out tasks): right 1.4, wrong 2.0, value -1.57 (sd 0.15)
+R3 weights J M L3 T: [0.42 0.9  0.11 0.21] intercept -2.19
+main 3:1: passed none | number of short test answers that would differ from version 101: {'R1': 1, 'R2': 1, 'R3': 3}
+second 1:1: passed ['R1'] | number of short test answers that would differ from version 101: {'R1': 1, 'R2': 1, 'R3': 2}
+   best: R1; read blind: 106
+### 12-27 01:03 ../.venv5/bin/python -W ignore night/eval445.py
+comparisons: second round (E448) | groups: all
+===== main 3:1
+R0: right 6 (780 p140 p957 p205 p342 p60), wrong 1 (p9), neither 4, value +0.86
+R1: right 6 (780 p957 p205 p906 p342 p60), wrong 2 (p202 p9), neither 7, value -0.14
+R2: right 5 (780 p957 p205 p906 p60), wrong 2 (p202 p9), neither 9, value -0.45
+R3 (left-out tasks): right 0.3, wrong 0.6, value -0.44 (sd 0.54)
+===== second 1:1
+R0: right 7 (780 p140 p957 p298 p205 p342 p60), wrong 1 (p9), neither 5, value +1.17
+R1: right 6 (780 p957 p205 p906 p342 p60), wrong 2 (p202 p9), neither 8, value -0.14
+R2: right 5 (780 p957 p205 p906 p60), wrong 2 (p202 p9), neither 9, value -0.45
+R3 (left-out tasks): right 1.5, wrong 1.1, value -0.64 (sd 0.35)
+R3 weights J M L3 T: [0.44 1.   0.1  0.24] intercept -2.16
+main 3:1: passed none | number of short test answers that would differ from version 101: {'R1': 1, 'R2': 1, 'R3': 2}
+second 1:1: passed none | number of short test answers that would differ from version 101: {'R1': 1, 'R2': 1, 'R3': 1}

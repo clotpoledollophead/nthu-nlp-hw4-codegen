@@ -1,0 +1,53 @@
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 4702.97it/s]
+Qwen/Qwen2.5-Coder-7B-Instruct layers 28 size 3584 read at [14, 21, 25, 28]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/S115065538/nthu-nlp-hw4-codegen/.venv-vllm/lib/python3.12/site-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+1/871 tasks, 21 programs, 0.2 min
+101/871 tasks, 1777 programs, 1.1 min
+201/871 tasks, 3175 programs, 1.8 min
+301/871 tasks, 4450 programs, 2.5 min
+401/871 tasks, 5847 programs, 3.3 min
+501/871 tasks, 7330 programs, 4.2 min
+601/871 tasks, 8823 programs, 5.2 min
+701/871 tasks, 10203 programs, 6.0 min
+801/871 tasks, 11755 programs, 7.0 min
+done: 12610 programs, 7.5 min
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights: 100%|██████████| 339/339 [00:00<00:00, 9033.42it/s]
+Qwen/Qwen2.5-Coder-7B-Instruct layers 28 size 3584 read at [14, 21, 25, 28]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/S115065538/nthu-nlp-hw4-codegen/.venv-vllm/lib/python3.12/site-packages/torch/nn/modules/module.py:1794: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+1/871 tasks, 21 programs, 0.2 min
+101/871 tasks, 1777 programs, 1.8 min
+201/871 tasks, 3175 programs, 3.2 min
+301/871 tasks, 4450 programs, 4.5 min
+401/871 tasks, 5847 programs, 5.8 min
+501/871 tasks, 7330 programs, 7.3 min
+601/871 tasks, 8823 programs, 8.7 min
+701/871 tasks, 10203 programs, 9.9 min
+801/871 tasks, 11755 programs, 11.5 min
+done: 12610 programs, 12.3 min
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights: 100%|██████████| 311/311 [00:00<00:00, 4296.37it/s]
+32/12610, 0.0 min
+1632/12610, 0.3 min
+3232/12610, 0.5 min
+4832/12610, 0.9 min
+6432/12610, 1.3 min
+8032/12610, 1.7 min
+9632/12610, 2.2 min
+11232/12610, 2.8 min
+done 12610 3.4 min
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 373/399 [00:00<00:00, 3652.92it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 3775.46it/s]
+32/12610, 0.0 min
+1632/12610, 1.0 min
+3232/12610, 2.2 min
+4832/12610, 3.6 min
+6432/12610, 5.2 min
+[W1224 18:57:45.027164128 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 197132288 bytes (free: 166461440, total: 25298141184).
+8032/12610, 6.9 min
+9632/12610, 8.8 min
+[W1224 19:01:59.231301802 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 293601280 bytes (free: 168558592, total: 25298141184).
+11232/12610, 11.3 min
+[W1224 19:04:58.206344834 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 497025024 bytes (free: 74186752, total: 25298141184).
+done 12610 14.0 min

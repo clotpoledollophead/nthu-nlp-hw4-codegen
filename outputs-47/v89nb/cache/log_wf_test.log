@@ -1,0 +1,82 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 1 s]
+[cell 3 done, 1 s]
+[cell 4 done, 2 s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 37 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 37 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 46 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 52 s]
+Own wording: 256 of 600 test descriptions (border -0.057)
+[cell 10 done, 52 s]
+[cell 11 done, 52 s]
+plain: 600 of 600 answers known
+plain_qwen35: 256 of 256 answers known
+plain_qwen3: 256 of 256 answers known
+[cell 12 done, 56 s]
+691 comparisons for 328 test tasks
+hand_qwen3_think: 328 of 328 answers known
+hand_qwen35_think: 328 of 328 answers known
+22 new results by hand for 21 tasks
+fit_qwen3_think: 22 of 22 answers known
+fit_qwen35_think: 22 of 22 answers known
+mend1_q3_think: 26 of 26 answers known
+mend2_q3_think: 9 of 9 answers known
+mend3_q3_think: 5 of 5 answers known
+mend1_q35_think: 28 of 28 answers known
+mend2_q35_think: 11 of 11 answers known
+mend3_q35_think: 5 of 5 answers known
+programs that return a new result by hand: 47 for 16 tasks: MBPP/861 MBPP/806 MBPP/652 MBPP/907 MBPP/544 MBPP/132 MBPP/209 MBPP/147 MBPP/18 MBPP/484 MBPP/503 MBPP/75 MBPP/838 MBPP/429 MBPP/206 MBPP/125
+[cell 13 done, 58 s]
+choose_names: 182 of 182 answers known
+names_coder: 176 of 176 answers known
+7B, neutral names: 7040 programs for 176 tasks
+cpp_coder: 182 of 182 answers known
+7B, by way of C++: 7256 programs for 182 tasks
+types_coder: 182 of 182 answers known
+7B, types first: 7280 programs for 182 tasks
+namescpp_coder: 176 of 176 answers known
+7B, neutral names and C++: 7014 programs for 176 tasks
+anchor_coder: 182 of 182 answers known
+7B, the description counts more: 7280 programs for 182 tasks
+889 comparisons with the results of the new programs
+[cell 14 done, 60 s]
+choose: 1778 of 1778 answers known
+with_rules: 1360 of 1738 answers known
+without_rules: 740 of 1124 answers known
+[cell 15 done, 61 s]
+reverse: 1951 of 1951 answers known
+[cell 16 done, 65 s]
+250 of 889 comparisons are close
+think: 18 of 976 answers known
+[cell 17 done, 65 s]
+Step 12 replaced 15 answers: MBPP/951 MBPP/104 MBPP/387 MBPP/709 MBPP/652 MBPP/776 MBPP/906 MBPP/374 MBPP/714 MBPP/110 MBPP/218 MBPP/391 MBPP/857 MBPP/895 MBPP/243
+Wrote 600 rows to submission.csv; 0 without outputs.
+Total time of this run: 1.1 min
+[cell 18 done, 65 s]
+missing: {'with_rules': 378, 'without_rules': 384, 'think': 958}
+15 answers replaced: 104 110 218 243 374 387 391 652 709 714 776 857 895 906 951

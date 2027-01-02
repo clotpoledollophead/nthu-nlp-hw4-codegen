@@ -1,0 +1,2 @@
+# E350: Qwen3-8B writes the exact sentences for programs whose results are known (practice set for the exact descriptions), then the data folder is prepared
+$VP ../v89nb/store/compare_worker.py ../e350/in350.jsonl ../e350/out350.jsonl answers $Q3; $PY ../e350/make350.py read ../e350/out350.jsonl && $PY ../e350/run350.py prep

@@ -248,3 +248,293 @@
 12-24 17:30 gpuq: 02c6e1zzw1bzjhea_zb_q3_part92v on GPU 0
 12-24 18:04 gpuq: 02c6e1zzw1bzjhea_zb_q1e_z_views328 exit 0
 12-24 18:04 gpuq: 02c6e1zzw1bzjhea_zb_q9b_prec338 on GPU 1
+12-24 18:27 gpuq: 02c6e1zzw1bzjhea_zb_q3_part92v exit 0
+12-24 18:27 gpuq: 02c6e1zzw1bzjhea_zb_q9a_states340 on GPU 0
+12-24 18:40 gpuq: 02c6e1zzw1bzjhea_zb_q9b_prec338 exit 0
+12-24 18:40 gpuq: 02c6e1zzw1bzjhea_zb_q3z_part92w on GPU 1
+12-24 19:05 gpuq: 02c6e1zzw1bzjhea_zb_q9a_states340 exit 0
+12-24 19:05 gpuq: 02c6e1zzw1bzjhea_zb_q9a2_judge342 on GPU 0
+12-24 19:11 gpuq: 02c6e1zzw1bzjhea_zb_q3z_part92w exit 0
+12-24 19:11 gpuq: 02c6e1zzw1bzjhea_zb_r_z1_prac308_plain on GPU 1
+12-24 19:11 gpuq: 02c6e1zzw1bzjhea_zb_q9a2_judge342 exit 0
+12-24 19:11 gpuq: 02c6e1zzw1bzjhea_zb_r_z2_prac308_a on GPU 0
+12-24 19:56 gpuq: 02c6e1zzw1bzjhea_zb_r_z1_prac308_plain exit 0
+12-24 19:56 gpuq: 02c6e1zzw1bzjhea_zb_q9d_reverse347 on GPU 1
+12-24 20:27 gpuq: 02c6e1zzw1bzjhea_zb_q9d_reverse347 exit 0
+12-24 20:27 gpuq: 02c6e1zzw1bzjhea_zb_q9e_author348_7b on GPU 1
+12-24 21:11 gpuq: 02c6e1zzw1bzjhea_zb_q9e_author348_7b exit 0
+12-24 21:11 gpuq: 02c6e1zzw1bzjhea_zb_q9f_author349_7b on GPU 1
+12-24 21:29 gpuq: 02c6e1zzw1bzjhea_zb_q9f_author349_7b exit 0
+12-24 21:29 gpuq: 02c6e1zzw1bzjhea_zb_qa1_facts326b on GPU 1
+12-24 21:59 gpuq: 02c6e1zzw1bzjhea_zb_r_z2_prac308_a exit 0
+12-24 21:59 gpuq: 02c6e1zzw1bzjhea_zb_r_z2w_write350 on GPU 0
+12-24 22:02 gpuq: 02c6e1zzw1bzjhea_zb_r_z2w_write350 exit 0
+12-24 22:02 gpuq: 02c6e1zzw1bzjhea_zb_r_z3_prac308_b on GPU 0
+12-24 23:28 gpuq: 02c6e1zzw1bzjhea_zb_qa1_facts326b exit 0
+12-24 23:28 gpuq: 02c6e1zzw1bzjhea_zb_qa2_facts326c on GPU 1
+12-24 23:30 gpuq: 02c6e1zzw1bzjhea_zb_r_z3_prac308_b exit 0
+12-24 23:30 gpuq: 02c6e1zzw1bzjhea_zb_qa2x_calls352 on GPU 0
+12-24 23:36 gpuq: 02c6e1zzw1bzjhea_zb_qa2x_calls352 exit 0
+12-24 23:36 gpuq: 02c6e1zzw1bzjhea_zb_r_z4_prac308_c1 on GPU 0
+12-25 00:14 gpuq: 02c6e1zzw1bzjhea_zb_qa2_facts326c exit 0
+12-25 00:14 gpuq: 02c6e1zzw1bzjhea_zb_qa2y_judge352 on GPU 1
+12-25 00:58 gpuq: 02c6e1zzw1bzjhea_zb_r_z4_prac308_c1 exit 0
+12-25 00:58 gpuq: 02c6e1zzw1bzjhea_zb_qa3_write350 on GPU 0
+12-25 01:11 gpuq: 02c6e1zzw1bzjhea_zb_qa3_write350 exit 0
+12-25 01:11 gpuq: 02c6e1zzw1bzjhea_zb_qa4_rest308 on GPU 0
+12-25 01:17 gpuq: 02c6e1zzw1bzjhea_zb_qa4_rest308 exit 0
+12-25 01:17 gpuq: 02c6e1zzw1bzjhea_zb_qa5_facts7b356 on GPU 0
+12-25 01:24 gpuq: 02c6e1zzw1bzjhea_zb_qa2y_judge352 exit 0
+12-25 01:24 gpuq: 02c6e1zzw1bzjhea_zb_qa41_e350_a on GPU 1
+12-25 01:35 gpuq: 02c6e1zzw1bzjhea_zb_qa5_facts7b356 exit 0
+12-25 01:35 gpuq: 02c6e1zzw1bzjhea_zb_qa42_e350_b on GPU 0
+12-25 02:27 gpuq: 02c6e1zzw1bzjhea_zb_qa41_e350_a exit 0
+12-25 02:27 gpuq: 02c6e1zzw1bzjhea_zb_qa6_sent357 on GPU 1
+12-25 02:52 gpuq: 02c6e1zzw1bzjhea_zb_qa42_e350_b exit 0
+12-25 02:52 gpuq: 02c6e1zzw1bzjhea_zb_qa43_e350_exam1 on GPU 0
+12-25 03:21 gpuq: 02c6e1zzw1bzjhea_zb_qa6_sent357 exit 0
+12-25 03:21 gpuq: 02c6e1zzw1bzjhea_zb_qa9_nfw on GPU 1
+12-25 03:39 gpuq: 02c6e1zzw1bzjhea_zb_qa9_nfw exit 0
+12-25 03:39 gpuq: 02c6e1zzw1bzjhea_zb_qa94_pairs_old on GPU 1
+12-25 04:05 gpuq: 02c6e1zzw1bzjhea_zb_qa43_e350_exam1 exit 0
+12-25 04:05 gpuq: 02c6e1zzw1bzjhea_zb_qa95_pairs_new on GPU 0
+12-25 04:09 gpuq: 02c6e1zzw1bzjhea_zb_qa94_pairs_old exit 0
+12-25 04:09 gpuq: 02c6e1zzw1bzjhea_zb_qa96_telling on GPU 1
+12-25 04:38 gpuq: 02c6e1zzw1bzjhea_zb_qa95_pairs_new exit 0
+12-25 04:38 gpuq: 02c6e1zzw1bzjhea_zb_qa96b_names_agreed on GPU 0
+12-25 04:52 gpuq: 02c6e1zzw1bzjhea_zb_qa96_telling exit 0
+12-25 04:52 gpuq: 02c6e1zzw1bzjhea_zb_qa97_telling_old on GPU 1
+12-25 04:57 gpuq: 02c6e1zzw1bzjhea_zb_qa96b_names_agreed exit 0
+12-25 04:57 gpuq: 02c6e1zzw1bzjhea_zb_r_z4qb_prec338p on GPU 0
+12-25 05:14 gpuq: 02c6e1zzw1bzjhea_zb_qa97_telling_old exit 0
+12-25 05:14 gpuq: 02c6e1zzw1bzjhea_zb_qa97b_letters on GPU 1
+12-25 05:17 gpuq: 02c6e1zzw1bzjhea_zb_qa97b_letters exit 0
+12-25 05:17 gpuq: 02c6e1zzw1bzjhea_zb_qa98_again_v92 on GPU 1
+12-25 05:54 gpuq: 02c6e1zzw1bzjhea_zb_r_z4qb_prec338p exit 0
+12-25 05:54 gpuq: 02c6e1zzw1bzjhea_zb_qa97c_noise on GPU 0
+12-25 06:22 gpuq: 02c6e1zzw1bzjhea_zb_qa97c_noise exit 0
+12-25 06:22 gpuq: 02c6e1zzw1bzjhea_zb_qa97d_tutorial368 on GPU 0
+12-25 07:58 gpuq: 02c6e1zzw1bzjhea_zb_qa97d_tutorial368 exit 0
+12-25 07:58 gpuq: 02c6e1zzw1bzjhea_zb_qa97e0_again_newl on GPU 0
+12-25 07:59 gpuq: 02c6e1zzw1bzjhea_zb_qa98_again_v92 exit 0
+12-25 07:59 gpuq: 02c6e1zzw1bzjhea_zb_qa97e_pool337 on GPU 1
+12-25 08:27 gpuq: 02c6e1zzw1bzjhea_zb_qa97e_pool337 exit 0
+12-25 08:27 gpuq: 02c6e1zzw1bzjhea_zb_qa97f_second344o on GPU 1
+12-25 08:44 gpuq: 02c6e1zzw1bzjhea_zb_qa97f_second344o exit 0
+12-25 08:44 gpuq: 02c6e1zzw1bzjhea_zb_qa97g_middle370 on GPU 1
+12-25 10:00 gpuq: 02c6e1zzw1bzjhea_zb_qa97e0_again_newl exit 0
+12-25 10:00 gpuq: 02c6e1zzw1bzjhea_zb_qa97g2_second344p on GPU 0
+12-25 10:13 gpuq: 02c6e1zzw1bzjhea_zb_qa97g_middle370 exit 0
+12-25 10:13 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3_nosentence377 on GPU 1
+12-25 10:47 gpuq: 02c6e1zzw1bzjhea_zb_qa97g2_second344p exit 0
+12-25 10:47 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3a_forms_think on GPU 0
+12-25 10:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3_nosentence377 exit 0
+12-25 10:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3b_form380 on GPU 1
+12-25 10:56 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3a_forms_think exit 0
+12-25 10:56 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3c_inputs379a on GPU 0
+12-25 10:59 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3b_form380 exit 0
+12-25 10:59 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3d_inputs379b on GPU 1
+12-25 11:23 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3c_inputs379a exit 0
+12-25 11:23 gpuq: 02c6e1zzw1bzjhea_zb_qa97g4_author333 on GPU 0
+12-25 11:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97g3d_inputs379b exit 0
+12-25 11:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5_author333p on GPU 1
+12-25 12:01 gpuq: 02c6e1zzw1bzjhea_zb_qa97g4_author333 exit 0
+12-25 12:01 gpuq: 02c6e1zzw1bzjhea_zb_qa97h_more359s_q3 on GPU 0
+12-25 13:02 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5_author333p exit 0
+12-25 13:02 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5b_author333t on GPU 1
+12-25 13:03 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5b_author333t exit 143
+12-25 13:03 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5b1_author333s on GPU 1
+12-25 13:06 gpuq: 02c6e1zzw1bzjhea_zb_qa97h_more359s_q3 exit 0
+12-25 13:06 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5d_steps383 on GPU 0
+12-25 13:18 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5b1_author333s exit 0
+12-25 13:18 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5d2_steps383b on GPU 1
+12-25 13:40 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5d_steps383 exit 0
+12-25 13:40 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5e_author385 on GPU 0
+12-25 13:41 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5d2_steps383b exit 0
+12-25 13:41 gpuq: 02c6e1zzw1bzjhea_zb_qa97g6_grades381a on GPU 1
+12-25 13:52 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5e_author385 exit 0
+12-25 13:52 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5f_round387 on GPU 0
+12-25 14:04 gpuq: 02c6e1zzw1bzjhea_zb_qa97g6_grades381a exit 0
+12-25 14:04 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5g_steps388 on GPU 1
+12-25 14:21 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5g_steps388 exit 0
+12-25 14:21 gpuq: 02c6e1zzw1bzjhea_zb_qa97i_more359s_q35 on GPU 1
+12-25 14:35 gpuq: 02c6e1zzw1bzjhea_zb_qa97g5f_round387 exit 0
+12-25 14:35 gpuq: 02c6e1zzw1bzjhea_zb_qa97j_params389 on GPU 0
+12-25 15:18 gpuq: 02c6e1zzw1bzjhea_zb_qa97i_more359s_q35 exit 0
+12-25 15:18 gpuq: 02c6e1zzw1bzjhea_zb_qa97k_search390 on GPU 1
+12-25 15:50 gpuq: 02c6e1zzw1bzjhea_zb_qa97k_search390 exit 0
+12-25 15:50 gpuq: 02c6e1zzw1bzjhea_zb_qa98c_reword311 on GPU 1
+12-25 16:12 gpuq: 02c6e1zzw1bzjhea_zb_qa98c_reword311 exit 0
+12-25 16:12 gpuq: 02c6e1zzw1bzjhea_zb_qa98d_reword311b on GPU 1
+12-25 16:44 gpuq: 02c6e1zzw1bzjhea_zb_qa97j_params389 exit 0
+12-25 16:44 gpuq: 02c6e1zzw1bzjhea_zb_qa98e_sets391 on GPU 0
+12-25 16:45 gpuq: 02c6e1zzw1bzjhea_zb_qa98d_reword311b exit 0
+12-25 16:45 gpuq: 02c6e1zzw1bzjhea_zb_qa99d_learn339 on GPU 1
+12-25 17:11 gpuq: 02c6e1zzw1bzjhea_zb_qa98e_sets391 exit 143
+12-25 17:11 gpuq: 02c6e1zzw1bzjhea_zb_qa99e_look396 on GPU 0
+12-25 17:53 gpuq: 02c6e1zzw1bzjhea_zb_qa99d_learn339 exit 0
+12-25 17:53 gpuq: 02c6e1zzw1bzjhea_zb_qa99e0_early400 on GPU 1
+12-25 18:09 gpuq: 02c6e1zzw1bzjhea_zb_qa99e0_early400 exit 0
+12-25 18:09 gpuq: 02c6e1zzw1bzjhea_zb_qa99e5_solved401 on GPU 1
+12-25 18:26 gpuq: 02c6e1zzw1bzjhea_zb_qa99e_look396 exit 0
+12-25 18:26 gpuq: 02c6e1zzw1bzjhea_zb_qa99e6_solved401b on GPU 0
+12-25 18:26 gpuq: 02c6e1zzw1bzjhea_zb_qa99e6_solved401b exit 0
+12-25 18:26 gpuq: 02c6e1zzw1bzjhea_zb_qa99ea_calls399 on GPU 0
+12-25 18:40 gpuq: 02c6e1zzw1bzjhea_zb_qa99e5_solved401 exit 0
+12-25 18:40 gpuq: 02c6e1zzw1bzjhea_zb_qa99eb_early400b on GPU 1
+12-25 18:40 gpuq: 02c6e1zzw1bzjhea_zb_qa99eb_early400b exit 0
+12-25 18:40 gpuq: 02c6e1zzw1bzjhea_zb_qa99f_look396b on GPU 1
+12-25 19:08 gpuq: 02c6e1zzw1bzjhea_zb_qa99ea_calls399 exit 0
+12-25 19:08 gpuq: 02c6e1zzw1bzjhea_zb_qa99ec_solved401s on GPU 0
+12-25 19:20 gpuq: 02c6e1zzw1bzjhea_zb_qa99ec_solved401s exit 0
+12-25 19:20 gpuq: 02c6e1zzw1bzjhea_zb_qa99ed_calls399b on GPU 0
+12-25 20:15 gpuq: 02c6e1zzw1bzjhea_zb_qa99f_look396b exit 0
+12-25 20:15 gpuq: 02c6e1zzw1bzjhea_zb_qa99ee_same403 on GPU 1
+12-25 20:26 gpuq: 02c6e1zzw1bzjhea_zb_qa99ed_calls399b exit 0
+12-25 20:26 gpuq: 02c6e1zzw1bzjhea_zb_qa99g_look396c on GPU 0
+12-25 20:34 gpuq: 02c6e1zzw1bzjhea_zb_qa99ee_same403 exit 0
+12-25 20:34 gpuq: 02c6e1zzw1bzjhea_zb_qa99h_look396d on GPU 1
+12-25 21:03 gpuq: 02c6e1zzw1bzjhea_zb_qa99h_look396d exit 0
+12-25 21:03 gpuq: 02c6e1zzw1bzjhea_zb_qa99i_look404 on GPU 1
+12-25 21:34 gpuq: 02c6e1zzw1bzjhea_zb_qa99g_look396c exit 0
+12-25 21:34 gpuq: 02c6e1zzw1bzjhea_zb_qa99j_v99b on GPU 0
+12-25 21:41 gpuq: 02c6e1zzw1bzjhea_zb_qa99j_v99b exit 0
+12-25 21:41 gpuq: 02c6e1zzw1bzjhea_zb_qa99k_judge407 on GPU 0
+12-25 21:49 gpuq: 02c6e1zzw1bzjhea_zb_qa99k_judge407 exit 0
+12-25 21:49 gpuq: 02c6e1zzw1bzjhea_zb_qa99l_rules406 on GPU 0
+12-25 22:21 gpuq: 02c6e1zzw1bzjhea_zb_qa99i_look404 exit 0
+12-25 22:21 gpuq: 02c6e1zzw1bzjhea_zb_r_z4y_near391 on GPU 1
+12-25 22:28 gpuq: 02c6e1zzw1bzjhea_zb_r_z4y_near391 exit 143
+12-25 22:28 gpuq: 02c6e1zzw1bzjhea_zb_s_named413 on GPU 1
+12-25 22:35 gpuq: 02c6e1zzw1bzjhea_zb_qa99l_rules406 exit 0
+12-25 22:39 gpuq: 02c6e1zzw1bzjhea_zb_s_named413 exit 0
+12-25 23:28 gpuq: a418_q35.sh on GPU 0
+12-25 23:28 gpuq: a418_q3.sh on GPU 1
+12-25 23:42 gpuq: a418_q3.sh exit 0
+12-25 23:49 gpuq: a418_q35.sh exit 0
+12-26 00:04 gpuq: a419_q35.sh on GPU 1
+12-26 00:04 gpuq: a419_q3.sh on GPU 0
+12-26 00:12 gpuq: a419_q35.sh exit 0
+12-26 00:12 gpuq: b420_order.sh on GPU 1
+12-26 00:17 gpuq: a419_q3.sh exit 0
+12-26 00:25 gpuq: a421_forms.sh on GPU 0
+12-26 00:29 gpuq: b420_order.sh exit 0
+12-26 00:29 gpuq: b423_cases.sh on GPU 1
+12-26 00:48 gpuq: a421_forms.sh exit 0
+12-26 00:48 gpuq: b424_quick.sh on GPU 0
+12-26 01:18 gpuq: b423_cases.sh exit 0
+12-26 01:18 gpuq: b426_forms.sh on GPU 1
+12-26 01:18 gpuq: b426_forms.sh exit 1
+12-26 01:18 gpuq: b427_looks.sh on GPU 1
+12-26 03:17 gpuq: b424_quick.sh exit 0
+12-26 03:17 gpuq: b426b_forms.sh on GPU 0
+12-26 04:24 gpuq: b427_looks.sh exit 0
+12-26 04:24 gpuq: c424_q35.sh on GPU 1
+12-26 04:31 gpuq: b426b_forms.sh exit 0
+12-26 04:31 gpuq: c424_q3.sh on GPU 0
+12-26 07:02 gpuq: c424_q3.sh exit 143
+12-26 07:02 gpuq: c424_q35.sh exit 143
+12-26 07:33 gpuq: a430_rand1.sh on GPU 0
+12-26 07:33 gpuq: b430_long.sh on GPU 1
+12-26 08:21 gpuq: a430_rand1.sh exit 0
+12-26 08:21 gpuq: c000_usage.sh on GPU 0
+12-26 08:42 gpuq: c000_usage.sh exit 0
+12-26 08:42 gpuq: c429_rivals.sh on GPU 0
+12-26 09:05 gpuq: c429_rivals.sh exit 0
+12-26 09:05 gpuq: c430_rand2.sh on GPU 0
+12-26 09:35 gpuq: b430_long.sh exit 0
+12-26 09:35 gpuq: c432_score.sh on GPU 1
+12-26 09:47 gpuq: c430_rand2.sh exit 143
+12-26 09:47 gpuq: c432_score.sh exit 143
+12-26 10:36 gpuq: e430_q35.sh on GPU 1
+12-26 10:36 gpuq: f430_q3.sh on GPU 0
+12-26 10:39 gpuq: f430_q3.sh exit 143
+12-26 10:39 gpuq: e430_q35.sh exit 143
+12-26 17:31 gpuq: a1_e432_score.sh on GPU 0
+12-26 17:31 gpuq: a2_e430_names_near24.sh on GPU 1
+12-26 18:13 gpuq: a2_e430_names_near24.sh exit 0
+12-26 18:13 gpuq: a2x_e440_hand_q35.sh on GPU 1
+12-26 18:39 gpuq: a1_e432_score.sh exit 0
+12-26 18:39 gpuq: a2xx_e449_slower_look.sh on GPU 0
+12-26 18:56 gpuq: a2x_e440_hand_q35.sh exit 0
+12-26 18:56 gpuq: a2y_e440_hand_q3.sh on GPU 1
+12-26 19:14 gpuq: a2xx_e449_slower_look.sh exit 0
+12-26 19:14 gpuq: a2z_e446_second_judge.sh on GPU 0
+12-26 19:22 gpuq: a2y_e440_hand_q3.sh exit 0
+12-26 19:22 gpuq: a3_e430_header35.sh on GPU 1
+12-26 19:47 gpuq: a3_e430_header35.sh exit 0
+12-26 19:47 gpuq: a4_e430_header3.sh on GPU 1
+12-26 19:55 gpuq: a2z_e446_second_judge.sh exit 0
+12-26 19:55 gpuq: a4z_e440_rest.sh on GPU 0
+12-26 20:03 gpuq: a4_e430_header3.sh exit 0
+12-26 20:03 gpuq: a5_e431_q35.sh on GPU 1
+12-26 20:39 gpuq: a4z_e440_rest.sh exit 0
+12-26 20:39 gpuq: a6_e431_q3.sh on GPU 0
+12-26 20:50 gpuq: a5_e431_q35.sh exit 0
+12-26 20:50 gpuq: b1_e441_like_q35.sh on GPU 1
+12-26 21:29 gpuq: a6_e431_q3.sh exit 0
+12-26 21:29 gpuq: b2_e441_like_q3.sh on GPU 0
+12-26 21:32 gpuq: b1_e441_like_q35.sh exit 0
+12-26 21:32 gpuq: b3_e442_exact_forms.sh on GPU 1
+12-26 22:13 gpuq: b2_e441_like_q3.sh exit 0
+12-26 22:13 gpuq: b4_e442_exact_q35.sh on GPU 0
+12-26 22:35 gpuq: b3_e442_exact_forms.sh exit 0
+12-26 22:35 gpuq: b5_e442_exact_q3.sh on GPU 1
+12-26 22:39 gpuq: b4_e442_exact_q35.sh exit 0
+12-26 22:39 gpuq: d1_e444_free_q35.sh on GPU 0
+12-26 22:49 gpuq: b5_e442_exact_q3.sh exit 0
+12-26 22:49 gpuq: d2_e444_free_q3.sh on GPU 1
+12-26 23:36 gpuq: d2_e444_free_q3.sh exit 0
+12-26 23:36 gpuq: c9_e442_rivals.sh on GPU 1
+12-27 00:02 gpuq: d1_e444_free_q35.sh exit 0
+12-27 00:02 gpuq: e91_e447_like_q35.sh on GPU 0
+12-27 00:23 gpuq: e91_e447_like_q35.sh exit 0
+12-27 00:23 gpuq: e1_e448_round2.sh on GPU 0
+12-27 00:50 gpuq: c9_e442_rivals.sh exit 0
+12-27 00:50 gpuq: e92_e447_like_q3.sh on GPU 1
+12-27 01:03 gpuq: e1_e448_round2.sh exit 0
+12-27 01:03 gpuq: e93_e447_like_7b.sh on GPU 0
+12-27 01:07 gpuq: e92_e447_like_q3.sh exit 0
+12-27 01:19 gpuq: e93_e447_like_7b.sh exit 0
+12-27 08:12 gpuq: a1_e451_7b.sh on GPU 0
+12-27 08:12 gpuq: a2_e451_q3.sh on GPU 1
+12-27 08:44 gpuq: a2_e451_q3.sh exit 0
+12-27 08:44 gpuq: a3_e451_q35.sh on GPU 1
+12-27 09:27 gpuq: a1_e451_7b.sh exit 0
+12-27 09:27 gpuq: b1_e452_q35.sh on GPU 0
+12-27 09:35 gpuq: a3_e451_q35.sh exit 0
+12-27 09:35 gpuq: b2_e452_q3.sh on GPU 1
+12-27 10:33 gpuq: b2_e452_q3.sh exit 143
+12-27 10:34 gpuq: b3_e453_a.sh on GPU 1
+12-27 10:34 gpuq: b1_e452_q35.sh exit 143
+12-27 10:34 gpuq: b4_e453_b.sh on GPU 0
+12-27 11:23 gpuq: b4_e453_b.sh exit 143
+12-27 11:23 gpuq: a9_e453_judge3.sh on GPU 0
+12-27 11:26 gpuq: b3_e453_a.sh exit 143
+12-27 11:26 gpuq: a9_e453_judge35.sh on GPU 1
+12-27 12:04 gpuq: a9_e453_judge35.sh exit 0
+12-27 12:04 gpuq: b5_e459_a.sh on GPU 1
+12-27 12:05 gpuq: a9_e453_judge3.sh exit 0
+12-27 12:05 gpuq: b5y_e455a_round2.sh on GPU 0
+12-27 12:39 gpuq: b5y_e455a_round2.sh exit 0
+12-27 12:39 gpuq: b6_e459_b.sh on GPU 0
+12-27 13:07 gpuq: b5_e459_a.sh exit 0
+12-27 13:07 gpuq: c4_e457_q35.sh on GPU 1
+12-27 13:30 gpuq: b6_e459_b.sh exit 0
+12-27 13:30 gpuq: c5_e457_q3.sh on GPU 0
+12-27 14:02 gpuq: c4_e457_q35.sh exit 0
+12-27 14:22 gpuq: c5_e457_q3.sh exit 0
+12-27 14:52 gpuq: f1_e464_q35.sh on GPU 0
+12-27 14:52 gpuq: f1_e464_q3.sh on GPU 1
+12-27 14:57 gpuq: f1_e464_q3.sh exit 0
+12-27 15:01 gpuq: f1_e464_q35.sh exit 0
+12-27 15:03 gpuq: g1_e465_q35.sh on GPU 0
+12-27 15:03 gpuq: g1_e465_q3.sh on GPU 1
+12-27 15:12 gpuq: g1_e465_q35.sh exit 0
+12-27 15:18 gpuq: g1_e465_q3.sh exit 0
+12-27 15:30 gpuq: h1_e466_A.sh on GPU 0
+12-27 15:30 gpuq: h2_e466_page.sh on GPU 1
+12-27 16:24 gpuq: h2_e466_page.sh exit 0
+12-27 16:24 gpuq: h3_e466_Bh.sh on GPU 1
+12-27 16:24 gpuq: h1_e466_A.sh exit 0
+12-27 16:52 gpuq: h3_e466_Bh.sh exit 0

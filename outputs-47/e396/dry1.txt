@@ -1,0 +1,9 @@
+short2: missing: {'plain_header': 47, 'plain_page': 47, 'plain_recite': 47, 'plain_middle': 47, 'plain_cpp': 47, 'choose': 70, 'without_rules': 70, 'with_precedents': 70, 'precedent_q35_think': 158, 'precedent_last_line': 158, 'think': 108, 'last_line': 216}
+79 comparisons of short descriptions get a slower look with the examples of the collection
+79 of 570 comparisons are close
+short2: V87 150 -> 154 of 240 | better 140 205 342 60 | worse 
+orig: missing: {'with_precedents': 16, 'precedent_q35_think': 52, 'precedent_last_line': 52, 'think': 28, 'last_line': 56}
+26 comparisons of short descriptions get a slower look with the examples of the collection
+26 of 237 comparisons are close
+orig: V87 104 -> 106 of 128 | better 750 780 | worse 
+公曆 20廿六年 十二月 廿五日 週五 十七時一分十秒

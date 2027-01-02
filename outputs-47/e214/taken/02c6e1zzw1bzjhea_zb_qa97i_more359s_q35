@@ -1,0 +1,2 @@
+# E359, short descriptions, first the labelled tasks: eight more programs per task (four with temperature 0.6 and another seed, four with temperature 1.0)
+cd ../e359; SEED=2027 TEMP=0.6 $VP worker359.py in_shortlab.jsonl out_shortlab_q35.a.jsonl 0 1 9216 $Q35 && SEED=2028 TEMP=1.0 $VP worker359.py in_shortlab.jsonl out_shortlab_q35.b.jsonl 0 1 9216 $Q35

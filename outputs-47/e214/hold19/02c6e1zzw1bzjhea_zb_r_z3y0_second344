@@ -1,0 +1,2 @@
+# E344, first part: the quick comparisons answered by Qwen3-8B (labelled tasks, exact test descriptions) and by Coder-7B (labelled tasks)
+$VP ../v89nb/store/compare_worker.py ../e344/in344_1.jsonl ../e344/out344_1_q3.jsonl verdicts Qwen/Qwen3-8B b968826d9c46dd6066d109eabc6255188de91218; head -$(cat ../e344/labelled.txt) ../e344/in344_1.jsonl > ../e344/in344_1lab.jsonl; $VP ../v89nb/store/compare_worker.py ../e344/in344_1lab.jsonl ../e344/out344_1_7b.jsonl verdicts Qwen/Qwen2.5-Coder-7B-Instruct c03e6d358207e414f1eca0bb1891e29f1db0e242

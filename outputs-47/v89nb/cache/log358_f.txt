@@ -1,0 +1,4 @@
+== _f
+separation alone (exact test descriptions): {'J': '0.925 (9/282)', 'W': '0.967 (9/272)', 'F': '0.824 (9/282)', 'P': '0.665 (9/282)', 'R': '0.877 (9/282)', 'T': '0.987 (9/71)', 'Tr': '0.984 (9/71)', 'Tn': '0.969 (9/71)'}
+J P R T U G exact: 9 replaced, reading 160 -> 166 (+ 218 243 374 391 452 906 | - -), affected: V85's 218 243 374 391 452 857 906, other 709 838; own: 3 replaced
+          style 115 -> 116 (+ 773 | - -), without the rule tasks 92 -> 92

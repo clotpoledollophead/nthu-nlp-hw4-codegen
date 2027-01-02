@@ -1,0 +1,2 @@
+# E347: the reverse test with the test's own exact descriptions as examples (versions a: 6, b: 12); then version b by the other two models (own files)
+$VP ../v89nb/store/compare_worker.py ../e347/in347.jsonl ../e347/out347.jsonl reverse $Q35; grep '"id": "b|' ../e347/in347.jsonl > ../e347/in347b.jsonl; $VP ../v89nb/store/compare_worker.py ../e347/in347b.jsonl ../e347/out347_7b.jsonl reverse Qwen/Qwen2.5-Coder-7B-Instruct c03e6d358207e414f1eca0bb1891e29f1db0e242; $VP ../v89nb/store/compare_worker.py ../e347/in347b.jsonl ../e347/out347_q3.jsonl reverse $Q3

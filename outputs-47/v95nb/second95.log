@@ -1,0 +1,23 @@
+43 cells; report 25634 characters; template intact; score None
+[NbConvertApp] Writing 185521 bytes to nb95_executed.ipynb
+exit 0
+OK   code cells executed in order
+OK   no error output
+OK   code is nb95_src.py
+OK   every prompt had a saved answer [('qwen3', '0'), ('repair1', '0'), ('repair2', '0'), ('qwen35', '0'), ('check', '0'), ('plain', '0'), ('plain_qwen35', '0'), ('plain_qwen3', '0'), ('plain_header', '0'), ('plain_page', '0'), ('plain_recite', '0'), ('plain_middle', '0'), ('plain_cpp', '0'), ('hand_qwen3_think', '0'), ('hand_qwen35_think', '0'), ('fit_qwen3_think', '0'), ('fit_qwen35_think', '0'), ('mend1_q3_think', '0'), ('mend2_q3_think', '0'), ('mend3_q3_think', '0'), ('mend1_q35_think', '0'), ('mend2_q35_think', '0'), ('mend3_q35_think', '0'), ('choose_names', '0'), ('names_coder', '0'), ('choose', '0'), ('with_rules', '0'), ('without_rules', '0'), ('reverse', '0'), ('think', '0'), ('last_line', '0')]
+OK   no local paths
+OK   CSV identical to submission-v95.csv
+OK   answers after step 6 identical to submission-v87.csv
+OK   all 29 template lines kept in order
+OK   private score left blank
+OK   public score line ['Your public leaderboard score:']
+OK   no hard-coded search, no output rule, no rewrite
+OK   loaded descriptions and inputs are the original ones (orig_text87.py)
+OK   exactly three models ['Qwen/Qwen2.5-Coder-7B-Instruct', 'Qwen/Qwen3-8B', 'Qwen/Qwen3.5-9B']
+OK   no task id in the code
+OK   no placeholders
+OK   no e-mail address
+f5db151fa0cfeca575e145db587b7603  nb95_final.ipynb
+184642061edcac3d7e496d66b8d9d553  run_nb/submission.csv
+184642061edcac3d7e496d66b8d9d553  ../submission-v95.csv
+公曆 20廿六年 十二月 廿五日 週五 十一時廿九分十一秒

@@ -1,0 +1,3 @@
+#!/bin/bash
+# E403, first stage: calls with the same result are shown too (practice set, labelled tasks). Written with Claude.
+bash ../e403/job403.sh

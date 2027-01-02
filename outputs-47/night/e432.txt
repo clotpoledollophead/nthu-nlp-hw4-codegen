@@ -1,0 +1,38 @@
+### 12-26 18:39 ../.venv5/bin/python -W ignore e432/eval432.py
+near+rand orig alone 0.846, P+J 0.857, P+J+L 0.901 (10/134, without a score 0)
+near+rand short2 alone 0.730, P+J 0.886, P+J+L 0.876 (28/250, without a score 1)
+   mean gain 0.017 failed
+near orig alone 0.859, P+J 0.857, P+J+L 0.898 (10/134, without a score 0)
+near short2 alone 0.717, P+J 0.886, P+J+L 0.874 (28/250, without a score 1)
+   mean gain 0.014 failed
+rand orig alone 0.813, P+J 0.857, P+J+L 0.894 (10/134, without a score 0)
+rand short2 alone 0.737, P+J 0.886, P+J+L 0.879 (28/250, without a score 1)
+   mean gain 0.015 failed
+### 12-26 18:39 ../.venv5/bin/python -W ignore e369/choose369.py _bL _bL _bL ER
+short2 _bL 432 comparisons; {}
+orig _bL 237 comparisons; {}
+test _bL 326 comparisons; {}
+now: P                            J T      3:1 all agree | practice +5 -1 | labelled +1 -0 (rule tasks +1 -0) | net +5, with the test's share +0.86 | test 4
+rule 2b, the present rule with the mean of all forms: P                            J T      3:1 all agree | practice +5 -1 | labelled +1 -0 (rule tasks +1 -0) | net +5, with the test's share +0.86 | test 4
+the best rules:
+   P                            J T ER  10:1 sum only  | practice +8 -2 | labelled +3 -0 (rule tasks +3 -0) | net +9, with the test's share +1.41 | test 7
+   P                            J T ER   6:1 sum only  | practice +8 -2 | labelled +3 -0 (rule tasks +3 -0) | net +9, with the test's share +1.41 | test 7
+   P                            J EP T ER 10:1 sum only  | practice +8 -2 | labelled +3 -0 (rule tasks +3 -0) | net +9, with the test's share +1.41 | test 7
+   P                            J EP T ER  6:1 sum only  | practice +8 -2 | labelled +3 -0 (rule tasks +3 -0) | net +9, with the test's share +1.41 | test 7
+   P                            J T      3:1 all agree | practice +5 -1 | labelled +1 -0 (rule tasks +1 -0) | net +5, with the test's share +0.86 | test 4
+   P                            J T ER  20:1 sum only  | practice +7 -2 | labelled +2 -0 (rule tasks +3 -0) | net +7, with the test's share +0.79 | test 7
+   P                            J EP T ER 20:1 sum only  | practice +7 -2 | labelled +2 -0 (rule tasks +3 -0) | net +7, with the test's share +0.79 | test 7
+   P                            J T     20:1 all agree | practice +5 -1 | labelled +0 -0 (rule tasks +1 -0) | net +4, with the test's share +0.55 | test 4
+   P                            J T     10:1 all agree | practice +5 -1 | labelled +0 -0 (rule tasks +1 -0) | net +4, with the test's share +0.55 | test 4
+   P                            J T      6:1 all agree | practice +5 -1 | labelled +0 -0 (rule tasks +1 -0) | net +4, with the test's share +0.55 | test 4
+   P                            J ER     3:1 all agree | practice +3 -1 | labelled +2 -0 (rule tasks +0 -0) | net +4, with the test's share +0.55 | test 5
+   P                            J T ER  20:1 all agree | practice +4 -1 | labelled +1 -0 (rule tasks +0 -0) | net +4, with the test's share +0.55 | test 3
+   P                            J T ER  10:1 all agree | practice +4 -1 | labelled +1 -0 (rule tasks +0 -0) | net +4, with the test's share +0.55 | test 3
+   P                            J T ER   6:1 all agree | practice +4 -1 | labelled +1 -0 (rule tasks +0 -0) | net +4, with the test's share +0.55 | test 3
+   P                            J T ER   3:1 all agree | practice +4 -1 | labelled +1 -0 (rule tasks +0 -0) | net +4, with the test's share +0.55 | test 3
+   P                            J T     20:1 sum only  | practice +8 -2 | labelled +0 -0 (rule tasks +1 -0) | net +6, with the test's share +0.48 | test 4
+chosen: P                            J T ER  10:1 sum only  | practice +8 -2 | labelled +3 -0 (rule tasks +3 -0) | net +9, with the test's share +1.41 | test 7
+nested: the procedure gains 0.11 (sd over shuffles 0.74) on left-out tasks, the present rule 0.86; chosen in the parts: P J T ER 10:1 sum 73x, P J T 3:1 U 16x, P J T 20:1 U 4x, P J 20:1 U 3x, P J T ER 20:1 sum 2x
+   practice: +140 +205 +307 +415 +473 +60 +906 +957 -202 -9 o110 o182 o209 o298 o342 o916
+   labelled: +581 +738 +747r +750r +773r +780 o584 o630 o756
+   test, now: 104 106 387 951 | with the chosen rule: 5* 104 106 387 513* 819* 951

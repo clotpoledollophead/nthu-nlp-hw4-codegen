@@ -1,0 +1,2 @@
+# E349: "write the author's program down again" for the 85 labelled short descriptions, 7B with 40 answers (a: text only, b: after eight solved exercises)
+$VP ../e292/chat292.py ../e349/in_orig_a.jsonl ../e349/out_orig_a.7b.jsonl; $VP ../e292/chat292.py ../e349/in_orig_b.jsonl ../e349/out_orig_b.7b.jsonl

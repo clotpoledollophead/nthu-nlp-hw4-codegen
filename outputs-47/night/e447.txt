@@ -1,0 +1,7 @@
+### 12-27 01:19 ../.venv5/bin/python -W ignore night/eval_exact.py LX
+models: ['7b', 'q35', 'q3']
+comparisons with the new evidence: {'test': 404, 'style': 141, 'pairs2': 199}
+separation, labelled: ['ER 0.767', 'version 101 0.781', 'with ER 0.838'] (6/98)
+labelled 119 -> 119 (+ - | - -); reading list 170 -> 161 (- 110 134 143 219 243 311 652 709 899)
+known pairs (178 clean): J 165, ER 132, together 167 (+ 134 217 387 406 724 761 838 914 | - 198 205 223 243 473 656)
+10 exact test answers would differ from version 101 -> failed

@@ -1,0 +1,4 @@
+#!/bin/bash
+# E379 (b): the comparison that looks at the inputs first; labelled tasks with their own sentences, then the practice set (1370 prompts, about 50 minutes)
+$VP ../v89nb/store/compare_worker.py ../e379/in379_lab.jsonl ../e379/out379_lab.jsonl verdicts $Q35
+$VP ../v89nb/store/compare_worker.py ../e379/in379_prac.jsonl ../e379/out379_prac.jsonl verdicts $Q35

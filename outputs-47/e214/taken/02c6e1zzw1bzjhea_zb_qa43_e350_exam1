@@ -1,0 +1,7 @@
+# E350, as soon as jobs a and b have finished: vote (CPU, sandbox), then the rule choice, the reverse test and the quick comparisons with the old judge text; then the two other thinking jobs may start on the other GPU; here follow the
+# comparisons and the slower look with the new judge text (E326), read only with the chosen rules (use a', var61.py)
+P=02c6e1zzw1bzjhea_zb_qa4; for x in 1_e350_a 2_e350_b; do for i in $(seq 200); do grep -q "gpuq: ${P}$x exit" run214.log && break; sleep 3; done; done
+(cd ../e350 && OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= ../../.venv5/bin/python -W ignore run350.py vote) || exit 1
+DUMP=reverse,with_rules,without_rules ../v89nb/other89.sh _xe cache/nb89_src_two37.py "exact2" "choose reverse with_rules without_rules" || exit 1
+for x in 6_e350_think 7_e350_pointw; do [ -e next350/$P$x ] && mv next350/$P$x q/; done
+DUMP=with_rules,without_rules ../v89nb/other89.sh _xw cache/nb89_src_factsw.py "exact2" "with_rules without_rules think"

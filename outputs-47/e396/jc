@@ -1,0 +1,3 @@
+#!/bin/bash
+# E396, second stage, slower look with 12 examples of the collection (only if rule 1 is passed)
+bash ../e396/job396b.sh TP

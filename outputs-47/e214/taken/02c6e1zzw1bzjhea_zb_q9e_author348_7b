@@ -1,0 +1,2 @@
+# E348: "write the author's program down again" (7B, 40 answers), exact test descriptions with different results, then the labelled ones
+$VP ../e292/chat292.py ../e348/in_test.jsonl ../e348/out_test.7b.jsonl; $VP ../e292/chat292.py ../e348/in_lab.jsonl ../e348/out_lab.7b.jsonl

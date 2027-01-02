@@ -1,0 +1,4 @@
+#!/bin/bash
+# E377: the judge without the sentence (only name, parameters, calls): labelled tasks with their own sentences, then the practice set
+$VP ../v89nb/store/compare_worker.py ../e377/in377_lab.jsonl ../e377/out377_lab.jsonl verdicts $Q35
+$VP ../v89nb/store/compare_worker.py ../e377/in377_prac.jsonl ../e377/out377_prac.jsonl verdicts $Q35

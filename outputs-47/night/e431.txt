@@ -1,0 +1,43 @@
+### 12-26 21:29 ../.venv5/bin/python -W ignore e424/shares424.py chat e431/out_q35.jsonl e431/shares_q35.json
+Loaded 103 training, 31 dev and 600 test tasks.
+23 of 23 wording fixes match exactly one test description
+Reworded 24 of 734 descriptions: MBPP/709 MBPP/652 MBPP/907 MBPP/951 MBPP/490 MBPP/241 MBPP/906 MBPP/374 MBPP/26 MBPP/651 MBPP/104 MBPP/128 MBPP/534 MBPP/218 MBPP/143 MBPP/106 MBPP/391 MBPP/857 MBPP/411 MBPP/387 MBPP/452 MBPP/838 MBPP/243 MBPP/899
+107 tasks, 348 different programs
+/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/e431/shares_q35.json written; mean share of programs with a result 0.977
+### 12-26 21:29 ../.venv5/bin/python -W ignore e424/shares424.py chat e431/out_q3.jsonl e431/shares_q3.json
+Loaded 103 training, 31 dev and 600 test tasks.
+23 of 23 wording fixes match exactly one test description
+Reworded 24 of 734 descriptions: MBPP/709 MBPP/652 MBPP/907 MBPP/951 MBPP/490 MBPP/241 MBPP/906 MBPP/374 MBPP/26 MBPP/651 MBPP/104 MBPP/128 MBPP/534 MBPP/218 MBPP/143 MBPP/106 MBPP/391 MBPP/857 MBPP/411 MBPP/387 MBPP/452 MBPP/838 MBPP/243 MBPP/899
+107 tasks, 317 different programs
+/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/e431/shares_q3.json written; mean share of programs with a result 0.993
+### 12-26 21:29 ../.venv5/bin/python -W ignore batch/evalbatch.py E431=shares:e431/shares_q35.json,e431/shares_q3.json
+E431                   labelled: alone 0.763, P+J 0.944, P+J+X 0.944 (8/29) | practice: alone 0.859, P+J 0.870, P+J+X 0.920 (19/72) | mean +0.025 PASSED rule 1
+   test, strongest for a rival: 819|0 +0.50, 429|0 +0.25, 513|0 -0.12, 429|1 -0.12, 819|5 -0.25, 819|4 -0.25, 819|3 -0.25, 819|2 -0.25, 819|1 -0.25, 429|2 -0.25, 513|1 -0.38, 513|3 -0.50
+### 12-26 21:29 ../.venv5/bin/python -W ignore e369/choose369.py _bE431 _bE431 _bE431 ER
+short2 _bE431 432 comparisons; {}
+orig _bE431 237 comparisons; {}
+test _bE431 326 comparisons; {}
+now: P                            J T      3:1 all agree | practice +5 -1 | labelled +1 -0 (rule tasks +1 -0) | net +5, with the test's share +0.86 | test 4
+rule 2b, the present rule with the mean of all forms: P                            J T      3:1 all agree | practice +5 -1 | labelled +1 -0 (rule tasks +1 -0) | net +5, with the test's share +0.86 | test 4
+the best rules:
+   P                            J ER     3:1 all agree | practice +2 -0 | labelled +1 -0 (rule tasks +0 -0) | net +3, with the test's share +0.93 | test 0
+   P                            J T      3:1 all agree | practice +5 -1 | labelled +1 -0 (rule tasks +1 -0) | net +5, with the test's share +0.86 | test 4
+   P                            J ER    10:1 all agree | practice +2 -0 | labelled +0 -0 (rule tasks +0 -0) | net +2, with the test's share +0.62 | test 0
+   P                            J ER     6:1 all agree | practice +2 -0 | labelled +0 -0 (rule tasks +0 -0) | net +2, with the test's share +0.62 | test 0
+   P                            J T ER  20:1 all agree | practice +2 -0 | labelled +0 -0 (rule tasks +0 -0) | net +2, with the test's share +0.62 | test 0
+   P                            J T ER  10:1 all agree | practice +2 -0 | labelled +0 -0 (rule tasks +0 -0) | net +2, with the test's share +0.62 | test 0
+   P                            J T ER   6:1 all agree | practice +2 -0 | labelled +0 -0 (rule tasks +0 -0) | net +2, with the test's share +0.62 | test 0
+   P                            J T ER   3:1 all agree | practice +2 -0 | labelled +0 -0 (rule tasks +0 -0) | net +2, with the test's share +0.62 | test 0
+   P                            J T     20:1 all agree | practice +5 -1 | labelled +0 -0 (rule tasks +1 -0) | net +4, with the test's share +0.55 | test 4
+   P                            J T     10:1 all agree | practice +5 -1 | labelled +0 -0 (rule tasks +1 -0) | net +4, with the test's share +0.55 | test 4
+   P                            J T      6:1 all agree | practice +5 -1 | labelled +0 -0 (rule tasks +1 -0) | net +4, with the test's share +0.55 | test 4
+   P                            J T     20:1 sum only  | practice +8 -2 | labelled +0 -0 (rule tasks +1 -0) | net +6, with the test's share +0.48 | test 4
+   P                            J EP T  20:1 sum only  | practice +8 -2 | labelled +0 -0 (rule tasks +1 -0) | net +6, with the test's share +0.48 | test 4
+   P                            J ER    20:1 all agree | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 0
+   P                            J        3:1 all agree | practice +4 -1 | labelled +0 -0 (rule tasks +1 -0) | net +3, with the test's share +0.24 | test 5
+   P                            J        3:1 sum only  | practice +6 -2 | labelled +1 -0 (rule tasks +2 -0) | net +5, with the test's share +0.17 | test 5
+chosen: P                            J ER     3:1 all agree | practice +2 -0 | labelled +1 -0 (rule tasks +0 -0) | net +3, with the test's share +0.93 | test 0
+nested: the procedure gains -1.23 (sd over shuffles 0.75) on left-out tasks, the present rule 0.86; chosen in the parts: P J ER 3:1 U 59x, P J T 3:1 U 16x, P J T 20:1 sum 11x, P J 3:1 sum 4x, P J ER 10:1 U 2x
+   practice: +205 +342 o13 o209 o48
+   labelled: +756 o584 o630
+   test, now: 104 106 387 951 | with the chosen rule: 

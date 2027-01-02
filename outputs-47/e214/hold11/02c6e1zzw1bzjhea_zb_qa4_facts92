@@ -1,0 +1,2 @@
+# E326 on version 92 (with step 8b) and on all program sources of part92w: quick comparisons with the new judge text, then the slower look for version 92 (the prompts of the two gate-2 jobs are left to them)
+../v89nb/other89.sh _wf cache/nb92_src_wf.py "test style" "with_rules without_rules"; SKIP=_f ../v89nb/other89.sh _nf cache/nb92_src_nf.py "test style" "think"

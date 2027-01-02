@@ -1,0 +1,3 @@
+#!/bin/bash
+# E368/E370 rule (2b): version 95 with the plain evidence averaged over six prompt forms asks 9 comparisons for the slower look that were never close before (practice set, labelled tasks, test); then its own last-line step. About 10 minutes. Written with Claude.
+cd ../v89nb && ./other89.sh _v95f ../v95nb/nb95_src.py "short2 orig test" "think last_line"

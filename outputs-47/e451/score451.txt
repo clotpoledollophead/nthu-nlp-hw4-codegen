@@ -1,0 +1,289 @@
+### 12-27 08:27
+forms: Qwen3-8B file | missing: 7B file, 7B calls, 7B train, Qwen3-8B calls, Qwen3.5-9B file, Qwen3.5-9B calls
+P6 (version 101)                           labelled alone 0.743, with J 0.857 | practice alone 0.819, with J 0.886
+P9 (E426)                                  labelled alone 0.835, with J 0.917 | practice alone 0.830, with J 0.893
+only Qwen3-8B file                         labelled alone 0.596, with J 0.746 | practice alone 0.618, with J 0.761
+
+right result of the tasks that are wrong now, share per model (only where a model returns it):
+   574 {'Qwen3-8B': 0.08} | compared before
+   581 {'Qwen3-8B': 0.08} | compared before
+   738 {'Qwen3-8B': 0.38} | compared before
+   769 {'Qwen3-8B': 0.83} | compared before
+   p177 {'Qwen3-8B': 0.29} | compared before
+   p182 {'Qwen3-8B': 0.21} | compared before
+   p323 {'Qwen3-8B': 0.08} | compared before
+   p376 {'Qwen3-8B': 0.67} | compared before
+   p473 {'Qwen3-8B': 0.38} | compared before
+   p544 {'Qwen3-8B': 0.54} | compared before
+   p642 {'Qwen3-8B': 0.25} | NEVER COMPARED
+   p9 {'Qwen3-8B': 0.08} | compared before
+   p906 {'Qwen3-8B': 0.21} | compared before
+rule 2, new rivals: {'orig tasks': 18, 'orig results': 20, 'short2 tasks': 36, 'short2 results': 43, 'test tasks': 27, 'test results': 33} | right results among them: [('p642', 0.25)] -> stop
+### 12-27 08:37
+forms: 7B file, Qwen3-8B file | missing: 7B calls, 7B train, Qwen3-8B calls, Qwen3.5-9B file, Qwen3.5-9B calls
+P6 (version 101)                           labelled alone 0.743, with J 0.857 | practice alone 0.819, with J 0.886
+P9 (E426)                                  labelled alone 0.835, with J 0.917 | practice alone 0.830, with J 0.893
+only 7B file                               labelled alone 0.760, with J 0.869 | practice alone 0.778, with J 0.865
+only Qwen3-8B file                         labelled alone 0.596, with J 0.746 | practice alone 0.618, with J 0.761
+
+right result of the tasks that are wrong now, share per model (only where a model returns it):
+   572 {'7B': 0.05, 'Qwen3-8B': 0} | NEVER COMPARED
+   574 {'7B': 0.82, 'Qwen3-8B': 0.08} | compared before
+   581 {'7B': 0.95, 'Qwen3-8B': 0.08} | compared before
+   612 {'7B': 0.07, 'Qwen3-8B': 0} | compared before
+   615 {'7B': 0.75, 'Qwen3-8B': 0} | compared before
+   738 {'7B': 0.23, 'Qwen3-8B': 0.38} | compared before
+   769 {'7B': 0.1, 'Qwen3-8B': 0.83} | compared before
+   777 {'7B': 0.12, 'Qwen3-8B': 0.04} | compared before
+   p155 {'7B': 0.8, 'Qwen3-8B': 0} | compared before
+   p177 {'7B': 0.05, 'Qwen3-8B': 0.29} | compared before
+   p182 {'7B': 0.28, 'Qwen3-8B': 0.21} | compared before
+   p241 {'7B': 0.78, 'Qwen3-8B': 0} | compared before
+   p288 {'7B': 0.28, 'Qwen3-8B': 0} | compared before
+   p298 {'7B': 0.1, 'Qwen3-8B': 0} | compared before
+   p323 {'7B': 0.12, 'Qwen3-8B': 0.08} | compared before
+   p324 {'7B': 0.25, 'Qwen3-8B': 0} | compared before
+   p375 {'7B': 0.05, 'Qwen3-8B': 0} | compared before
+   p376 {'7B': 0.47, 'Qwen3-8B': 0.67} | compared before
+   p415 {'7B': 0.05, 'Qwen3-8B': 0} | compared before
+   p416 {'7B': 0.68, 'Qwen3-8B': 0} | compared before
+   p473 {'7B': 0.25, 'Qwen3-8B': 0.38} | compared before
+   p475 {'7B': 0.07, 'Qwen3-8B': 0} | NEVER COMPARED
+   p48 {'7B': 0.62, 'Qwen3-8B': 0} | compared before
+   p544 {'7B': 0.17, 'Qwen3-8B': 0.54} | compared before
+   p642 {'7B': 0.38, 'Qwen3-8B': 0.25} | NEVER COMPARED
+   p859 {'7B': 0.12, 'Qwen3-8B': 0} | compared before
+   p9 {'7B': 0.33, 'Qwen3-8B': 0.08} | compared before
+   p906 {'7B': 0.12, 'Qwen3-8B': 0.21} | compared before
+rule 2, new rivals: {'orig tasks': 29, 'orig results': 38, 'short2 tasks': 55, 'short2 results': 75, 'test tasks': 52, 'test results': 70} | right results among them: [('p642', 0.38)] -> stop
+### 12-27 08:45
+forms: 7B file, Qwen3-8B file, Qwen3-8B calls | missing: 7B calls, 7B train, Qwen3.5-9B file, Qwen3.5-9B calls
+P6 (version 101)                           labelled alone 0.743, with J 0.857 | practice alone 0.819, with J 0.886
+P9 (E426)                                  labelled alone 0.835, with J 0.917 | practice alone 0.830, with J 0.893
+only 7B file                               labelled alone 0.760, with J 0.869 | practice alone 0.778, with J 0.865
+only Qwen3-8B file                         labelled alone 0.596, with J 0.746 | practice alone 0.618, with J 0.761
+only Qwen3-8B calls                        labelled alone 0.609, with J 0.748 | practice alone 0.640, with J 0.790
+
+right result of the tasks that are wrong now, share per model (only where a model returns it):
+   572 {'7B': 0.05, 'Qwen3-8B': 0.02} | NEVER COMPARED
+   574 {'7B': 0.82, 'Qwen3-8B': 0.08} | compared before
+   581 {'7B': 0.95, 'Qwen3-8B': 0.1} | compared before
+   612 {'7B': 0.07, 'Qwen3-8B': 0} | compared before
+   615 {'7B': 0.75, 'Qwen3-8B': 0} | compared before
+   626 {'7B': 0, 'Qwen3-8B': 0.12} | NEVER COMPARED
+   738 {'7B': 0.23, 'Qwen3-8B': 0.27} | compared before
+   769 {'7B': 0.1, 'Qwen3-8B': 0.9} | compared before
+   777 {'7B': 0.12, 'Qwen3-8B': 0.04} | compared before
+   p155 {'7B': 0.8, 'Qwen3-8B': 0.29} | compared before
+   p177 {'7B': 0.05, 'Qwen3-8B': 0.33} | compared before
+   p182 {'7B': 0.28, 'Qwen3-8B': 0.15} | compared before
+   p241 {'7B': 0.78, 'Qwen3-8B': 0} | compared before
+   p288 {'7B': 0.28, 'Qwen3-8B': 0.02} | compared before
+   p298 {'7B': 0.1, 'Qwen3-8B': 0} | compared before
+   p299 {'7B': 0, 'Qwen3-8B': 0.15} | compared before
+   p323 {'7B': 0.12, 'Qwen3-8B': 0.04} | compared before
+   p324 {'7B': 0.25, 'Qwen3-8B': 0.02} | compared before
+   p375 {'7B': 0.05, 'Qwen3-8B': 0} | compared before
+   p376 {'7B': 0.47, 'Qwen3-8B': 0.33} | compared before
+   p415 {'7B': 0.05, 'Qwen3-8B': 0} | compared before
+   p416 {'7B': 0.68, 'Qwen3-8B': 0} | compared before
+   p473 {'7B': 0.25, 'Qwen3-8B': 0.4} | compared before
+   p475 {'7B': 0.07, 'Qwen3-8B': 0} | NEVER COMPARED
+   p48 {'7B': 0.62, 'Qwen3-8B': 0.02} | compared before
+   p544 {'7B': 0.17, 'Qwen3-8B': 0.5} | compared before
+   p642 {'7B': 0.38, 'Qwen3-8B': 0.17} | NEVER COMPARED
+   p859 {'7B': 0.12, 'Qwen3-8B': 0} | compared before
+   p9 {'7B': 0.33, 'Qwen3-8B': 0.1} | compared before
+   p906 {'7B': 0.12, 'Qwen3-8B': 0.12} | compared before
+rule 2, new rivals: {'orig tasks': 26, 'orig results': 39, 'short2 tasks': 55, 'short2 results': 75, 'test tasks': 48, 'test results': 64} | right results among them: [('626', 0.12), ('p642', 0.38)] -> go on
+### 12-27 09:07
+forms: 7B file, 7B calls, Qwen3-8B file, Qwen3-8B calls | missing: 7B train, Qwen3.5-9B file, Qwen3.5-9B calls
+P6 (version 101)                           labelled alone 0.743, with J 0.857 | practice alone 0.819, with J 0.886
+P9 (E426)                                  labelled alone 0.835, with J 0.917 | practice alone 0.830, with J 0.893
+only 7B file                               labelled alone 0.760, with J 0.869 | practice alone 0.778, with J 0.865
+only 7B calls                              labelled alone 0.752, with J 0.878 | practice alone 0.790, with J 0.879
+only Qwen3-8B file                         labelled alone 0.596, with J 0.746 | practice alone 0.618, with J 0.761
+only Qwen3-8B calls                        labelled alone 0.609, with J 0.748 | practice alone 0.640, with J 0.790
+
+right result of the tasks that are wrong now, share per model (only where a model returns it):
+   574 {'7B': 0.84, 'Qwen3-8B': 0.08} | compared before
+   581 {'7B': 0.94, 'Qwen3-8B': 0.1} | compared before
+   612 {'7B': 0.07, 'Qwen3-8B': 0} | compared before
+   615 {'7B': 0.72, 'Qwen3-8B': 0} | compared before
+   626 {'7B': 0, 'Qwen3-8B': 0.12} | NEVER COMPARED
+   630 {'7B': 0.05, 'Qwen3-8B': 0} | compared before
+   738 {'7B': 0.26, 'Qwen3-8B': 0.27} | compared before
+   769 {'7B': 0.08, 'Qwen3-8B': 0.9} | compared before
+   777 {'7B': 0.11, 'Qwen3-8B': 0.04} | compared before
+   p155 {'7B': 0.8, 'Qwen3-8B': 0.29} | compared before
+   p177 {'7B': 0.05, 'Qwen3-8B': 0.33} | compared before
+   p182 {'7B': 0.2, 'Qwen3-8B': 0.15} | compared before
+   p241 {'7B': 0.73, 'Qwen3-8B': 0} | compared before
+   p288 {'7B': 0.24, 'Qwen3-8B': 0.02} | compared before
+   p298 {'7B': 0.08, 'Qwen3-8B': 0} | compared before
+   p299 {'7B': 0.19, 'Qwen3-8B': 0.15} | compared before
+   p307 {'7B': 0.07, 'Qwen3-8B': 0} | compared before
+   p323 {'7B': 0.1, 'Qwen3-8B': 0.04} | compared before
+   p324 {'7B': 0.17, 'Qwen3-8B': 0.02} | compared before
+   p376 {'7B': 0.5, 'Qwen3-8B': 0.33} | compared before
+   p386 {'7B': 0.23, 'Qwen3-8B': 0} | compared before
+   p391 {'7B': 0.15, 'Qwen3-8B': 0} | compared before
+   p415 {'7B': 0.06, 'Qwen3-8B': 0} | compared before
+   p416 {'7B': 0.75, 'Qwen3-8B': 0} | compared before
+   p473 {'7B': 0.26, 'Qwen3-8B': 0.4} | compared before
+   p475 {'7B': 0.06, 'Qwen3-8B': 0} | NEVER COMPARED
+   p48 {'7B': 0.64, 'Qwen3-8B': 0.02} | compared before
+   p544 {'7B': 0.16, 'Qwen3-8B': 0.5} | compared before
+   p642 {'7B': 0.3, 'Qwen3-8B': 0.17} | NEVER COMPARED
+   p859 {'7B': 0.12, 'Qwen3-8B': 0} | compared before
+   p9 {'7B': 0.41, 'Qwen3-8B': 0.1} | compared before
+   p906 {'7B': 0.14, 'Qwen3-8B': 0.12} | compared before
+rule 2, new rivals: {'orig tasks': 21, 'orig results': 31, 'short2 tasks': 49, 'short2 results': 65, 'test tasks': 38, 'test results': 48} | right results among them: [('626', 0.12), ('p642', 0.3)] -> go on
+### 12-27 09:10
+forms: 7B file, 7B calls, Qwen3-8B file, Qwen3-8B calls, Qwen3.5-9B file | missing: 7B train, Qwen3.5-9B calls
+P6 (version 101)                           labelled alone 0.743, with J 0.857 | practice alone 0.819, with J 0.886
+P9 (E426)                                  labelled alone 0.835, with J 0.917 | practice alone 0.830, with J 0.893
+only 7B file                               labelled alone 0.760, with J 0.869 | practice alone 0.778, with J 0.865
+only 7B calls                              labelled alone 0.752, with J 0.878 | practice alone 0.790, with J 0.879
+only Qwen3-8B file                         labelled alone 0.596, with J 0.746 | practice alone 0.618, with J 0.761
+only Qwen3-8B calls                        labelled alone 0.609, with J 0.748 | practice alone 0.640, with J 0.790
+only Qwen3.5-9B file                       labelled alone 0.496, with J 0.687 | practice alone 0.686, with J 0.819
+
+right result of the tasks that are wrong now, share per model (only where a model returns it):
+   572 {'7B': 0.03, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0.21} | NEVER COMPARED
+   574 {'7B': 0.84, 'Qwen3-8B': 0.08, 'Qwen3.5-9B': 0.17} | compared before
+   581 {'7B': 0.94, 'Qwen3-8B': 0.1, 'Qwen3.5-9B': 0.04} | compared before
+   612 {'7B': 0.07, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.04} | compared before
+   615 {'7B': 0.72, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   626 {'7B': 0, 'Qwen3-8B': 0.12, 'Qwen3.5-9B': 0} | NEVER COMPARED
+   630 {'7B': 0.05, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.04} | compared before
+   738 {'7B': 0.26, 'Qwen3-8B': 0.27, 'Qwen3.5-9B': 0.21} | compared before
+   769 {'7B': 0.08, 'Qwen3-8B': 0.9, 'Qwen3.5-9B': 0} | compared before
+   777 {'7B': 0.11, 'Qwen3-8B': 0.04, 'Qwen3.5-9B': 0.04} | compared before
+   p155 {'7B': 0.8, 'Qwen3-8B': 0.29, 'Qwen3.5-9B': 0} | compared before
+   p177 {'7B': 0.05, 'Qwen3-8B': 0.33, 'Qwen3.5-9B': 0.21} | compared before
+   p182 {'7B': 0.2, 'Qwen3-8B': 0.15, 'Qwen3.5-9B': 0.08} | compared before
+   p209 {'7B': 0, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.54} | compared before
+   p241 {'7B': 0.73, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p288 {'7B': 0.24, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0} | compared before
+   p298 {'7B': 0.08, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p299 {'7B': 0.19, 'Qwen3-8B': 0.15, 'Qwen3.5-9B': 0.04} | compared before
+   p307 {'7B': 0.07, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p323 {'7B': 0.1, 'Qwen3-8B': 0.04, 'Qwen3.5-9B': 0} | compared before
+   p324 {'7B': 0.17, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0.12} | compared before
+   p376 {'7B': 0.5, 'Qwen3-8B': 0.33, 'Qwen3.5-9B': 0.25} | compared before
+   p386 {'7B': 0.23, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p391 {'7B': 0.15, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p415 {'7B': 0.06, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p416 {'7B': 0.75, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p473 {'7B': 0.26, 'Qwen3-8B': 0.4, 'Qwen3.5-9B': 0} | compared before
+   p475 {'7B': 0.06, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | NEVER COMPARED
+   p48 {'7B': 0.64, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0.42} | compared before
+   p544 {'7B': 0.16, 'Qwen3-8B': 0.5, 'Qwen3.5-9B': 0} | compared before
+   p642 {'7B': 0.3, 'Qwen3-8B': 0.17, 'Qwen3.5-9B': 0.17} | NEVER COMPARED
+   p859 {'7B': 0.12, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p9 {'7B': 0.41, 'Qwen3-8B': 0.1, 'Qwen3.5-9B': 0.29} | compared before
+   p906 {'7B': 0.14, 'Qwen3-8B': 0.12, 'Qwen3.5-9B': 0} | compared before
+   p916 {'7B': 0, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.12} | compared before
+rule 2, new rivals: {'orig tasks': 28, 'orig results': 41, 'short2 tasks': 54, 'short2 results': 77, 'test tasks': 55, 'test results': 77} | right results among them: [('572', 0.21), ('626', 0.12), ('p642', 0.3)] -> go on
+rule 3, all three models agree: {'right': '-', 'wrong': 'p20 p684 p867', 'neither': '-'} value -3.00 -> failed
+### 12-27 09:29
+forms: 7B file, 7B calls, 7B train, Qwen3-8B file, Qwen3-8B calls, Qwen3.5-9B file | missing: Qwen3.5-9B calls
+P6 (version 101)                           labelled alone 0.743, with J 0.857 | practice alone 0.819, with J 0.886
+P9 (E426)                                  labelled alone 0.835, with J 0.917 | practice alone 0.830, with J 0.893
+only 7B file                               labelled alone 0.760, with J 0.869 | practice alone 0.778, with J 0.865
+only 7B calls                              labelled alone 0.752, with J 0.878 | practice alone 0.790, with J 0.879
+only 7B train                              labelled alone 0.807, with J 0.885 | practice alone 0.733, with J 0.855
+only Qwen3-8B file                         labelled alone 0.596, with J 0.746 | practice alone 0.618, with J 0.761
+only Qwen3-8B calls                        labelled alone 0.609, with J 0.748 | practice alone 0.640, with J 0.790
+only Qwen3.5-9B file                       labelled alone 0.496, with J 0.687 | practice alone 0.686, with J 0.819
+P12 = P9 + the three file forms of the 7B  labelled alone 0.833, with J 0.909 | practice alone 0.819, with J 0.894
+rule 1: against P9 + J labelled -0.008, practice +0.001, mean -0.004 -> failed
+
+right result of the tasks that are wrong now, share per model (only where a model returns it):
+   572 {'7B': 0.03, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0.21} | NEVER COMPARED
+   574 {'7B': 0.58, 'Qwen3-8B': 0.08, 'Qwen3.5-9B': 0.17} | compared before
+   581 {'7B': 0.87, 'Qwen3-8B': 0.1, 'Qwen3.5-9B': 0.04} | compared before
+   612 {'7B': 0.09, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.04} | compared before
+   615 {'7B': 0.67, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   626 {'7B': 0, 'Qwen3-8B': 0.12, 'Qwen3.5-9B': 0} | NEVER COMPARED
+   630 {'7B': 0.07, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.04} | compared before
+   738 {'7B': 0.43, 'Qwen3-8B': 0.27, 'Qwen3.5-9B': 0.21} | compared before
+   769 {'7B': 0.08, 'Qwen3-8B': 0.9, 'Qwen3.5-9B': 0} | compared before
+   777 {'7B': 0.1, 'Qwen3-8B': 0.04, 'Qwen3.5-9B': 0.04} | compared before
+   p155 {'7B': 0.57, 'Qwen3-8B': 0.29, 'Qwen3.5-9B': 0} | compared before
+   p177 {'7B': 0.07, 'Qwen3-8B': 0.33, 'Qwen3.5-9B': 0.21} | compared before
+   p182 {'7B': 0.17, 'Qwen3-8B': 0.15, 'Qwen3.5-9B': 0.08} | compared before
+   p209 {'7B': 0, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.54} | compared before
+   p241 {'7B': 0.58, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p288 {'7B': 0.29, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0} | compared before
+   p298 {'7B': 0.12, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p299 {'7B': 0.12, 'Qwen3-8B': 0.15, 'Qwen3.5-9B': 0.04} | compared before
+   p323 {'7B': 0.07, 'Qwen3-8B': 0.04, 'Qwen3.5-9B': 0} | compared before
+   p324 {'7B': 0.17, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0.12} | compared before
+   p376 {'7B': 0.48, 'Qwen3-8B': 0.33, 'Qwen3.5-9B': 0.25} | compared before
+   p386 {'7B': 0.15, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p391 {'7B': 0.12, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p416 {'7B': 0.72, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p473 {'7B': 0.21, 'Qwen3-8B': 0.4, 'Qwen3.5-9B': 0} | compared before
+   p475 {'7B': 0.15, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | NEVER COMPARED
+   p48 {'7B': 0.48, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0.42} | compared before
+   p544 {'7B': 0.17, 'Qwen3-8B': 0.5, 'Qwen3.5-9B': 0} | compared before
+   p642 {'7B': 0.22, 'Qwen3-8B': 0.17, 'Qwen3.5-9B': 0.17} | NEVER COMPARED
+   p859 {'7B': 0.13, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p9 {'7B': 0.36, 'Qwen3-8B': 0.1, 'Qwen3.5-9B': 0.29} | compared before
+   p906 {'7B': 0.09, 'Qwen3-8B': 0.12, 'Qwen3.5-9B': 0} | compared before
+   p916 {'7B': 0, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.12} | compared before
+rule 2, new rivals: {'orig tasks': 28, 'orig results': 38, 'short2 tasks': 51, 'short2 results': 67, 'test tasks': 51, 'test results': 70} | right results among them: [('572', 0.21), ('626', 0.12), ('p475', 0.15), ('p642', 0.22)] -> go on
+rule 3, all three models agree: {'right': '-', 'wrong': 'p684 p867', 'neither': '-'} value -2.00 -> failed
+### 12-27 09:37
+forms: 7B file, 7B calls, 7B train, Qwen3-8B file, Qwen3-8B calls, Qwen3.5-9B file, Qwen3.5-9B calls | missing: none
+P6 (version 101)                           labelled alone 0.743, with J 0.857 | practice alone 0.819, with J 0.886
+P9 (E426)                                  labelled alone 0.835, with J 0.917 | practice alone 0.830, with J 0.893
+only 7B file                               labelled alone 0.760, with J 0.869 | practice alone 0.778, with J 0.865
+only 7B calls                              labelled alone 0.752, with J 0.878 | practice alone 0.790, with J 0.879
+only 7B train                              labelled alone 0.807, with J 0.885 | practice alone 0.733, with J 0.855
+only Qwen3-8B file                         labelled alone 0.596, with J 0.746 | practice alone 0.618, with J 0.761
+only Qwen3-8B calls                        labelled alone 0.609, with J 0.748 | practice alone 0.640, with J 0.790
+only Qwen3.5-9B file                       labelled alone 0.496, with J 0.687 | practice alone 0.686, with J 0.819
+only Qwen3.5-9B calls                      labelled alone 0.455, with J 0.650 | practice alone 0.699, with J 0.831
+P12 = P9 + the three file forms of the 7B  labelled alone 0.833, with J 0.909 | practice alone 0.819, with J 0.894
+rule 1: against P9 + J labelled -0.008, practice +0.001, mean -0.004 -> failed
+
+right result of the tasks that are wrong now, share per model (only where a model returns it):
+   572 {'7B': 0.03, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0.17} | NEVER COMPARED
+   574 {'7B': 0.58, 'Qwen3-8B': 0.08, 'Qwen3.5-9B': 0.15} | compared before
+   581 {'7B': 0.87, 'Qwen3-8B': 0.1, 'Qwen3.5-9B': 0.02} | compared before
+   612 {'7B': 0.09, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.02} | compared before
+   615 {'7B': 0.67, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   626 {'7B': 0, 'Qwen3-8B': 0.12, 'Qwen3.5-9B': 0.04} | NEVER COMPARED
+   630 {'7B': 0.07, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.02} | compared before
+   738 {'7B': 0.43, 'Qwen3-8B': 0.27, 'Qwen3.5-9B': 0.12} | compared before
+   769 {'7B': 0.08, 'Qwen3-8B': 0.9, 'Qwen3.5-9B': 0.04} | compared before
+   777 {'7B': 0.1, 'Qwen3-8B': 0.04, 'Qwen3.5-9B': 0.04} | compared before
+   p155 {'7B': 0.57, 'Qwen3-8B': 0.29, 'Qwen3.5-9B': 0.33} | compared before
+   p177 {'7B': 0.07, 'Qwen3-8B': 0.33, 'Qwen3.5-9B': 0.23} | compared before
+   p182 {'7B': 0.17, 'Qwen3-8B': 0.15, 'Qwen3.5-9B': 0.08} | compared before
+   p209 {'7B': 0, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.56} | compared before
+   p241 {'7B': 0.58, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.04} | compared before
+   p288 {'7B': 0.29, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0} | compared before
+   p298 {'7B': 0.12, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p299 {'7B': 0.12, 'Qwen3-8B': 0.15, 'Qwen3.5-9B': 0.08} | compared before
+   p323 {'7B': 0.07, 'Qwen3-8B': 0.04, 'Qwen3.5-9B': 0.15} | compared before
+   p324 {'7B': 0.17, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0.1} | compared before
+   p375 {'7B': 0.03, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.06} | compared before
+   p376 {'7B': 0.48, 'Qwen3-8B': 0.33, 'Qwen3.5-9B': 0.17} | compared before
+   p386 {'7B': 0.15, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.06} | compared before
+   p391 {'7B': 0.12, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p416 {'7B': 0.72, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | compared before
+   p473 {'7B': 0.21, 'Qwen3-8B': 0.4, 'Qwen3.5-9B': 0.02} | compared before
+   p475 {'7B': 0.15, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0} | NEVER COMPARED
+   p48 {'7B': 0.48, 'Qwen3-8B': 0.02, 'Qwen3.5-9B': 0.42} | compared before
+   p544 {'7B': 0.17, 'Qwen3-8B': 0.5, 'Qwen3.5-9B': 0.06} | compared before
+   p642 {'7B': 0.22, 'Qwen3-8B': 0.17, 'Qwen3.5-9B': 0.17} | NEVER COMPARED
+   p859 {'7B': 0.13, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.02} | compared before
+   p9 {'7B': 0.36, 'Qwen3-8B': 0.1, 'Qwen3.5-9B': 0.21} | compared before
+   p906 {'7B': 0.09, 'Qwen3-8B': 0.12, 'Qwen3.5-9B': 0.04} | compared before
+   p916 {'7B': 0, 'Qwen3-8B': 0, 'Qwen3.5-9B': 0.1} | compared before
+rule 2, new rivals: {'orig tasks': 28, 'orig results': 37, 'short2 tasks': 51, 'short2 results': 65, 'test tasks': 49, 'test results': 61} | right results among them: [('572', 0.17), ('626', 0.12), ('p475', 0.15), ('p642', 0.22)] -> go on
+rule 3, all three models agree: {'right': '-', 'wrong': 'p684 p867', 'neither': '-'} value -2.00 -> failed

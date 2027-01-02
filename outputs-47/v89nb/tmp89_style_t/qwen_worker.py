@@ -32,7 +32,7 @@ def main():  # the guard at the bottom is needed because vLLM may start its engi
                                                      enable_thinking=True) for row in chunk]
             prompts = [list(p["input_ids"]) if hasattr(p, "keys") else list(p) for p in prompts]
             thoughts = llm.generate([TokensPrompt(prompt_token_ids=p) for p in prompts],
-                                    [SamplingParams(n=row["n"], max_tokens=THINK, stop_token_ids=[end], **sampling)
+                                    [SamplingParams(n=row["n"], max_tokens=row.get("think", THINK), stop_token_ids=[end], **sampling)
                                      for row in chunk], use_tqdm=False)
             second, owner = [], []
             for index, result in enumerate(thoughts):
@@ -42,7 +42,8 @@ def main():  # the guard at the bottom is needed because vLLM may start its engi
                         ids = ids[:-1]
                     second.append(TokensPrompt(prompt_token_ids=prompts[index] + ids + (out_of_budget if cut else close)))
                     owner.append((index, cut))
-            answers = llm.generate(second, SamplingParams(n=1, max_tokens=ANSWER, **sampling), use_tqdm=False)
+            answers = llm.generate(second, [SamplingParams(n=1, max_tokens=chunk[index].get("answer", ANSWER), **sampling)
+                                            for index, _ in owner], use_tqdm=False)
             records = [{"id": row["id"], "texts": [], "cut": []} for row in chunk]
             for (index, cut), answer in zip(owner, answers):
                 records[index]["texts"].append(answer.outputs[0].text)

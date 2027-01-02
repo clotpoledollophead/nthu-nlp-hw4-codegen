@@ -1,0 +1,3 @@
+#!/bin/bash
+# E333: the author question (with room for a short analysis) on the test's short descriptions; asked early to save time, used only if the practice set passes the rule
+../v89nb/other89.sh _t333 cache/nb89_src_author2.py "test" "author_room"

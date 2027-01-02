@@ -1,0 +1,4 @@
+#!/bin/bash
+# E380: the checker that looks only at order, nesting, letter case and number/text (labelled tasks with their own sentences, practice set); about 10 minutes
+cat ../e380/in380_lab.jsonl ../e380/in380_prac.jsonl > ../e380/in380_both.jsonl
+$VP ../e380/worker380.py ../e380/in380_both.jsonl ../e380/out380_both.jsonl verdicts $Q35

@@ -1,0 +1,4 @@
+== _fm
+JW P R Tr U G exact: 11 replaced, reading 160 -> 166 (+ 218 243 374 391 652 709 906 | - 159), affected: V85's 128 218 243 374 391 652 709 906, other 857 907; own: 3 replaced
+          orig 104 -> 106 (+ 773 780 | - -), without the rule tasks 86 -> 87
+          style 115 -> 117 (+ 773 777 | - -), without the rule tasks 92 -> 93

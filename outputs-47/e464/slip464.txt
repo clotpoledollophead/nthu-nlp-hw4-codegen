@@ -1,0 +1,55 @@
+{'q3 answers': 1456, 'q3 name or same': 376, 'q3 no last line': 4, 'q3 none': 915, 'q3 not readable': 5, 'q3 sentence': 156, 'q35 answers': 1456, 'q35 name or same': 103, 'q35 no last line': 427, 'q35 none': 855, 'q35 not readable': 2, 'q35 sentence': 69}
+  exact|MBPP/112   2/4  'height' -> 'length' | perimeter | Write a function to find a cylinder's rectangular axial cross-section perimeter from its diameter and height.
+  exact|MBPP/142   2/4  'positions' -> 'pair' | count_samepair | Write a function to count positions with equal corresponding values in all three lists.
+  exact|MBPP/158   2/4  'n' -> 'k' | min_Ops | Write a function to find the minimum operations adding positive k to one of n entries until all entries are equal, or -1 if imposs
+  exact|MBPP/177   2/4  'r' -> 'right' | answer | Write a function to return the lexicographically smallest pair l<=a<b<=r with l<=lcm(a,b)<=r, or None if absent.
+  exact|MBPP/218   2/4  'a" in the sentence' -> 'a' | min_Operations | Write a function to find the fewest additions of positive A to itself needed to reach a multiple of positive B.
+  exact|MBPP/253   2/4  'list1' -> 'list' | count_integer | Write a function to count integer elements in a mixed list, excluding booleans.
+  exact|MBPP/277   2/4  'dict_filter" in the sentence' -> 'dictionary_filter' | dict_filter | Write a function to keep dictionary entries whose values meet or exceed the threshold.
+  exact|MBPP/288   2/4  'modulus" in the sentence' -> 'modular' | modular_inverse | Write a function to count a*a % p == 1 among n array entries, for modulus p>1.
+  exact|MBPP/295   2/4  'proper positive divisors' -> 'proper divisors' | sum_div | Write a function to sum proper positive divisors of a positive integer, excluding the number itself.
+  exact|MBPP/308   2/4  'cross-list products' -> 'cross products' | large_product | Write a function to return n largest cross-list products decreasingly, counting repeated products separately.
+  exact|MBPP/342   2/4  'list" in the sentence' -> 'lists' | find_minimum_range | Write a function to return the narrowest inclusive range containing a value from each sorted list, breaking ties by smaller lower 
+  exact|MBPP/390   3/4  'list' -> 'elements' | add_string | Write a function to format each list element with the supplied format string, preserving order.
+  exact|MBPP/408   2/4  'cross-list' -> 'cross-product' | k_smallest_pairs | Write a function to return up to k cross-list pairs with smallest sums, breaking ties by first-list index then second-list index.
+  exact|MBPP/417   2/4  'combine' -> 'group' | group_tuples | Write a function to combine consecutive pairs sharing their first component into tuples containing that component followed by thei
+  exact|MBPP/419   2/4  'list1' -> 'list' | round_and_sum | Write a function to round each list value using Python round and return their sum multiplied by list length.
+  exact|MBPP/452   2/4  'cost' -> 'actual_cost' | loss_amount | Write a function to return cost minus sale if sale is below cost, otherwise None, from arguments (sale,cost).
+  exact|MBPP/687   2/4  'greatest' -> 'gcd' | recur_gcd | Write a function to find the greatest common divisor (gcd) of two integers by using recursion.
+  exact|MBPP/709   2/4  'test_list' -> 'test_dict' | get_unique | Write a function to count distinct first components for each second component in a list of pairs. Return the dictionary's Python s
+  exact|MBPP/712   2/4  'list1' -> 'lst' | remove_duplicate | Write a function to remove duplicate list elements, preserving first occurrences.
+  exact|MBPP/714   3/4  'factor n and sum' -> 'factor n and sum over prime exponents e' | count_Fac | Write a function to factor n and sum, over prime exponents e, the greatest k with k*(k+1)/2<=e.
+  exact|MBPP/755   3/4  'second_smallest" in the sentence' -> 'second smallest' | second_smallest | Write a function to return the second-smallest distinct list value, or None if fewer than two exist.
+  exact|MBPP/836   2/4  'subarray' -> 'subsequence' | max_sub_array_sum | Write a function to return the length of a maximum-sum nonempty contiguous subarray, choosing the earliest starting subarray on ti
+  exact|MBPP/851   2/4  'sum" in the function name' -> 'sum_of_inverse_divisors' | Sum_of_Inverse_Divisors | Write a function to return Sum/N rounded to two decimals, where Sum is the positive-divisor sum of positive N, giving the reciproc
+  exact|MBPP/867   4/4  'n' -> 'num' | min_Num | Write a function to return the smallest positive integer to add so the sum of n entries is even.
+  exact|MBPP/918   2/4  'm' -> 'target' | coin_change | Write a function to count unordered combinations of unlimited coins totaling the target, using the first m positive denominations.
+  exact|MBPP/949   2/4  'stably' -> 'stable' | sort_list | Write a function to stably sort nonnegative-integer tuples by total decimal digit count, returning the list's Python string repres
+  orig|MBPP/559    2/4  'sublist' -> 'subarray' | max_sub_array_sum | Write a function to find the sum of the largest contiguous sublist in the given list.
+  orig|MBPP/569    2/4  'sublist' -> 'sublists' | sort_sublists | Write a function to sort each sublist of strings in a given list of lists.
+  orig|MBPP/580    2/4  'uneven' -> 'even' | extract_even | Write a function to remove uneven elements in the nested mixed tuple.
+  orig|MBPP/585    2/4  'items" in the sentence' -> 'item' | expensive_items | Write a function to find the n most expensive items in a given dataset.
+  orig|MBPP/596    2/4  'tuple_list' -> 'tuple' | tuple_size | Write a function to find the size in bytes of the given tuple.
+  orig|MBPP/610    2/4  'list1" in the function header' -> 'list' | remove_kth_element | Write a python function which takes a list and returns a list with the same elements, but the k'th element removed.
+  orig|MBPP/723    3/4  'pair" in the sentence' -> 'tuple' | count_same_pair | The input is defined as two lists of the same length. Write a function to count indices where the lists have the same values.
+  orig|MBPP/734    2/4  'sublists' -> 'subarrays' | sum_Of_Subarray_Prod | Write a python function to find sum of products of all possible sublists of a given list. https://www.geeksforgeeks.org/sum-of-pro
+  orig|MBPP/742    3/4  'caluclate' -> 'calculate' | area_tetrahedron | Write a function to caluclate the area of a tetrahedron.
+  orig|MBPP/745    4/4  'ti' -> 'to' | divisible_by_digits | Write a function to find numbers within a given range from startnum ti endnum where every number is divisible by every digit it co
+  orig|MBPP/754    2/4  'index" in the sentence' -> 'element' | extract_index_list | We say that an element is common for lists l1, l2, l3 if it appears in all three lists under the same index. Write a function to f
+  test|MBPP/79     3/4  'word in the sentence' -> 'right word' | word_len | Write a python function to check whether the length of the word is odd or not.
+  test|MBPP/115    2/4  'dit" in the sentence' -> 'dict' | empty_dit | Write a function to check whether all dictionaries in a list are empty or not.
+  test|MBPP/126    2/4  'sum" in the sentence' -> 'function' | sum | Write a python function to find the sum of common divisors of two given numbers.
+  test|MBPP/168    2/4  'a" in the sentence' -> 'the' | frequency | Write a python function to find the frequency of a number in a given array.
+  test|MBPP/250    2/4  'occcurences' -> 'occurrences' | count_X | Write a python function to count the occcurences of an element in a tuple.
+  test|MBPP/282    2/4  'substaract' -> 'subtract' | sub_list | Write a function to substaract two lists using map and lambda function.
+  test|MBPP/284    2/4  'list' -> 'elements' | check_element | Write a function to check whether all items of a list are equal to a given string.
+  test|MBPP/346    2/4  'entringer number' -> 'zigzag number' | zigzag | Write a function to find entringer number e(n, k).
+  test|MBPP/353    2/4  'list1' -> 'list' | remove_column | Write a function to remove a specified column from a given nested list.
+  test|MBPP/413    2/4  'list1' -> 'list' | extract_nth_element | Write a function to extract the nth element from a given list of tuples.
+  test|MBPP/534    2/4  'literals string' -> 'literal string' | search_literal | Write a function to search a literals string in a string and also find the location within the original string where the pattern o
+  test|MBPP/613    2/4  'test_list' -> 'tuple_list' | maximum_value | Write a function to find the maximum value in record list as tuple attribute in the given tuple list.
+  test|MBPP/919    2/4  'items" in the sentence' -> 'list' | multiply_list | Write a python function to multiply all items in the list.
+  test|MBPP/931    2/4  'sum_series" in the function header' -> 'sum_series' | sum_series | Write a function to calculate the sum of series 1³+2³+3³+….+n³.
+  test|MBPP/966    2/4  'tuple1' -> 'tuples' | remove_empty | Write a function to remove an empty tuple from a list of tuples.
+one vote only: [('orig|MBPP/603', 'lucid', 'ludic'), ('orig|MBPP/631', 'whitespaces', 'spaces'), ('orig|MBPP/612', 'merge" in the sentence', 'merge'), ('orig|MBPP/767', 'funtion', 'function'), ('orig|MBPP/625', 'interchange', 'swap'), ('orig|MBPP/558', 'difference', 'distance'), ('orig|MBPP/576', 'sublist', 'subarray'), ('orig|MBPP/588', 'difference', 'diff'), ('test|MBPP/30', 'substrings', 'substring'), ('test|MBPP/450', 'strings', 'str'), ('test|MBPP/204', 'occurrence', 'count'), ('test|MBPP/914', 'alter" in the sentence', 'alternating'), ('test|MBPP/46', 'different', 'distinct'), ('test|MBPP/191', 'month number', 'month name'), ('test|MBPP/686', 'frequency', 'freq'), ('test|MBPP/662', 'sorted_dict" in the function header', 'sort_dict'), ('test|MBPP/52', 'caluclate', 'calculate'), ('test|MBPP/28', 'co-efficient', 'coefficient'), ('test|MBPP/945', 'tuples', 'tuple'), ('test|MBPP/947', 'length', 'len'), ('test|MBPP/429', 'elementwise', 'and'), ('test|MBPP/296', 'inv" in the function name', 'inversions'), ('test|MBPP/507', 'list', 'list1'), ('test|MBPP/833', 'dictionary', 'dict'), ('test|MBPP/363', 'elements', 'element')]
+flagged: Counter({'exact': 26, 'test': 15, 'orig': 11})

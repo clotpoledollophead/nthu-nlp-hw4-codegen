@@ -1,0 +1,4 @@
+#!/bin/bash
+# E367: the slower looks that the rule with a tolerance for the sampling error of the completions still needs: short descriptions of the test, train/dev (V92 with completed last lines) and of the practice set
+../v89nb/other89.sh _ly cache/nb93_ly.py "test style orig" "think last_line"
+../v89nb/other89.sh _xyl cache/nb89_src_handgyl.py "short2" "think last_line"

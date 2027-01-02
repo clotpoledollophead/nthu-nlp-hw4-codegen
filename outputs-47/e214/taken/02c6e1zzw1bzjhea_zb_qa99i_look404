@@ -1,0 +1,3 @@
+#!/bin/bash
+# E404: slower looks with up to four calls. Written with Claude.
+bash ../e404/job404.sh

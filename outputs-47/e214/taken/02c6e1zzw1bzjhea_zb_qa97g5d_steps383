@@ -1,0 +1,3 @@
+#!/bin/bash
+# E383 + E384: descriptions of steps are judged by writing the steps down; the judge is told when a result is a set (test, labelled tasks, practice set)
+../v89nb/other89.sh _st ../e383/src383.py "test style orig" "choose choose_steps with_rules without_rules by_steps think last_line"

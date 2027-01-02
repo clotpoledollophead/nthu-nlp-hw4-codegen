@@ -1,0 +1,57 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 1 s]
+[cell 3 done, 1 s]
+[cell 4 done, 1 s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 31 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 31 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 40 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 45 s]
+Own wording: 256 of 600 test descriptions (border -0.057)
+[cell 10 done, 45 s]
+[cell 11 done, 45 s]
+plain: 0 of 212 answers known
+plain_qwen35: 0 of 0 answers known
+plain_qwen3: 0 of 0 answers known
+[cell 12 done, 45 s]
+212 comparisons for 212 test tasks
+choose: 424 of 424 answers known
+with_rules: 414 of 414 answers known
+without_rules: 10 of 10 answers known
+[cell 13 done, 46 s]
+reverse: 424 of 424 answers known
+[cell 14 done, 46 s]
+121 of 212 comparisons are close
+think: 0 of 242 answers known
+[cell 15 done, 46 s]
+Step 12 replaced 83 answers: MBPP/3 MBPP/5 MBPP/6 MBPP/9 MBPP/11 MBPP/14 MBPP/26 MBPP/35 MBPP/56 MBPP/57 MBPP/60 MBPP/71 MBPP/79 MBPP/91 MBPP/106 MBPP/115 MBPP/119 MBPP/120 MBPP/131 MBPP/134 MBPP/144 MBPP/155 MBPP/158 MBPP/159 MBPP/177 MBPP/192 MBPP/198 MBPP/202 MBPP/209 MBPP/217 MBPP/229 MBPP/243 MBPP/244 MBPP/288 MBPP/290 MBPP/296 MBPP/298 MBPP/300 MBPP/311 MBPP/320 MBPP/340 MBPP/346 MBPP/357 MBPP/371 MBPP/376 MBPP/378 MBPP/385 MBPP/387 MBPP/391 MBPP/392 MBPP/403 MBPP/416 MBPP/422 MBPP/429 MBPP/433 MBPP/453 MBPP/475 MBPP/482 MBPP/513 MBPP/523 MBPP/529 MBPP/534 MBPP/540 MBPP/545 MBPP/547 MBPP/552 MBPP/553 MBPP/570 MBPP/599 MBPP/613 MBPP/642 MBPP/696 MBPP/724 MBPP/730 MBPP/768 MBPP/849 MBPP/871 MBPP/874 MBPP/888 MBPP/915 MBPP/931 MBPP/965 MBPP/969
+Wrote 212 rows to submission.csv; 0 without outputs.
+Total time of this run: 0.8 min
+[cell 16 done, 46 s]
+missing: {'plain': 212, 'think': 242}
+83 answers replaced: 3 5 6 9 11 14 26 35 56 57 60 71 79 91 106 115 119 120 131 134 144 155 158 159 177 192 198 202 209 217 229 243 244 288 290 296 298 300 311 320 340 346 357 371 376 378 385 387 391 392 403 416 422 429 433 453 475 482 513 523 529 534 540 545 547 552 553 570 599 613 642 696 724 730 768 849 871 874 888 915 931 965 969
+pairs2: V87 113 -> 192 of 212 | better 106 11 115 119 120 134 14 144 155 158 159 177 192 198 202 209 217 229 243 244 26 288 290 296 298 3 300 311 320 340 346 35 357 371 376 378 385 387 391 392 403 416 422 429 433 453 475 482 5 513 523 529 534 540 545 547 552 553 57 570 599 6 60 613 642 696 71 724 730 768 79 849 871 874 888 9 91 915 931 965 969 | worse 131 56

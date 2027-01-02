@@ -1,0 +1,2 @@
+# E362 with the present judge text (the new text failed the pairs test): the few new questions for version 92 with calls that tell the rivals apart
+DUMP=with_rules,without_rules ../v89nb/other89.sh _t cache/nb92_src_t.py "test style orig" "choose with_rules without_rules think"

@@ -1,0 +1,2 @@
+# E350: Qwen3.5-9B's four programs; Coder-7B's plain completions (step 8) before it, they need only the prompts
+../v89nb/other89.sh _xe cache/nb89_src_two37.py "exact2" "plain"; $PY ../e350/run350.py b

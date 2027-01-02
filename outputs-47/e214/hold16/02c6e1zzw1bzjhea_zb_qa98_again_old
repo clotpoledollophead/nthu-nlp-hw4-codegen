@@ -1,0 +1,3 @@
+# E363 with the judge text of version 92: the closest decisions of V92 + E362 are asked once more (starts when the answers of qa97_telling_old are complete)
+until grep -q "gpuq: 02c6e1zzw1bzjhea_zb_qa97_telling_old exit" run214.log; do sleep 3; done
+../v89nb/other89.sh _ta cache/nb93_ta.py "test style orig" "again again_think"

@@ -1,0 +1,13 @@
+== _n920: J [0.873, 9, 287], T [0.934, 9, 61]
+   reading  166 -> 166  (+ - | - -)
+   24       13 -> 13  (+ - | - -)
+   style    117 -> 117  (+ - | - -)
+   orig     106 -> 106  (+ - | - -)
+   different from version 92: 899 exact (-0.31) [false, false, false, false, false]
+== _n92l: J [0.873, 9, 287], T [0.969, 9, 61]
+   reading  166 -> 167  (+ 899 | - -)
+   24       13 -> 14  (+ 899 | - -)
+   style    117 -> 117  (+ - | - -)
+   orig     106 -> 106  (+ - | - -)
+   together (every task once per set): right 1, wrong 0 | test answers that differ from _n920: 899
+   different from version 92: -

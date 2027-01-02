@@ -1,0 +1,2 @@
+# E359: eight more programs of Qwen3-8B for the precise descriptions with different results (four with temperature 0.6 and another seed, four with temperature 1.0)
+cd ../e359; SEED=2027 TEMP=0.6 $VP worker359.py in_exact.jsonl out_exact_q3.a.jsonl 0 1 9216 $Q3 && SEED=2028 TEMP=1.0 $VP worker359.py in_exact.jsonl out_exact_q3.b.jsonl 0 1 9216 $Q3

@@ -1,0 +1,3 @@
+Loaded 103 training, 31 dev and 240 test tasks.
+qwen35: 240 of 271 prompts to generate
+qwen35: reasoning reached the limit in 480/1084 samples

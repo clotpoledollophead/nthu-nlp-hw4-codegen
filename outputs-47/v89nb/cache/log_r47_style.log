@@ -1,0 +1,72 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 1 s]
+[cell 3 done, 1 s]
+[cell 4 done, 1 s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 36 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 36 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 47 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 53 s]
+Own wording: 256 of 600 test descriptions (border -0.057)
+[cell 10 done, 53 s]
+[cell 11 done, 53 s]
+plain: 128 of 128 answers known
+plain_qwen35: 0 of 0 answers known
+plain_qwen3: 0 of 0 answers known
+[cell 12 done, 53 s]
+0 comparisons for 0 short descriptions, 125 for 59 exact ones
+[cell 13 done, 53 s]
+hand_qwen3_think: 59 of 59 answers known
+hand_qwen35_think: 59 of 59 answers known
+5 results by hand that no program returns, for 5 tasks
+fit_qwen3_think: 5 of 5 answers known
+fit_qwen35_think: 5 of 5 answers known
+mend1_q3_think: 6 of 6 answers known
+mend2_q3_think: 2 of 2 answers known
+mend3_q3_think: 2 of 2 answers known
+mend1_q35_think: 4 of 4 answers known
+mend2_q35_think: 2 of 2 answers known
+mend3_q35_think: 2 of 2 answers known
+23 programs return such a result, for 4 tasks
+129 comparisons with the new results
+[cell 14 done, 53 s]
+choose: 258 of 258 answers known
+with_rules: 250 of 250 answers known
+without_rules: 258 of 258 answers known
+[cell 15 done, 54 s]
+reverse: 498 of 498 answers known
+[cell 16 done, 55 s]
+38 of 129 comparisons are close
+think: 150 of 150 answers known
+[cell 17 done, 55 s]
+Step 12 replaced 3 answers: MBPP/765 MBPP/773 MBPP/584
+Wrote 128 rows to submission.csv; 0 without outputs.
+Total time of this run: 0.9 min
+[cell 18 done, 55 s]
+missing: {}
+3 answers replaced: 584 765 773
+style: V87 115 -> 117 of 128 | better 765 773 | worse 

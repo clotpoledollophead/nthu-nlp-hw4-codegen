@@ -1,0 +1,26 @@
+### 12-26 19:14 Coder-7B's likelihood
+L3 ready: False | tasks with rivals: {'orig': 72, 'short2': 143, 'test': 146} | close comparisons still without a slower look: {'orig': 0, 'short2': 0, 'test': 0}
+present rule: J P T     all agree     3:1 | labelled +1 -0 | practice +5 -1 | value +0.86 | right: 780 p140 p205 p342 p60 p957 | wrong: p9 | test answers it changes: 4
+   J P L7 T  none         10:1 | labelled +2 -1 | practice +8 -2 | value +0.10 | right: 756 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 644 p202 p9 | test answers it changes: 7
+   J P L7 T  none          6:1 | labelled +2 -1 | practice +8 -2 | value +0.10 | right: 756 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 644 p202 p9 | test answers it changes: 7
+   J P L7 T  slower look  10:1 | labelled +1 -1 | practice +8 -2 | value -0.21 | right: 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 644 p202 p9 | test answers it changes: 6
+   J P L7 T  slower look   6:1 | labelled +1 -1 | practice +8 -2 | value -0.21 | right: 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 644 p202 p9 | test answers it changes: 6
+   J P L7 T  none          3:1 | labelled +3 -2 | practice +8 -4 | value -2.59 | right: 581 756 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 596 644 p202 p326 p659 p9 | test answers it changes: 7
+   J P L7 T  slower look   3:1 | labelled +1 -2 | practice +8 -4 | value -3.21 | right: 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 596 644 p202 p326 p659 p9 | test answers it changes: 6
+nested check -0.09, present rule +0.86 -> failed
+### 12-26 22:13 with the likelihood of all three models
+L3 ready: True | tasks with rivals: {'orig': 72, 'short2': 143, 'test': 146} | close comparisons still without a slower look: {'orig': 0, 'short2': 0, 'test': 0}
+present rule: J P T     all agree     3:1 | labelled +1 -0 | practice +5 -1 | value +0.86 | right: 780 p140 p205 p342 p60 p957 | wrong: p9 | test answers it changes: 4
+   J P L7 T  none         10:1 | labelled +2 -1 | practice +8 -2 | value +0.10 | right: 756 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 644 p202 p9 | test answers it changes: 7
+   J P L7 T  none          6:1 | labelled +2 -1 | practice +8 -2 | value +0.10 | right: 756 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 644 p202 p9 | test answers it changes: 7
+   J P L7 T  slower look  10:1 | labelled +1 -1 | practice +8 -2 | value -0.21 | right: 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 644 p202 p9 | test answers it changes: 6
+   J P L7 T  slower look   6:1 | labelled +1 -1 | practice +8 -2 | value -0.21 | right: 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 644 p202 p9 | test answers it changes: 6
+   J P L3 T  slower look  10:1 | labelled +1 -1 | practice +7 -2 | value -0.52 | right: 780 p140 p205 p415 p473 p60 p906 p957 | wrong: 783 p202 p9 | test answers it changes: 5
+   J P L3 T  none         10:1 | labelled +1 -1 | practice +7 -2 | value -0.52 | right: 780 p140 p205 p415 p473 p60 p906 p957 | wrong: 783 p202 p9 | test answers it changes: 6
+   J P L3 T  none          6:1 | labelled +2 -1 | practice +7 -3 | value -1.21 | right: 756 780 p140 p205 p415 p473 p60 p906 p957 | wrong: 783 p202 p339 p9 | test answers it changes: 7
+   J P L3 T  slower look   6:1 | labelled +1 -1 | practice +7 -3 | value -1.52 | right: 780 p140 p205 p415 p473 p60 p906 p957 | wrong: 783 p202 p339 p9 | test answers it changes: 5
+   J P L7 T  none          3:1 | labelled +3 -2 | practice +8 -4 | value -2.59 | right: 581 756 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 596 644 p202 p326 p659 p9 | test answers it changes: 7
+   J P L7 T  slower look   3:1 | labelled +1 -2 | practice +8 -4 | value -3.21 | right: 780 p140 p205 p307 p415 p473 p60 p906 p957 | wrong: 596 644 p202 p326 p659 p9 | test answers it changes: 6
+   J P L3 T  none          3:1 | labelled +2 -2 | practice +7 -5 | value -4.21 | right: 756 780 p140 p205 p415 p473 p60 p906 p957 | wrong: 644 783 p202 p339 p659 p832 p9 | test answers it changes: 8
+   J P L3 T  slower look   3:1 | labelled +1 -2 | practice +7 -5 | value -4.52 | right: 780 p140 p205 p415 p473 p60 p906 p957 | wrong: 644 783 p202 p339 p659 p832 p9 | test answers it changes: 7
+nested check -0.51, present rule +0.86 -> failed

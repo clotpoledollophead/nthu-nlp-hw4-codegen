@@ -1,0 +1,3 @@
+#!/bin/bash
+# E379 (a): how likely are the given calls after a typical program of each result (Qwen3.5-9B, then Coder-7B); practice set and labelled tasks with their own sentences
+../v89nb/other89.sh _in cache/nb95_src_inputs.py "short2 orig" "inputs35 inputs7"

@@ -1,0 +1,3 @@
+#!/bin/bash
+# E383, second variant: one yes of the two answers is enough to judge a description by writing the steps down; prompts that the first variant's job is answering at the moment (list _st) are left to it
+SKIP=_st ../v89nb/other89.sh _su ../e383/src383b.py "test style orig" "choose choose_steps with_rules without_rules by_steps think last_line"

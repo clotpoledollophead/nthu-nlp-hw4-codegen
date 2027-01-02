@@ -1,0 +1,3 @@
+# E350, second version: Qwen3-8B (thinking mode) writes the exact sentences for programs whose results are known, then the data folder is prepared
+for i in $(seq 90); do [ -s ../e350/in350.jsonl ] && break; sleep 2; done; [ -s ../e350/in350.jsonl ] || exit 1
+$VP ../v89nb/store/qwen_worker.py ../e350/in350.jsonl ../e350/out350.jsonl 0 1 $((6144 + 1024 + 4096)) $Q3; $PY ../e350/make350.py read ../e350/out350.jsonl && $PY ../e350/run350.py prep

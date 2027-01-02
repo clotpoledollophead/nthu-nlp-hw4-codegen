@@ -1,0 +1,4 @@
+new results compared: {'orig': (28, 37), 'short2': (51, 65), 'test': (49, 61)} (tasks, results) | asked slowly: 13
+right results among them: [('626', {'J': 0.46, 'P': -0.02, 'T': 1.0}), ('572', {'J': -0.99, 'P': -0.87, 'T': None}), ('p475', {'J': -0.99, 'P': -0.35, 'T': None}), ('p642', {'J': 0.18, 'P': -0.21, 'T': 0.0})]
+known tasks: {'right': '1 (626)', 'wrong': '0 ()', 'neither': '3 (p140 p13 p60)'} value +0.31 -> PASSED
+test answers that would change (not shown before the rule passes): 0

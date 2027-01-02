@@ -1,0 +1,2 @@
+# E343: Qwen3.5-9B names its own precedents out of all 240 pairs (short sentence -> exact description), then compares with them: labelled short descriptions
+../v89nb/other89.sh _nm cache/nb92_src_named.py "orig" "choose_list with_named"

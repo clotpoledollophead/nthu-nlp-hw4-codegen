@@ -1,0 +1,3 @@
+#!/bin/bash
+# E363 for version 94 with E366 (completed last lines) instead of E365: the closest decisions are asked once more
+../v89nb/other89.sh _nmwtual cache/nb93_nmwtual.py "test style orig" "last_line again again_think again_last_line"

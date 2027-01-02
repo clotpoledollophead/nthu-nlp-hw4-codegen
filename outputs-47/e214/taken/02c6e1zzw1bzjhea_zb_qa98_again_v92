@@ -1,0 +1,3 @@
+#!/bin/bash
+# E363 on version 92 itself (E362, the telling calls, failed with this judge text: 243 is lost): the closest decisions of V92 are asked once more
+../v89nb/other89.sh _a cache/nb93_a.py "test style orig" "again again_think"

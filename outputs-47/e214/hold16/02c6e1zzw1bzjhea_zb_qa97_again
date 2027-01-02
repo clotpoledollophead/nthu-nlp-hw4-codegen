@@ -1,0 +1,2 @@
+# E363: the closest decisions are asked once more (only after the new explanation has passed the pairs test): version 92 + new explanation + calls that tell the rivals apart, and the same with the neutral-name programs
+DUMP= ../v89nb/other89.sh _nfwta cache/nb93_nfwta.py "test style orig" "again again_think"

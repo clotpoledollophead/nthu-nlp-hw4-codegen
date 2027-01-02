@@ -1,0 +1,4 @@
+### 12-27 00:04 ../.venv5/bin/python -W ignore e448/prep448.py
+shares missing: none
+new results (tasks, results): {'test': (47, 65), 'orig': (32, 39), 'short2': (66, 83)} | tasks that are wrong now and get their right result: [('orig', '574', 0.77), ('short2', '275', 0.1), ('short2', '375', 0.33), ('short2', '916', 0.17)] | other labelled or practice tasks with new results: 92
+-> go on with the new results

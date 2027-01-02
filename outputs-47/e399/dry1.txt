@@ -1,0 +1,5 @@
+short2: missing: {'plain_header': 47, 'plain_page': 47, 'plain_recite': 47, 'plain_middle': 47, 'plain_cpp': 47, 'choose': 70, 'with_rules': 548, 'without_rules': 84}
+short2: V87 150 -> 151 of 240 | better 60 | worse 
+orig: missing: {'with_rules': 318, 'without_rules': 8}
+orig: V87 104 -> 104 of 128 | better  | worse 
+公曆 20廿六年 十二月 廿五日 週五 十七時十六分卅一秒

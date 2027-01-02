@@ -1,0 +1,13 @@
+reference: [[1.0, 2.0, 3.0, 5.0, 7.0], [1.0, 2.0, 3.0, 5.0, 7.0, 11.0, 13.0, 17.0, 23.0, 25.0], [1.0, 2.0, 3.0, 5.0, 7.0, 11.0, 13.
+q35  plain   right 0 of 8 | most frequent: [('no result', 3), ('[[1.0, 3.0, 7.0], [1.0, 3.0, 7.0, 11.0, 17.0, 23.0], [1.0, 3.0, 7.0, 11.0, 17.0,', 1), ('[[2.0, 3.0, 5.0, 6.0, 9.0], [2.0, 3.0, 5.0, 6.0, 9.0, 11.0, 12.0, 17.0, 18.0, 23', 1)]
+      how a wrong answer explains the term: def get_ludic(n): /     if n < 2: /         return [] /      /     # Start with all numbers from 2 to n /     ludic_numbers = list(range(2, n + 1))
+q35  recall  right 0 of 8 | most frequent: [('no result', 3), ('[[1.0, 1.0], [1.0, 1.0], [1.0, 1.0]]', 2), ('[[1.0], [1.0], [1.0]]', 1)]
+      how a wrong answer explains the term: # Ludic Numbers Explanation
+q3   plain   right 0 of 8 | most frequent: [('[[1.0, 3.0, 7.0], [1.0, 3.0, 7.0, 13.0, 19.0], [1.0, 3.0, 7.0, 13.0, 19.0, 27.0,', 4), ('[[1.0], [1.0], [1.0]]', 2), ('[[1.0, 3.0, 7.0, 9.0], [1.0, 3.0, 7.0, 13.0, 19.0, 25.0], [1.0, 3.0, 7.0, 13.0, ', 1)]
+      how a wrong answer explains the term: To solve the problem of generating all **ludic numbers** less than or equal to a given integer `n`, we need to simulate the **ludic number generation process**, which is a variant of the Sieve of Eratosthenes. The process works as follows:
+q3   recall  right 0 of 8 | most frequent: [('no result', 4), ('[[1.0, 3.0, 7.0, 9.0], [1.0, 3.0, 7.0, 13.0, 19.0, 25.0], [1.0, 3.0, 7.0, 13.0, ', 2), ('[[1.0], [1.0], [1.0]]', 2)]
+      how a wrong answer explains the term: To solve the problem of finding all **Ludic numbers** less than or equal to a given integer `n`, we first need to understand the algorithm for generating them.
+7b   plain   right 0 of 40 | most frequent: [('[[6.0], [6.0, 18.0], [42.0]]', 9), ('no result', 7), ('[[1.0], [1.0], [1.0]]', 2)]
+      how a wrong answer explains the term: A Ludic number is a number that remains in a sequence after a certain number of elements are removed. The sequence starts with all natural numbers, and each time a number is removed, the next number in the sequence is the next number after the last removed number.
+7b   recall  right 0 of 40 | most frequent: [('no result', 9), ('[[], [], []]', 4), ('[[1.0, 3.0, 7.0], [1.0, 3.0, 7.0, 15.0], [1.0, 3.0, 7.0, 15.0, 31.0]]', 3)]
+      how a wrong answer explains the term: Ludic numbers are a sequence of natural numbers in which every nth number is removed from the sequence, starting from the first number (n = 1) and continuing with increasing values of n. The first few ludic numbers are 1, 2, 3, 7, 13, 23, 31, 47, 53, 67, 79, 97, 103, 109, 131, 137, 163, 167, 191, 193, 199, 223, 227, 251, 257, 263, 269, 281, 283, 307, 311, 317, 331, 337, 347, 353, 373, 379, 383, 397, 401, 409, 421, 43

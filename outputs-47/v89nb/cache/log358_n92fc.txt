@@ -1,0 +1,9 @@
+== _n92fc
+comparisons: {'test': 698, 'orig': 237, 'style': 129} | asked in thinking mode: {'test': 109, 'orig': 7, 'style': 38} | rule sets without letters: {'test': 5, 'orig': 0, 'style': 2}
+separation alone (exact test descriptions): {'J': '0.883 (9/287)', 'W': '0.871 (9/277)', 'F': '0.887 (9/287)', 'P': '0.669 (9/287)', 'R': '0.875 (9/287)', 'T': '0.926 (9/61)', 'Tr': '0.917 (9/61)', 'Tn': '0.926 (9/61)'}
+J P R T U G exact: 12 replaced, reading 160 -> 167 (+ 218 243 374 391 652 709 899 906 | - 851), affected: V85's 128 218 243 374 391 652 709 899 906 907, other 857; own: 3 replaced
+          orig 104 -> 106 (+ 773 780 | - -), without the rule tasks 86 -> 87
+          style 115 -> 117 (+ 765 773 | - -), without the rule tasks 92 -> 93
+J P R T U exact: 12 replaced, reading 160 -> 167 (+ 218 243 374 391 652 709 899 906 | - 851), affected: V85's 128 218 243 374 391 652 709 899 906 907, other 857; own: 3 replaced
+          orig 104 -> 106 (+ 773 780 | - -), without the rule tasks 86 -> 87
+          style 115 -> 117 (+ 765 773 | - -), without the rule tasks 92 -> 93

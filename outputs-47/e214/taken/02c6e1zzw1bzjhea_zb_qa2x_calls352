@@ -1,0 +1,3 @@
+# E352: Qwen3.5-9B writes easier calls for every pair of results (test and both labelled sets), two answers each, no thinking
+cat ../e352/calls_in_orig.jsonl ../e352/calls_in_style.jsonl ../e352/calls_in_test.jsonl > ../e352/calls_in.jsonl
+$VP ../v89nb/store/compare_worker.py ../e352/calls_in.jsonl ../e352/calls_out.jsonl answers $Q35

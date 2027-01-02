@@ -1,0 +1,5 @@
+different from version 97: 838
+| ＋接續程式取六種開頭的平均、補上最後一行（版本 95） | 169 | 119 | 106 |
+| ＋步驟證明（版本 97） | 170 | 119 | 106 |
+| **＋每一步都試一遍的程式（步驟 9b）（最終系統）** | **170** | **119** | **106** |
+{'SCORE95': '0.9550', 'SCORE97': '（沒有上傳）', 'SCORE98': '（尚未上傳）', 'KN89': 19, 'CHANGED': 19, 'DIFF94': 7, 'DIFF98': 1, 'EXCH': 15, 'EXBETTER': 14, 'EXWORSE': 0, 'EXBOTH': 0, 'EXBOTHTEXT': '', 'EXOPENTEXT': '、1 題無法從敘述決定', 'OWNCH': 4, 'STEPTASKS': 14, 'STEPAGREE': 5, 'V89O': 106, 'V89S': 119}

@@ -1,0 +1,2 @@
+# E338 and E336 on the practice set: the judge with precedents, and the comparison's verdict at earlier points
+../v89nb/other89.sh _xpr cache/nb89_src_prec.py "short2" "with_precedents"; $VP ../e336/stop336.py ../e336/out336x.jsonl ../v89nb/cache/dump_with_rules_short2_x.jsonl ../v89nb/cache/dump_without_rules_short2_x.jsonl

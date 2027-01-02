@@ -1,0 +1,43 @@
+12-26 17:59 night: shares e430/names exit 0
+12-26 18:15 night: shares e430/near24 exit 0
+12-26 18:15 night: scored e430 (eval430.py) exit 0
+12-26 18:15 night: scored e430 (_bPall) exit 0
+12-26 18:39 night: scored e432 (eval432.py) exit 0
+12-26 18:39 night: scored e432 (ER) exit 0
+12-26 19:14 night: scored e449 (Coder-7B's likelihood) exit 0
+12-26 19:48 night: shares e430/header35 exit 0
+12-26 19:55 night: scored e446 (J8) exit 0
+12-26 20:04 night: shares e430/header3 exit 0
+12-26 20:04 night: scored e430 (eval430.py) exit 0
+12-26 20:04 night: scored e430 (_bPmore) exit 0
+12-26 20:39 night: scored e440 (changed.py) exit 0
+12-26 21:29 night: scored e431 (shares_q35.json) exit 0
+12-26 21:29 night: scored e431 (shares_q3.json) exit 0
+12-26 21:29 night: scored e431 (shares_q3.json) exit 0
+12-26 21:29 night: scored e431 (ER) exit 0
+12-26 21:51 night: shares e442/header exit 0
+12-26 22:09 night: shares e442/page exit 0
+12-26 22:13 night: scored e449 (with the likelihood of all three models) exit 0
+12-26 22:13 night: scored e441 (eval441.py) exit 0
+12-26 22:13 night: scored e441 (ER) exit 0
+12-26 22:25 night: shares e442/middle exit 0
+12-26 22:36 night: shares e442/names exit 0
+12-26 22:41 night: shares e442/header35 exit 0
+12-26 22:50 night: shares e442/header3 exit 0
+12-26 22:50 night: scored e442 (prep442.py) exit 0
+12-26 22:50 night: queued c9_e442_rivals.sh
+12-26 23:05 night: shares e444/rand35 exit 0
+12-26 23:06 night: shares e444/rand3 exit 0
+12-26 23:21 night: shares e444/page3 exit 0
+12-26 23:35 night: shares e444/page35 exit 0
+12-26 23:37 night: shares e444/names3 exit 0
+12-27 00:04 night: shares e444/names35 exit 0
+12-27 00:04 night: scored e448 (prep448.py) exit 0
+12-27 00:04 night: scored e445 (eval445.py) exit 0
+12-27 00:04 night: queued e1_e448_round2.sh
+12-27 00:51 night: scored e442 (changed.py) exit 0
+12-27 00:51 night: scored e442 (changed.py) exit 0
+12-27 01:03 night: scored e445 (eval445.py) exit 0
+12-27 01:19 night: scored e447 (LX) exit 0
+12-27 07:00 night: 07:00, queue stopped; jobs not started: 
+12-27 07:00 night: 07:00: scoring loop ended

@@ -1,0 +1,90 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 2 s]
+[cell 3 done, 2 s]
+[cell 4 done, 2 s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 39 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 39 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 50 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 57 s]
+Own wording: 256 of 600 test descriptions (border -0.057)
+[cell 10 done, 57 s]
+[cell 11 done, 57 s]
+plain: 240 of 240 answers known
+plain_qwen35: 240 of 240 answers known
+plain_qwen3: 240 of 240 answers known
+[cell 12 done, 59 s]
+plain_header: 193 of 240 answers known
+plain_page: 193 of 240 answers known
+plain_recite: 193 of 240 answers known
+plain_middle: 193 of 240 answers known
+plain_cpp: 193 of 240 answers known
+[cell 13 done, 63 s]
+570 comparisons for 189 short descriptions, 0 for 0 exact ones
+[cell 14 done, 63 s]
+hand_qwen3_think: 0 of 0 answers known
+hand_qwen35_think: 0 of 0 answers known
+0 results by hand that no program returns, for 0 tasks
+fit_qwen3_think: 0 of 0 answers known
+fit_qwen35_think: 0 of 0 answers known
+0 programs return such a result, for 0 tasks
+570 comparisons with the new results
+[cell 15 done, 63 s]
+choose_names: 0 of 0 answers known
+names_coder: 0 of 0 answers known
+0 programs for 0 neutral headers: 0 more comparisons
+[cell 16 done, 63 s]
+choose: 1070 of 1140 answers known
+choose_steps: 0 of 0 answers known
+0 of 0 precise descriptions tell of steps: 
+with_rules: 1030 of 1030 answers known
+without_rules: 40 of 110 answers known
+by_steps: 0 of 0 answers known
+with_precedents: 1070 of 1140 answers known
+[cell 17 done, 64 s]
+every_step_think: 0 of 0 answers known
+The programs that try every step agree for 0 of 0 descriptions: 
+[cell 18 done, 64 s]
+reverse: 0 of 0 answers known
+[cell 19 done, 64 s]
+305 comparisons of short descriptions get a slower look with the examples of the collection
+precedent_q35_think: 0 of 610 answers known
+305 of 570 comparisons are close
+think: 104 of 610 answers known
+last_line: 22 of 1034 answers known
+[cell 20 done, 65 s]
+Step 12 replaced 10 answers: MBPP/140 MBPP/13 MBPP/205 MBPP/209 MBPP/553 MBPP/761 MBPP/134 MBPP/342 MBPP/60 MBPP/519
+Wrote 240 rows to submission.csv; 0 without outputs.
+Total time of this run: 1.1 min
+[cell 21 done, 65 s]
+missing: {'plain_header': 47, 'plain_page': 47, 'plain_recite': 47, 'plain_middle': 47, 'plain_cpp': 47, 'choose': 70, 'without_rules': 70, 'with_precedents': 70, 'precedent_q35_think': 610, 'think': 506, 'last_line': 1012}
+Traceback (most recent call last):
+  File "/home/S115065538/nthu-nlp-hw4-codegen/outputs-47/v89nb/collect89.py", line 127, in <module>
+    "reverse": g["REVERSE"].get(k), **({"shots": g["verdict"](g["WITH_SHOTS"], k)} if f"{k}|old first" in g.get("WITH_SHOTS", {}) else {}), **({"au_code": g["verdict"](g["AU_CODE"], k), "au_room": g["verdict"](g["AU_ROOM"], k), "au_think": g["picked"](g["AU_THINK"], k, 1)} if f"{k}|old first" in g.get("AU_CODE", {}) else {}), **({"tp": g["picked"](g["SHOT_LOOKS"], k, 1)} if k in g.get("SHOT_CLOSE", ()) else {}), **({"hand": g["hand_signal"](k), "by_hand": p.get("answers")} if "hand_signal" in g else {}), **({"hidden_with": g["verdict"](g["HIDDEN_WITH"], k) if g["CHOSEN"][k] else None, "hidden_without": g["verdict"](g["HIDDEN_WITHOUT"], k)} if k in g.get("HIDDEN_PAIRS", {}) else {}), "think": th, "asked": {i.split("|", 2)[2]: h for i, h in ASKED.items() if i.startswith(k + "|")}, "evidence": E.get(k), "new": p["key"], "old": key(g["FINAL"][t][1]), "outputs": p["outputs"], "show": [[p["old"][i], p["new"][i]] for i in list(p["old"])[:2]]}
+                                                                                                                                                                                                                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "cell20", line 61, in picked
+TypeError: unsupported operand type(s) for +: 'int' and 'str'

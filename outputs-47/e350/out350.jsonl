@@ -1,0 +1,231 @@
+{"id": "MBPP/3", "texts": ["Write a function that returns True if the number is not prime, False otherwise."], "cut": [false]}
+{"id": "MBPP/4", "texts": ["Write a function to retrieve the largest n integers from a list in descending order using the heap queue algorithm."], "cut": [false]}
+{"id": "MBPP/5", "texts": ["Write a function to compute the nth term of the sequence defined by a(0)=1, a(1)=1, and a(n) = a(n-1) + 2*a(n-2) for n \u2265 2, representing the number of ways to tile a 3xN board with dominoes."], "cut": [false]}
+{"id": "MBPP/6", "texts": ["Write a function to check whether two integers differ only in the least significant bit."], "cut": [false]}
+{"id": "MBPP/9", "texts": ["Write a function to return the minimal rotation count that restores the string to its original form."], "cut": [false]}
+{"id": "MBPP/11", "texts": ["Write a function to remove the first two occurrences of a given character from a string."], "cut": [false]}
+{"id": "MBPP/13", "texts": ["Write a function to return the most frequent words in the list, sorted alphabetically in case of ties, without including their counts."], "cut": [false]}
+{"id": "MBPP/14", "texts": ["Write a function to calculate the volume of a triangular prism using the formula (1/2 * length * breadth) * height."], "cut": [false]}
+{"id": "MBPP/15", "texts": ["Write a function to split a string into lists of lowercase letters and non-lowercase characters, preserving individual characters in separate lists."], "cut": [false]}
+{"id": "MBPP/16", "texts": ["Write a function to return True if a string consists of exactly two lowercase words separated by a single underscore, otherwise False."], "cut": [false]}
+{"id": "MBPP/18", "texts": ["Write a function to remove characters from the first string present in the second string, preserving the original order and duplicates."], "cut": [false]}
+{"id": "MBPP/20", "texts": ["Write a function to return True if the number is a power of two, otherwise False."], "cut": [false]}
+{"id": "MBPP/22", "texts": ["Write a function to return the first duplicate integer in a list, or -1 if no duplicates are found."], "cut": [false]}
+{"id": "MBPP/23", "texts": ["Write a function to find the maximum sum of elements in each sublist of a list of lists."], "cut": [false]}
+{"id": "MBPP/26", "texts": ["Write a function to return True if every element in every tuple of the list is equal to k, otherwise False."], "cut": [false]}
+{"id": "MBPP/27", "texts": ["Write a function to filter out strings from a list that consist solely of digits, preserving others."], "cut": [false]}
+{"id": "MBPP/31", "texts": ["Write a function to return the k most frequent integers in a list, breaking ties by first occurrence."], "cut": [false]}
+{"id": "MBPP/35", "texts": ["Write a function to return the nth pronic number, which is the product of n and n+1."], "cut": [false]}
+{"id": "MBPP/44", "texts": ["Write a function to check if the string begins with a word (sequence of word characters) at the beginning."], "cut": [false]}
+{"id": "MBPP/47", "texts": ["Write a function to return 1 if a equals b, else 0."], "cut": [false]}
+{"id": "MBPP/48", "texts": ["Write a function to set the odd bit positions within a positive integer's binary representation, up to its bit length."], "cut": [false]}
+{"id": "MBPP/56", "texts": ["Write a function to check if twice the reversed number equals the original number plus 1."], "cut": [false]}
+{"id": "MBPP/57", "texts": ["Write a function to return the digits in their original order as a concatenated number."], "cut": [false]}
+{"id": "MBPP/60", "texts": ["Write a function to return the length of the longest contiguous subarray where adjacent elements have an absolute difference of at most one."], "cut": [false]}
+{"id": "MBPP/61", "texts": ["Write a function to count all substrings where the sum of their digits equals the substring's length."], "cut": [false]}
+{"id": "MBPP/68", "texts": ["Write a function to return True if the array has both non-decreasing and non-increasing steps, otherwise False."], "cut": [false]}
+{"id": "MBPP/70", "texts": ["Write a function to check whether all tuples in the list have a length equal to a specified value."], "cut": [false]}
+{"id": "MBPP/71", "texts": ["Write a function to sort a list of elements in-place using comb sort with a shrink factor of 1.3."], "cut": [false]}
+{"id": "MBPP/72", "texts": ["Write a function to check whether a number is a perfect square by verifying if it equals i\u00b2 for some integer i."], "cut": [false]}
+{"id": "MBPP/75", "texts": ["Write a function to filter tuples where all elements are divisible by a given number."], "cut": [false]}
+{"id": "MBPP/76", "texts": ["Write a function to compute the total number of rectangles in a grid with m rows and n columns."], "cut": [false]}
+{"id": "MBPP/79", "texts": ["Write a function to return 0 for even-length strings and 1 for odd-length strings using bitwise operation."], "cut": [false]}
+{"id": "MBPP/82", "texts": ["Write a function to calculate the volume of a sphere using the mathematical formula with \u03c0."], "cut": [false]}
+{"id": "MBPP/83", "texts": ["Write a function to return a single lowercase letter based on the sum of the 0-based positions of the input string's characters modulo 26."], "cut": [false]}
+{"id": "MBPP/84", "texts": ["Write a function to return the nth term of the Newman-Conway sequence, defined by P(1)=1, P(2)=1, and P(n) = P(P(n-1)) + P(n - P(n-1))."], "cut": [false]}
+{"id": "MBPP/91", "texts": ["Write a function to return a list of strings from the given list that contain the specified substring."], "cut": [false]}
+{"id": "MBPP/99", "texts": ["Write a function to return the binary representation of a decimal number as a string prefixed with '0b'."], "cut": [false]}
+{"id": "MBPP/100", "texts": ["Write a function to return the smallest palindrome greater than the specified number."], "cut": [false]}
+{"id": "MBPP/104", "texts": ["Write a function to sort a list of sublists by their first element, then second, using a lambda function as the key."], "cut": [false]}
+{"id": "MBPP/106", "texts": ["Write a function to concatenate the elements of a tuple with a list, placing the tuple's elements first."], "cut": [false]}
+{"id": "MBPP/108", "texts": ["Write a function to merge three sorted lists into one sorted list by taking the minimum of current elements from each list."], "cut": [false]}
+{"id": "MBPP/109", "texts": ["Write a function to find the index of the first occurrence of '1' in a binary string, returning -1 if none is found."], "cut": [false]}
+{"id": "MBPP/110", "texts": ["Write a function to find numbers in a specified range that are not covered by any given range pairs."], "cut": [false]}
+{"id": "MBPP/111", "texts": ["Write a function to return the common elements in nested lists as a list, with elements in arbitrary order."], "cut": [false]}
+{"id": "MBPP/115", "texts": ["Write a function to check if the input list or dictionary is non-empty."], "cut": [false]}
+{"id": "MBPP/117", "texts": ["Write a function to convert numeric strings in each tuple to floats, preserving the tuple structure."], "cut": [false]}
+{"id": "MBPP/119", "texts": ["Write a function to return the first element in a sorted array that is not equal to its next element, or -1 if all elements are the same."], "cut": [false]}
+{"id": "MBPP/120", "texts": ["Write a function to return the maximum product of elements in each tuple from a given list of pairs."], "cut": [false]}
+{"id": "MBPP/125", "texts": ["Write a function to find the maximum (number of 0s minus number of 1s) in any sub-string of the given binary string."], "cut": [false]}
+{"id": "MBPP/131", "texts": ["Write a function to reverse the vowels in a given string."], "cut": [false]}
+{"id": "MBPP/134", "texts": ["Write a function to check if the last element is even after adding the second last element p times, then checking parity."], "cut": [false]}
+{"id": "MBPP/136", "texts": ["Write a function to calculate electricity bills with tiered rates and surcharges applied based on the unit tiers, not the total units consumed."], "cut": [false]}
+{"id": "MBPP/137", "texts": ["Write a function to return the fraction of zeros in a list as a float."], "cut": [false]}
+{"id": "MBPP/139", "texts": ["Write a function to calculate a circle's circumference using the math module's pi value for precise results."], "cut": [false]}
+{"id": "MBPP/140", "texts": ["Write a function to extract elements that appear exactly once across all tuples in a list of tuples."], "cut": [false]}
+{"id": "MBPP/144", "texts": ["Write a function to calculate the sum of absolute differences between all pairs of elements in a sorted array."], "cut": [false]}
+{"id": "MBPP/155", "texts": ["Write a function to toggle the even-numbered bit positions (0-based) in a positive integer's binary representation."], "cut": [false]}
+{"id": "MBPP/158", "texts": ["Write a function to compute the sum of (max element - each element) divided by k, truncating decimal values, for all elements in the array."], "cut": [false]}
+{"id": "MBPP/159", "texts": ["Write a function to determine the season based on month and day, with transitions on March 20, June 21, and December 21."], "cut": [false]}
+{"id": "MBPP/160", "texts": ["Write a function to find the smallest nonnegative integer x and corresponding y such that a*x + b*y = n, returning None if no solution exists."], "cut": [false]}
+{"id": "MBPP/165", "texts": ["Write a function to count lowercase letters in a string that match their position in the English alphabet, where 'a' corresponds to position 1."], "cut": [false]}
+{"id": "MBPP/167", "texts": ["Write a function to find the smallest power of two greater than or equal to n, returning 0 when n is 0."], "cut": [false]}
+{"id": "MBPP/169", "texts": ["Write a function to return the nth Pell number using the recurrence P(n) = 2*P(n-1) + P(n-2), with P(0)=0 and P(1)=1."], "cut": [false]}
+{"id": "MBPP/173", "texts": ["Write a function to remove everything except alphanumeric characters and spaces from a string using regex."], "cut": [false]}
+{"id": "MBPP/177", "texts": ["Write a function to return the first pair of numbers between L and R (inclusive) whose least common multiple is also within the range, ordered by their appearance in the iteration."], "cut": [false]}
+{"id": "MBPP/178", "texts": ["Write a function to check if any regex pattern matches the given text and return True or False accordingly."], "cut": [false]}
+{"id": "MBPP/179", "texts": ["Write a function to check if the given number is equal to the next term in the sequence generated by summing the previous digits."], "cut": [false]}
+{"id": "MBPP/182", "texts": ["Write a function to count uppercase letters, lowercase letters, digits, and other characters in a string, returning a tuple of their counts in that order."], "cut": [false]}
+{"id": "MBPP/186", "texts": ["Write a function to return True if any of the provided regex patterns are found in the text, otherwise False."], "cut": [false]}
+{"id": "MBPP/189", "texts": ["Write a function to find the first missing positive integer using an in-place algorithm to rearrange elements."], "cut": [false]}
+{"id": "MBPP/192", "texts": ["Write a function to check whether the last character of a string is both a letter and a number, returning False otherwise."], "cut": [false]}
+{"id": "MBPP/198", "texts": ["Write a function to compute the area of the largest triangle that can be inscribed in an ellipse with semi-axes a and b."], "cut": [false]}
+{"id": "MBPP/202", "texts": ["Write a function to remove characters at even indices from a string, returning those at odd positions."], "cut": [false]}
+{"id": "MBPP/205", "texts": ["Write a function to invert the bits of each integer in a given tuple, returning a list of non-negative integers."], "cut": [false]}
+{"id": "MBPP/206", "texts": ["Write a function to return a tuple of adjacent element concatenations from the given tuple."], "cut": [false]}
+{"id": "MBPP/209", "texts": ["Write a function to replace the root (minimum element) of a min-heap with a given value, maintaining the heap structure."], "cut": [false]}
+{"id": "MBPP/217", "texts": ["Write a function to return the first character that appears more than once, or None if no such character exists."], "cut": [false]}
+{"id": "MBPP/222", "texts": ["Write a function to check if the tuple contains no set elements."], "cut": [false]}
+{"id": "MBPP/223", "texts": ["Write a function to check if the given element is present in the sorted array using binary search."], "cut": [false]}
+{"id": "MBPP/226", "texts": ["Write a function to return the characters at odd indices of a given string."], "cut": [false]}
+{"id": "MBPP/229", "texts": ["Write a function to rearrange an array by moving all negative numbers to the front in their original order, followed by positive numbers in their original order."], "cut": [false]}
+{"id": "MBPP/236", "texts": ["Write a function to compute the sum of the first (N-K+1) integers, which equals (N-K+1)*(N-K+2)//2."], "cut": [false]}
+{"id": "MBPP/241", "texts": ["Write a function to create a three-dimensional array with dimensions m x n x o, filled with asterisks."], "cut": [false]}
+{"id": "MBPP/243", "texts": ["Write a function to group pairs by key, counting each value's occurrences, and return a list of key-value count pairs structured as nested lists."], "cut": [false]}
+{"id": "MBPP/244", "texts": ["Write a function to find the smallest perfect square greater than or equal to a given number."], "cut": [false]}
+{"id": "MBPP/246", "texts": ["Write a function to compute the integer square root using binary search, returning the largest integer whose square is less than or equal to the input."], "cut": [false]}
+{"id": "MBPP/251", "texts": ["Write a function to insert an element as a prefix to each item in a list, concatenating them into modified elements."], "cut": [false]}
+{"id": "MBPP/252", "texts": ["Write a function to convert a complex number to its polar coordinate representation as a tuple of magnitude and angle."], "cut": [false]}
+{"id": "MBPP/255", "texts": ["Write a function to generate all ordered tuples of specified length from a list of colors, allowing repetitions."], "cut": [false]}
+{"id": "MBPP/256", "texts": ["Write a function to count the number of prime numbers less than a given non-negative number."], "cut": [false]}
+{"id": "MBPP/260", "texts": ["Write a function to compute the nth Newman-Conway number using the recurrence relation a(n) = a(a(n-1)) + a(n - a(n-1))."], "cut": [false]}
+{"id": "MBPP/268", "texts": ["Write a function to compute the nth star number using the formula 6n(n\u22121)+1."], "cut": [false]}
+{"id": "MBPP/275", "texts": ["Write a function to return the first index of the maximum floor division value of elements by m."], "cut": [false]}
+{"id": "MBPP/276", "texts": ["Write a function to calculate cylinder volume using math.pi for precision, given radius r and height h."], "cut": [false]}
+{"id": "MBPP/280", "texts": ["Write a function to search for a value in a list and return True if found, False otherwise."], "cut": [false]}
+{"id": "MBPP/283", "texts": ["Write a function to check if each digit's frequency in the number is less than or equal to the digit's value."], "cut": [false]}
+{"id": "MBPP/287", "texts": ["Write a function to calculate the sum of squares of the first n natural numbers using a mathematical formula."], "cut": [false]}
+{"id": "MBPP/288", "texts": ["Write a function to count elements in the first N array entries that are coprime with the given modulus."], "cut": [false]}
+{"id": "MBPP/290", "texts": ["Write a function to return the longest sublist in a list of sublists, based on length."], "cut": [false]}
+{"id": "MBPP/296", "texts": ["Write a function to count array inversions, which currently returns zero regardless of input."], "cut": [false]}
+{"id": "MBPP/298", "texts": ["Write a function to filter elements from the first list that exist in any sublist of the second list, preserving order and duplicates from the first list."], "cut": [false]}
+{"id": "MBPP/299", "texts": ["Write a function to return the label with the highest aggregated value, without including the total."], "cut": [false]}
+{"id": "MBPP/300", "texts": ["Write a function to compute the sum of squares of combinations C(n, k) for k from 0 to n, which counts binary sequences of length 2n with equal sums in first and last n bits."], "cut": [false]}
+{"id": "MBPP/302", "texts": ["Write a function to return the position of the least significant set bit in a positive integer."], "cut": [false]}
+{"id": "MBPP/307", "texts": ["Write a function to insert a value into the list at the third position of a tuple and return the modified list."], "cut": [false]}
+{"id": "MBPP/311", "texts": ["Write a function to set the next higher bit than the most significant set bit in a positive integer."], "cut": [false]}
+{"id": "MBPP/315", "texts": ["Write a function to return the first longest even-length word in a string, or an empty string if no such word exists."], "cut": [false]}
+{"id": "MBPP/320", "texts": ["Write a function to compute the squared sum of first n natural numbers minus the sum of their squares."], "cut": [false]}
+{"id": "MBPP/324", "texts": ["Write a function to return the sum of elements at even indices and the sum of elements at odd indices in a tuple, using 0-based indexing."], "cut": [false]}
+{"id": "MBPP/325", "texts": ["Write a function that returns n if n \u2264 3, else recursively computes the minimum between the minimum of (i\u00b2 + get_Min_Squares(n - i\u00b2)) for i from 1 to n and get_Min_Squares(n-1) + 1."], "cut": [false]}
+{"id": "MBPP/340", "texts": ["Write a function to sum the three smallest numbers in a list, including zero if present."], "cut": [false]}
+{"id": "MBPP/342", "texts": ["Write a function to return the width of the narrowest range containing one value from each list."], "cut": [false]}
+{"id": "MBPP/346", "texts": ["Write a function to compute the Entringer number e(n, k) using the recurrence e(n, k) = e(n-1, 0) + e(n-1, k-1) with base cases e(n, 0) = 1 and e(n, n) = 1."], "cut": [false]}
+{"id": "MBPP/349", "texts": ["Write a function to check if a string is non-empty and contains only binary digits (0 and 1)."], "cut": [false]}
+{"id": "MBPP/357", "texts": ["Write a function to return the maximum value from each tuple in the list."], "cut": [false]}
+{"id": "MBPP/359", "texts": ["Write a function to check whether 2*c equals b squared for a quadratic equation."], "cut": [false]}
+{"id": "MBPP/364", "texts": ["Write a function to return the minimum number of flips needed to convert a binary string into an alternating sequence, starting with either '0' or '1'."], "cut": [false]}
+{"id": "MBPP/371", "texts": ["Write a function to find the smallest non-negative integer missing from a sorted array using binary search."], "cut": [false]}
+{"id": "MBPP/375", "texts": ["Write a function to round a number to the nearest multiple of a positive integer using standard Python rounding rules."], "cut": [false]}
+{"id": "MBPP/376", "texts": ["Write a function to replace all instances of tuple elements that appear more than once with 'MSP'."], "cut": [false]}
+{"id": "MBPP/378", "texts": ["Write a function to move the first element to the end of the given list."], "cut": [false]}
+{"id": "MBPP/382", "texts": ["Write a function to return the index of the rotation point in a circularly sorted array, where the array is rotated once."], "cut": [false]}
+{"id": "MBPP/384", "texts": ["Write a function to count the occurrences of the first element in a given array, treating it as the smallest value."], "cut": [false]}
+{"id": "MBPP/385", "texts": ["Write a function to return the nth Perrin number starting from index 0, defined by P(0)=3, P(1)=0, P(2)=2, and P(n)=P(n-3)+P(n-2)+P(n-1)."], "cut": [false]}
+{"id": "MBPP/386", "texts": ["Write a function to count the number of times the bracket balance goes negative, indicating the minimum adjacent swaps needed to balance the string."], "cut": [false]}
+{"id": "MBPP/387", "texts": ["Write a function to determine if the last digit of a hexadecimal number is even or odd."], "cut": [false]}
+{"id": "MBPP/391", "texts": ["Write a function to zip three lists into a list of dictionaries with keys 'id', 'name', and 'score'."], "cut": [false]}
+{"id": "MBPP/392", "texts": ["Write a function to return the sum of all digits in a number."], "cut": [false]}
+{"id": "MBPP/394", "texts": ["Write a function to check if the tuple is equal to its set, which is only possible if the tuple has unique elements and is ordered in a way that matches the set."], "cut": [false]}
+{"id": "MBPP/396", "texts": ["Write a function to return True if a nonempty string's first and last characters are the same, otherwise False."], "cut": [false]}
+{"id": "MBPP/403", "texts": ["Write a function to return True if a URL matches the regex pattern ^(https?:\\\\/\\\\/)?([\\\\da-z\\\\.-]+)\\\\.([a-z\\\\.]{2,6})([\\\\/\\\\w \\\\.-]*)*\\\\/?$, otherwise False."], "cut": [false]}
+{"id": "MBPP/406", "texts": ["Write a python function to check the parity of the number of set bits, returning 0 for even and 1 for odd."], "cut": [false]}
+{"id": "MBPP/407", "texts": ["Write a function to find the next greater integer with the same digits, returning None if no such permutation exists."], "cut": [false]}
+{"id": "MBPP/415", "texts": ["Write a function to return the maximum product from the two smallest or two largest numbers in a list."], "cut": [false]}
+{"id": "MBPP/416", "texts": ["Write a function to return the sum of a number's digits."], "cut": [false]}
+{"id": "MBPP/422", "texts": ["Write a function to compute the sum of cubes of the first n natural numbers using the formula [n(n+1)/2]^2."], "cut": [false]}
+{"id": "MBPP/425", "texts": ["Write a function to count the occurrences of a specific element in a list of sublists."], "cut": [false]}
+{"id": "MBPP/429", "texts": ["Write a function to return a tuple of elements where corresponding elements from two tuples are equal."], "cut": [false]}
+{"id": "MBPP/433", "texts": ["Write a function to check if the given number is greater than all elements in the array."], "cut": [false]}
+{"id": "MBPP/434", "texts": ["Write a function to check if a string fully matches the regex pattern 'a.*c'."], "cut": [false]}
+{"id": "MBPP/438", "texts": ["Write a function to count the number of unordered pairs of tuples that are reverses of each other in the given list."], "cut": [false]}
+{"id": "MBPP/444", "texts": ["Write a function to remove K elements from both ends of each tuple in a list, returning a list of tuples."], "cut": [false]}
+{"id": "MBPP/450", "texts": ["Write a function to extract strings of length greater than or equal to a specified size from a given list."], "cut": [false]}
+{"id": "MBPP/452", "texts": ["Write a function to return the difference between actual cost and sale amount when the sale is below cost, otherwise return 0."], "cut": [false]}
+{"id": "MBPP/453", "texts": ["Write a function to calculate the sum of all factors of a number except 1."], "cut": [false]}
+{"id": "MBPP/462", "texts": ["Write a function to return all non-empty list subsets by increasing size and original index combinations."], "cut": [false]}
+{"id": "MBPP/463", "texts": ["Write a function to return the maximum product of a contiguous subarray starting at the first element and extending to some position."], "cut": [false]}
+{"id": "MBPP/473", "texts": ["Write a function to return the intersection of two lists of tuples after sorting each tuple's elements, preserving the first occurrence order from the first list."], "cut": [false]}
+{"id": "MBPP/475", "texts": ["Write a function to return a list of (key, value) tuples sorted by ascending value."], "cut": [false]}
+{"id": "MBPP/478", "texts": ["Write a function to remove all lowercase letters from a given string using regex."], "cut": [false]}
+{"id": "MBPP/482", "texts": ["Write a function to return True if the string starts with one or more uppercase ASCII letters followed by one or more lowercase ASCII letters."], "cut": [false]}
+{"id": "MBPP/484", "texts": ["Write a function to remove tuples present in the second list from the first list, returning a tuple of unique remaining elements."], "cut": [false]}
+{"id": "MBPP/494", "texts": ["Write a function to convert a tuple of binary digits (0s and 1s) into an integer."], "cut": [false]}
+{"id": "MBPP/502", "texts": ["Write a function to return the remainder of two numbers, returning the divisor when the remainder is zero."], "cut": [false]}
+{"id": "MBPP/503", "texts": ["Write a function to sum all consecutive pairs in a given list."], "cut": [false]}
+{"id": "MBPP/505", "texts": ["Write a function to move all zeroes to the beginning of the given array."], "cut": [false]}
+{"id": "MBPP/509", "texts": ["Write a function to calculate the sum of odd numbers up to a given odd number, divided by the number itself using integer division."], "cut": [false]}
+{"id": "MBPP/513", "texts": ["Write a function to convert each tuple element to a string and append the given string to form a list of modified strings."], "cut": [false]}
+{"id": "MBPP/519", "texts": ["Write a function to calculate the volume of a regular tetrahedron given its edge length."], "cut": [false]}
+{"id": "MBPP/523", "texts": ["Write a function to check if a string contains only alphabetic characters."], "cut": [false]}
+{"id": "MBPP/524", "texts": ["Write a function to return the maximum sum of a strictly increasing subsequence, where each element is added once."], "cut": [true]}
+{"id": "MBPP/526", "texts": ["Write a function to return the string in title case, with the first letter of each word capitalized and the rest in lowercase."], "cut": [false]}
+{"id": "MBPP/529", "texts": ["Write a function to return the nth term of the sequence defined by S(0)=2, S(1)=1, and S(n) = 2*S(n-1) + S(n-2)."], "cut": [false]}
+{"id": "MBPP/534", "texts": ["Write a function to search a regex pattern in a string and return the start and end indices along with the matched substring, in that order."], "cut": [false]}
+{"id": "MBPP/535", "texts": ["Write a function to find the area of one circular end of a cylinder using the mathematical constant \u03c0."], "cut": [false]}
+{"id": "MBPP/540", "texts": ["Write a function to calculate the difference between the highest and lowest frequencies in an array of integers from 1 to n, including zero for missing elements."], "cut": [false]}
+{"id": "MBPP/544", "texts": ["Write a function to convert a list of tuples to a space-separated string of their elements."], "cut": [false]}
+{"id": "MBPP/545", "texts": ["Write a function to toggle the first (least significant) and 31st bits of a given integer."], "cut": [false]}
+{"id": "MBPP/546", "texts": ["Write a function to return the index of the last occurrence of a character in a string, or -1 if the character is not found."], "cut": [false]}
+{"id": "MBPP/547", "texts": ["Write a function to calculate the sum of integers from 1 to n using the formula n*(n+1)//2."], "cut": [false]}
+{"id": "MBPP/552", "texts": ["Write a function to return True if a sequence has constant differences between consecutive elements, indicating a linear sequence, else False."], "cut": [false]}
+{"id": "MBPP/553", "texts": ["Write a function to sum two integers from a tuple and return the result as a float."], "cut": [false]}
+{"id": "MBPP/570", "texts": ["Write a function to remove words containing any of the specified substrings from the input list."], "cut": [false]}
+{"id": "MBPP/599", "texts": ["Write a function to calculate the sum and average (as a float) of the first n natural numbers."], "cut": [false]}
+{"id": "MBPP/613", "texts": ["Write a function to return the tuple's second element (sublist) with the maximum lexicographical value from a list of tuples."], "cut": [false]}
+{"id": "MBPP/614", "texts": ["Write a function to calculate the total sum of all elements across all tuples in the given list."], "cut": [false]}
+{"id": "MBPP/642", "texts": ["Write a function to return unique rows in a matrix, sorted within each row, preserving the order of their first occurrence."], "cut": [false]}
+{"id": "MBPP/645", "texts": ["Write a function to extract the elements at the specified index from each tuple in the list."], "cut": [false]}
+{"id": "MBPP/651", "texts": ["Write a function to return True if all elements of the first tuple are present in the second tuple, otherwise False."], "cut": [false]}
+{"id": "MBPP/656", "texts": ["Write a function to compute the sum of absolute differences after sorting two arrays element-wise."], "cut": [false]}
+{"id": "MBPP/659", "texts": ["Write a function to return the list of repeated numbers in a list, with no specific order."], "cut": [false]}
+{"id": "MBPP/661", "texts": ["Write a function to return the maximum sum of a subsequence where no three consecutive elements are included, using dynamic programming to avoid three consecutive selections."], "cut": [false]}
+{"id": "MBPP/662", "texts": ["Write a function to sort a dictionary's items by the sorted order of their associated lists, preserving the original lists."], "cut": [false]}
+{"id": "MBPP/669", "texts": ["Write a function to return True if the string is a valid IPv4 address, False otherwise."], "cut": [false]}
+{"id": "MBPP/685", "texts": ["Write a function to calculate the sum of prime numbers less than n using the Sieve of Eratosthenes."], "cut": [false]}
+{"id": "MBPP/696", "texts": ["Write a function to concatenate corresponding sublists from two lists into merged lists."], "cut": [false]}
+{"id": "MBPP/707", "texts": ["Write a function to count the number of '1's in the binary representation of a given integer n."], "cut": [false]}
+{"id": "MBPP/709", "texts": ["Write a function to count distinct first elements for each second element in a list of pairs, returning a dictionary with second elements as keys and distinct first element counts as values."], "cut": [false]}
+{"id": "MBPP/711", "texts": ["Write a function to check if the product of digits at even (0-based) positions equals the product at odd (0-based) positions in the given number."], "cut": [false]}
+{"id": "MBPP/715", "texts": ["Write a function to convert a string of integers separated by commas and spaces into a tuple of integers."], "cut": [false]}
+{"id": "MBPP/724", "texts": ["Write a function to return the sum of the last `power` digits of the base."], "cut": [false]}
+{"id": "MBPP/730", "texts": ["Write a function to remove consecutive duplicates of a given list, including the first element only if it differs from the last."], "cut": [false]}
+{"id": "MBPP/761", "texts": ["Write a function to calculate the arc length from diameter and angle, using the absolute value of the angle to ensure a non-negative result."], "cut": [false]}
+{"id": "MBPP/768", "texts": ["Write a function to return 1 if a number has an odd count of set bits, otherwise 0."], "cut": [false]}
+{"id": "MBPP/771", "texts": ["Write a function to return True if each closing bracket's index in the brackets list matches the index of the corresponding opening bracket, otherwise False."], "cut": [false]}
+{"id": "MBPP/774", "texts": ["Write a function to return True if the string contains exactly one '@' and exactly one dot in the domain part, otherwise False."], "cut": [false]}
+{"id": "MBPP/816", "texts": ["Write a function to return an empty list for the given tuple."], "cut": [false]}
+{"id": "MBPP/819", "texts": ["Write a function to return a list of tuples showing consecutive duplicates and their counts, preserving the order of first occurrences in the input list."], "cut": [false]}
+{"id": "MBPP/823", "texts": ["Write a function to check if a string starts with a specified substring, returning True if it does and False otherwise."], "cut": [false]}
+{"id": "MBPP/826", "texts": ["Write a function to classify a triangle as acute, right, or obtuse using side lengths, returning lowercase strings for types and 'invalid' for invalid triangles."], "cut": [false]}
+{"id": "MBPP/830", "texts": ["Write a function to round a number to the nearest value with the specified number of decimal places."], "cut": [false]}
+{"id": "MBPP/838", "texts": ["Write a function to return the minimum number of swaps needed to make two equal-length binary strings equal, or -1 if the differing bits count is odd."], "cut": [false]}
+{"id": "MBPP/840", "texts": ["Write a function to check if the coefficient of x in a quadratic equation is zero, ensuring its roots are additive inverses."], "cut": [false]}
+{"id": "MBPP/849", "texts": ["Write a function to calculate the sum of distinct prime factors of a given number."], "cut": [false]}
+{"id": "MBPP/857", "texts": ["Write a function to apply str.strip to each string in a list using map."], "cut": [false]}
+{"id": "MBPP/859", "texts": ["Write a function to return all possible subsequences of a list, including the empty list."], "cut": [false]}
+{"id": "MBPP/860", "texts": ["Write a function to check if a non-empty string ends with an alphanumeric character."], "cut": [false]}
+{"id": "MBPP/867", "texts": ["Write a function to return 0 if the sum of the list is even, otherwise return 1."], "cut": [false]}
+{"id": "MBPP/871", "texts": ["Write a function to check if the second string is a prefix of the first string built incrementally."], "cut": [false]}
+{"id": "MBPP/873", "texts": ["Write a function to compute the nth Fibonacci number with F(1)=0, F(2)=1, using recursion."], "cut": [false]}
+{"id": "MBPP/874", "texts": ["Write a function to return True if the second string appears an even number of times in the first, else False."], "cut": [false]}
+{"id": "MBPP/880", "texts": ["Write a function to find the number of real roots of a quadratic equation by evaluating its discriminant."], "cut": [false]}
+{"id": "MBPP/888", "texts": ["Write a function to return a nested tuple of element differences between corresponding inner tuples of two nested input tuples."], "cut": [false]}
+{"id": "MBPP/906", "texts": ["Write a function to extract date tuples as integers from URL paths."], "cut": [false]}
+{"id": "MBPP/910", "texts": ["Write a function to validate a Gregorian date from integer month, day, and year, ensuring inputs are not strings."], "cut": [false]}
+{"id": "MBPP/913", "texts": ["Write a function to check if a string ends with one or more numeric digits."], "cut": [false]}
+{"id": "MBPP/914", "texts": ["Write a function to check whether the given string alternates between two characters, with each of the two positions containing up to two unique characters."], "cut": [false]}
+{"id": "MBPP/915", "texts": ["Write a function to rearrange a list of numbers by placing non-negative numbers first in their original order, followed by negative numbers in their original order."], "cut": [false]}
+{"id": "MBPP/916", "texts": ["Write a function to find and return the first triplet of three numbers in ascending order that sum to a target value, or None if no such triplet exists."], "cut": [false]}
+{"id": "MBPP/917", "texts": ["Write a function to return True if the string contains at least one uppercase letter immediately followed by at least one lowercase letter, otherwise False."], "cut": [false]}
+{"id": "MBPP/920", "texts": ["Write a function to remove tuples where all elements are None, preserving other tuples."], "cut": [false]}
+{"id": "MBPP/930", "texts": ["Write a function to return True if the input string exactly matches the regex pattern '^[ab]{2}$', otherwise False."], "cut": [false]}
+{"id": "MBPP/931", "texts": ["Write a function to return the fourth power of n, which is (n\u00b2)\u00b2."], "cut": [false]}
+{"id": "MBPP/941", "texts": ["Write a function to return the index of the first tuple element in a list."], "cut": [false]}
+{"id": "MBPP/949", "texts": ["Write a function to sort a list of tuples by the total number of digits in all elements of each tuple."], "cut": [false]}
+{"id": "MBPP/951", "texts": ["Write a function to return a list of tuples where each tuple is the maximum of the corresponding tuples from two input lists."], "cut": [false]}
+{"id": "MBPP/957", "texts": ["Write a function to find the zero-based position of the first set bit in a positive integer's binary representation."], "cut": [false]}
+{"id": "MBPP/965", "texts": ["Write a function to convert camel case string to snake case string, inserting an underscore before each uppercase letter, including the first character if it is uppercase."], "cut": [false]}
+{"id": "MBPP/966", "texts": ["Write a function to remove all empty tuples from a list of tuples and return the modified list."], "cut": [false]}
+{"id": "MBPP/967", "texts": ["Write a function to check if a string contains each of the five English vowels (a, e, i, o, u) at least once, regardless of order or repetition."], "cut": [false]}
+{"id": "MBPP/969", "texts": ["Write a function to group consecutive tuples by their first component and sum their second elements, returning a list of (key, sum) pairs."], "cut": [false]}

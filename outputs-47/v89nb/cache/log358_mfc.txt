@@ -1,0 +1,5 @@
+== _mfc
+separation alone (exact test descriptions): {'J': '0.937 (9/282)', 'W': '0.960 (9/272)', 'F': '0.871 (9/282)', 'P': '0.665 (9/282)', 'R': '0.877 (9/282)', 'T': '0.995 (9/82)', 'Tr': '0.990 (9/82)', 'Tn': '0.982 (9/82)'}
+J P R T U G exact: 9 replaced, reading 160 -> 167 (+ 218 243 374 391 652 709 906 | - -), affected: V85's 128 218 243 374 391 652 709 857 906, other -; own: 3 replaced
+          orig 104 -> 106 (+ 773 780 | - -), without the rule tasks 86 -> 87
+          style 115 -> 116 (+ 773 | - -), without the rule tasks 92 -> 92

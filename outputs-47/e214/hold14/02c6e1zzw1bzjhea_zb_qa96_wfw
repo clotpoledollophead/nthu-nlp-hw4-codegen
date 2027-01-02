@@ -1,0 +1,2 @@
+# E361: all program sources of part92w with the new explanation, read only with the chosen rules (var26.py + var61.py): the missing quick comparisons, then the slower look for close cases
+DUMP=with_rules ../v89nb/other89.sh _wfw cache/nb92_src_wfw.py "test style" "with_rules without_rules think"

@@ -1,0 +1,3 @@
+#!/bin/bash
+# E391, rest of the second half (paused at 12-25 17:12 for E396): solved examples drawn from the 32 most similar ones for every sample; continues where it stopped
+$VP ../e391/gen391.py Qwen/Qwen2.5-Coder-7B-Instruct c03e6d358207e414f1eca0bb1891e29f1db0e242 rand near

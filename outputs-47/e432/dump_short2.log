@@ -1,0 +1,87 @@
+[cell 0 done, 0 s]
+Loaded 103 training, 31 dev and 600 test tasks.
+[cell 1 done, 0 s]
+[cell 2 done, 1 s]
+[cell 3 done, 1 s]
+[cell 4 done, 1 s]
+coder_2026.jsonl: 0 of 631 tasks to generate
+coder_2027.jsonl: 0 of 631 tasks to generate
+[cell 5 done, 2 s]
+qwen3: 0 of 631 prompts to generate
+qwen3: reasoning reached the limit in 284/2524 samples
+repair1: 0 of 2524 prompts to generate
+repair1: changed 67 of 2524 programs
+Uncertain tasks: dev 15/31, test 246/600
+repair2: 0 of 1044 prompts to generate
+repair2: changed 35 of 1044 programs
+[cell 6 done, 38 s]
+qwen35: 0 of 631 prompts to generate
+qwen35: reasoning reached the limit in 792/2524 samples
+[cell 7 done, 38 s]
+Qwen3.5-9B took part in 461 of 631 tasks
+The reasoning models' agreement replaced 1 answers MBPP/22
+dev, 7B in-context (40): 25/31
+dev, Qwen3-8B (4): 24/31
+dev, 7B + Qwen3-8B: 24/31
+dev, all three models: 24/31
+dev, at least one correct candidate: 26/31
+[cell 8 done, 49 s]
+check: 0 of 2524 prompts to generate
+Step 6 replaced 0 answers
+Final dev accuracy: 24/31
+Wrote 600 rows to submission_v87.csv; 0 without outputs.
+[cell 9 done, 55 s]
+Own wording: 256 of 600 test descriptions (border -0.057)
+[cell 10 done, 55 s]
+[cell 11 done, 55 s]
+plain: 240 of 240 answers known
+plain_qwen35: 240 of 240 answers known
+plain_qwen3: 240 of 240 answers known
+[cell 12 done, 57 s]
+plain_header: 193 of 240 answers known
+plain_page: 193 of 240 answers known
+plain_recite: 193 of 240 answers known
+plain_middle: 193 of 240 answers known
+plain_cpp: 193 of 240 answers known
+[cell 13 done, 61 s]
+619 comparisons for 192 short descriptions, 0 for 0 exact ones
+[cell 14 done, 62 s]
+hand_qwen3_think: 0 of 0 answers known
+hand_qwen35_think: 0 of 0 answers known
+0 results by hand that no program returns, for 0 tasks
+fit_qwen3_think: 0 of 0 answers known
+fit_qwen35_think: 0 of 0 answers known
+0 programs return such a result, for 0 tasks
+619 comparisons with the new results
+[cell 15 done, 62 s]
+choose_names: 0 of 0 answers known
+names_coder: 0 of 0 answers known
+0 programs for 0 neutral headers: 0 more comparisons
+[cell 16 done, 62 s]
+choose: 1126 of 1238 answers known
+choose_steps: 0 of 0 answers known
+0 of 0 precise descriptions tell of steps: 
+with_rules: 958 of 1084 answers known
+without_rules: 34 of 154 answers known
+by_steps: 0 of 0 answers known
+[cell 17 done, 62 s]
+every_step_think: 0 of 0 answers known
+The programs that try every step agree for 0 of 0 descriptions: 
+[cell 18 done, 62 s]
+reverse: 0 of 0 answers known
+[cell 19 done, 62 s]
+29 of 619 comparisons are close
+think: 58 of 58 answers known
+last_line: 13 of 13 answers known
+[cell 20 done, 63 s]
+MBPP/349: the same yes or no for every call, replaced by the best supported result that contains both
+MBPP/930: the same yes or no for every call, replaced by the best supported result that contains both
+MBPP/523: the same yes or no for every call, replaced by the best supported result that contains both
+Step 12 replaced 13 answers: MBPP/140 MBPP/13 MBPP/957 MBPP/205 MBPP/906 MBPP/209 MBPP/761 MBPP/134 MBPP/342 MBPP/60 MBPP/349 MBPP/930 MBPP/523
+Wrote 240 rows to submission.csv; 0 without outputs.
+Total time of this run: 1.1 min
+[cell 21 done, 63 s]
+missing: {'plain_header': 47, 'plain_page': 47, 'plain_recite': 47, 'plain_middle': 47, 'plain_cpp': 47, 'choose': 112, 'with_rules': 126, 'without_rules': 120}
+13 answers replaced: 13 60 134 140 205 209 342 349 523 761 906 930 957
+short2: V87 150 -> 155 of 240 | better 205 342 60 906 957 | worse 
+pairs written: short2 619

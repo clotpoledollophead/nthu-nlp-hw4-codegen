@@ -1,0 +1,15 @@
+changed, exact: {'MBPP/128': 'better', 'MBPP/143': 'better', 'MBPP/159': 'open', 'MBPP/218': 'better', 'MBPP/243': 'better', 'MBPP/374': 'better', 'MBPP/391': 'better', 'MBPP/452': 'better', 'MBPP/652': 'better', 'MBPP/709': 'better', 'MBPP/857': 'better', 'MBPP/906': 'better', 'MBPP/907': 'better'} | short: 104 106 387 951
+different from version 89: {'106': ([[5, 6, 7, 9, 10], [6, 7, 8, 10, 11], [7, 8, 9, 11, 12]], [[9, 10, 5, 6, 7], [10, 11, 6, 7, 8], [11, 12, 7, 8, 9]]), '143': ([2, 3, 0], [2, 3, 1]), '159': (['winter', 'autumn', 'spring', 'autumn', 'winter'], ['Winter', 'Autumn', 'Spring', 'Autumn', 'Winter']), '452': ([300, None, None], [None, 100, 3000]), '534': ([['python', 0, 6], ['programming', 7, 18], ['language', 19, 27]], [0, 7, 19]), '857': ([['Red', 'Blue', 'Black', 'White', 'Pink'], ['python'], [' red ', 'green', ' black', 'blue ', ' orange', 'brown']], [[['R', 'e', 'd'], ['B', 'l', 'u', 'e'], ['B', 'l', 'a', 'c', 'k'], ['W', 'h', 'i', 't', 'e'], ['P', 'i', 'n', 'k']], [['p', 'y', 't', 'h', 'o', 'n']], [[' ', 'r', 'e', 'd', ' '], ['g', 'r', 'e', 'e', 'n'], [' ', 'b', 'l', 'a', 'c', 'k'], ['b', 'l', 'u', 'e', ' '], [' ', 'o', 'r', 'a', 'n', 'g', 'e'], ['b', 'r', 'o', 'w', 'n']]]), '899': ([Fal
+labelled short descriptions that get worse: - | exact style: -
+different from version 94: 106
+| 沒有（步驟 6 的答案） | 160 | 115 | 104 |
+| 比較（步驟 9） | 162 | 116 | 105 |
+| ＋接續程式碼（步驟 8） | 162 | 116 | 108 |
+| ＋反推敘述（步驟 10） | 164 | 116 | 108 |
+| ＋推理模式（步驟 11） | 167 | 116 | 109 |
+| ＋簡短敘述要全部一致 | 167 | 116 | 106 |
+| ＋同一個模型的證據權重較小（版本 91） | 167 | 116 | 106 |
+| ＋手算後補寫的程式（步驟 8b，版本 92） | 167 | 117 | 106 |
+| ＋精確敘述的說明、名稱中性的程式（步驟 8c）、能分辨對手的呼叫、沒有選擇的推理算無法決定（版本 94） | 169 | 119 | 106 |
+| **＋接續程式取六種開頭的平均、補上最後一行（最終系統）** | **169** | **119** | **106** |
+{'SCORE95': '（尚未上傳）', 'UNSURE': 0, 'UNSURET': 0, 'DIFF94': 7, 'DIFF95': 1, 'EXCH': 13, 'EXBETTER': 12, 'EXWORSE': 0, 'EXOPENTEXT': '、1 題無法從敘述決定', 'OWNCH': 4, 'V89O': 106, 'V89S': 119}

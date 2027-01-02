@@ -1,0 +1,99 @@
+Loaded 103 training, 31 dev and 600 test tasks.
+23 of 23 wording fixes match exactly one test description
+Reworded 24 of 734 descriptions: MBPP/709 MBPP/652 MBPP/907 MBPP/951 MBPP/490 MBPP/241 MBPP/906 MBPP/374 MBPP/26 MBPP/651 MBPP/104 MBPP/128 MBPP/534 MBPP/218 MBPP/143 MBPP/106 MBPP/391 MBPP/857 MBPP/411 MBPP/387 MBPP/452 MBPP/838 MBPP/243 MBPP/899
+734 sentences, kept in English because the answer had the wrong form: 0 []
+===== page 577 prompts, longest 4799
+ 39, 152, -639, 121, 44, 90, -190])
+```
+
+## 参考答案
+
+```python
+def sum_negativenum(nums):
+    total = sum(list(filter(lambda i: i < 0, nums)))
+    return total
+```
+
+## 练习
+
+编写一个 Python 函数，用于查找给定列表中非重复元素的和。
+
+函数：`find_sum(arr)`
+
+调用：
+
+```python
+find_sum([1, 2, 3, 1, 1, 4, 5, 6])
+find_sum([1, 10, 9, 4, 2, 10, 10, 45, 4])
+find_sum([12, 10, 9, 45, 2, 10, 10, 45, 10])
+```
+
+## 参考答案
+
+```python
+def find_sum(arr): 
+    arr.sort() 
+    sum = arr[0] 
+    for i in range(len(arr)-1): 
+        if (arr[i] != arr[i+1]): 
+            sum = sum + arr[i+1]   
+    return sum
+```
+
+## 练习
+
+编写一个 Python 函数，用于查找列表的列表中列表元素的最大和。
+
+函数：`maximum_Sum(list1)`
+
+调用：
+
+```python
+maximum_Sum([[1, 2, 3], [4, 5, 6], [10, 11, 12], [7, 8, 9]])
+maximum_Sum([[0, 1, 1], [1, 1, 2], [3, 2, 1]])
+maximum_Sum([[0, 1, 3], [1, 2, 1], [9, 8, 2], [0, 1, 0], [6, 4, 8]])
+maximum_Sum([[0, -1, -1], [-1, -1, -2], [-3, -2, -1]])
+```
+
+## 参考答案
+
+```python
+
+===== header 577 prompts, longest 4440
+-14, 13, -18, 12, -20])
+# sum_negativenum([19, -65, 57, 39, 152, -639, 121, 44, 90, -190])
+
+# 解题函数
+def sum_negativenum(nums):
+    total = sum(list(filter(lambda i: i < 0, nums)))
+    return total
+
+
+# Python3 程序，解决下面的问题：
+# 编写一个 Python 函数，用于查找给定列表中非重复元素的和。
+#
+# find_sum([1, 2, 3, 1, 1, 4, 5, 6])
+# find_sum([1, 10, 9, 4, 2, 10, 10, 45, 4])
+# find_sum([12, 10, 9, 45, 2, 10, 10, 45, 10])
+
+# 解题函数
+def find_sum(arr): 
+    arr.sort() 
+    sum = arr[0] 
+    for i in range(len(arr)-1): 
+        if (arr[i] != arr[i+1]): 
+            sum = sum + arr[i+1]   
+    return sum
+
+
+# Python3 程序，解决下面的问题：
+# 编写一个 Python 函数，用于查找列表的列表中列表元素的最大和。
+#
+# maximum_Sum([[1, 2, 3], [4, 5, 6], [10, 11, 12], [7, 8, 9]])
+# maximum_Sum([[0, 1, 1], [1, 1, 2], [3, 2, 1]])
+# maximum_Sum([[0, 1, 3], [1, 2, 1], [9, 8, 2], [0, 1, 0], [6, 4, 8]])
+# maximum_Sum([[0, -1, -1], [-1, -1, -2], [-3, -2, -1]])
+
+# 解题函数
+def maximum_Sum(list1):
+

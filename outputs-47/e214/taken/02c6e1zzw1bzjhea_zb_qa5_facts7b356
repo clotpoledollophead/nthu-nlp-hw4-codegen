@@ -1,0 +1,2 @@
+# E356: Coder-7B writes 40 programs per precise description with the explanation of how these descriptions were made; only a source of new results
+$VP ../e292/chat292.py ../e356/in_7b.jsonl ../e356/out_7b.jsonl

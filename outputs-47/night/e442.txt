@@ -1,0 +1,172 @@
+### 12-26 22:50 ../.venv5/bin/python -W ignore e442/prep442.py
+forms: {'header': 472, 'page': 472, 'middle': 472, 'header35': 472, 'header3': 472, 'names': 344}
+version 101  labelled exact 119 of 128, reading list 170 of 170, exact test answers replaced 14
+PX           labelled exact 118 of 128, reading list 168 of 170, exact test answers replaced 14
+   PX: labelled better -, worse 581; reading list worse 147 452; 2 test answers differ from version 101 -> failed
+PX3          labelled exact 118 of 128, reading list 167 of 170, exact test answers replaced 14
+   PX3: labelled better -, worse 581; reading list worse 143 147 452; 4 test answers differ from version 101 -> failed
+   separation on the labelled comparisons, plain: 0.752 (6/98)
+   separation on the labelled comparisons, header: 0.767 (6/98)
+   separation on the labelled comparisons, page: 0.821 (6/98)
+   separation on the labelled comparisons, middle: 0.725 (6/98)
+   separation on the labelled comparisons, header35: 0.619 (6/98)
+   separation on the labelled comparisons, header3: 0.584 (6/98)
+new results: {'style': (54, 74), 'test': (141, 216)} (tasks, results) | labelled tasks that version 101 gets wrong: 574 584 603 612 617 626 640 769 783 | the right result is among the new ones: [('MBPP/574', 1.0), ('MBPP/769', 0.58)] | labelled tasks with new results, none of them right: 52
+highest share of the right result in any form: {'574': 1.0, '584': 0, '603': 0, '612': 0.25, '617': 0, '626': 0, '640': 0, '769': 0.58, '783': 0.9}
+-> go on with the comparisons
+### 12-27 00:51 env TAG=_f442 ../.venv5/bin/python -W ignore night/changed.py
+new comparisons: {'test': 216, 'style': 74} | on tasks where all programs agreed: {'test': 70, 'style': 28}
+labelled 119 -> 118 (+ - | - 788); reading list 170 -> 170 (- -)
+    617 both wrong           {'J': -0.5, 'P': -0.05, 'R': -0.46} sum -1.88 
+    617 both wrong           {'J': -0.44, 'P': -0.05, 'R': -0.92} sum -3.55 
+    618 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.13} sum -9.36 agreed
+    619 loses a right answer {'J': -1.0, 'P': -0.7, 'R': -0.2} sum -6.18 
+    619 loses a right answer {'J': -1.0, 'P': -0.7, 'R': -0.3} sum -6.37 
+    620 loses a right answer {'J': -0.83, 'P': -0.72, 'R': -0.18} sum -5.04 
+    620 loses a right answer {'J': -0.54, 'P': -0.72, 'R': -0.86} sum -5.91 
+    620 loses a right answer {'J': -0.81, 'P': -0.7, 'R': -0.57} sum -5.55 
+    622 loses a right answer {'J': -0.77, 'P': -0.95, 'R': -0.02} sum -7.32 
+    624 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.18} sum -9.46 
+    625 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.21} sum -9.50 agreed
+    626 both wrong           {'J': -0.96, 'P': 0.07, 'R': -0.12} sum -3.11 
+    626 both wrong           {'J': -0.99, 'P': 0.0, 'R': 0.09} sum -3.06 
+    627 loses a right answer {'J': -0.91, 'P': -0.78, 'R': 0.03} sum -5.59 agreed
+    627 loses a right answer {'J': -0.94, 'P': -0.75, 'R': -0.09} sum -5.97 agreed
+    633 loses a right answer {'J': -0.99, 'P': -0.62, 'R': -0.22} sum -5.82 agreed
+    638 loses a right answer {'J': -0.29, 'P': -0.97, 'R': -0.55} sum -7.45 
+    640 both wrong           {'J': -1.0, 'P': -0.28, 'R': 0.51} sum -3.14 
+    643 loses a right answer {'J': 0.0, 'P': -0.35, 'R': -0.55, 'T': -0.5} sum -3.04 
+    644 loses a right answer {'J': -1.0, 'P': -0.9, 'R': 0.11} sum -7.52 agreed
+    644 loses a right answer {'J': -1.0, 'P': -0.88, 'R': -0.03} sum -7.40 agreed
+    721 loses a right answer {'J': -0.66, 'P': -0.5, 'R': -0.18} sum -3.29 
+    721 loses a right answer {'J': -0.96, 'P': -0.42, 'R': -0.11} sum -4.76 
+    725 loses a right answer {'J': -0.57, 'P': -0.65, 'R': 0.01} sum -3.42 
+    726 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.04} sum -9.22 agreed
+    732 loses a right answer {'J': -1.0, 'P': -0.35, 'R': -0.45} sum -5.11 
+    739 loses a right answer {'J': -0.98, 'P': -0.23, 'R': 0.08} sum -3.77 
+    742 loses a right answer {'J': -0.74, 'P': -0.28, 'R': 0.03} sum -2.39 
+    742 loses a right answer {'J': -1.0, 'P': -0.28, 'R': 0.0} sum -4.06 
+    742 loses a right answer {'J': -0.93, 'P': -0.28, 'R': -0.0} sum -3.60 
+    745 loses a right answer {'J': -0.72, 'P': -0.72, 'R': -0.6} sum -5.45 
+    746 loses a right answer {'J': -0.02, 'P': -0.1, 'R': -0.03, 'T': -0.5} sum -1.29 
+    748 loses a right answer {'J': -1.0, 'P': -0.57, 'R': -0.51} sum -6.14 
+    751 loses a right answer {'J': -0.7, 'P': -0.47, 'R': -0.01} sum -3.01 agreed
+    752 loses a right answer {'J': -0.69, 'P': -0.85, 'R': 0.02} sum -5.20 
+    754 loses a right answer {'J': -0.2, 'P': -0.85, 'R': 0.02} sum -4.14 
+    756 loses a right answer {'J': -0.74, 'P': -0.23, 'R': -0.23} sum -2.66 agreed
+    756 loses a right answer {'J': -0.87, 'P': -0.23, 'R': -0.0} sum -2.93 agreed
+    756 loses a right answer {'J': -0.74, 'P': -0.23, 'R': -0.39} sum -2.96 agreed
+    762 loses a right answer {'J': -0.99, 'P': -0.88, 'R': -0.1} sum -7.50 agreed
+    765 both wrong           {'J': -0.21, 'P': -0.07, 'R': 0.66, 'T': 1.0} sum +3.95 
+    767 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.05} sum -9.24 agreed
+    769 RIGHT                {'J': -0.97, 'P': -0.2, 'R': -0.07} sum -3.94 
+    777 both wrong           {'J': -0.19, 'P': -0.68, 'R': -0.09, 'T': 0.5} sum -2.06 
+    780 loses a right answer {'J': -0.65, 'P': 0.0, 'R': -0.42} sum -2.00 
+    781 loses a right answer {'J': -0.96, 'P': -0.88, 'R': -0.82} sum -9.24 agreed
+    782 loses a right answer {'J': -0.98, 'P': -0.95, 'R': -0.07} sum -8.91 agreed
+    783 both wrong           {'J': -0.49, 'P': 0.0, 'R': -0.12, 'T': -0.5} sum -1.98 
+    784 loses a right answer {'J': -0.96, 'P': -0.95, 'R': -0.06} sum -8.91 agreed
+    784 loses a right answer {'J': -0.97, 'P': -0.95, 'R': -0.06} sum -8.91 agreed
+    788 loses a right answer {'J': 0.88, 'P': -0.75, 'R': 0.33, 'T': 1.0} sum +3.04 
+    788 loses a right answer {'J': -0.36, 'P': -0.82, 'R': 0.09, 'T': -0.65} sum -5.32 
+    800 loses a right answer {'J': -1.0, 'P': -0.97, 'R': -0.46} sum -9.97 agreed
+    800 loses a right answer {'J': -1.0, 'P': -0.97, 'R': -0.25} sum -9.57 agreed
+    801 loses a right answer {'J': -0.88, 'P': -0.7, 'R': 0.0} sum -4.91 
+    802 loses a right answer {'J': -0.01, 'P': -0.95, 'R': -0.01} sum -5.63 
+    802 loses a right answer {'J': -0.56, 'P': -0.95, 'R': -0.04} sum -6.72 
+    802 loses a right answer {'J': 0.13, 'P': -0.92, 'R': -0.04} sum -4.81 
+    805 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.51} sum -10.08 agreed
+    556 loses a right answer {'J': -0.97, 'P': -0.97, 'R': -0.08} sum -9.28 agreed
+    558 loses a right answer {'J': -0.85, 'P': -1.0, 'R': -0.15} sum -8.27 agreed
+    574 RIGHT                {'J': -1.0, 'P': -1.0, 'R': 0.03} sum -9.10 agreed
+    576 loses a right answer {'J': -0.65, 'P': -0.72, 'R': -0.25} sum -4.50 agreed
+    578 loses a right answer {'J': -0.84, 'P': -0.97, 'R': -0.23} sum -8.37 agreed
+    580 loses a right answer {'J': -0.95, 'P': -0.7, 'R': -0.66} sum -6.91 agreed
+    581 both wrong           {'J': -0.79, 'P': -0.03, 'R': 0.06, 'T': -1.0} sum -4.95 
+    584 both wrong           {'J': -0.1, 'P': 0.0, 'R': 0.09, 'T': 0.0} sum -0.02 
+    589 loses a right answer {'J': -1.0, 'P': -0.45, 'R': -0.07} sum -4.81 
+    589 loses a right answer {'J': -0.99, 'P': -0.38, 'R': 0.06} sum -4.31 
+    592 loses a right answer {'J': -0.73, 'P': 0.0, 'R': -0.5} sum -2.43 
+    592 loses a right answer {'J': -0.99, 'P': 0.05, 'R': -0.83} sum -5.01 
+    592 loses a right answer {'J': -0.98, 'P': 0.0, 'R': -0.8} sum -5.04 
+    596 loses a right answer {'J': -0.16, 'P': -0.1, 'R': -0.39, 'T': -0.39} sum -1.94 
+    598 loses a right answer {'J': -1.0, 'P': -0.97, 'R': 0.01} sum -9.13 agreed
+0 exact test answers would differ from version 101 -> failed
+### 12-27 00:51 env TAG=_f442 PX=1 ../.venv5/bin/python -W ignore night/changed.py
+new comparisons: {'test': 216, 'style': 74} | on tasks where all programs agreed: {'test': 70, 'style': 28}
+labelled 119 -> 117 (+ - | - 581 788); reading list 170 -> 168 (- 147 452)
+    617 both wrong           {'J': -0.5, 'P': -0.13, 'R': -0.46} sum -2.13 
+    617 both wrong           {'J': -0.44, 'P': -0.06, 'R': -0.92} sum -3.57 
+    618 loses a right answer {'J': -1.0, 'P': -0.99, 'R': -0.13} sum -9.36 agreed
+    619 loses a right answer {'J': -1.0, 'P': -0.66, 'R': -0.2} sum -5.94 
+    619 loses a right answer {'J': -1.0, 'P': -0.68, 'R': -0.3} sum -6.22 
+    620 loses a right answer {'J': -0.83, 'P': -0.69, 'R': -0.18} sum -4.85 
+    620 loses a right answer {'J': -0.54, 'P': -0.69, 'R': -0.86} sum -5.72 
+    620 loses a right answer {'J': -0.81, 'P': -0.63, 'R': -0.57} sum -5.17 
+    622 loses a right answer {'J': -0.77, 'P': -0.92, 'R': -0.02} sum -6.55 
+    624 loses a right answer {'J': -1.0, 'P': -0.76, 'R': -0.18} sum -6.53 
+    625 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.21} sum -9.50 agreed
+    626 both wrong           {'J': -0.96, 'P': 0.14, 'R': -0.12} sum -2.90 
+    626 both wrong           {'J': -0.99, 'P': -0.01, 'R': 0.09} sum -3.08 
+    627 loses a right answer {'J': -0.91, 'P': -0.88, 'R': 0.03} sum -6.57 agreed
+    627 loses a right answer {'J': -0.94, 'P': -0.87, 'R': -0.09} sum -7.05 agreed
+    633 loses a right answer {'J': -0.99, 'P': -0.66, 'R': -0.22} sum -5.98 agreed
+    638 loses a right answer {'J': -0.29, 'P': -0.89, 'R': -0.55} sum -5.91 
+    640 both wrong           {'J': -1.0, 'P': -0.2, 'R': 0.51} sum -2.90 
+    643 loses a right answer {'J': 0.0, 'P': -0.76, 'R': -0.55, 'T': -0.5} sum -4.94 
+    644 loses a right answer {'J': -1.0, 'P': -0.79, 'R': 0.11} sum -6.33 agreed
+    644 loses a right answer {'J': -1.0, 'P': -0.7, 'R': -0.03} sum -5.91 agreed
+    721 loses a right answer {'J': -0.66, 'P': -0.33, 'R': -0.18} sum -2.67 
+    721 loses a right answer {'J': -0.96, 'P': -0.31, 'R': -0.11} sum -4.34 
+    725 loses a right answer {'J': -0.57, 'P': -0.88, 'R': 0.01} sum -5.27 
+    726 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.04} sum -9.22 agreed
+    732 loses a right answer {'J': -1.0, 'P': -0.46, 'R': -0.45} sum -5.50 
+    739 loses a right answer {'J': -0.98, 'P': -0.43, 'R': 0.08} sum -4.48 
+    742 loses a right answer {'J': -0.74, 'P': -0.5, 'R': 0.03} sum -3.20 
+    742 loses a right answer {'J': -1.0, 'P': -0.5, 'R': 0.0} sum -4.88 
+    742 loses a right answer {'J': -0.93, 'P': -0.46, 'R': -0.0} sum -4.27 
+    745 loses a right answer {'J': -0.72, 'P': -0.68, 'R': -0.6} sum -5.15 
+    746 loses a right answer {'J': -0.02, 'P': -0.26, 'R': -0.03, 'T': -0.5} sum -1.78 
+    748 loses a right answer {'J': -1.0, 'P': -0.45, 'R': -0.51} sum -5.62 
+    751 loses a right answer {'J': -0.7, 'P': -0.62, 'R': -0.01} sum -3.65 agreed
+    752 loses a right answer {'J': -0.69, 'P': -0.8, 'R': 0.02} sum -4.72 
+    754 loses a right answer {'J': -0.2, 'P': -0.76, 'R': 0.02} sum -3.31 
+    756 loses a right answer {'J': -0.74, 'P': -0.77, 'R': -0.23} sum -5.07 agreed
+    756 loses a right answer {'J': -0.87, 'P': -0.77, 'R': -0.0} sum -5.34 agreed
+    756 loses a right answer {'J': -0.74, 'P': -0.77, 'R': -0.39} sum -5.36 agreed
+    762 loses a right answer {'J': -0.99, 'P': -0.86, 'R': -0.1} sum -7.27 agreed
+    765 both wrong           {'J': -0.21, 'P': -0.15, 'R': 0.66, 'T': 1.0} sum +3.72 
+    767 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.05} sum -9.24 agreed
+    769 RIGHT                {'J': -0.97, 'P': -0.11, 'R': -0.07} sum -3.65 
+    777 both wrong           {'J': -0.19, 'P': -0.65, 'R': -0.09, 'T': 0.5} sum -1.93 
+    780 loses a right answer {'J': -0.65, 'P': 0.0, 'R': -0.42} sum -2.00 
+    781 loses a right answer {'J': -0.96, 'P': -0.91, 'R': -0.82} sum -9.82 agreed
+    782 loses a right answer {'J': -0.98, 'P': -0.92, 'R': -0.07} sum -8.14 agreed
+    783 both wrong           {'J': -0.49, 'P': -0.01, 'R': -0.12, 'T': -0.5} sum -2.00 
+    784 loses a right answer {'J': -0.96, 'P': -0.91, 'R': -0.06} sum -8.02 agreed
+    784 loses a right answer {'J': -0.97, 'P': -0.91, 'R': -0.06} sum -7.91 agreed
+    788 loses a right answer {'J': 0.88, 'P': -0.6, 'R': 0.33, 'T': 1.0} sum +3.89 
+    788 loses a right answer {'J': -0.36, 'P': -0.52, 'R': 0.09, 'T': -0.65} sum -3.52 
+    800 loses a right answer {'J': -1.0, 'P': -0.99, 'R': -0.46} sum -9.97 agreed
+    800 loses a right answer {'J': -1.0, 'P': -0.98, 'R': -0.25} sum -9.57 agreed
+    801 loses a right answer {'J': -0.88, 'P': -0.46, 'R': 0.0} sum -3.76 
+    802 loses a right answer {'J': -0.01, 'P': -0.93, 'R': -0.01} sum -5.13 
+    802 loses a right answer {'J': -0.56, 'P': -0.93, 'R': -0.04} sum -6.21 
+    802 loses a right answer {'J': 0.13, 'P': -0.94, 'R': -0.04} sum -5.10 
+    805 loses a right answer {'J': -1.0, 'P': -0.84, 'R': -0.51} sum -7.91 agreed
+    556 loses a right answer {'J': -0.97, 'P': -0.97, 'R': -0.08} sum -9.28 agreed
+    558 loses a right answer {'J': -0.85, 'P': -0.96, 'R': -0.15} sum -8.13 agreed
+    574 RIGHT                {'J': -1.0, 'P': -0.02, 'R': 0.03} sum -3.23 agreed
+    576 loses a right answer {'J': -0.65, 'P': -0.36, 'R': -0.25} sum -2.86 agreed
+    578 loses a right answer {'J': -0.84, 'P': -0.96, 'R': -0.23} sum -8.23 agreed
+    580 loses a right answer {'J': -0.95, 'P': -0.81, 'R': -0.66} sum -7.72 agreed
+    581 both wrong           {'J': -0.79, 'P': -0.05, 'R': 0.06, 'T': -1.0} sum -5.03 
+    584 both wrong           {'J': -0.1, 'P': -0.06, 'R': 0.09, 'T': 0.0} sum -0.21 
+    589 loses a right answer {'J': -1.0, 'P': -0.51, 'R': -0.07} sum -5.03 
+    589 loses a right answer {'J': -0.99, 'P': -0.38, 'R': 0.06} sum -4.33 
+    592 loses a right answer {'J': -0.73, 'P': 0.01, 'R': -0.5} sum -2.39 
+    592 loses a right answer {'J': -0.99, 'P': 0.02, 'R': -0.83} sum -5.11 
+    592 loses a right answer {'J': -0.98, 'P': -0.02, 'R': -0.8} sum -5.10 
+    596 loses a right answer {'J': -0.16, 'P': -0.38, 'R': -0.39, 'T': -0.39} sum -2.83 
+    598 loses a right answer {'J': -1.0, 'P': -0.97, 'R': 0.01} sum -9.13 agreed
+2 exact test answers would differ from version 101 -> failed

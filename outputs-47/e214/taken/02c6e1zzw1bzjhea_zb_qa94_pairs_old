@@ -1,0 +1,2 @@
+# E350, third version: 212 pairs with a known right result, asked with the present judge text (rule choice, reverse test, comparisons with and without the chosen rules)
+DUMP=reverse,with_rules,without_rules ../v89nb/other89.sh _pe cache/nb89_src_two37.py "pairs2" "choose reverse with_rules without_rules"

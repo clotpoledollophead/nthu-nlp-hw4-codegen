@@ -1,0 +1,2 @@
+# E342: the judge (Qwen3.5-9B) reads "right result against wrong result" in both orders, its internal states before the answer letter are saved
+P=../e340; $VP $P/read342.py $P/sj_35 $P/pairs342_orig.jsonl $P/pairs342_style.jsonl $P/pairs342_test.jsonl

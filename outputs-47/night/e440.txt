@@ -1,0 +1,6 @@
+### 12-26 20:39 env TAG=_h40 ../.venv5/bin/python -W ignore night/changed.py
+new comparisons: {'test': 0, 'style': 2} | on tasks where all programs agreed: {'test': 0, 'style': 2}
+labelled 119 -> 119 (+ - | - -); reading list 170 -> 170 (- -)
+    723 loses a right answer {'J': -0.66, 'P': -1.0, 'R': 0.12} sum -7.04 agreed
+    568 loses a right answer {'J': -1.0, 'P': -1.0, 'R': -0.11} sum -9.34 agreed
+0 exact test answers would differ from version 101 -> PASSED, read blind: -

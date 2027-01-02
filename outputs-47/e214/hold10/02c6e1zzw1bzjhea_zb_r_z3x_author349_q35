@@ -1,0 +1,2 @@
+# E349: the same (version b, after eight solved exercises) with Qwen3.5-9B in thinking mode, 4 answers
+$VP ../e213/worker.py ../e349/in_orig_b.jsonl ../e349/out_orig_b.q35.jsonl 0 1 9216 $Q35

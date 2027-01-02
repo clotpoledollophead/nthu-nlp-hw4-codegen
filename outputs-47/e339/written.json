@@ -1,0 +1,438 @@
+{
+ "r0": {
+  "from": "MBPP/956|2",
+  "rule": "If a description specifies extracting matches starting with a specific character class followed by a broad range of subsequent characters without defining explicit exclusion criteria for non-alphabetic symbols, the function includes those symbols within the matched segments rather than treating them as delimiters."
+ },
+ "r1": {
+  "from": "MBPP/956|2",
+  "rule": "If a description specifies capturing matches starting with a specific character type followed by zero or more characters of a different type without explicitly excluding the second type from the capture group, the function includes all matched characters in the result, even if some are typically separators."
+ },
+ "r2": {
+  "from": "MBPP/956|2",
+  "rule": "If a description instructs splitting by uppercase letters but ambiguously omits whether punctuation or non-alphabetic characters following an uppercase letter act as delimiters or remain attached to the preceding segment, the implementation typically treats them as part of the current segment rather than splitting the string at that point."
+ },
+ "r3": {
+  "from": "MBPP/956|2",
+  "rule": "If a description specifies matching a trigger character followed by optional content without explicitly defining the delimiter as a separator that initiates a new match, the function includes the trigger character within the matched token rather than starting a new one."
+ },
+ "r4": {
+  "from": "MBPP/956|2",
+  "rule": "If a description specifies a split pattern but omits whether delimiter-adjacent non-matching characters should be retained in the preceding token or excluded as noise, the function retains all characters belonging to the matched sequence in order, rather than trimming trailing non-matching characters based on implicit delimiter expectations."
+ },
+ "r5": {
+  "from": "MBPP/956|2",
+  "rule": "If a description specifies extracting sequences triggered by a delimiter but ambiguously omits whether trailing characters belonging to that sequence are included, the author's function includes them to maximize the match span defined by the trigger."
+ },
+ "r6": {
+  "from": "MBPP/956|2",
+  "rule": "If a description specifies capturing matches starting with a specific character type followed by other characters but omits the rule for handling trailing delimiters, the function includes those delimiters in the matched segments."
+ },
+ "r7": {
+  "from": "MBPP/956|2",
+  "rule": "If a description specifies a split pattern based on character properties but omits how non-matching characters between matches should be grouped or excluded, the function includes those intervening characters with the preceding match rather than stripping them."
+ },
+ "r8": {
+  "from": "MBPP/305|3",
+  "rule": "If a description uses a plural noun for the input container (e.g., \"list of words\") but the provided examples treat that container as a sequence of atomic strings rather than a stream of space-separated tokens, the function operates on the sequence as given, ignoring internal spaces to find matches in consecutive elements."
+ },
+ "r9": {
+  "from": "MBPP/305|3",
+  "rule": "If a description ambiguously defines \"words\" within quoted string elements without specifying tokenization rules, the function treats internal spaces as delimiters to search across the entire flattened sequence of tokens rather than restricting the search to the first space-separated element of each string."
+ },
+ "r10": {
+  "from": "MBPP/305|3",
+  "rule": "If a description asks for consecutive items in a \"list\" or \"collection\" without explicitly defining the flattening of nested structures, the function should treat the input as a list of discrete elements and ignore internal splits, returning None if no adjacent pair exists in the original structure."
+ },
+ "r11": {
+  "from": "MBPP/305|3",
+  "rule": "If a description specifies finding consecutive items starting with a specific case within a list of composite strings, the function must split those strings into atomic tokens and search across the resulting sequence, rather than treating the original strings as indivisible elements."
+ },
+ "r12": {
+  "from": "MBPP/305|3",
+  "rule": "If a description specifies finding adjacent items within a list or array without explicitly stating they must be in the same element or string, the function treats the entire input as a single flat sequence, allowing matches to span across original boundaries."
+ },
+ "r13": {
+  "from": "MBPP/305|3",
+  "rule": "If a description asks for the \"first pair\" based on a starting character condition without explicitly restricting the input format to single tokens, the function must tokenize the input stream to identify consecutive words, ignoring the original structural boundaries like spaces within string elements."
+ },
+ "r14": {
+  "from": "MBPP/305|3",
+  "rule": "If a description defines a target pattern based on character properties (like starting letters) within a structured collection (like words in strings) but omits delimiters or formatting constraints, the function processes the semantic content of each element individually to find the pattern, ignoring syntactic ambiguity, rather than relying on rigid tokenization that fails on malformed inputs."
+ },
+ "r15": {
+  "from": "MBPP/305|3",
+  "rule": "If a description asks for consecutive items matching a criteria across a list but omits the delimiter or internal structure of list elements, the function treats each list item as a single atomic unit rather than splitting it by whitespace."
+ },
+ "r16": {
+  "from": "MBPP/459|0",
+  "rule": "If a description uses the specific phrasing \"remove uppercase substrings\" without clarifying character-by-character deletion versus sequence removal, the function deletes entire contiguous groups of uppercase letters rather than individual characters within those groups."
+ },
+ "r17": {
+  "from": "MBPP/459|0",
+  "rule": "If a description uses the plural \"substrings\" without specifying \"consecutive\" or \"sequences,\" the function removes every occurrence of uppercase letters individually, including isolated ones."
+ },
+ "r18": {
+  "from": "MBPP/459|0",
+  "rule": "If a description uses vague imperative verbs like \"remove\" or \"clean\" without specifying scope, the function removes the specific characters mentioned (e.g., uppercase) while preserving the rest of the text as originally written."
+ },
+ "r19": {
+  "from": "MBPP/459|0",
+  "rule": "If a description uses an imperative verb to delete a character class without specifying the scope of deletion, the function removes the entire contiguous substring containing those characters rather than just the individual characters themselves."
+ },
+ "r20": {
+  "from": "MBPP/459|0",
+  "rule": "If a description uses the phrase \"remove uppercase substrings\" without specifying whether partial mixed-case sequences count as substrings to be removed, the function treats any contiguous sequence containing an uppercase letter as a substring to be fully deleted."
+ },
+ "r21": {
+  "from": "MBPP/459|0",
+  "rule": "If a description uses an imperative verb like \"remove\" followed by a noun phrase describing a pattern without specifying whether to exclude the pattern's context, the function removes only the matching characters while leaving the surrounding text intact."
+ },
+ "r22": {
+  "from": "MBPP/459|0",
+  "rule": "If a description specifies an operation using regex on a collection but omits the exact matching pattern or scope (like \"contiguous vs. individual\"), the author's function implements the more aggressive, character-by-character removal rather than the more conservative, contiguous-sequence removal that a general reader might assume."
+ },
+ "r23": {
+  "from": "MBPP/459|0",
+  "rule": "If a description instructs to remove or eliminate a specific character type but the implementation converts them to lowercase instead of deleting them, the function prioritizes preserving character count and flow over strict literal deletion, interpreting the instruction as a case-normalization task."
+ },
+ "r24": {
+  "from": "MBPP/241|0",
+  "rule": "If a description defines a multidimensional array with explicit shape notation that reorders the provided arguments, the function maps dimensions according to the explicit shape order rather than the argument sequence."
+ },
+ "r25": {
+  "from": "MBPP/241|0",
+  "rule": "If a description defines the output shape using distinct variable names that map to the arguments in a specific, non-sequential order, the function implements that exact mapping rather than assuming arguments correspond to dimensions from innermost to outermost."
+ },
+ "r26": {
+  "from": "MBPP/241|0",
+  "rule": "If a short description specifies the output shape using variables in a specific sequence but omits the explicit mapping of input arguments to those shape variables, the function typically maps the arguments to the shape variables in the exact order they appear in the description's shape notation, rather than following the conventional left-to-right argument order."
+ },
+ "r27": {
+  "from": "MBPP/241|0",
+  "rule": "If a description specifies array dimensions via arguments but omits the explicit order in which those arguments map to nested levels, the function initializes the innermost dimension from the first argument and expands outward sequentially through subsequent arguments."
+ },
+ "r28": {
+  "from": "MBPP/241|0",
+  "rule": "If a description specifies creating a multi-dimensional array from arguments but leaves the mapping of arguments to specific dimensions open, the function creates an array where the innermost dimension corresponds to the first argument, the middle to the second, and the outermost to the last."
+ },
+ "r29": {
+  "from": "MBPP/241|0",
+  "rule": "If a description specifies a multidimensional array shape based on arguments but only vaguely defines the mapping between argument positions and array axes, the author's implementation typically assigns the first argument to the outermost axis, the second to the next, and the last to the innermost, often reversing the intuitive sequence implied by reading order."
+ },
+ "r30": {
+  "from": "MBPP/241|0",
+  "rule": "If a description defines a multi-dimensional structure using positional arguments but omits the specific mapping of those arguments to the nesting hierarchy, the function typically maps the arguments in reverse order of their appearance to the depth of the structure, from the innermost list to the outermost list."
+ },
+ "r31": {
+  "from": "MBPP/241|0",
+  "rule": "If a description asks for an N-dimensional array with shape derived from arguments but leaves the specific mapping of dimensions to arguments open, the function typically arranges the array such that the first argument defines the outermost dimension, the second the next innermost, and so on."
+ },
+ "r32": {
+  "from": "MBPP/217|2",
+  "rule": "If a description specifies a fallback for missing conditions but omits the exact value, the author's function returns the literal null character '\\x00' rather than None or raising an error."
+ },
+ "r33": {
+  "from": "MBPP/217|2",
+  "rule": "If a description defines a primary success condition but omits the required behavior for failure or absence cases, the function returns a default sentinel value rather than a generic null or error state."
+ },
+ "r34": {
+  "from": "MBPP/217|2",
+  "rule": "If a description defines a specific output for a present condition but omits the result for an absent case, the function returns a default placeholder value rather than a null or missing indicator."
+ },
+ "r35": {
+  "from": "MBPP/217|2",
+  "rule": "If a description specifies a behavior for the failure case using concrete values but the summary only mentions \"absent\" or \"not found,\" the author's function likely returns a specific sentinel defined in the full text rather than None, because the author explicitly implemented that default to handle the missing detail."
+ },
+ "r36": {
+  "from": "MBPP/217|2",
+  "rule": "If a brief summary omits a specific return value for an edge case that the detailed specification explicitly mandates, the correct interpretation is to include that mandated fallback rather than assuming the function returns a default like None."
+ },
+ "r37": {
+  "from": "MBPP/217|2",
+  "rule": "If a description defines a search condition but leaves the fallback behavior for an unsuccessful search undefined, the function returns a specific sentinel value implied by the implementation context rather than a generic \"no result\" indicator like None."
+ },
+ "r38": {
+  "from": "MBPP/217|2",
+  "rule": "If a description omits the specific return value for an edge case, the function returns the default value implied by its internal implementation logic, such as a null character or a specific sentinel."
+ },
+ "r39": {
+  "from": "MBPP/217|2",
+  "rule": "If a description defines a primary success condition but ambiguously omits the return value for a failure case, the function returns a null character or default sentinel rather than indicating absence."
+ },
+ "r40": {
+  "from": "MBPP/39|2",
+  "rule": "If a short description specifies an algorithmic procedure for generating a result but leaves open the exact tie-breaking or step-by-step logic, the author's function implements that specific described procedure rather than an alternative strategy that merely satisfies the high-level constraint."
+ },
+ "r41": {
+  "from": "MBPP/39|2",
+  "rule": "If a description specifies a tie-breaking mechanism like \"breaking ties alphabetically\" or \"lexicographically\" for a greedy algorithm that processes remaining elements, the function applies that specific order to resolve ambiguities rather than defaulting to other heuristics or arbitrary choices."
+ },
+ "r42": {
+  "from": "MBPP/39|2",
+  "rule": "If a description specifies an iterative construction strategy for a constraint satisfaction problem but omits the exact tie-breaking or prioritization logic, the function implements the most locally optimal greedy choice described in the context rather than a globally sorted arrangement."
+ },
+ "r43": {
+  "from": "MBPP/39|2",
+  "rule": "If a description provides only high-level constraints like \"rearrange without X\" or \"achieve Y\" while omitting the specific algorithmic strategy, tie-breaking criteria, or edge-case handling, the function implements a greedy heuristic or a standard default approach (such as frequency-based sorting or lexicographical ordering) rather than returning all possible valid permutations or an arbitrary valid one."
+ },
+ "r44": {
+  "from": "MBPP/39|2",
+  "rule": "If a description specifies an iterative process with tie-breaking criteria but omits the exact selection logic for the next step, the author's function implements that omitted iterative logic strictly as described, prioritizing the next iteration's constraints over a static global sort."
+ },
+ "r45": {
+  "from": "MBPP/39|2",
+  "rule": "If a description leaves the tie-breaking method for selecting among equally frequent elements unspecified while providing an example that resolves such a tie alphabetically, the function implements alphabetical priority for those ties."
+ },
+ "r46": {
+  "from": "MBPP/39|2",
+  "rule": "If a description specifies an algorithmic strategy (like \"repeatedly taking...\") but leaves the tie-breaking condition open in a short summary, the author's function implements that specific missing strategy described in the detailed explanation."
+ },
+ "r47": {
+  "from": "MBPP/39|2",
+  "rule": "If a description outlines a deterministic algorithm but omits specific tie-breaking conditions or edge-case resolutions, the author's implementation follows the exact, unspoken procedural steps they actually coded, which may involve implicit priorities like alphabetical order or specific data structure behaviors not explicitly stated."
+ },
+ "r48": {
+  "from": "MBPP/326|4",
+  "rule": "If a description specifies finding the \"most\" item but leaves open the handling of ties without explicitly requesting a list of all tied items, the function returns only the single item that appears first among those with the maximum frequency."
+ },
+ "r49": {
+  "from": "MBPP/326|4",
+  "rule": "If a description specifies finding a singular item like \"the most frequent\" but the context involves counting occurrences where ties are possible, the function returns only the single winner determined by a tie-breaking criterion rather than a list of all tied items."
+ },
+ "r50": {
+  "from": "MBPP/326|4",
+  "rule": "If a description specifies a singular superlative like \"the most frequent\" without mentioning ties or lists, the function returns exactly one item; if it specifies \"all items\" or \"frequencies\" or mentions ties, it returns a collection."
+ },
+ "r51": {
+  "from": "MBPP/326|4",
+  "rule": "If a description requests finding \"the\" most frequent item but omits tie-breaking logic or plural handling, the function returns a single value using first-occurrence order to resolve ties."
+ },
+ "r52": {
+  "from": "MBPP/326|4",
+  "rule": "If a description specifies a singular target like \"the most frequent\" but leaves the tie-breaking mechanism or output format open while an alternative interpretation assumes a list of all tied items, the function returns only the single most frequent element that appears first, not a list of ties."
+ },
+ "r53": {
+  "from": "MBPP/326|4",
+  "rule": "If a description specifies returning \"the\" most frequent item without mentioning \"all\" or \"list\", the function returns a single value, not a collection of ties."
+ },
+ "r54": {
+  "from": "MBPP/326|4",
+  "rule": "If a description specifies a singular output like \"the most frequent word\" or \"return the word\" without explicitly mentioning \"all\", \"set\", or \"list\" for ties, the function returns only the single most frequent word found first."
+ },
+ "r55": {
+  "from": "MBPP/326|4",
+  "rule": "If a description specifies a singular outcome using phrasing like \"the most frequent item\" without mentioning ties or collections, the function returns a single element representing the primary result, ignoring other items that share the same frequency."
+ },
+ "r56": {
+  "from": "MBPP/163|0",
+  "rule": "If a description asks to find an area from side length but provides a second numeric parameter without specifying its geometric meaning, the function treats the second parameter as the number of sides, not an additional distance metric."
+ },
+ "r57": {
+  "from": "MBPP/163|0",
+  "rule": "If a description omits the number of sides for a regular polygon while providing side-related inputs, the function uses the implied side count derived from context or defaults to a specific integer rather than treating the second parameter as the side count."
+ },
+ "r58": {
+  "from": "MBPP/163|0",
+  "rule": "If a description specifies calculating a geometric property from a dimension but ambiguously defines whether an input is a single unit or an aggregate total, the author's function interprets inputs as independent unit dimensions rather than combined totals."
+ },
+ "r59": {
+  "from": "MBPP/163|0",
+  "rule": "If a description mentions deriving a geometric property from a length parameter without specifying \"side length\" or \"apothem,\" the function interprets the parameter as the total perimeter rather than a single segment."
+ },
+ "r60": {
+  "from": "MBPP/163|0",
+  "rule": "If a description asks for a regular polygon's area from its side length but provides two parameters without specifying the second as the side count, the function treats the second parameter as the number of sides."
+ },
+ "r61": {
+  "from": "MBPP/163|0",
+  "rule": "If a description specifies input parameters but omits the critical geometric definition linking them to the target shape's formula, the function implements the interpretation that aligns with standard mathematical definitions for the named shape rather than alternative parameter mappings."
+ },
+ "r62": {
+  "from": "MBPP/163|0",
+  "rule": "If a description provides a formulaic task with ambiguous parameter order but one implementation yields a mathematically consistent result for standard geometric definitions while the other requires hidden constants or swaps inputs, the correct function follows the standard geometric definition using the explicitly named variables in their natural semantic order."
+ },
+ "r63": {
+  "from": "MBPP/163|0",
+  "rule": "If a description specifies a shape by its fundamental side property but omits a critical dimension like the count of sides or a derived radius, the function assumes the missing parameter is a standard geometric variable (such as the number of sides) rather than a redundant or alternative dimension implied by the context."
+ },
+ "r64": {
+  "from": "MBPP/202|0",
+  "rule": "If a description specifies removing items at \"even positions\" in a sequence without explicitly defining the index base, the function operates on 1-based counting, treating the first item as position one and removing subsequent items at even ordinal numbers."
+ },
+ "r65": {
+  "from": "MBPP/202|0",
+  "rule": "If a description specifies \"even positions\" without defining the index base, the function typically applies to one-based indexing, removing characters at indices 2, 4, 6, etc."
+ },
+ "r66": {
+  "from": "MBPP/202|0",
+  "rule": "If a description specifies positional removal without defining the index base, the function defaults to one-based counting to align with human-readable ordinal descriptions."
+ },
+ "r67": {
+  "from": "MBPP/202|0",
+  "rule": "If a description omits the starting index for position-based operations while implying a natural counting sequence, the function uses one-based indexing to align with human-readable descriptions."
+ },
+ "r68": {
+  "from": "MBPP/202|0",
+  "rule": "If a description specifies removing characters at \"even positions\" without explicitly defining the index base, the function assumes a one-based system, interpreting \"even positions\" as the second, fourth, and subsequent characters in the sequence."
+ },
+ "r69": {
+  "from": "MBPP/202|0",
+  "rule": "If a description specifies removing items at \"even positions\" without defining the starting index, the function operates on 1-based indexing, treating the first item as position 1 and removing items at positions 2, 4, 6, etc."
+ },
+ "r70": {
+  "from": "MBPP/202|0",
+  "rule": "If a description specifies removing items at even positions without clarifying the index base, the function should treat positions as one-based to remove the second, fourth, and subsequent characters."
+ },
+ "r71": {
+  "from": "MBPP/857|2",
+  "rule": "If a description asks to \"list out\" or \"list\" items from a collection without explicitly mentioning cleaning, normalizing, or modifying their content, the function preserves the original state of the items exactly as they are."
+ },
+ "r72": {
+  "from": "MBPP/857|2",
+  "rule": "If a description specifies an action on items but omits any mention of modifying their content like trimming or formatting, the function performs only the structural operation described without altering the data values."
+ },
+ "r73": {
+  "from": "MBPP/857|2",
+  "rule": "If a description uses imperative phrasing like \"list out\" or \"list individually\" without specifying string cleaning operations, the function preserves all original data exactly as provided, including formatting artifacts."
+ },
+ "r74": {
+  "from": "MBPP/857|2",
+  "rule": "If a description ambiguously states a transformation without explicitly specifying the handling of incidental formatting like whitespace, the function preserves the original data structure exactly as provided."
+ },
+ "r75": {
+  "from": "MBPP/857|2",
+  "rule": "If a description uses passive phrasing like \"list out\" or \"list the strings\" without explicitly commanding data transformation or cleaning, the function preserves the original input data exactly as provided, including formatting artifacts."
+ },
+ "r76": {
+  "from": "MBPP/857|2",
+  "rule": "If a description instructs to transform items using map but omits specific requirements for modifying the item's internal content, the function should preserve the original data unchanged."
+ },
+ "r77": {
+  "from": "MBPP/857|2",
+  "rule": "If a description uses vague phrasing like \"list out\" or \"list individually\" without specifying data transformation, the function preserves the original data exactly, returning a new list with the same items as the input."
+ },
+ "r78": {
+  "from": "MBPP/857|2",
+  "rule": "If a description ambiguously specifies a transformation on a collection without defining the exact processing of individual elements, the function typically preserves the original input data exactly as provided, rather than inferring implicit cleaning or normalization steps."
+ },
+ "r79": {
+  "from": "MBPP/159|0",
+  "rule": "If a description defines specific behavioral rules for a function using quoted phrases that explicitly detail those rules while a summary sentence leaves formatting details ambiguous, the function follows the explicit behavioral rules rather than inferring standard formatting conventions from the summary."
+ },
+ "r80": {
+  "from": "MBPP/159|0",
+  "rule": "If a description presents two outputs differing only in the capitalization of a categorical string derived from a specific numeric or textual input, the function returns the lowercase version."
+ },
+ "r81": {
+  "from": "MBPP/159|0",
+  "rule": "If a description specifies exact numerical start dates or specific astronomical events without using capitalized proper nouns for the seasons, the function should return the season name in lowercase, assuming the description implies a computational calculation rather than a standard calendar lookup."
+ },
+ "r82": {
+  "from": "MBPP/159|0",
+  "rule": "If a description specifies a task by stating what it does exactly in quotes while a preceding summary leaves output formatting ambiguous, the function follows the explicit quoted instruction rather than inferring standard conventions from the summary."
+ },
+ "r83": {
+  "from": "MBPP/159|0",
+  "rule": "If a description provides specific factual constraints (dates, values, or logic) that conflict with a simplified summary, the function implements the explicit constraints rather than the general summary."
+ },
+ "r84": {
+  "from": "MBPP/159|0",
+  "rule": "If a description provides specific factual constraints that define a unique correct value but omits the output format specification, the function must return the result in the exact case format implied by those constraints rather than defaulting to standard sentence case or title case."
+ },
+ "r85": {
+  "from": "MBPP/159|0",
+  "rule": "If a description provides specific start dates for transitions and implies a \"written\" or \"formal\" output standard, the function returns the result with capitalized first letters for each word, whereas a generic or literal interpretation returns lowercase strings."
+ },
+ "r86": {
+  "from": "MBPP/159|0",
+  "rule": "If a description specifies exact output values for examples but explicitly defines the author's implementation logic in a following sentence, the function adheres strictly to the defined logic rather than inferring conventions from the examples."
+ },
+ "r87": {
+  "from": "MBPP/208|0",
+  "rule": "If a description specifies a quantity with qualifiers like \"one or two\" within a partial component, the function validates that the component exists and matches that specific quantity exactly, treating the wording as a precise constraint rather than an inclusive example."
+ },
+ "r88": {
+  "from": "MBPP/208|0",
+  "rule": "If a description specifies an optional decimal point followed by \"one or two digits\" in a context of validation, the function validates that the fractional part contains exactly one or two digits, rejecting any string with zero, three, or more fractional digits."
+ },
+ "r89": {
+  "from": "MBPP/208|0",
+  "rule": "If a description restricts a component's format (e.g., digits, length) but omits constraints on other components found in the full specification, the function validates the entire string against the most restrictive interpretation of the whole rather than applying missing constraints to omitted parts."
+ },
+ "r90": {
+  "from": "MBPP/208|0",
+  "rule": "If a description specifies optional components but omits specific quantity limits for those components, the function assumes the most permissive interpretation consistent with the grammatical structure rather than restricting to minimal examples."
+ },
+ "r91": {
+  "from": "MBPP/208|0",
+  "rule": "If a description specifies an optional component followed by a fixed range of items without explicitly stating the sequence must terminate, the function treats the optional component as part of a longer allowable sequence rather than a strict delimiter for the end of the input."
+ },
+ "r92": {
+  "from": "MBPP/208|0",
+  "rule": "If a description states \"optional decimal point and one or two digits\" as a unit following digits, the function permits one or two fractional digits."
+ },
+ "r93": {
+  "from": "MBPP/208|0",
+  "rule": "If a description specifies a constrained count of digits following a delimiter without explicitly stating \"the entire fractional part,\" the function typically validates the total count of digits appearing after that delimiter, rejecting strings where the count exceeds the specified limit."
+ },
+ "r94": {
+  "from": "MBPP/208|0",
+  "rule": "If a description specifies optional components followed by a constrained quantity without explicitly stating the entire string must strictly conform to that maximum quantity, the function typically validates the presence of the optional parts up to the limit while allowing the string to contain exactly those specified digits."
+ },
+ "r95": {
+  "from": "MBPP/570|1",
+  "rule": "If a description specifies \"whitespace-separated words\" and \"rejoining remaining words,\" the function must split input by spaces, filter based on content, and rejoin the survivors with spaces, ignoring the original spacing or word count of specific items."
+ },
+ "r96": {
+  "from": "MBPP/570|1",
+  "rule": "If a description specifies \"rejoining remaining words with single spaces\" but omits instructions for handling attached whitespace, the function strips all leading and trailing whitespace from every word before filtering and then joins the survivors with single spaces."
+ },
+ "r97": {
+  "from": "MBPP/570|1",
+  "rule": "If a description specifies removing \"words\" or \"space-separated tokens\" based on a substring criterion, the function must treat those tokens as discrete units defined by whitespace boundaries, stripping any adjacent spaces before removal and rejoining the remaining units with single spaces, rather than preserving original spacing around removed elements."
+ },
+ "r98": {
+  "from": "MBPP/570|1",
+  "rule": "If a description uses the phrase \"words\" or \"word\" without explicitly specifying \"delimiters,\" \"punctuation,\" or \"characters\" as part of the removal target, the function removes the entire isolated token rather than just the specified substring."
+ },
+ "r99": {
+  "from": "MBPP/570|1",
+  "rule": "If a description says \"remove\" a pattern from a string without explicitly specifying trimming, the function removes the pattern and returns the modified string with trailing/leading spaces intact from the original."
+ },
+ "r100": {
+  "from": "MBPP/570|1",
+  "rule": "If a description specifies rejoining remaining words with spaces after filtering, the function discards the original whitespace structure of the input list and outputs a new list of non-empty tokens separated by single spaces, ignoring the original delimiters."
+ },
+ "r101": {
+  "from": "MBPP/570|0",
+  "rule": "If a description specifies removing items based on a condition but omits the scope of removal within that item, the function typically retains the remaining parts of the matched item rather than deleting the entire item."
+ },
+ "r102": {
+  "from": "MBPP/570|0",
+  "rule": "If a description defines the target as \"words\" without explicitly specifying that tokens must be whitespace-separated, the function should remove any contiguous sequence of non-whitespace characters containing the substring, leaving gaps where words were removed."
+ },
+ "r103": {
+  "from": "MBPP/570|0",
+  "rule": "If a description defines an operation on \"each input string\" using a plural term like \"words\" or \"items\" without specifying \"all\" or \"the entire string,\" the function processes elements individually, removing only those specific elements that match the criteria while preserving the rest of the content structure."
+ },
+ "r104": {
+  "from": "MBPP/570|0",
+  "rule": "If a description specifies modifying words based on substrings within them but omits instructions for handling the rejoining of remaining fragments, the function preserves the original list structure, replacing only the matching words with empty strings rather than filtering them out entirely."
+ },
+ "r105": {
+  "from": "MBPP/570|0",
+  "rule": "If a description specifies operations on \"words\" within strings but omits details on how to handle remaining tokens or reassembly, the function processes whitespace-separated tokens individually and reconstructs the output by joining surviving tokens with single spaces."
+ },
+ "r106": {
+  "from": "MBPP/570|0",
+  "rule": "If a description instructs to remove items containing specific content but ambiguously omits whether the modified items should be deleted or retained, the function retains them after modifying the content and normalizing separators."
+ },
+ "r107": {
+  "from": "MBPP/570|0",
+  "rule": "If a description simply lost a detail that nobody could guess, write \"Rule: none\"."
+ },
+ "r108": {
+  "from": "MBPP/570|0",
+  "rule": "If a description specifies removing words containing substrings from input strings but omits explicit rules for tokenization boundaries, the function treats the input as a sequence of whitespace-separated tokens and removes a token only if the substring appears within that specific token, preserving other tokens and joining them with single spaces."
+ }
+}

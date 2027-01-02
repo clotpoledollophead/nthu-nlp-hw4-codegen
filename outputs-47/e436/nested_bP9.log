@@ -1,0 +1,27 @@
+short2 _bP9 432 comparisons; {}
+orig _bP9 237 comparisons; {}
+test _bP9 326 comparisons; {}
+now: P                            J T      3:1 all agree | practice +6 -0 | labelled +1 -0 (rule tasks +0 -0) | net +7, with the test's share +2.17 | test 4
+rule 2b, the present rule with the mean of all forms: P                            J T      3:1 all agree | practice +6 -0 | labelled +1 -0 (rule tasks +0 -0) | net +7, with the test's share +2.17 | test 4
+the best rules:
+   P                            J T      3:1 all agree | practice +6 -0 | labelled +1 -0 (rule tasks +0 -0) | net +7, with the test's share +2.17 | test 4
+   P                            J T     20:1 all agree | practice +6 -0 | labelled +0 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+   P                            J T     10:1 all agree | practice +6 -0 | labelled +0 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+   P                            J T      6:1 all agree | practice +6 -0 | labelled +0 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+   P                            J        3:1 all agree | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 6
+   P                            J T     10:1 sum only  | practice +9 -2 | labelled +0 -0 (rule tasks +1 -0) | net +7, with the test's share +0.79 | test 4
+   P                            J EP T  10:1 sum only  | practice +9 -2 | labelled +0 -0 (rule tasks +1 -0) | net +7, with the test's share +0.79 | test 4
+   P                            J        6:1 all agree | practice +2 -0 | labelled +0 -0 (rule tasks +0 -0) | net +2, with the test's share +0.62 | test 3
+   P                            J        3:1 sum only  | practice +7 -2 | labelled +1 -0 (rule tasks +1 -0) | net +6, with the test's share +0.48 | test 6
+   P                            J T     20:1 sum only  | practice +8 -2 | labelled +0 -0 (rule tasks +1 -0) | net +6, with the test's share +0.48 | test 4
+   P                            J EP     3:1 sum only  | practice +7 -2 | labelled +1 -0 (rule tasks +1 -0) | net +6, with the test's share +0.48 | test 6
+   P                            J EP T  20:1 sum only  | practice +8 -2 | labelled +0 -0 (rule tasks +1 -0) | net +6, with the test's share +0.48 | test 4
+   P                            J       20:1 all agree | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 2
+   P                            J       20:1 sum only  | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 2
+   P                            J       10:1 all agree | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 3
+   P                            J EP    20:1 sum only  | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 2
+chosen: P                            J T      3:1 all agree | practice +6 -0 | labelled +1 -0 (rule tasks +0 -0) | net +7, with the test's share +2.17 | test 4
+nested: the procedure gains 0.88 (sd over shuffles 0.96) on left-out tasks, the present rule 2.17; chosen in the parts: P J T 3:1 U 72x, P J T 20:1 U 15x, P J T 10:1 sum 5x, P J 3:1 U 4x, P J 3:1 sum 3x
+   practice: +140 +205 +342 +60 +906 +957 o209
+   labelled: +780 o584 o630
+   test, now: 104 106 387 951 | with the chosen rule: 104 106 387 951

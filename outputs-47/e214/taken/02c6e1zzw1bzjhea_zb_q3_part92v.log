@@ -513,3 +513,11 @@ FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUD
 (EngineCore pid=209044) INFO 12-24 17:57:22 [kernel.py:601] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['vllm_c', 'native'], fused_add_rms_norm=['vllm_c', 'native'], gelu_and_mul_sparse=['triton', 'native'], rotary_embedding=['vllm_c', 'native'], rotary_embedding_query_only=['vllm_c', 'native'])
 (EngineCore pid=209044) INFO 12-24 17:57:22 [compilation.py:446] Enabled custom fusions: norm_quant, act_quant
 (MainProcess pid=208696) INFO 12-24 17:57:22 [hf.py:762] Detected the chat template content format to be 'openai'. You can set `--chat-template-content-format` to override this.
+(MainProcess pid=208696) INFO 12-24 18:26:44 [utils.py:741] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=209044) INFO 12-24 18:26:44 [core.py:1749] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=209044) INFO 12-24 18:26:44 [core.py:1962] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=209044) INFO 12-24 18:26:44 [core.py:1993] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=209044) INFO 12-24 18:26:44 [core.py:1797] [shutdown] EngineCore: exiting busy loop
+test missing: {}
+style missing: {}
+done 18:27:49

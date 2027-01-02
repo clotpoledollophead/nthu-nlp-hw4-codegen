@@ -1,0 +1,4 @@
+472 tasks, 6193 different programs; not used because they contain an argument: 18
+{'style any': 589, 'style results': 180, 'style tasks': 99, 'test any': 1489, 'test results': 402, 'test tasks': 231}
+labelled tasks that version 101 gets wrong: 574 584 603 612 617 626 640 769 783 | right result in any version: [] | among the new rivals: []
+-> stop

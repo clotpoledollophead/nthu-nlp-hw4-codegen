@@ -1,0 +1,2 @@
+# E366: the slower looks that stop before their final line get "Answer:" added, the probabilities of A and B are read (versions 92, 92 + telling calls, 94)
+cd ../v89nb; for m in test style orig; do OPENBLAS_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= TAG=_t SRC=cache/nb92_src_t.py DUMP=think ../../.venv5/bin/python -W ignore collect89.py $m > cache/log_t_$m.log 2>&1 & done; wait; cd ../e366; $PY prep366.py _n92d _t _nmwtu && $VP worker366.py in366.jsonl out366.jsonl $Q35

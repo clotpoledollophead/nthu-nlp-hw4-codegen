@@ -1,0 +1,14 @@
+comparisons judged: 760 760
+J                                  labelled 0.854 (11/160) | practice 0.819 (31/310)
+P                                  labelled 0.743 (11/160) | practice 0.822 (31/310)
+S35                                labelled 0.647 (11/160) | practice 0.812 (31/310)
+S8                                 labelled 0.751 (11/160) | practice 0.778 (31/310)
+S                                  labelled 0.722 (11/160) | practice 0.821 (31/310)
+P + J                              labelled 0.853 (11/160) | practice 0.884 (31/310)
+P + J + S                          labelled 0.836 (11/160) | practice 0.888 (31/310)
+rule 1: mean gain -0.007 -> failed
+present  right 5 (780 p957 p205 p342 p60), wrong 1 (p9), neither 5, value +0.55
+a        right 5 (780 p957 p205 p342 p60), wrong 1 (p9), neither 4, value +0.55
+b        right 4 (780 p205 p342 p60), wrong 1 (p9), neither 4, value +0.24
+c        right 9 (765 p957 p205 p906 p415 p209 p307 p342 p60), wrong 5 (644 p339 p326 p202 p9), neither 8, value -2.21
+nested +0.25 (sd 0.90), present +0.55; best rule a -> failed

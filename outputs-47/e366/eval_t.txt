@@ -1,0 +1,13 @@
+== _t0: J [0.874, 9, 287], T [0.929, 9, 60]
+   reading  165 -> 165  (+ - | - -)
+   24       12 -> 12  (+ - | - -)
+   style    117 -> 117  (+ - | - -)
+   orig     106 -> 106  (+ - | - -)
+   different from version 92: 243 exact (0.64) [[[1.0, ["Jake", "Cara"], 2.0], [2.0, ["Bob"], 1.0]], [["b", ["ball",  | 899 exact (-0.31) [false, false, false, false, false]
+== _tl: J [0.874, 9, 287], T [0.964, 9, 60]
+   reading  165 -> 166  (+ 899 | - -)
+   24       12 -> 13  (+ 899 | - -)
+   style    117 -> 117  (+ - | - -)
+   orig     106 -> 106  (+ - | - -)
+   together (every task once per set): right 1, wrong 0 | test answers that differ from _t0: 899
+   different from version 92: 243 exact (0.64) [[[1.0, ["Jake", "Cara"], 2.0], [2.0, ["Bob"], 1.0]], [["b", ["ball", 

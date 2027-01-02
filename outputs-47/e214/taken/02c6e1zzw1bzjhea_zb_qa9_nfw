@@ -1,0 +1,2 @@
+# Use (a') on version 92: the few answers that are still missing with the new judge text, read only with the chosen rules (var26.py + var61.py). They are only looked at if the mock exam E350 passes its rule.
+../v89nb/other89.sh _nfw cache/nb92_src_nfw.py "test style" "with_rules without_rules think"

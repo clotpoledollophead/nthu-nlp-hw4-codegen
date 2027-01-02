@@ -1,0 +1,2 @@
+# E343 on the practice set: the judge names its own precedents, then compares with them
+../v89nb/other89.sh _xnm cache/nb89_src_named.py "short2" "choose_list with_named"

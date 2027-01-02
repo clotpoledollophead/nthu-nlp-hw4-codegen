@@ -1,0 +1,3 @@
+#!/bin/bash
+# E333 / version 96: the author question with both programs shown (ES), short descriptions of the test; the practice set chose the rule "J EP ES", so ES is needed there and ER is not
+$VP ../v89nb/store/compare_worker.py ../v89nb/todo_t333/test_author_code.jsonl ../v89nb/store/author_code@_t333.jsonl verdicts $Q35

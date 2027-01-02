@@ -1,0 +1,275 @@
+{
+ "r2": {
+  "from": "MBPP/956|2",
+  "rule": "If a description instructs splitting by uppercase letters but ambiguously omits whether punctuation or non-alphabetic characters following an uppercase letter act as delimiters or remain attached to the preceding segment, the implementation typically treats them as part of the current segment rather than splitting the string at that point.",
+  "own": 0.9858697853874098,
+  "near": [
+   "MBPP/73|0",
+   "MBPP/182|1",
+   "MBPP/83|0",
+   "MBPP/451|0",
+   "MBPP/693|0",
+   "MBPP/829|0"
+  ]
+ },
+ "r0": {
+  "from": "MBPP/956|2",
+  "rule": "If a description specifies extracting matches starting with a specific character class followed by a broad range of subsequent characters without defining explicit exclusion criteria for non-alphabetic symbols, the function includes those symbols within the matched segments rather than treating them as delimiters.",
+  "own": 0.9203790163120504,
+  "near": [
+   "MBPP/73|0",
+   "MBPP/182|1",
+   "MBPP/83|0",
+   "MBPP/451|0",
+   "MBPP/693|0",
+   "MBPP/829|0"
+  ]
+ },
+ "r11": {
+  "from": "MBPP/305|3",
+  "rule": "If a description specifies finding consecutive items starting with a specific case within a list of composite strings, the function must split those strings into atomic tokens and search across the resulting sequence, rather than treating the original strings as indivisible elements.",
+  "own": 0.9989336632311804,
+  "near": [
+   "MBPP/326|0",
+   "MBPP/319|0",
+   "MBPP/829|0",
+   "MBPP/163|1",
+   "MBPP/442|0",
+   "MBPP/857|0"
+  ]
+ },
+ "r9": {
+  "from": "MBPP/305|3",
+  "rule": "If a description ambiguously defines \"words\" within quoted string elements without specifying tokenization rules, the function treats internal spaces as delimiters to search across the entire flattened sequence of tokens rather than restricting the search to the first space-separated element of each string.",
+  "own": 0.9988757655817582,
+  "near": [
+   "MBPP/326|0",
+   "MBPP/319|0",
+   "MBPP/829|0",
+   "MBPP/163|1",
+   "MBPP/442|0",
+   "MBPP/857|0"
+  ]
+ },
+ "r28": {
+  "from": "MBPP/241|0",
+  "rule": "If a description specifies creating a multi-dimensional array from arguments but leaves the mapping of arguments to specific dimensions open, the function creates an array where the innermost dimension corresponds to the first argument, the middle to the second, and the outermost to the last.",
+  "own": 0.3332786576111178,
+  "near": [
+   "MBPP/73|0",
+   "MBPP/326|0",
+   "MBPP/668|0",
+   "MBPP/451|0",
+   "MBPP/693|0",
+   "MBPP/163|1"
+  ]
+ },
+ "r39": {
+  "from": "MBPP/217|2",
+  "rule": "If a description defines a primary success condition but ambiguously omits the return value for a failure case, the function returns a null character or default sentinel rather than indicating absence.",
+  "own": 0.9995083752297886,
+  "near": [
+   "MBPP/480|0",
+   "MBPP/69|0",
+   "MBPP/185|0",
+   "MBPP/128|0",
+   "MBPP/544|0",
+   "MBPP/717|0"
+  ]
+ },
+ "r34": {
+  "from": "MBPP/217|2",
+  "rule": "If a description defines a specific output for a present condition but omits the result for an absent case, the function returns a default placeholder value rather than a null or missing indicator.",
+  "own": 0.9852100761846477,
+  "near": [
+   "MBPP/480|0",
+   "MBPP/69|0",
+   "MBPP/185|0",
+   "MBPP/128|0",
+   "MBPP/544|0",
+   "MBPP/717|0"
+  ]
+ },
+ "r54": {
+  "from": "MBPP/326|4",
+  "rule": "If a description specifies a singular output like \"the most frequent word\" or \"return the word\" without explicitly mentioning \"all\", \"set\", or \"list\" for ties, the function returns only the single most frequent word found first.",
+  "own": 0.9941072076957811,
+  "near": [
+   "MBPP/829|0",
+   "MBPP/857|0",
+   "MBPP/305|0",
+   "MBPP/319|0",
+   "MBPP/163|1",
+   "MBPP/442|0"
+  ]
+ },
+ "r49": {
+  "from": "MBPP/326|4",
+  "rule": "If a description specifies finding a singular item like \"the most frequent\" but the context involves counting occurrences where ties are possible, the function returns only the single winner determined by a tie-breaking criterion rather than a list of all tied items.",
+  "own": 0.9917990686882524,
+  "near": [
+   "MBPP/829|0",
+   "MBPP/857|0",
+   "MBPP/305|0",
+   "MBPP/319|0",
+   "MBPP/163|1",
+   "MBPP/442|0"
+  ]
+ },
+ "r66": {
+  "from": "MBPP/202|0",
+  "rule": "If a description specifies positional removal without defining the index base, the function defaults to one-based counting to align with human-readable ordinal descriptions.",
+  "own": 0.9852214060619237,
+  "near": [
+   "MBPP/676|0",
+   "MBPP/674|0",
+   "MBPP/128|0",
+   "MBPP/544|0",
+   "MBPP/411|0",
+   "MBPP/906|0"
+  ]
+ },
+ "r70": {
+  "from": "MBPP/202|0",
+  "rule": "If a description specifies removing items at even positions without clarifying the index base, the function should treat positions as one-based to remove the second, fourth, and subsequent characters.",
+  "own": 0.9768838122924212,
+  "near": [
+   "MBPP/676|0",
+   "MBPP/674|0",
+   "MBPP/128|0",
+   "MBPP/544|0",
+   "MBPP/411|0",
+   "MBPP/906|0"
+  ]
+ },
+ "r72": {
+  "from": "MBPP/857|2",
+  "rule": "If a description specifies an action on items but omits any mention of modifying their content like trimming or formatting, the function performs only the structural operation described without altering the data values.",
+  "own": 0.9998915649918895,
+  "near": [
+   "MBPP/326|0",
+   "MBPP/829|0",
+   "MBPP/950|0",
+   "MBPP/305|0",
+   "MBPP/20|0",
+   "MBPP/451|0"
+  ]
+ },
+ "r76": {
+  "from": "MBPP/857|2",
+  "rule": "If a description instructs to transform items using map but omits specific requirements for modifying the item's internal content, the function should preserve the original data unchanged.",
+  "own": 0.9998351994192104,
+  "near": [
+   "MBPP/326|0",
+   "MBPP/829|0",
+   "MBPP/950|0",
+   "MBPP/305|0",
+   "MBPP/20|0",
+   "MBPP/451|0"
+  ]
+ },
+ "r80": {
+  "from": "MBPP/159|0",
+  "rule": "If a description presents two outputs differing only in the capitalization of a categorical string derived from a specific numeric or textual input, the function returns the lowercase version.",
+  "own": 0.9998190331919233,
+  "near": [
+   "MBPP/185|0",
+   "MBPP/480|0",
+   "MBPP/544|0",
+   "MBPP/717|0",
+   "MBPP/74|0",
+   "MBPP/674|0"
+  ]
+ },
+ "r81": {
+  "from": "MBPP/159|0",
+  "rule": "If a description specifies exact numerical start dates or specific astronomical events without using capitalized proper nouns for the seasons, the function should return the season name in lowercase, assuming the description implies a computational calculation rather than a standard calendar lookup.",
+  "own": 0.31840498820464497,
+  "near": [
+   "MBPP/185|0",
+   "MBPP/480|0",
+   "MBPP/544|0",
+   "MBPP/717|0",
+   "MBPP/74|0",
+   "MBPP/674|0"
+  ]
+ },
+ "r92": {
+  "from": "MBPP/208|0",
+  "rule": "If a description states \"optional decimal point and one or two digits\" as a unit following digits, the function permits one or two fractional digits.",
+  "own": 0.941652603932809,
+  "near": [
+   "MBPP/20|0",
+   "MBPP/442|0",
+   "MBPP/73|0",
+   "MBPP/182|1",
+   "MBPP/431|0",
+   "MBPP/668|0"
+  ]
+ },
+ "r88": {
+  "from": "MBPP/208|0",
+  "rule": "If a description specifies an optional decimal point followed by \"one or two digits\" in a context of validation, the function validates that the fractional part contains exactly one or two digits, rejecting any string with zero, three, or more fractional digits.",
+  "own": 0.7494954286228999,
+  "near": [
+   "MBPP/20|0",
+   "MBPP/442|0",
+   "MBPP/73|0",
+   "MBPP/182|1",
+   "MBPP/431|0",
+   "MBPP/668|0"
+  ]
+ },
+ "r97": {
+  "from": "MBPP/570|1",
+  "rule": "If a description specifies removing \"words\" or \"space-separated tokens\" based on a substring criterion, the function must treat those tokens as discrete units defined by whitespace boundaries, stripping any adjacent spaces before removal and rejoining the remaining units with single spaces, rather than preserving original spacing around removed elements.",
+  "own": 0.9834716617602535,
+  "near": [
+   "MBPP/674|0",
+   "MBPP/676|0",
+   "MBPP/128|0",
+   "MBPP/480|0",
+   "MBPP/544|0",
+   "MBPP/411|0"
+  ]
+ },
+ "r95": {
+  "from": "MBPP/570|1",
+  "rule": "If a description specifies \"whitespace-separated words\" and \"rejoining remaining words,\" the function must split input by spaces, filter based on content, and rejoin the survivors with spaces, ignoring the original spacing or word count of specific items.",
+  "own": 0.6949410615891368,
+  "near": [
+   "MBPP/674|0",
+   "MBPP/676|0",
+   "MBPP/128|0",
+   "MBPP/480|0",
+   "MBPP/544|0",
+   "MBPP/411|0"
+  ]
+ },
+ "r108": {
+  "from": "MBPP/570|0",
+  "rule": "If a description specifies removing words containing substrings from input strings but omits explicit rules for tokenization boundaries, the function treats the input as a sequence of whitespace-separated tokens and removes a token only if the substring appears within that specific token, preserving other tokens and joining them with single spaces.",
+  "own": 0.9357807640930095,
+  "near": [
+   "MBPP/674|0",
+   "MBPP/676|0",
+   "MBPP/128|0",
+   "MBPP/480|0",
+   "MBPP/544|0",
+   "MBPP/411|0"
+  ]
+ },
+ "r103": {
+  "from": "MBPP/570|0",
+  "rule": "If a description defines an operation on \"each input string\" using a plural term like \"words\" or \"items\" without specifying \"all\" or \"the entire string,\" the function processes elements individually, removing only those specific elements that match the criteria while preserving the rest of the content structure.",
+  "own": 0.8566781857326938,
+  "near": [
+   "MBPP/674|0",
+   "MBPP/676|0",
+   "MBPP/128|0",
+   "MBPP/480|0",
+   "MBPP/544|0",
+   "MBPP/411|0"
+  ]
+ }
+}

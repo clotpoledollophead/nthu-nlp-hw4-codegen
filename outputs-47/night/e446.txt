@@ -1,0 +1,6 @@
+### 12-26 19:55 ../.venv5/bin/python -W ignore night/eval_exact.py J8
+comparisons with the new evidence: {'test': 374, 'style': 129, 'pairs2': 207}
+separation, labelled: ['J8 0.922', 'version 101 0.777', 'with J8 0.913'] (6/92)
+labelled 119 -> 119 (+ - | - -); reading list 170 -> 165 (- 243 391 452 709 851)
+known pairs (183 clean): J 173, J8 167, together 172 (+ 685 | - 68 830)
+6 exact test answers would differ from version 101 -> failed

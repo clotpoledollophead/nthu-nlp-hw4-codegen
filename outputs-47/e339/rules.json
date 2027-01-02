@@ -1,0 +1,90 @@
+[
+ {
+  "name": "r97",
+  "rule": "If a description specifies removing \"words\" or \"space-separated tokens\" based on a substring criterion, the function must treat those tokens as discrete units defined by whitespace boundaries, stripping any adjacent spaces before removal and rejoining the remaining units with single spaces, rather than preserving original spacing around removed elements.",
+  "from": "MBPP/570|1",
+  "half": true,
+  "example": "\"Write a function to remove words containing any given substring from each input string.\": remove_words(['Red &', 'Orange+', 'Green', 'Orange @', 'White'], ['&', '+', '@']) returns ['Red', '', 'Green', 'Orange', 'White'], not ['Red ', 'Orange', 'Green', 'Orange ', 'White'].",
+  "score": 0.839
+ },
+ {
+  "name": "r70",
+  "rule": "If a description specifies removing items at even positions without clarifying the index base, the function should treat positions as one-based to remove the second, fourth, and subsequent characters.",
+  "from": "MBPP/202|0",
+  "half": true,
+  "example": "\"Write a function to remove characters at even positions from a string.\": remove_even('python') returns 'pto', not 'yhn'.",
+  "score": 0.734
+ },
+ {
+  "name": "r39",
+  "rule": "If a description defines a primary success condition but ambiguously omits the return value for a failure case, the function returns a null character or default sentinel rather than indicating absence.",
+  "from": "MBPP/217|2",
+  "half": true,
+  "example": "\"Write a function to find the first character that appears twice in a string.\": first_Repeated_Char('python') returns '\\x00', not None.",
+  "score": 0.676
+ },
+ {
+  "name": "r103",
+  "rule": "If a description defines an operation on \"each input string\" using a plural term like \"words\" or \"items\" without specifying \"all\" or \"the entire string,\" the function processes elements individually, removing only those specific elements that match the criteria while preserving the rest of the content structure.",
+  "from": "MBPP/570|0",
+  "half": true,
+  "example": "\"Write a function to remove words containing any given substring from each input string.\": remove_words(['Red &', 'Orange+', 'Green', 'Orange @', 'White'], ['&', '+', '@']) returns ['Red', '', 'Green', 'Orange', 'White'], not ['Green', 'White'].",
+  "score": 0.613
+ },
+ {
+  "name": "r81",
+  "rule": "If a description specifies exact numerical start dates or specific astronomical events without using capitalized proper nouns for the seasons, the function should return the season name in lowercase, assuming the description implies a computational calculation rather than a standard calendar lookup.",
+  "from": "MBPP/159|0",
+  "half": true,
+  "example": "\"Write a function to find the season of the given month and day.\": month_season('June', 6) returns 'spring', not 'Spring'.",
+  "score": 0.031
+ },
+ {
+  "name": "r72",
+  "rule": "If a description specifies an action on items but omits any mention of modifying their content like trimming or formatting, the function performs only the structural operation described without altering the data values.",
+  "from": "MBPP/857|2",
+  "half": false,
+  "example": "\"Write a function to list the strings individually using map.\": listify_list([' red ', 'green', ' black', 'blue ', ' orange', 'brown']) returns [' red ', 'green', ' black', 'blue ', ' orange', 'brown'], not ['red', 'green', 'black', 'blue', 'orange', 'brown'].",
+  "score": 0.717
+ },
+ {
+  "name": "r88",
+  "rule": "If a description specifies an optional decimal point followed by \"one or two digits\" in a context of validation, the function validates that the fractional part contains exactly one or two digits, rejecting any string with zero, three, or more fractional digits.",
+  "from": "MBPP/208|0",
+  "half": false,
+  "example": "\"Write a function to check whether a string is an unsigned decimal number with optional decimal point and one or two digits.\": is_decimal('0.21') returns True, not False.",
+  "score": 0.664
+ },
+ {
+  "name": "r0",
+  "rule": "If a description specifies extracting matches starting with a specific character class followed by a broad range of subsequent characters without defining explicit exclusion criteria for non-alphabetic symbols, the function includes those symbols within the matched segments rather than treating them as delimiters.",
+  "from": "MBPP/956|2",
+  "half": false,
+  "example": "\"Write a function to split a string into parts based on uppercase letters.\": split_list('ApmlifyingTheBlack+DeveloperCommunity') returns ['Apmlifying', 'The', 'Black+', 'Developer', 'Community'], not ['Apmlifying', 'The', 'Black', 'Developer', 'Community'].",
+  "score": 0.663
+ },
+ {
+  "name": "r9",
+  "rule": "If a description ambiguously defines \"words\" within quoted string elements without specifying tokenization rules, the function treats internal spaces as delimiters to search across the entire flattened sequence of tokens rather than restricting the search to the first space-separated element of each string.",
+  "from": "MBPP/305|3",
+  "half": false,
+  "example": "\"Write a function to find the first pair of consecutive words starting with uppercase P in a list of words.\": start_withp(['Pqrst Pqr', 'qrstuv']) returns ('Pqrst', 'Pqr'), not 0.",
+  "score": 0.622
+ },
+ {
+  "name": "r28",
+  "rule": "If a description specifies creating a multi-dimensional array from arguments but leaves the mapping of arguments to specific dimensions open, the function creates an array where the innermost dimension corresponds to the first argument, the middle to the second, and the outermost to the last.",
+  "from": "MBPP/241|0",
+  "half": false,
+  "example": "\"Write a function to create a three-dimensional array of asterisks.\": array_3d(1, 2, 3) returns [[['*'], ['*']], [['*'], ['*']], [['*'], ['*']]], not [[['*', '*', '*'], ['*', '*', '*']]].",
+  "score": -0.225
+ },
+ {
+  "name": "r49",
+  "rule": "If a description specifies finding a singular item like \"the most frequent\" but the context involves counting occurrences where ties are possible, the function returns only the single winner determined by a tie-breaking criterion rather than a list of all tied items.",
+  "from": "MBPP/326|4",
+  "half": false,
+  "example": "\"Write a function to find the most frequent word in a list of strings.\": most_occurrences(['Families can be reunited', 'people can be reunited', 'Tasks can be achieved ']) returns 'can', not ['can', 'be'].",
+  "score": -0.263
+ }
+]

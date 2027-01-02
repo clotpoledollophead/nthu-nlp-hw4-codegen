@@ -1,0 +1,3 @@
+# V92, early round, second part: E328 (types first; neutral names and C++) added to the sources of part92v; only the missing comparisons are asked
+bash ../v89nb/build92v.sh cache/nb92_src_w.py || exit 1
+../v89nb/other89.sh _v92w cache/nb92_src_w.py "test style" "choose with_rules without_rules reverse think"

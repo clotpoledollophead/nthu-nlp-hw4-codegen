@@ -1,0 +1,38 @@
+105573 characters
+105121 characters
+109496 characters
+110288 characters
+110337 characters
+111814 characters, parts: ['facts', 'chosen', 'names', 'telling', 'undecided']
+test: missing: {}
+style: missing: {}
+orig: missing: {}
+21449e5274a4a422cfa2d233274d31ee  ../submission-v94.csv
+
+S115065538    4096 十二 25 05:00 .
+S115065538    4096 十二 25 05:00 ..
+S115065538   13843 十二 25 05:00 choose_names_out.jsonl
+S115065538 2145873 十二 25 05:00 choose_out.jsonl
+S115065538   36877 十二 25 05:00 fit_qwen35_think_out.jsonl
+S115065538   63424 十二 25 05:00 fit_qwen3_think_out.jsonl
+S115065538  117842 十二 25 05:00 hand_qwen35_think_out.jsonl
+S115065538   73716 十二 25 05:00 hand_qwen3_think_out.jsonl
+S115065538   65381 十二 25 05:00 mend1_q35_think_out.jsonl
+S115065538  101432 十二 25 05:00 mend1_q3_think_out.jsonl
+S115065538   45314 十二 25 05:00 mend2_q35_think_out.jsonl
+S115065538   49390 十二 25 05:00 mend2_q3_think_out.jsonl
+S115065538    9092 十二 25 05:00 mend3_q35_think_out.jsonl
+S115065538   36114 十二 25 05:00 mend3_q3_think_out.jsonl
+S115065538 4989868 十二 25 05:00 names_coder_out.jsonl
+S115065538 1666846 十二 25 05:00 plain_qwen35_out.jsonl
+S115065538 1713226 十二 25 05:00 plain_qwen3_out.jsonl
+S115065538   83082 十二 25 05:00 reverse_out.jsonl
+S115065538 1280929 十二 25 05:00 think_out.jsonl
+S115065538  215577 十二 25 05:00 without_rules_out.jsonl
+S115065538 8780676 十二 25 05:00 with_rules_out.jsonl
+separation alone (exact test descriptions): {'J': '0.960 (10/326)', 'W': '0.960 (10/316)', 'F': 'nan (0/10)', 'P': '0.618 (10/326)', 'R': '0.880 (10/326)', 'T': '0.971 (10/80)', 'Tr': '0.971 (10/80)', 'Tn': '0.971 (10/80)'}
+J P R T U G exact: 13 replaced, reading 160 -> 169 (+ 143 218 243 374 391 452 652 709 906 | - -), affected: V85's 128 143 218 243 374 391 452 652 709 857 906 907, other -; own: 3 replaced
+          orig 104 -> 106 (+ 773 780 | - -), without the rule tasks 86 -> 87
+          style 115 -> 119 (+ 581 765 773 777 | - -), without the rule tasks 92 -> 95
+6 answers differ from version 92; to read: 6
+公曆 20廿六年 十二月 廿五日 週五 五時〇分43秒

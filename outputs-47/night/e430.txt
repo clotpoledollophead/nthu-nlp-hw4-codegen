@@ -1,0 +1,175 @@
+### 12-26 18:15 ../.venv5/bin/python -W ignore e430/eval430.py
+forms: near_header near_page near_middle near24 rand_header rand_page rand_middle quirk hundred names | not there yet: header35 header3
+test _n1 355 comparisons, new ones 29
+orig _n1 271 comparisons, new ones 34
+short2 _n1 481 comparisons, new ones 49
+P6 (version 101)                   labelled: alone 0.743, with J 0.857 (10/134) | practice: alone 0.819, with J 0.886 (28/250)
+P9 (E426)                          labelled: alone 0.835, with J 0.917 (10/134) | practice: alone 0.830, with J 0.893 (28/250)
+  only near_header                 labelled: alone 0.885, with J 0.951 (10/134) | practice: alone 0.815, with J 0.888 (28/250)
+  only near_page                   labelled: alone 0.866, with J 0.937 (10/134) | practice: alone 0.781, with J 0.872 (28/250)
+  only near_middle                 labelled: alone 0.900, with J 0.951 (10/134) | practice: alone 0.793, with J 0.881 (28/250)
+  only near24                      labelled: alone 0.867, with J 0.943 (10/134) | practice: alone 0.799, with J 0.879 (28/250)
+  only rand_header                 labelled: alone 0.877, with J 0.939 (10/134) | practice: alone 0.780, with J 0.868 (28/250)
+  only rand_page                   labelled: alone 0.889, with J 0.938 (10/134) | practice: alone 0.771, with J 0.874 (28/250)
+  only rand_middle                 labelled: alone 0.891, with J 0.937 (10/134) | practice: alone 0.757, with J 0.871 (28/250)
+  only quirk                       labelled: alone 0.924, with J 0.951 (10/134) | practice: alone 0.787, with J 0.877 (28/250)
+  only hundred                     labelled: alone 0.880, with J 0.936 (10/134) | practice: alone 0.771, with J 0.870 (28/250)
+  only names                       labelled: alone 0.637, with J 0.815 (10/134) | practice: alone 0.607, with J 0.824 (28/250)
+all 7B forms                       labelled: alone 0.882, with J 0.935 (10/134) | practice: alone 0.816, with J 0.889 (28/250)
+      against P9 + J: labelled +0.018, practice -0.005, mean +0.007 -> failed rule 1
+P9 + rand                          labelled: alone 0.863, with J 0.928 (10/134) | practice: alone 0.821, with J 0.891 (28/250)
+      against P9 + J: labelled +0.011, practice -0.002, mean +0.005 -> failed rule 1
+all + the two other models: waiting for header35 header3
+rule M: similar = near_header near_page near_middle near24 | other = rand_header rand_page rand_middle quirk hundred
+  * orig    581  RIGHT    similar +0.95 other +0.91 J -0.33 | [33.0, 56.0, 5.0] | [34.63201123595259, 59.08131845707603, 5.12310
+  * orig    584  neither  similar +0.51 other +0.62 J -0.47 | [["Clearly"], ["carefuly"], ["quickly"]] | [[0.0, 7.0], [28.0, 36.0], [18.0, 25.0]]
+    orig    734  loses    similar +0.61 other +0.66 J -0.99 | [20.0, 6.0, 50.0] | [20.0, 5.0, 84.0]
+  * orig    738  RIGHT    similar +0.66 other +0.61 J -0.53 | [1.9921875, 1.9375, 1.99609375] | [1.984375, 1.875, 1.9921875]
+    orig    742  loses    similar -0.31 other +0.68 J -0.8 | [3.8971143170299736, 173.20508075688772, 43.30 | [15.588457268119894, 692.8203230275509, 173.20
+    orig    747r RIGHT    similar +0.96 other +0.96 J -0.97 | [2.0, 5.0, 3.0] | ["12", "Reels", "b1e"]
+    orig    756  neither  similar +0.29 other +0.87 J -0.74 | ["Not matched!", "Not matched!", "Found a matc | [false, false, false, false, false, false]
+  * orig    769  neither  similar +0.64 other +0.62 J -0.7 | [[10.0, 20.0, 30.0, 15.0], [2.0, 3.0, 4.0, 5.0 | [[10.0, 15.0, 20.0, 30.0], [2.0, 3.0, 4.0, 5.0
+  * short2   20  loses    similar +0.73 other +0.64 J -0.59 | [false, false, false, false, false, false] | [true, false, false, true, false, true]
+    short2   31  loses    similar +0.28 other +0.50 J -0.35 | [[1.0, 5.0, 7.0], [1.0], [1.0, 5.0, 7.0, 8.0,  | [[1.0, 5.0, 7.0], [1.0], [1.0, 5.0, 7.0, 8.0, 
+    short2   48  neither  similar +0.11 other +0.46 J -0.4 | [1431655775.0, 1431655765.0, 1431655775.0] | [10.0, 30.0, 30.0]
+    short2   83  loses    similar +0.47 other +0.59 J -0.99 | ["g", "u", "d"] | ["f", "t", "c"]
+  * short2  111  loses    similar +0.56 other +0.66 J -0.75 | [[18.0, 12.0], [5.0, 23.0], [4.0], [1.0, 2.0]] | [[12.0, 18.0], [5.0, 23.0], [4.0], [1.0, 2.0]]
+    short2  138  loses    similar +0.37 other +0.53 J -0.84 | [false, false, false] | [true, false, true]
+    short2  140  neither  similar +0.30 other +0.35 J 0.48 | [[1.0, 3.0, 4.0, 5.0, 7.0], [1.0, 2.0, 3.0, 4. | [[3.0, 7.0, 1.0], [1.0, 4.0, 7.0, 8.0], [7.0, 
+    short2  155  neither  similar +0.03 other +0.40 J -0.73 | [2863311520.0, 2863311550.0, 2863311540.0] | [15.0, 1.0, 11.0]
+  * short2  205  RIGHT    similar +0.51 other +0.78 J 0.43 | [[-8.0, -9.0, -10.0, -2.0, -11.0, -8.0], [-3.0 | [[0.0, 7.0, 6.0, 0.0, 5.0, 0.0], [1.0, 3.0, 2.
+    short2  209  neither  similar +0.29 other +0.60 J 0.24 | [[44.0, 21.0, 68.0, 21.0, 39.0, 23.0, 89.0], [ | [25.0, 25.0, 25.0]
+    short2  288  RIGHT    similar +0.50 other +0.49 J -0.7 | [2.0, 3.0, 1.0] | [4.0, 5.0, 1.0]
+    short2  323  neither  similar +0.24 other +0.33 J -0.22 | [[-5.0, -2.0, -8.0, 2.0, 4.0, 7.0, 1.0, 8.0, 0 | [[-5.0, -2.0, -8.0, 5.0, 2.0, 4.0, 7.0, 1.0, 8
+    short2  376  RIGHT    similar +0.41 other +0.30 J 0.09 | [[1.0, "MSP", 4.0, "MSP", "MSP", 5.0, "MSP", 6 | [["MSP", "MSP", "MSP", "MSP", "MSP", "MSP", "M
+    short2  411  loses    similar -0.04 other +0.41 J -1.0 | ["Androidtv", "Googlepixel", "Applewatch"] | ["androidTv", "googlePixel", "appleWatch"]
+  * short2  416  RIGHT    similar +0.64 other +0.65 J -0.13 | [13.0, 27.0, 23.0] | [3.0, 6.0, 5.0]
+    short2  473  neither  similar +0.38 other +0.37 J 0.06 | [[[4.0, 5.0], [3.0, 4.0], [5.0, 6.0]], [[4.0,  | [[[3.0, 4.0], [5.0, 6.0], [4.0, 5.0]], [[1.0, 
+    short2  714  loses    similar +0.27 other +0.41 J -0.47 | [6.0, 4.0, 2.0] | [3.0, 2.0, 1.0]
+    short2  717  loses    similar +0.59 other +0.42 J -0.97 | [2.0, 2.0, 3.7155828016013257] | [2.23606797749979, 2.160246899469287, 4.070217
+    short2  836  loses    similar +0.32 other +0.83 J -0.8 | [7.0, 2.0, 12.0] | [5.0, 2.0, 3.0]
+    short2  867  loses    similar +0.85 other +0.72 J -0.96 | [1.0, 0.0, 0.0] | [1.0, 2.0, 2.0]
+  * short2  906  RIGHT    similar +0.67 other +0.69 J 0.97 | [[["2016", "09", "02"]], [["2020", "11", "03"] | [[2016.0, 9.0, 2.0], [2020.0, 11.0, 3.0], [202
+    short2  916  neither  similar +0.96 other +0.94 J -0.99 | [true, true, true, true, false] | [[4.0, 8.0, 10.0], [3.0, 9.0, 12.0], [1.0, 3.0
+  * short2  950  loses    similar +0.84 other +0.83 J -0.75 | ["Rooster", "Dog", "Horse"] | ["Ox", "Tiger", "Dog"]
+    short2  953  loses    similar +0.68 other +0.54 J -1.0 | [4.0, 5.0, 3.0] | [1.0, 2.0, 1.0]
+    short2  957  RIGHT    similar +0.46 other +0.47 J 0.0 | [3.0, 2.0, 5.0] | [2.0, 1.0, 4.0]
+    short2  969  loses    similar -0.29 other +0.39 J -0.94 | [[[5.0, 7.0], [6.0, 10.0], [7.0, 13.0]], [[6.0 | [[[5.0, 6.0, 7.0], [6.0, 8.0, 10.0], [7.0, 13.
+rule M (without rule tasks): right 5, wrong 3, neither 2; with the test's share -1.45 -> failed
+### 12-26 18:15 ../.venv5/bin/python -W ignore e369/choose369.py _bPall _bPall _bPall
+short2 _bPall 432 comparisons; {}
+orig _bPall 237 comparisons; {}
+test _bPall 326 comparisons; {}
+now: P                            J T      3:1 all agree | practice +5 -0 | labelled +1 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+rule 2b, the present rule with the mean of all forms: P                            J T      3:1 all agree | practice +5 -0 | labelled +1 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+the best rules:
+   P                            J T      3:1 all agree | practice +5 -0 | labelled +1 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+   P                            J T     20:1 all agree | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J T     20:1 sum only  | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J T     10:1 all agree | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J T      6:1 all agree | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J EP T  20:1 sum only  | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J T      6:1 sum only  | practice +6 -1 | labelled +1 -0 (rule tasks +1 -0) | net +6, with the test's share +1.17 | test 4
+   P                            J EP T   6:1 sum only  | practice +6 -1 | labelled +1 -0 (rule tasks +1 -0) | net +6, with the test's share +1.17 | test 4
+   P                            J T      3:1 sum only  | practice +8 -2 | labelled +2 -0 (rule tasks +2 -0) | net +8, with the test's share +1.10 | test 5
+   P                            J EP T   3:1 sum only  | practice +8 -2 | labelled +2 -0 (rule tasks +2 -0) | net +8, with the test's share +1.10 | test 5
+   P                            J T     10:1 sum only  | practice +5 -1 | labelled +1 -0 (rule tasks +1 -0) | net +5, with the test's share +0.86 | test 4
+   P                            J EP T  10:1 sum only  | practice +5 -1 | labelled +1 -0 (rule tasks +1 -0) | net +5, with the test's share +0.86 | test 4
+   P                            J       20:1 all agree | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 2
+   P                            J       20:1 sum only  | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 2
+   P                            J EP    20:1 sum only  | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 2
+   P                            J        6:1 sum only  | practice +3 -1 | labelled +1 -0 (rule tasks +1 -0) | net +3, with the test's share +0.24 | test 3
+chosen: P                            J T      3:1 all agree | practice +5 -0 | labelled +1 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+nested: the procedure gains 0.04 (sd over shuffles 0.38) on left-out tasks, the present rule 1.86; chosen in the parts: P J T 3:1 U 62x, P J T 3:1 sum 14x, P J T 20:1 U 13x, P J T 6:1 sum 11x
+   practice: +205 +342 +60 +906 +957 o13 o140 o209
+   labelled: +780 o584 o630
+   test, now: 104 106 387 951 | with the chosen rule: 104 106 387 951
+### 12-26 20:04 ../.venv5/bin/python -W ignore e430/eval430.py
+forms: near_header near_page near_middle near24 rand_header rand_page rand_middle quirk hundred names header35 header3 | not there yet: 
+test _n1 355 comparisons, new ones 29
+orig _n1 271 comparisons, new ones 34
+short2 _n1 481 comparisons, new ones 49
+P6 (version 101)                   labelled: alone 0.743, with J 0.857 (10/134) | practice: alone 0.819, with J 0.886 (28/250)
+P9 (E426)                          labelled: alone 0.835, with J 0.917 (10/134) | practice: alone 0.830, with J 0.893 (28/250)
+  only near_header                 labelled: alone 0.885, with J 0.951 (10/134) | practice: alone 0.815, with J 0.888 (28/250)
+  only near_page                   labelled: alone 0.866, with J 0.937 (10/134) | practice: alone 0.781, with J 0.872 (28/250)
+  only near_middle                 labelled: alone 0.900, with J 0.951 (10/134) | practice: alone 0.793, with J 0.881 (28/250)
+  only near24                      labelled: alone 0.867, with J 0.943 (10/134) | practice: alone 0.799, with J 0.879 (28/250)
+  only rand_header                 labelled: alone 0.877, with J 0.939 (10/134) | practice: alone 0.780, with J 0.868 (28/250)
+  only rand_page                   labelled: alone 0.889, with J 0.938 (10/134) | practice: alone 0.771, with J 0.874 (28/250)
+  only rand_middle                 labelled: alone 0.891, with J 0.937 (10/134) | practice: alone 0.757, with J 0.871 (28/250)
+  only quirk                       labelled: alone 0.924, with J 0.951 (10/134) | practice: alone 0.787, with J 0.877 (28/250)
+  only hundred                     labelled: alone 0.880, with J 0.936 (10/134) | practice: alone 0.771, with J 0.870 (28/250)
+  only names                       labelled: alone 0.637, with J 0.815 (10/134) | practice: alone 0.607, with J 0.824 (28/250)
+  only header35                    labelled: alone 0.584, with J 0.755 (10/134) | practice: alone 0.663, with J 0.804 (28/250)
+  only header3                     labelled: alone 0.671, with J 0.833 (10/134) | practice: alone 0.642, with J 0.770 (28/250)
+all 7B forms                       labelled: alone 0.882, with J 0.935 (10/134) | practice: alone 0.816, with J 0.889 (28/250)
+      against P9 + J: labelled +0.018, practice -0.005, mean +0.007 -> failed rule 1
+P9 + rand                          labelled: alone 0.863, with J 0.928 (10/134) | practice: alone 0.821, with J 0.891 (28/250)
+      against P9 + J: labelled +0.011, practice -0.002, mean +0.005 -> failed rule 1
+all + the two other models         labelled: alone 0.877, with J 0.933 (10/134) | practice: alone 0.814, with J 0.884 (28/250)
+      against P9 + J: labelled +0.016, practice -0.009, mean +0.003 -> failed rule 1
+rule M: similar = near_header near_page near_middle near24 | other = rand_header rand_page rand_middle quirk hundred
+  * orig    581  RIGHT    similar +0.95 other +0.91 J -0.33 | [33.0, 56.0, 5.0] | [34.63201123595259, 59.08131845707603, 5.12310
+  * orig    584  neither  similar +0.51 other +0.62 J -0.47 | [["Clearly"], ["carefuly"], ["quickly"]] | [[0.0, 7.0], [28.0, 36.0], [18.0, 25.0]]
+    orig    734  loses    similar +0.61 other +0.66 J -0.99 | [20.0, 6.0, 50.0] | [20.0, 5.0, 84.0]
+  * orig    738  RIGHT    similar +0.66 other +0.61 J -0.53 | [1.9921875, 1.9375, 1.99609375] | [1.984375, 1.875, 1.9921875]
+    orig    742  loses    similar -0.31 other +0.68 J -0.8 | [3.8971143170299736, 173.20508075688772, 43.30 | [15.588457268119894, 692.8203230275509, 173.20
+    orig    747r RIGHT    similar +0.96 other +0.96 J -0.97 | [2.0, 5.0, 3.0] | ["12", "Reels", "b1e"]
+    orig    756  neither  similar +0.29 other +0.87 J -0.74 | ["Not matched!", "Not matched!", "Found a matc | [false, false, false, false, false, false]
+  * orig    769  neither  similar +0.64 other +0.62 J -0.7 | [[10.0, 20.0, 30.0, 15.0], [2.0, 3.0, 4.0, 5.0 | [[10.0, 15.0, 20.0, 30.0], [2.0, 3.0, 4.0, 5.0
+  * short2   20  loses    similar +0.73 other +0.64 J -0.59 | [false, false, false, false, false, false] | [true, false, false, true, false, true]
+    short2   31  loses    similar +0.28 other +0.50 J -0.35 | [[1.0, 5.0, 7.0], [1.0], [1.0, 5.0, 7.0, 8.0,  | [[1.0, 5.0, 7.0], [1.0], [1.0, 5.0, 7.0, 8.0, 
+    short2   48  neither  similar +0.11 other +0.46 J -0.4 | [1431655775.0, 1431655765.0, 1431655775.0] | [10.0, 30.0, 30.0]
+    short2   83  loses    similar +0.47 other +0.59 J -0.99 | ["g", "u", "d"] | ["f", "t", "c"]
+  * short2  111  loses    similar +0.56 other +0.66 J -0.75 | [[18.0, 12.0], [5.0, 23.0], [4.0], [1.0, 2.0]] | [[12.0, 18.0], [5.0, 23.0], [4.0], [1.0, 2.0]]
+    short2  138  loses    similar +0.37 other +0.53 J -0.84 | [false, false, false] | [true, false, true]
+    short2  140  neither  similar +0.30 other +0.35 J 0.48 | [[1.0, 3.0, 4.0, 5.0, 7.0], [1.0, 2.0, 3.0, 4. | [[3.0, 7.0, 1.0], [1.0, 4.0, 7.0, 8.0], [7.0, 
+    short2  155  neither  similar +0.03 other +0.40 J -0.73 | [2863311520.0, 2863311550.0, 2863311540.0] | [15.0, 1.0, 11.0]
+  * short2  205  RIGHT    similar +0.51 other +0.78 J 0.43 | [[-8.0, -9.0, -10.0, -2.0, -11.0, -8.0], [-3.0 | [[0.0, 7.0, 6.0, 0.0, 5.0, 0.0], [1.0, 3.0, 2.
+    short2  209  neither  similar +0.29 other +0.60 J 0.24 | [[44.0, 21.0, 68.0, 21.0, 39.0, 23.0, 89.0], [ | [25.0, 25.0, 25.0]
+    short2  288  RIGHT    similar +0.50 other +0.49 J -0.7 | [2.0, 3.0, 1.0] | [4.0, 5.0, 1.0]
+    short2  323  neither  similar +0.24 other +0.33 J -0.22 | [[-5.0, -2.0, -8.0, 2.0, 4.0, 7.0, 1.0, 8.0, 0 | [[-5.0, -2.0, -8.0, 5.0, 2.0, 4.0, 7.0, 1.0, 8
+    short2  376  RIGHT    similar +0.41 other +0.30 J 0.09 | [[1.0, "MSP", 4.0, "MSP", "MSP", 5.0, "MSP", 6 | [["MSP", "MSP", "MSP", "MSP", "MSP", "MSP", "M
+    short2  411  loses    similar -0.04 other +0.41 J -1.0 | ["Androidtv", "Googlepixel", "Applewatch"] | ["androidTv", "googlePixel", "appleWatch"]
+  * short2  416  RIGHT    similar +0.64 other +0.65 J -0.13 | [13.0, 27.0, 23.0] | [3.0, 6.0, 5.0]
+    short2  473  neither  similar +0.38 other +0.37 J 0.06 | [[[4.0, 5.0], [3.0, 4.0], [5.0, 6.0]], [[4.0,  | [[[3.0, 4.0], [5.0, 6.0], [4.0, 5.0]], [[1.0, 
+    short2  714  loses    similar +0.27 other +0.41 J -0.47 | [6.0, 4.0, 2.0] | [3.0, 2.0, 1.0]
+    short2  717  loses    similar +0.59 other +0.42 J -0.97 | [2.0, 2.0, 3.7155828016013257] | [2.23606797749979, 2.160246899469287, 4.070217
+    short2  836  loses    similar +0.32 other +0.83 J -0.8 | [7.0, 2.0, 12.0] | [5.0, 2.0, 3.0]
+    short2  867  loses    similar +0.85 other +0.72 J -0.96 | [1.0, 0.0, 0.0] | [1.0, 2.0, 2.0]
+  * short2  906  RIGHT    similar +0.67 other +0.69 J 0.97 | [[["2016", "09", "02"]], [["2020", "11", "03"] | [[2016.0, 9.0, 2.0], [2020.0, 11.0, 3.0], [202
+    short2  916  neither  similar +0.96 other +0.94 J -0.99 | [true, true, true, true, false] | [[4.0, 8.0, 10.0], [3.0, 9.0, 12.0], [1.0, 3.0
+  * short2  950  loses    similar +0.84 other +0.83 J -0.75 | ["Rooster", "Dog", "Horse"] | ["Ox", "Tiger", "Dog"]
+    short2  953  loses    similar +0.68 other +0.54 J -1.0 | [4.0, 5.0, 3.0] | [1.0, 2.0, 1.0]
+    short2  957  RIGHT    similar +0.46 other +0.47 J 0.0 | [3.0, 2.0, 5.0] | [2.0, 1.0, 4.0]
+    short2  969  loses    similar -0.29 other +0.39 J -0.94 | [[[5.0, 7.0], [6.0, 10.0], [7.0, 13.0]], [[6.0 | [[[5.0, 6.0, 7.0], [6.0, 8.0, 10.0], [7.0, 13.
+rule M (without rule tasks): right 5, wrong 3, neither 2; with the test's share -1.45 -> failed
+### 12-26 20:04 ../.venv5/bin/python -W ignore e369/choose369.py _bPmore _bPmore _bPmore
+short2 _bPmore 432 comparisons; {}
+orig _bPmore 237 comparisons; {}
+test _bPmore 326 comparisons; {}
+now: P                            J T      3:1 all agree | practice +5 -0 | labelled +1 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+rule 2b, the present rule with the mean of all forms: P                            J T      3:1 all agree | practice +5 -0 | labelled +1 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+the best rules:
+   P                            J T      3:1 all agree | practice +5 -0 | labelled +1 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+   P                            J T     20:1 all agree | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J T     20:1 sum only  | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J T     10:1 all agree | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J T      6:1 all agree | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J EP T  20:1 sum only  | practice +5 -0 | labelled +0 -0 (rule tasks +0 -0) | net +5, with the test's share +1.55 | test 4
+   P                            J T     10:1 sum only  | practice +5 -1 | labelled +0 -0 (rule tasks +1 -0) | net +4, with the test's share +0.55 | test 4
+   P                            J EP T  10:1 sum only  | practice +5 -1 | labelled +0 -0 (rule tasks +1 -0) | net +4, with the test's share +0.55 | test 4
+   P                            J T      3:1 sum only  | practice +6 -2 | labelled +2 -0 (rule tasks +2 -0) | net +6, with the test's share +0.48 | test 5
+   P                            J EP T   3:1 sum only  | practice +6 -2 | labelled +2 -0 (rule tasks +2 -0) | net +6, with the test's share +0.48 | test 5
+   P                            J       20:1 all agree | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 2
+   P                            J       20:1 sum only  | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 2
+   P                            J EP    20:1 sum only  | practice +1 -0 | labelled +0 -0 (rule tasks +0 -0) | net +1, with the test's share +0.31 | test 2
+   P                            J EP    20:1 all agree | practice +0 -0 | labelled +0 -0 (rule tasks +0 -0) | net +0, with the test's share +0.00 | test 0
+   P                            J EP    10:1 all agree | practice +0 -0 | labelled +0 -0 (rule tasks +0 -0) | net +0, with the test's share +0.00 | test 0
+   P                            J EP     6:1 all agree | practice +0 -0 | labelled +0 -0 (rule tasks +0 -0) | net +0, with the test's share +0.00 | test 0
+chosen: P                            J T      3:1 all agree | practice +5 -0 | labelled +1 -0 (rule tasks +0 -0) | net +6, with the test's share +1.86 | test 4
+nested: the procedure gains 0.64 (sd over shuffles 0.92) on left-out tasks, the present rule 1.86; chosen in the parts: P J T 3:1 U 73x, P J T 20:1 U 17x, P J T 3:1 sum 9x, P J 3:1 U 1x
+   practice: +205 +342 +60 +906 +957 o13 o140 o209
+   labelled: +780 o584 o630
+   test, now: 104 106 387 951 | with the chosen rule: 104 106 387 951

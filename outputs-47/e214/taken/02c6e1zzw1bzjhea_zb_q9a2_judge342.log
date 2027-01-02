@@ -1,0 +1,28 @@
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights: 100%|██████████| 427/427 [00:00<00:00, 14354.15it/s]
+layers 32 size 4096 read at [16, 24, 29, 32]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device of the inputs. This is correct but much slower.
+320/5096, 0.5 min
+640/5096, 0.7 min
+960/5096, 1.0 min
+1280/5096, 1.3 min
+1600/5096, 1.6 min
+[W1224 19:07:12.088479645 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 119537664 bytes (free: 107741184, total: 25298141184).
+1920/5096, 1.9 min
+2240/5096, 2.2 min
+2560/5096, 2.5 min
+2880/5096, 2.9 min
+3200/5096, 3.2 min
+[W1224 19:08:42.746624631 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 146800640 bytes (free: 34340864, total: 25298141184).
+3520/5096, 3.6 min
+[W1224 19:09:20.120467724 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 167772160 bytes (free: 19660800, total: 25298141184).
+3840/5096, 4.0 min
+4160/5096, 4.4 min
+[W1224 19:09:56.346436940 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 188743680 bytes (free: 99352576, total: 25298141184).
+[W1224 19:10:19.886140122 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 218103808 bytes (free: 49020928, total: 25298141184).
+4480/5096, 4.9 min
+[W1224 19:10:39.357491036 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 241172480 bytes (free: 36438016, total: 25298141184).
+4800/5096, 5.5 min
+[W1224 19:11:00.814021161 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 266338304 bytes (free: 42729472, total: 25298141184).
+[W1224 19:11:16.269777646 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 291504128 bytes (free: 4980736, total: 25298141184).
+done: 5096 texts, 6.2 min

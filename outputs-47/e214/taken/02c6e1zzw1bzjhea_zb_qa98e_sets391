@@ -1,0 +1,3 @@
+#!/bin/bash
+# E391: plain completions of Coder-7B with different solved examples for every sample (random sets shared by all tasks; sets drawn from the 32 most similar ones), disputed labelled and practice tasks
+$VP ../e391/gen391.py Qwen/Qwen2.5-Coder-7B-Instruct c03e6d358207e414f1eca0bb1891e29f1db0e242 rand near
